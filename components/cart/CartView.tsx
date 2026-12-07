@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { imageCropStyle } from '@/data/products'
 import Link from 'next/link'
 import { useCart, useHydrated } from '@/lib/cart'
-import { formatPrice, nb } from '@/lib/format'
+import { formatPrice, nb, priceText } from '@/lib/format'
 import { categoryById } from '@/data/categories'
 import { IconArrowRight, IconCart, IconTrash } from '@/components/common/Icons'
 import QtyStepper from './QtyStepper'
@@ -41,7 +41,7 @@ export default function CartView() {
                     {nb(p.name)}
                   </Link>
                   <p className="mt-1 text-[0.9375rem] text-muted">
-                    {formatPrice(p.price)} / {p.unit}
+                    {priceText(p.price)} / {p.unit}
                   </p>
                 </div>
                 <button

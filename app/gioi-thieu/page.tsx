@@ -6,9 +6,11 @@ import { SLOGANS, siteConfig } from '@/config/site'
 import { categories } from '@/data/categories'
 import { formatPrice, nb } from '@/lib/format'
 import { POLICY } from '@/config/policy'
+import { sectionRef } from '@/config/demo'
 import { Section, SectionHeading } from '@/components/common/Section'
 import { IconArrowRight, IconCart, IconCheck, IconHome, IconZalo } from '@/components/common/Icons'
-import { UspList } from '@/components/home/HomeSections'
+import { USPS } from '@/components/home/HomeSections'
+import { ProcessTimeline } from '@/components/about/ProcessTimeline'
 
 export const metadata: Metadata = {
   title: 'Giới thiệu',
@@ -18,7 +20,6 @@ export const metadata: Metadata = {
 
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
-const rd = (i: number) => ({ '--reveal-delay': `${i * 90}ms` }) as CSSProperties
 const [expMin, expMax] = POLICY.expressMinutes
 
 /** 3 bước lấy đúng theo Chính sách bán hàng (REQUIREMENTS 14.2, 14.3, 14.8) – số đọc từ config/policy */
@@ -89,8 +90,8 @@ export default function AboutPage() {
           <figure className="hero-in relative mx-auto w-full max-w-[34rem] lg:max-w-none" style={d(120)}>
             <div className="relative aspect-[4/4.4] overflow-hidden rounded-[var(--radius-card)] rounded-br-[4.5rem] bg-sand/30 sm:aspect-[4/3.6] lg:aspect-[4/4.6] lg:rounded-br-[6rem]">
               <Image
-                src="/images/photos/about-farmer.webp"
-                alt="Người nông dân Ngọc An cầm giỏ nông sản Việt vừa thu hoạch"
+                src={sectionRef('about-hero')?.src ?? '/images/photos/about-farmer.webp'}
+                alt={sectionRef('about-hero')?.alt ?? 'Người nông dân Ngọc An cầm giỏ nông sản Việt vừa thu hoạch'}
                 fill
                 preload
                 sizes="(min-width: 1024px) 44vw, 100vw"
@@ -110,80 +111,74 @@ export default function AboutPage() {
             align="center"
             id="process"
           />
-          <ol className="grid gap-12 sm:gap-10 md:grid-cols-3 md:gap-6 lg:gap-10">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative flex flex-col items-center text-center" data-reveal="up" style={rd(i)}>
-                {/* Mũi tên nối sang bước sau (desktop) */}
-                {i < STEPS.length - 1 && (
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 120 40"
-                    fill="none"
-                    className="absolute left-[calc(50%+4.5rem)] top-8 hidden w-[calc(100%-9rem)] max-w-[9rem] text-earth/45 md:block lg:left-[calc(50%+5rem)] lg:w-[calc(100%-10rem)]"
-                  >
-                    <path d="M4 30 C 40 4, 80 4, 112 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="5 6" />
-                    <path d="M103 14 L113 23 L100 27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-                <div className="relative">
-                  <span className="grid h-22 w-22 place-items-center rounded-full bg-cream text-earth-deep lg:h-24 lg:w-24">
-                    <s.icon className="h-10 w-10 lg:h-11 lg:w-11" />
-                  </span>
-                  <span className="absolute -right-1 -top-1 grid h-9 w-9 place-items-center rounded-full border-2 border-ivory bg-terracotta-deep text-[0.875rem] font-semibold tabular-nums text-ivory">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-[1.25rem] font-semibold lg:text-[1.375rem]">{nb(s.title)}</h3>
-                <p className="mt-2 max-w-[22rem] text-[1rem] leading-relaxed text-muted">{nb(s.text)}</p>
-              </li>
-            ))}
-          </ol>
+          <div data-reveal="up">
+            <ProcessTimeline steps={STEPS.map((s) => ({ ...s, icon: <s.icon className="h-7 w-7 lg:h-8 lg:w-8" /> }))} />
+          </div>
         </div>
       </Section>
 
-      {/* Câu chuyện */}
-      <Section tone="cream" aria-labelledby="story">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-20">
-          <div className="relative" data-reveal="left">
-            <div className="relative aspect-[4/3.2] overflow-hidden rounded-[var(--radius-card)]">
-              <Image
-                src="/images/photos/fruit-fresh.webp"
-                alt="Trái cây Việt tươi: xoài, bưởi, thanh long, chôm chôm, măng cụt trên lá chuối"
-                fill
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="reveal-zoom object-cover"
-              />
+      {/* 3 USP: 2 ảnh tròn nổi bồng bềnh bên trái (ngoại lệ AGENTS.md §5), chữ + danh sách bên phải */}
+      <Section tone="sand" fadeFrom="cream" padding="py-16 lg:py-24" aria-labelledby="usp">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+          <div className="relative mx-auto aspect-square w-full max-w-[34rem]" data-reveal="up">
+            {/* Ảnh lớn */}
+            <div className="absolute bottom-0 right-0 w-[80%]">
+              <div className="float-water relative aspect-square overflow-hidden rounded-full" style={{ '--float-dur': '8s' } as CSSProperties}>
+                <Image
+                  src="/images/photos/hero.webp"
+                  alt="Nia trái cây Việt: xoài, thanh long, măng cụt, chôm chôm, bưởi bên bình cúc vạn thọ"
+                  fill
+                  sizes="(min-width: 1024px) 34vw, 80vw"
+                  className="object-cover object-[50%_60%]"
+                />
+              </div>
+            </div>
+            {/* Ảnh nhỏ: viền cùng màu nền để tách khỏi ảnh lớn */}
+            <div className="absolute left-0 top-[4%] w-[44%]">
+              <div
+                className="float-water relative aspect-square overflow-hidden rounded-full border-[6px] border-sand lg:border-8"
+                style={{ '--float-dur': '6.5s', '--float-delay': '-2.4s' } as CSSProperties}
+              >
+                <Image
+                  src="/images/photos/homemade-drinks.webp"
+                  alt="Nước ép, sinh tố và yaourt nhà làm của Ngọc An"
+                  fill
+                  sizes="(min-width: 1024px) 15vw, 44vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
+
           <div>
             <SectionHeading
-              eyebrow="Câu chuyện Ngọc An"
-              title="Từ mong muốn giản dị đến khu chợ nông sản Việt"
-              align="left"
-              id="story"
+              title="Ba giá trị chúng tôi giữ gìn"
+              lead="Mỗi món hàng đến tay khách đều được Ngọc An chọn với cùng một tiêu chí: hàng Việt, tươi lành, trao gửi trọn vẹn."
+              id="usp"
+              className="mb-8! lg:mb-10!"
             />
-            <div className="max-w-[38rem] space-y-4 leading-relaxed text-ink/85" data-reveal="up">
-              <p>
-                {nb(
-                  'Ngọc An bắt đầu từ một mong muốn: người Việt cũng được thưởng thức sản phẩm Việt chất lượng. Vì vậy, chúng tôi ưu tiên hàng Việt chất lượng cao, đặc sản OCOP và nông sản đạt chuẩn xuất khẩu, thay vì chạy theo hàng nhập khẩu.',
-                )}
-              </p>
-              <p>
-                {nb(
-                  'Ở Ngọc An, hoa tươi, trái cây, quà tặng, mâm lễ và cây xanh có đủ ở một chỗ. Bên cạnh đó là những món nhà làm mỗi ngày – nước ép, sinh tố, bánh bò, yaourt – giữ trọn vị lành tự nhiên.',
-                )}
-              </p>
-              <p className="font-display text-[1.2rem] italic text-terracotta-deep">“{nb(siteConfig.tagline)}”</p>
-            </div>
+            <ul className="grid gap-6 pt-8">
+              {USPS.map((u, i) => (
+                <li
+                  key={u.title}
+                  className="group relative pb-5"
+                  data-reveal="up"
+                  style={{ '--reveal-delay': `${i * 90}ms` } as CSSProperties}
+                >
+                  <h3 className="text-[1.1875rem] font-semibold transition-colors duration-300 group-hover:text-terracotta-deep motion-reduce:transition-none lg:text-[1.25rem]">
+                    {nb(u.title)}
+                  </h3>
+                  <p className="mt-1 max-w-[32rem] leading-relaxed text-earth">{nb(u.text)}</p>
+                  {/* Đường kẻ nền mờ + đường kẻ active chạy từ trái sang phải khi hover */}
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-earth/15" />
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-terracotta-deep transition-transform duration-500 ease-[var(--ease-nature)] group-hover:scale-x-100 motion-reduce:transition-none"
+                  />
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </Section>
-
-      {/* 3 USP */}
-      <Section tone="sand" fadeFrom="cream" padding="py-16 lg:py-24" aria-labelledby="usp">
-        <div className="container-x">
-          <SectionHeading title="Ba giá trị chúng tôi giữ gìn" id="usp" className="mb-0!" />
-          <UspList className="mt-8 lg:mt-10" />
         </div>
       </Section>
 

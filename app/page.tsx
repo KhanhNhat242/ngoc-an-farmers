@@ -18,11 +18,11 @@ export default function HomePage() {
     <>
       <Hero />
       <CategoriesSection />
-      <OccasionsSection />
+      {/* <OccasionsSection /> */}
       <VietOcopSection />
       <HomemadeSection />
       <GiftsSection />
-      <StorySection />
+      {/* <StorySection /> */}
     </>
   )
 }

@@ -9,7 +9,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { siteConfig } from '@/config/site'
 import { useCart, useHydrated, type CartItem } from '@/lib/cart'
-import { formatPrice, nb } from '@/lib/format'
+import { formatPrice, nb, VN_PHONE_RE } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import AntdProvider from '@/components/providers/AntdProvider'
 import { IconCheck, IconPhone, IconShield, IconZalo } from '@/components/common/Icons'
@@ -21,7 +21,6 @@ const slotLabel = (h: number) => `${String(h).padStart(2, '0')}:00 – ${String(
 /** Cần tối thiểu 2 giờ chuẩn bị trước khung giờ giao */
 const LEAD_HOURS = 2
 
-const PHONE_RE = /^(0|\+84)(3|5|7|8|9)\d{8}$/
 
 type FormValues = {
   name: string
@@ -113,7 +112,7 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
               { required: true, message: 'Vui lòng nhập số điện thoại' },
               {
                 validator: (_, v: string) =>
-                  !v || PHONE_RE.test(v.replace(/\s/g, ''))
+                  !v || VN_PHONE_RE.test(v.replace(/\s/g, ''))
                     ? Promise.resolve()
                     : Promise.reject(new Error('Số điện thoại Việt Nam chưa đúng (10 số, ví dụ 0912 345 678)')),
               },

@@ -1,6 +1,8 @@
 import { occasionById } from './occasions'
 import type { CSSProperties } from 'react'
 import type { Product } from '@/types'
+import { productRef, USE_REFERENCE_IMAGES } from '@/config/demo'
+import { demoProducts } from './demoProducts'
 
 /**
  * DỮ LIỆU MINH HỌA CHO DEMO.
@@ -11,7 +13,7 @@ import type { Product } from '@/types'
 
 const P = '/images/photos'
 
-export const products: Product[] = [
+const baseProducts: Product[] = [
   // ───────────── 1. Hoa tươi ─────────────
   {
     id: 'p01',
@@ -252,6 +254,9 @@ export const products: Product[] = [
     price: 750000,
     unit: 'mâm',
     images: [`${P}/mam-ngu-qua.webp`],
+    // Dùng chung ảnh với "Thành Kính" (ảnh nguyên khung) → thẻ này phóng vào mâm ngũ quả
+    imageFocus: '36% 42%',
+    imageZoom: 1.6,
     origin: 'viet',
     ocopCertified: false,
     featured: true,
@@ -481,6 +486,9 @@ export const products: Product[] = [
     price: 450000,
     unit: 'bộ',
     images: [`${P}/mam-ngu-qua.webp`],
+    // Dùng chung ảnh mâm lễ → phóng vào lư hương đồng
+    imageFocus: '100% 85%',
+    imageZoom: 3.2,
     origin: 'viet',
     ocopCertified: false,
     short: 'Bộ lư hương và chân đèn đồng vàng, trang nghiêm cho bàn thờ gia tiên.',
@@ -489,6 +497,23 @@ export const products: Product[] = [
     originNote: 'Sản phẩm làng nghề đồng Việt.',
   },
 ]
+
+/** Demo nội bộ: thay ảnh bằng ảnh tham khảo khớp món khi bật công tắc (config/demo.ts). Mặc định giữ nguyên. */
+const withRefImages: Product[] = baseProducts.map((p) => {
+  const ref = productRef(p.id)
+  return ref ? { ...p, images: [ref], imageFocus: undefined } : p
+})
+
+/** Nhóm có dữ liệu demo thay thế hoàn toàn (Quà tặng, Nhóm khác: dữ liệu demo được cộng thêm) */
+const DEMO_REPLACES: Product['category'][] = ['hoa-tuoi', 'trai-cay-tuoi', 'nutrition', 'cay-xanh-phong-thuy']
+
+/**
+ * Demo nội bộ (NEXT_PUBLIC_DEMO_REFERENCE_IMAGES=1): dùng dữ liệu tham khảo từ 4 file JSON (data/demoProducts.ts).
+ * Mặc định: 28 sản phẩm minh họa bên trên.
+ */
+export const products: Product[] = USE_REFERENCE_IMAGES
+  ? [...demoProducts, ...withRefImages.filter((p) => !DEMO_REPLACES.includes(p.category))]
+  : withRefImages
 
 /** Ưu tiên hàng Việt / OCOP / xuất khẩu / nhà làm; hàng nhập khẩu đứng sau (AGENTS.md mục 3). */
 const rank = (p: Product) =>
@@ -511,4 +536,4 @@ export const isSolemnProduct = (p: Product) =>
 
 /** Cắt ảnh dùng chung về đúng món (phóng quanh imageFocus). `scale` riêng nên không đụng transform hover. */
 export const imageCropStyle = (p: Product): CSSProperties | undefined =>
-  p.imageFocus ? { scale: '2.4', transformOrigin: p.imageFocus } : undefined
+  p.imageFocus ? { scale: String(p.imageZoom ?? 2.4), transformOrigin: p.imageFocus } : undefined

@@ -55,13 +55,16 @@ export type Product = {
   name: string
   category: CategoryId
   occasions: OccasionId[]
-  /** VND, số nguyên – GIÁ THAM KHẢO */
-  price: number
+  /** VND, số nguyên – GIÁ THAM KHẢO. null = chưa có giá → hiện "Liên hệ báo giá", không cho thêm giỏ */
+  price: number | null
   unit: string
   images: string[]
   /** object-position khi nhiều món dùng chung 1 ảnh gốc → mỗi thẻ lấy đúng phần của món đó */
   imageFocus?: string
-  origin: Origin
+  /** Mức phóng khi cắt theo imageFocus (mặc định 2.4) */
+  imageZoom?: number
+  /** Bỏ trống khi chưa rõ xuất xứ (không tự gán "Hàng Việt") */
+  origin?: Origin
   /** Chỉ true khi sản phẩm đã đạt OCOP thật (mặc định false) */
   ocopCertified: boolean
   /** OCOP bật chỉ để minh họa (chưa xác nhận thật) → thẻ hiện nhãn "Mẫu" */
@@ -71,6 +74,6 @@ export type Product = {
   /** 10 – 15 từ, dùng trên thẻ sản phẩm */
   short: string
   description: string
-  /** Mô tả nguồn gốc cho trang chi tiết */
-  originNote: string
+  /** Mô tả nguồn gốc cho trang chi tiết (bỏ trống → ẩn dòng) */
+  originNote?: string
 }

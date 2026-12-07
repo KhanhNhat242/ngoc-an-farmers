@@ -76,7 +76,7 @@ export function useCart() {
     () =>
       lines.flatMap((l) => {
         const product = getProductBySlug(l.slug)
-        return product ? [{ ...l, product, lineTotal: product.price * l.qty }] : []
+        return product ? [{ ...l, product, lineTotal: (product.price ?? 0) * l.qty }] : []
       }),
     [lines],
   )

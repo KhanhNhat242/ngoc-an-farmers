@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { SLOGANS, siteConfig } from '@/config/site'
 import { categoryById } from '@/data/categories'
+import { categoryRef, heroRef } from '@/config/demo'
 import { nb } from '@/lib/format'
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconZalo } from '@/components/common/Icons'
 import type { CategoryId } from '@/types'
@@ -22,6 +23,10 @@ type Slide = {
   alt: string
   /** object-position cho ảnh vuông trên khung ngang */
   focus?: string
+  /** Ảnh riêng cho slide (mặc định dùng ảnh nhóm ở data/categories) */
+  image?: string
+  /** Ghi nguồn bắt buộc cho ảnh CC BY-SA (hiện chữ nhỏ góc trên phải slide) */
+  credit?: { text: string; href: string }
 }
 
 /** 5 lĩnh vực chính. Ảnh lấy từ data/categories (đã có credit), slogan nguyên văn từ config/site. */
@@ -58,9 +63,15 @@ const SLIDES: Slide[] = [
     tab: 'Cây phong thủy',
     title: ['Cây xanh', 'phong thủy'],
     sub: SLOGANS.sinhKhi,
-    desc: 'Kim ngân, phát lộc trong chậu gốm, đặt bàn làm việc hay làm quà khai trương, tân gia.',
+    desc: 'Kim ngân, phát lộc, sen đá trong chậu nhỏ xinh, đặt bàn làm việc hay làm quà khai trương, tân gia.',
     cta: 'Xem cây phong thủy',
-    alt: 'Chậu cây xanh phong thủy đặt trong phòng sáng',
+    alt: 'Nhiều chậu sen đá xanh xám bày trên khay ươm',
+    // Ảnh thật Wikimedia, CC BY-SA 4.0 (docs/IMAGE_CREDITS.md) – chỉ đổi ở hero, carousel 7 nhóm giữ ảnh kim tiền
+    image: '/images/photos/plant-sen-da.webp',
+    credit: {
+      text: 'Ảnh: Tbatb, CC BY-SA 4.0',
+      href: 'https://commons.wikimedia.org/wiki/File:Pots_of_Echeveria_huthspinke.jpg',
+    },
   },
   {
     cat: 'nhom-khac',
@@ -187,8 +198,8 @@ export default function Hero() {
           >
             {/* Ảnh nền + Ken Burns nhẹ */}
             <Image
-              src={c.image}
-              alt={s.alt}
+              src={heroRef(s.cat)?.src ?? s.image ?? c.image}
+              alt={heroRef(s.cat)?.alt ?? categoryRef(s.cat)?.alt ?? s.alt}
               fill
               sizes="100vw"
               preload={i === 0}
@@ -201,6 +212,16 @@ export default function Hero() {
             {/* Lớp phủ nâu đất ấm (không dùng đen) để chữ trắng đạt tương phản */}
             <div className="absolute inset-0 bg-linear-to-t from-earth-deep/90 via-earth-deep/45 to-earth-deep/10 lg:bg-linear-to-r lg:from-earth-deep/85 lg:via-earth-deep/40 lg:to-transparent" />
             <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t from-earth-deep/60 to-transparent lg:block" />
+            {s.credit && !heroRef(s.cat) && (
+              <a
+                href={s.credit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute right-3 top-3 z-10 rounded-full bg-earth-deep/55 px-2.5 py-1 text-[0.75rem] text-ivory/90 hover:underline"
+              >
+                {s.credit.text}
+              </a>
+            )}
 
             <div className="absolute inset-0 flex flex-col justify-end">
               <div className="container-x w-full pb-28 sm:pb-32 lg:pb-[min(11rem,18vh)]">

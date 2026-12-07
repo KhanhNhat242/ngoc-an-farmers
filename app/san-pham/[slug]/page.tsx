@@ -3,17 +3,16 @@ import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { SLOGANS, siteConfig } from '@/config/site'
+import { siteConfig } from '@/config/site'
 import { categoryById } from '@/data/categories'
 import { occasionById } from '@/data/occasions'
 import { getProductBySlug, getProductsByCategory, imageCropStyle, products, sortProducts } from '@/data/products'
-import { formatPrice, nb } from '@/lib/format'
-import { Section, SectionHeading } from '@/components/common/Section'
-import BrandIcon from '@/components/common/BrandIcon'
-import { IconCalendar, IconCard, IconLeaf, IconZalo } from '@/components/common/Icons'
-import ProductGrid from '@/components/product/ProductGrid'
+import { nb, priceText } from '@/lib/format'
+import { Section } from '@/components/common/Section'
+import { IconZalo } from '@/components/common/Icons'
+import ProductCarousel from '@/components/product/ProductCarousel'
 import OcopBadge, { showOcop } from '@/components/product/OcopBadge'
-import { originLabel } from '@/components/product/ProductCard'
+import ProductCard, { originLabel } from '@/components/product/ProductCard'
 import BuyBox from '@/components/product/BuyBox'
 
 export function generateStaticParams() {
@@ -37,21 +36,23 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
   if (!p) notFound()
 
   const cat = categoryById[p.category]
-  const slogan = SLOGANS[cat.slogan]
   const tag = originLabel(p)
-  const related = sortProducts(getProductsByCategory(p.category).filter((x) => x.id !== p.id)).slice(0, 4)
+  const [mainImage, ...extraImages] = p.images
+  // "Có thể bạn cũng thích": cùng nhóm trước, thiếu thì bù sản phẩm nổi bật nhóm khác (tối đa 8 thẻ cho dải cuộn)
+  const related = sortProducts(getProductsByCategory(p.category).filter((x) => x.id !== p.id)).slice(0, 8)
   const more =
-    related.length < 4
+    related.length < 8
       ? sortProducts(products.filter((x) => x.id !== p.id && x.category !== p.category && x.featured)).slice(
           0,
-          4 - related.length,
+          8 - related.length,
         )
       : []
+  const suggestions = [...related, ...more]
 
   return (
     <>
-      <section className="bg-cream">
-        <div className="container-x pb-14 pt-6 lg:pb-22 lg:pt-8">
+      <section className="bg-ivory">
+        <div className="container-x pb-14 pt-6 lg:pb-20 lg:pt-8">
           <nav aria-label="Đường dẫn" className="mb-6 text-[0.9375rem] text-muted lg:mb-8">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li><Link href="/" className="hover:text-terracotta-deep">Trang chủ</Link></li>
@@ -64,46 +65,81 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
             </ol>
           </nav>
 
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-20">
-            {/* Ảnh lớn */}
-            <div className="hero-in relative">
-              <div className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-ivory shadow-[var(--shadow-lift)] lg:rounded-[1.5rem]">
-                <Image
-                  src={p.images[0]}
-                  alt={`${p.name} – ảnh minh họa`}
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 46vw, 100vw"
-                  className="object-cover"
-                  style={imageCropStyle(p)}
-                />
-                {showOcop(p) && <OcopBadge size="md" sample={p.ocopSample} className="absolute right-4 top-4" />}
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16">
+            {/* Ảnh: ảnh chính lớn; có thêm ảnh thì xếp cột ảnh phụ bên cạnh (bố cục theo mẫu khách gửi) */}
+            <div className="hero-in">
+              <div className={extraImages.length ? 'grid grid-cols-[3fr_1fr] gap-3 lg:gap-4' : undefined}>
+                <div className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-cream lg:rounded-[1.5rem]">
+                  <Image
+                    src={mainImage}
+                    alt={`${p.name} – ảnh minh họa`}
+                    fill
+                    preload
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                    style={imageCropStyle(p)}
+                  />
+                  {showOcop(p) && <OcopBadge size="md" sample={p.ocopSample} className="absolute right-4 top-4" />}
+                </div>
+                {extraImages.length > 0 && (
+                  <div className="grid content-start gap-3 lg:gap-4">
+                    {extraImages.map((src, i) => (
+                      <div key={src} className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-cream">
+                        <Image src={src} alt={`${p.name} – ảnh minh họa ${i + 2}`} fill sizes="(min-width: 1024px) 16vw, 25vw" className="object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
               <p className="mt-3 text-center text-[0.8125rem] italic text-muted">Ảnh minh họa – sản phẩm thực tế có thể khác theo mùa.</p>
             </div>
 
-            {/* Thông tin */}
-            <div className="hero-in lg:py-4" style={{ '--d': '120ms' } as CSSProperties}>
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/san-pham?nhom=${cat.id}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ivory px-3.5 py-1.5 text-[0.875rem] font-semibold text-earth-deep ring-1 ring-earth/35 transition-shadow hover:ring-earth"
-                >
-                  <BrandIcon icon={cat.icon} className="h-5 w-5" />
-                  {cat.name}
-                </Link>
-                {tag && (
-                  <span className="rounded-full bg-sand/35 px-3 py-1.5 text-[0.875rem] font-semibold text-earth-deep">{tag}</span>
+            {/* Thông tin: tiêu đề → mô tả → các dòng thông số có đường kẻ → giá → mua */}
+            <div className="hero-in lg:pt-2" style={{ '--d': '120ms' } as CSSProperties}>
+              <h1 className="text-[2rem] font-semibold leading-[1.12] sm:text-[2.5rem] lg:text-[2.75rem]">{nb(p.name)}</h1>
+              <p className="mt-4 max-w-[38rem] leading-relaxed text-ink/90">{nb(p.description)}</p>
+
+              <dl className="mt-6 divide-y divide-line border-y border-line">
+                <SpecRow title="Nhóm sản phẩm">
+                  <Link href={`/san-pham?nhom=${cat.id}`} className="underline-offset-2 hover:text-terracotta-deep hover:underline">
+                    {cat.name}
+                  </Link>
+                </SpecRow>
+                {p.originNote && <SpecRow title={tag ? `Nguồn gốc · ${tag}` : 'Nguồn gốc'}>{nb(p.originNote)}</SpecRow>}
+                {!p.originNote && tag && <SpecRow title="Nguồn gốc">{tag}</SpecRow>}
+                {p.price === null && <SpecRow title="Đơn vị">{p.unit}</SpecRow>}
+                {p.occasions.length > 0 && (
+                  <SpecRow title="Phù hợp dịp">
+                    {p.occasions.map((o, i) => (
+                      <span key={o}>
+                        {i > 0 && ', '}
+                        <Link href={`/san-pham?dip=${o}`} className="underline-offset-2 hover:text-terracotta-deep hover:underline">
+                          {occasionById[o].label}
+                        </Link>
+                      </span>
+                    ))}
+                  </SpecRow>
                 )}
-              </div>
+                <SpecRow title="Giao theo hẹn">Chọn ngày, khung giờ giao khi đặt hàng.</SpecRow>
+                <SpecRow title="Thiệp & lời nhắn">{nb('Ghi lời chúc, Ngọc An viết thiệp kèm theo.')}</SpecRow>
+              </dl>
 
-              <h1 className="text-[2rem] font-semibold leading-[1.15] sm:text-[2.5rem] lg:text-[2.875rem]">{nb(p.name)}</h1>
-              <p className="mt-3 font-display text-[1.1rem] italic text-terracotta-deep sm:text-[1.2rem]">“{nb(slogan)}”</p>
-
-              <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[1.9rem] font-bold text-earth-deep">{formatPrice(p.price)}</span>
-                <span className="text-muted">/ {p.unit}</span>
-                <span className="rounded-full bg-ivory px-2.5 py-1 text-[0.8125rem] italic text-muted ring-1 ring-line">Giá tham khảo</span>
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span
+                  className={
+                    p.price === null
+                      ? 'text-[1.25rem] font-semibold leading-none text-earth-deep'
+                      : 'text-[1.9rem] font-bold leading-none text-earth-deep'
+                  }
+                >
+                  {priceText(p.price)}
+                </span>
+                {p.price !== null && (
+                  <>
+                    <span className="rounded-full border border-earth/35 px-3 py-1 text-[0.875rem] font-medium text-earth-deep">{p.unit}</span>
+                    <span className="text-[0.875rem] italic text-muted">Giá tham khảo</span>
+                  </>
+                )}
               </div>
               {showOcop(p) && p.ocopSample && (
                 <p className="mt-3 inline-flex rounded-xl bg-sand-soft px-3.5 py-2 text-[0.9375rem] text-earth">
@@ -111,9 +147,13 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                 </p>
               )}
 
-              <p className="mt-5 max-w-[38rem] leading-relaxed text-ink/90">{nb(p.description)}</p>
-
-              <BuyBox slug={p.slug} name={p.name} />
+              {p.price !== null ? (
+                <BuyBox slug={p.slug} name={p.name} />
+              ) : (
+                <p className="mt-4 max-w-[34rem] text-[0.9375rem] text-muted">
+                  {nb('Giá thay đổi theo mùa và cách phối giỏ. Nhắn Zalo để Ngọc An báo giá và gửi ảnh mẫu.')}
+                </p>
+              )}
 
               <a
                 href={siteConfig.links.zalo}
@@ -121,61 +161,34 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                 rel="noopener noreferrer"
                 className="btn mt-3 w-full border-[1.5px] border-[#0068FF] text-[#0057D6] hover:bg-[#0068FF] hover:text-white hover:[--zalo-text:#0068FF] sm:w-auto"
               >
-                <IconZalo className="h-6 w-6" /> Đặt nhanh qua Zalo
+                <IconZalo className="h-6 w-6" /> {p.price === null ? 'Hỏi giá qua Zalo' : 'Đặt nhanh qua Zalo'}
               </a>
-
-              {/* Nguồn gốc & dịch vụ */}
-              <dl className="mt-8 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
-                <Info icon={<IconLeaf className="h-5 w-5" />} title="Nguồn gốc" text={p.originNote} wide />
-                <Info icon={<IconCalendar className="h-5 w-5" />} title="Giao theo hẹn" text="Chọn ngày, khung giờ giao khi đặt hàng." />
-                <Info icon={<IconCard className="h-5 w-5" />} title="Thiệp & lời nhắn" text="Ghi lời chúc, Ngọc An viết thiệp kèm theo." />
-              </dl>
-
-              {p.occasions.length > 0 && (
-                <div className="mt-6">
-                  <p className="eyebrow mb-3">Phù hợp dịp</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {p.occasions.map((o) => (
-                      <li key={o}>
-                        <Link
-                          href={`/san-pham?dip=${o}`}
-                          className="inline-flex min-h-11 items-center rounded-full border border-earth/35 bg-ivory px-4 py-1.5 text-[0.9375rem] font-medium text-earth-deep transition-colors duration-300 hover:border-earth hover:bg-sand-soft"
-                        >
-                          {occasionById[o].label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           </div>
         </div>
       </section>
 
-      <Section tone="ivory" fadeFrom="cream">
-        <div className="container-x">
-          <SectionHeading eyebrow="Có thể bạn cũng thích" title={`Thêm lựa chọn nhóm ${cat.name}`} />
-          <ProductGrid products={[...related, ...more]} />
-          <div className="mt-10 text-center">
-            <Link href={`/san-pham?nhom=${cat.id}`} className="btn btn-outline">
-              Xem cả nhóm {cat.name}
-            </Link>
+      {suggestions.length > 0 && (
+        <Section tone="cream" fadeFrom="ivory">
+          <div className="container-x">
+            <ProductCarousel title="Có thể bạn cũng thích" note="Giá trên web là giá tham khảo, có thể thay đổi theo mùa.">
+              {suggestions.map((x) => (
+                <ProductCard key={x.id} product={x} reveal={false} />
+              ))}
+            </ProductCarousel>
           </div>
-        </div>
-      </Section>
+        </Section>
+      )}
     </>
   )
 }
 
-function Info({ icon, title, text, wide }: { icon: ReactNode; title: string; text: string; wide?: boolean }) {
+/** Dòng thông số: nhãn đậm + nội dung, ngăn bằng đường kẻ (theo mẫu) */
+function SpecRow({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className={wide ? 'sm:col-span-2' : undefined}>
-      <dt className="flex items-center gap-2 text-[0.9rem] font-semibold text-earth-deep">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sand/35 text-earth">{icon}</span>
-        {title}
-      </dt>
-      <dd className="mt-1.5 pl-10 text-[0.9rem] leading-relaxed text-muted">{nb(text)}</dd>
+    <div className="py-3.5">
+      <dt className="text-[0.9375rem] font-semibold text-earth-deep">{title}</dt>
+      <dd className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{children}</dd>
     </div>
   )
 }

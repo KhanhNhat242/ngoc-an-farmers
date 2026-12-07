@@ -4,13 +4,14 @@ import type { CSSProperties, ReactNode } from 'react'
 import { SLOGANS } from '@/config/site'
 import { occasions } from '@/data/occasions'
 import { getProductsByCategory, imageCropStyle, isSolemnProduct, products, sortProducts } from '@/data/products'
-import { cx, formatPrice, nb } from '@/lib/format'
+import { cx, nb, priceText } from '@/lib/format'
 import type { Product } from '@/types'
 import { Section, SectionHeading } from '@/components/common/Section'
 import { IconArrowRight, IconHeart, IconHome, IconLeaf, OccasionIcon } from '@/components/common/Icons'
 import ProductGrid from '@/components/product/ProductGrid'
 import AddToCartButton from '@/components/product/AddToCartButton'
 import CategoryCarousel from '@/components/home/CategoryCarousel'
+import { sectionRef } from '@/config/demo'
 
 const delay = (i: number, step = 70) => ({ '--reveal-delay': `${i * step}ms` }) as CSSProperties
 
@@ -104,7 +105,10 @@ export function OccasionsSection() {
 
 /* ─────────────── 4. Hàng Việt nổi bật ─────────────── */
 export function VietOcopSection() {
-  const list = sortProducts(products.filter((p) => p.featured && !p.homemade)).slice(0, 8)
+  // Chỉ món đã biết là hàng Việt / xuất khẩu (dữ liệu demo có món chưa rõ xuất xứ)
+  const list = sortProducts(
+    products.filter((p) => p.featured && !p.homemade && (p.origin === 'viet' || p.origin === 'xuat-khau')),
+  ).slice(0, 8)
   return (
     <Section tone="ivory" fadeFrom="cream" padding="py-16 lg:py-24" aria-labelledby="ocop-title">
       <div className="container-x">
@@ -147,10 +151,10 @@ function HomemadeTile({ p, i }: { p: Product; i: number }) {
           </Link>
           <div className="mt-auto flex items-end justify-between gap-2">
             <span className="text-[0.9375rem] font-bold leading-tight text-earth-deep sm:text-base">
-              {formatPrice(p.price)}
-              <span className="block text-[0.8125rem] font-normal text-muted">/ {p.unit}</span>
+              {priceText(p.price)}
+              {p.price !== null && <span className="block text-[0.8125rem] font-normal text-muted">/ {p.unit}</span>}
             </span>
-            <AddToCartButton slug={p.slug} name={p.name} label="Thêm" compact iconOnly />
+            {p.price !== null && <AddToCartButton slug={p.slug} name={p.name} label="Thêm" compact iconOnly />}
           </div>
         </div>
       </article>
@@ -202,8 +206,8 @@ const SERVICES = [
   {
     slogan: SLOGANS.yeuThuong,
     label: 'Quà tặng',
-    image: '/images/photos/gift-box.webp',
-    alt: 'Hộp quà nông sản Việt lót rơm thắt nơ cam',
+    image: sectionRef('service-gift')?.src ?? '/images/photos/gift-box.webp',
+    alt: sectionRef('service-gift')?.alt ?? 'Hộp quà nông sản Việt lót rơm thắt nơ cam',
     text: 'Giỏ trái cây, hộp quà nông sản Việt và bó hoa tươi chuẩn bị theo dịp, kèm thiệp ghi đúng lời bạn nhắn.',
     tags: ['Sinh nhật', 'Chúc mừng', '20/11', '8/3'],
     href: '/san-pham?nhom=qua-tang-mam-le&dip=chuc-mung',

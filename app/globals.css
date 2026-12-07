@@ -395,6 +395,19 @@ body {
   }
 }
 
+/* Ảnh nổi bồng bềnh như trên mặt nước – NGOẠI LỆ duy nhất, chỉ dùng ở khối USP trang Giới thiệu (AGENTS.md §5) */
+@keyframes float-water {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(2px, -6px, 0) rotate(0.6deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+  75% { transform: translate3d(-2px, -5px, 0) rotate(-0.6deg); }
+}
+
+.float-water {
+  animation: float-water var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
 /* Mảng thành kính: tắt nảy / phóng */
 .solemn .lift-soft:hover,
 .solemn.lift-soft:hover {
@@ -440,7 +453,8 @@ body {
   .qty-tick,
   .lightbox-fade,
   .hero-in,
-  .hero-progress {
+  .hero-progress,
+  .float-water {
     animation: none;
   }
 }

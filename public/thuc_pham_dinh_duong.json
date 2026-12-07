@@ -1,0 +1,324 @@
+{
+  "Trà, cà phê, ca cao, sâm": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 1,
+        "name": "Trà thảo mộc Hồng Sâm túi 500gr",
+        "price": 90000,
+        "old_price": null,
+        "image": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/hong-sam-tra-thao-moc-500g_1.jpg",
+        "description": "Trà thảo mộc phối từ trà dây, kim ngân hoa, la hán và cỏ ngọt, nguyên liệu trồng ở vùng núi cao phía Bắc. Người bán giới thiệu đây là thức uống thanh nhiệt, hỗ trợ giải độc và tăng đề kháng.",
+        "category": "Trà, cà phê, ca cao, sâm",
+        "url": "https://chiaki.vn/tra-thao-moc-hong-sam-tui-500gr"
+      },
+      {
+        "id": 2,
+        "name": "1kg Cà Phê Rang Xay Nguyên Chất - Gu Mạnh, Đậm Vị Tây Nguyên, Pha Phin, Pha Máy, Cà Phê Hạt, Bột, BAZAN COFFEE 47",
+        "price": 131000,
+        "old_price": 268999,
+        "image": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/ca-phe-bazan-coffee-47-1kg_1.png",
+        "description": "Cà phê Robusta Tây Nguyên rang mộc, không bơ, không hương liệu hay phụ gia. Vị đắng đậm, hậu vị dài, dùng được cho pha phin lẫn pha máy.",
+        "category": "Trà, cà phê, ca cao, sâm",
+        "url": "https://chiaki.vn/1kg-ca-phe-rang-xay-nguyen-chat-gu-manh-dam-vi-tay-nguyen-pha-phin-pha-may-ca-phe-hat-bot-bazan-coffee-47"
+      },
+      {
+        "id": 3,
+        "name": "Bột Cacao Đắk Lắk Nguyên Chất CAO Food 100% Tự Nhiên - Hương Vị Đậm Đà, Giàu Dinh Dưỡng, Dễ Pha Chế",
+        "price": 247500,
+        "old_price": 350000,
+        "image": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/bot-cacao-dak-lak-cao-food_2.jpg",
+        "description": "Bột cacao nguyên chất 100% từ vùng đất bazan Đắk Lắk, màu nâu đậm, vị đắng thơm khi pha. Dễ dùng cho đồ uống và làm bánh, hạn dùng 12 tháng.",
+        "category": "Trà, cà phê, ca cao, sâm",
+        "url": "https://chiaki.vn/bot-cacao-daklak-nguyen-chat-cao-food-loai-ngon-dac-biet-cam-ket-nguyen-chat-tu-nhien-100"
+      },
+      {
+        "id": 4,
+        "name": "Trà Hoa Sâm Khô Hàn Quốc 500g - Giúp Ngủ Ngon, Tăng Cường Sức Khỏe, Hỗ Trợ Giải Độc, Làm Đẹp Da – Thảo Mộc Tự Nhiên",
+        "price": 450000,
+        "old_price": 550000,
+        "image": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/tra-hoa-sam-kho-han-quoc-500g_1.png",
+        "description": "Hoa sâm được hấp cách thủy, phơi rồi sao khô thủ công để pha trà. Người bán giới thiệu trà giúp ngủ ngon, tăng đề kháng; sản phẩm không phải là thuốc.",
+        "category": "Trà, cà phê, ca cao, sâm",
+        "url": "https://chiaki.vn/tra-hoa-sam-kho-han-quoc-goi-500g-cho-nguoi-bi-mat-ngu"
+      }
+    ]
+  },
+  "Bột, tinh bột, ngũ cốc, các loại hạt, bánh hạt": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 5,
+        "name": "Bột Ngũ Cốc 5 Thứ Đậu Vitapro 500G - Không Đường - Dạng Túi Zip",
+        "price": 98000,
+        "old_price": 106000,
+        "image": null,
+        "description": "Bột xay từ năm loại đậu: xanh, đen, đỏ, nành và trắng, không đường, không chất bảo quản. Pha với nước ấm 60–70°C, hợp cho bữa sáng hoặc trước/sau khi tập.",
+        "category": "Bột, tinh bột, ngũ cốc, các loại hạt, bánh hạt",
+        "url": "https://chiaki.vn/bot-ngu-coc-5-thu-dau-vitapro-500g-khong-duong-dang-tui-zip"
+      },
+      {
+        "id": 6,
+        "name": "Bột Gạo Lứt Linh Chi GORINO Bột Ngũ Cốc dinh dưỡng giúp hỗ trợ giảm cân, giữ dáng, đẹp da (hộp 15 gói-15gr)",
+        "price": 109000,
+        "old_price": 210000,
+        "image": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/bot-gao-lut-linh-chi-gorino_3.jpg",
+        "description": "Bột ngũ cốc từ gạo lứt, nấm linh chi và thảo mộc, chia gói nhỏ 15g tiện pha với nước ấm. Được giới thiệu là món bổ sung cho người giữ dáng.",
+        "category": "Bột, tinh bột, ngũ cốc, các loại hạt, bánh hạt",
+        "url": "https://chiaki.vn/bot-gao-lut-linh-chi-gorino-bot-ngu-coc-dinh-duong-giup-ho-tro-giam-can-giu-dang-dep-da-hop15-goi-15gr"
+      },
+      {
+        "id": 7,
+        "name": "Hạt Điều Rang Muối Bazan Nguyên Hạt Tách Vỏ Sẵn - Hộp 235g, 400g, 500g",
+        "price": 134000,
+        "old_price": 169000,
+        "image": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_1.jpg",
+        "description": "Hạt điều loại 1 nguyên hạt, đã tách vỏ và rang muối, vị bùi béo. Ăn trực tiếp hoặc nghiền rắc lên cháo, ngũ cốc, sữa chua.",
+        "category": "Bột, tinh bột, ngũ cốc, các loại hạt, bánh hạt",
+        "url": "https://chiaki.vn/hat-dieu-rang-muoi-bazan-nguyen-hat-tach-vo-san"
+      },
+      {
+        "id": 8,
+        "name": "Bánh Biscotti Mixed Nuts Mamafood 150g - Bánh Hạnh Nhân và Hạt Dinh Dưỡng Vị Truyền Thống & Matcha",
+        "price": 157000,
+        "old_price": 210000,
+        "image": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/banh-biscotti-mixed-nuts-mamafood_1.png",
+        "description": "Bánh biscotti giòn hai vị truyền thống và matcha, nhiều hạt dẻ cười, hạnh nhân, hạt bí, hạt điều và nho khô. Không chất bảo quản, hợp làm món ăn vặt dinh dưỡng.",
+        "category": "Bột, tinh bột, ngũ cốc, các loại hạt, bánh hạt",
+        "url": "https://chiaki.vn/banh-biscotti-mixed-nuts-mamafood"
+      }
+    ]
+  },
+  "Trái cây sấy dẻo, mứt": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 9,
+        "name": "Trái Cây Sấy Dẻo Mix 12 Loại Túi Mini - Ximafarm",
+        "price": 155999,
+        "old_price": 259999,
+        "image": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/trai-cay-say-deo-mix-12-loai-ximafarm_1.jpg",
+        "description": "Hỗn hợp 12 loại trái cây sấy dẻo như dâu, việt quất, cam, xoài, ổi hồng, đóng túi nhỏ 40g. Tiện ăn vặt hoặc làm quà.",
+        "category": "Trái cây sấy dẻo, mứt",
+        "url": "https://chiaki.vn/trai-cay-say-deo-mix-12-loai-tui-mini-ximafarm"
+      },
+      {
+        "id": 10,
+        "name": "Xoài Sấy Dẻo Mamafood 180g - Món Ăn Vặt Tự Nhiên Giàu Vitamin",
+        "price": 125000,
+        "old_price": 190000,
+        "image": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/xoai-say-deo-mamafood-180g_1.jpg",
+        "description": "Xoài sấy dẻo giữ được hương vị và phần lớn dưỡng chất của trái tươi. Ăn trực tiếp, kết hợp món khác hoặc làm nhân bánh.",
+        "category": "Trái cây sấy dẻo, mứt",
+        "url": "https://chiaki.vn/xoai-say-deo-mamafood"
+      },
+      {
+        "id": 11,
+        "name": "Hộp Quà Tết Mộc Hương Sơn - Set 5 Loại Mứt Mix Saffron",
+        "price": 390000,
+        "old_price": 450000,
+        "image": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-moc-huong-son-5-loai-mut-saffron_1.png",
+        "description": "Bộ năm loại mứt truyền thống (sen, gừng, lạc, dừa, bí) phối cùng saffron, vị ngọt nhẹ. Đóng hộp quà, hợp biếu tặng và tiếp khách ngày Tết.",
+        "category": "Trái cây sấy dẻo, mứt",
+        "url": "https://chiaki.vn/hop-qua-tet-moc-huong-son-5-loai-mut-mix-saffron"
+      },
+      {
+        "id": 12,
+        "name": "Hộp Quà Tết Saffron - Táo Đỏ Sấy Khô & Mứt Gừng Cao Cấp",
+        "price": 159000,
+        "old_price": 220000,
+        "image": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-tao-do-say-mut-gung-saffron_1.png",
+        "description": "Set quà gồm mứt gừng phối saffron và táo đỏ sấy khô, đóng gói đẹp. Phù hợp làm quà sức khỏe cho người thân, đồng nghiệp dịp Tết.",
+        "category": "Trái cây sấy dẻo, mứt",
+        "url": "https://chiaki.vn/hop-qua-tet-tao-do-say-kho-va-mut-gung-mix-saffron"
+      }
+    ]
+  },
+  "Hải sản ăn liền": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 13,
+        "name": "Khô Mực Rim Cát Tiên Hủ 250g",
+        "price": 65000,
+        "old_price": 90000,
+        "image": "/images/thuc-pham-dinh-duong/hai-san-an-lien/kho-muc-rim-cat-tien-250g_1.jpg",
+        "description": "Mực khô rim đường, nước mắm, ớt, tỏi, mở nắp là ăn được. Hợp ăn với cơm nóng hoặc nhâm nhi; bảo quản tủ mát sau khi mở.",
+        "category": "Hải sản ăn liền",
+        "url": "https://chiaki.vn/kho-muc-rim-cat-tien-hu-250g"
+      },
+      {
+        "id": 14,
+        "name": "Cá Dảnh Rim 250g",
+        "price": 43000,
+        "old_price": 65000,
+        "image": "/images/thuc-pham-dinh-duong/hai-san-an-lien/ca-danh-rim-250g_1.jpg",
+        "description": "Cá khô rim với đường, nước mắm, ớt, tỏi và mè, ăn liền. Dùng kèm cơm hoặc làm món ăn vặt.",
+        "category": "Hải sản ăn liền",
+        "url": "https://chiaki.vn/ca-danh-rim-250g"
+      },
+      {
+        "id": 15,
+        "name": "Mực rim nhà làm hủ 250g",
+        "price": 60000,
+        "old_price": 82000,
+        "image": "/images/thuc-pham-dinh-duong/hai-san-an-lien/muc-rim-nha-lam-250g_1.jpg",
+        "description": "Mực khô rim kiểu nhà làm với đường, nước mắm, ớt và tỏi. Ăn ngay từ hũ, hợp cơm nóng hoặc ăn vặt.",
+        "category": "Hải sản ăn liền",
+        "url": "https://chiaki.vn/muc-rim-nha-lam-hu-250g"
+      },
+      {
+        "id": 16,
+        "name": "Cá Sốt Cà Đóng Hộp KTC FOOD - Combo 9 Lon 155gr Cá Mòi, Cá Nục, Cá Trích",
+        "price": 124999,
+        "old_price": 127999,
+        "image": null,
+        "description": "Combo chín lon cá mòi, cá nục hoặc cá trích sốt cà chua, ăn liền hoặc hâm nóng. Tiện cho bữa nhanh ở nhà hay khi đi xa.",
+        "category": "Hải sản ăn liền",
+        "url": "https://chiaki.vn/ca-sardine-ca-moi-ca-nuc-ca-trich-sot-ca-chua-ktc-food-combo-9-lon-155gr-lun"
+      }
+    ]
+  },
+  "Bò, gà, heo": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 17,
+        "name": "Khô Bò Thảo Mộc Quang Hiển Hũ 100g - Thịt Bò Tự Nhiên Đậm Đà Hương Vị",
+        "price": 126000,
+        "old_price": 173000,
+        "image": null,
+        "description": "Khô bò khoảng 90% thịt bò, tẩm thảo mộc như hương thảo, thảo quả, đinh hương. Món ăn vặt giàu đạm, hợp người ăn kiêng, tập gym.",
+        "category": "Bò, gà, heo",
+        "url": "https://chiaki.vn/kho-bo-thao-moc-beef-jerky-herb-quang-hien-hu-100gr"
+      },
+      {
+        "id": 18,
+        "name": "Khô Bò Nguyên Bản Quang Hiển - Beef Jerky Hũ 100g",
+        "price": 126000,
+        "old_price": 173000,
+        "image": null,
+        "description": "Khô bò hũ 100g, thịt bò chiếm khoảng 90%, còn có các vị xông khói, thảo mộc, Tây Bắc. Ăn liền hoặc dùng kèm burger, salad.",
+        "category": "Bò, gà, heo",
+        "url": "https://chiaki.vn/kho-bo-nguyen-ban-beef-jerky-original-quang-hien-thom-ngon-hu-100gr"
+      },
+      {
+        "id": 19,
+        "name": "Khô Heo Cháy Tỏi Yumi - Đồ Ăn Vặt Thịt Lợn Xé Sợi, Thích Hợp Ăn Liền",
+        "price": 89999,
+        "old_price": 124999,
+        "image": "/images/thuc-pham-dinh-duong/bo-ga-heo/kho-heo-chay-toi-yumi_3.jpg",
+        "description": "Thịt heo khô xé sợi tẩm tỏi phi, muối, ớt, ăn liền. Bảo quản ở nhiệt độ thường.",
+        "category": "Bò, gà, heo",
+        "url": "https://chiaki.vn/kho-heo-chay-toi-yumi-do-an-vat-thit-lon-xe-soi-tam-vi-thom-ngon-an-toan-ve-sinh"
+      },
+      {
+        "id": 20,
+        "name": "Combo 3 Hộp SK FOOD Rong Biển, Da Heo & Cơm Cháy Khô Gà",
+        "price": 135000,
+        "old_price": 190000,
+        "image": "/images/thuc-pham-dinh-duong/bo-ga-heo/combo-sk-food-com-chay-kho-ga-da-heo-rong-bien_1.jpg",
+        "description": "Combo ba hộp ăn vặt: cơm cháy lắc khô gà, da heo sấy muối ớt và rong biển cháy tỏi. Vị đậm đà, giòn, tiện ăn liền.",
+        "category": "Bò, gà, heo",
+        "url": "https://chiaki.vn/combo-3-hop-sk-food-rong-bien-da-heo-com-chay-kho-ga"
+      }
+    ]
+  },
+  "Thức uống thực dưỡng: trà tỏi đen, sâm, yến, mật ong": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 21,
+        "name": "Nước Tỏi Đen Hansusam - Hộp 30 Gói x 50ml",
+        "price": 299000,
+        "old_price": 450000,
+        "image": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/nuoc-toi-den-hansusam-30-goi_2.jpg",
+        "description": "Nước tỏi đen đóng gói tiện uống, được giới thiệu hỗ trợ đề kháng và miễn dịch. Không phải thuốc, hiệu quả tùy cơ địa.",
+        "category": "Thức uống thực dưỡng: trà tỏi đen, sâm, yến, mật ong",
+        "url": "https://chiaki.vn/nuoc-toi-den-black-garlic-hansusam"
+      },
+      {
+        "id": 22,
+        "name": "Tỏi Đen HVQY 500gr - Học Viện Quân Y",
+        "price": 419000,
+        "old_price": 550000,
+        "image": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/toi-den-hvqy-500g_1.jpg",
+        "description": "Tỏi đen lên men do Học viện Quân Y sản xuất, có thể ăn trực tiếp, ngâm mật ong hoặc pha trà. Được giới thiệu hỗ trợ đề kháng và tiêu hóa; không thay thế thuốc.",
+        "category": "Thức uống thực dưỡng: trà tỏi đen, sâm, yến, mật ong",
+        "url": "https://chiaki.vn/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang"
+      },
+      {
+        "id": 23,
+        "name": "Combo 6 Hũ Tổ Yến Chưng Nhân Sâm Hoàng Việt HVNEST",
+        "price": 319000,
+        "old_price": 410000,
+        "image": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/yen-chung-nhan-sam-hvnest-6-hu_1.png",
+        "description": "Yến chưng sẵn kết hợp nhân sâm, dùng yến tươi, không chất bảo quản. Uống trực tiếp, hợp bồi bổ sức khỏe và làm quà.",
+        "category": "Thức uống thực dưỡng: trà tỏi đen, sâm, yến, mật ong",
+        "url": "https://chiaki.vn/combo-6-hu-to-yen-chung-nhan-sam-hoang-viet-hvnest"
+      },
+      {
+        "id": 24,
+        "name": "Mật Ong Khoái Honey Rừng 100% Nguyên Chất - Mật Ong Rừng Tây Nguyên 500ml",
+        "price": 348000,
+        "old_price": 450000,
+        "image": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/mat-ong-khoai-honey-rung-500ml_1.png",
+        "description": "Mật ong lấy từ tổ ong Khoái tự nhiên ở rừng Tây Nguyên, không pha tạp, màu sậm, vị ngọt chua nhẹ. Pha nước ấm uống hoặc dùng tẩm ướp món ăn.",
+        "category": "Thức uống thực dưỡng: trà tỏi đen, sâm, yến, mật ong",
+        "url": "https://chiaki.vn/mat-ong-khoai-honey-rung-100-nguyen-chat"
+      }
+    ]
+  },
+  "Tinh dầu, trầm": {
+    "source": "https://chiaki.vn",
+    "count": 4,
+    "products": [
+      {
+        "id": 25,
+        "name": "Tinh Dầu Tràm Huế Nguyên Chất Hồng Tâm 100ml",
+        "price": 126000,
+        "old_price": 170000,
+        "image": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-tram-hue-hong-tam-100ml_1.jpg",
+        "description": "Tinh dầu tràm nguyên chất chưng cất từ lá tràm tươi, dùng giữ ấm, phòng gió và xua côn trùng. Dùng được cho cả trẻ nhỏ lẫn người lớn tuổi (theo hướng dẫn trên nhãn).",
+        "category": "Tinh dầu, trầm",
+        "url": "https://chiaki.vn/tinh-dau-tram-hue-nguyen-chat-hong-tam"
+      },
+      {
+        "id": 26,
+        "name": "Tinh dầu sả chanh / cam Eva Oil - 20ml",
+        "price": 419000,
+        "old_price": 519000,
+        "image": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-sa-chanh-cam-eva-oil-20ml_1.jpg",
+        "description": "Tinh dầu chưng cất từ sả và chanh tươi, dùng xông phòng, khử mùi, xua côn trùng. Có thể pha vào nước tắm hoặc nước lau nhà.",
+        "category": "Tinh dầu, trầm",
+        "url": "https://chiaki.vn/tinh-dau-sa-chanh-cam-eva-oil-20ml"
+      },
+      {
+        "id": 27,
+        "name": "Nhang Nụ Trầm Hương Nguyên Chất 100% – Giải Tỏa Stress Và Tạo Không Gian Thanh Tịnh",
+        "price": 98999,
+        "old_price": 328999,
+        "image": "/images/thuc-pham-dinh-duong/tinh-dau-tram/nhang-nu-tram-huong-nguyen-chat_1.jpg",
+        "description": "Nhang nụ làm từ bột trầm hương, bột bời lời và nước, mùi thơm dịu, ít khói. Dùng thư giãn, thanh lọc không gian trong nhà.",
+        "category": "Tinh dầu, trầm",
+        "url": "https://chiaki.vn/nhang-nu-tram-huong-nguyen-chat-100-giai-toa-stress-va-tao-khong-gian-thanh-tinh"
+      },
+      {
+        "id": 28,
+        "name": "Hộp Nụ Trầm Hương Cao Cấp Tuệ Nhiên - Không Hóa Chất - Xông Phòng Tự Nhiên Thư Giãn, Khử Mùi",
+        "price": 121000,
+        "old_price": null,
+        "image": "/images/thuc-pham-dinh-duong/tinh-dau-tram/hop-nu-tram-huong-tue-nhien_1.jpg",
+        "description": "Hộp nụ trầm hương cao cấp không hóa chất, dùng xông phòng tạo cảm giác thư thái. Giúp khử mùi và làm thơm không gian sống một cách tự nhiên.",
+        "category": "Tinh dầu, trầm",
+        "url": "https://chiaki.vn/hop-nu-tram-huong-cao-cap-khong-hoa-chat-tue-nhien"
+      }
+    ]
+  }
+}

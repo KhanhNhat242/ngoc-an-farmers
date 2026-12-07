@@ -7,6 +7,9 @@ const vnd = new Intl.NumberFormat('vi-VN', {
 /** 350000 -> "350.000 ₫" */
 export const formatPrice = (value: number) => vnd.format(value)
 
+/** Giá hiển thị; null (chưa có giá, vd. trái cây demo) → "Liên hệ báo giá" */
+export const priceText = (value: number | null) => (value === null ? 'Liên hệ báo giá' : vnd.format(value))
+
 /**
  * Chống "rớt 1 chữ" ở dòng cuối: nối 2 từ cuối bằng khoảng trắng không ngắt (NBSP).
  * Áp dụng cho MỌI tiêu đề / đoạn văn hiển thị (AGENTS.md – quy ước chữ).
@@ -20,3 +23,6 @@ export const nb = (text: string) => {
 
 export const cx = (...parts: Array<string | false | null | undefined>) =>
   parts.filter(Boolean).join(' ')
+
+/** SĐT di động Việt Nam: 0 hoặc +84, đầu số 3/5/7/8/9, đủ 10 số (bỏ khoảng trắng trước khi kiểm) */
+export const VN_PHONE_RE = /^(0|\+84)(3|5|7|8|9)\d{8}$/

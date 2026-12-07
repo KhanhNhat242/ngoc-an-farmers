@@ -1,7 +1,8 @@
 import type { Category, CategoryId } from '@/types'
+import { categoryRef } from '@/config/demo'
 
 /** Đúng 7 nhóm, đúng thứ tự theo REQUIREMENTS mục 5 – không thêm/bớt/gộp. */
-export const categories: Category[] = [
+const baseCategories: Category[] = [
   {
     id: 'hoa-tuoi',
     name: 'Hoa tươi',
@@ -39,7 +40,8 @@ export const categories: Category[] = [
     name: 'Cây xanh phong thủy',
     hint: 'Cây để bàn, cây trong phòng',
     slogan: 'sinhKhi',
-    image: '/images/photos/plant-fengshui.webp',
+    // Ảnh thật cây kim tiền, Wikimedia Commons CC0 (docs/IMAGE_CREDITS.md)
+    image: '/images/photos/plant-kim-tien.webp',
     icon: 'plant',
   },
   {
@@ -59,6 +61,12 @@ export const categories: Category[] = [
     icon: 'garden',
   },
 ]
+
+/** Demo nội bộ: ảnh nhóm thay bằng ảnh tham khảo khi bật công tắc (config/demo.ts). Mặc định giữ nguyên. */
+export const categories: Category[] = baseCategories.map((c) => {
+  const ref = categoryRef(c.id)
+  return ref ? { ...c, image: ref.src } : c
+})
 
 export const categoryById = Object.fromEntries(
   categories.map((c) => [c.id, c]),

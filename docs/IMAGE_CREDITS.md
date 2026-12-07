@@ -23,7 +23,9 @@
 | photos/honey.webp | Figma AI | – | AI | Mật ong |
 | photos/cashew.webp | Figma AI | – | AI | Hạt điều |
 | photos/brown-rice.webp | Figma AI | – | AI | Gạo lứt |
-| photos/plant-fengshui.webp | Figma AI | – | AI | Cây xanh phong thủy |
+| photos/plant-fengshui.webp | Figma AI | – | AI | Sản phẩm cây kim ngân, cây phát lộc |
+| photos/plant-kim-tien.webp | Wikimedia Commons, [File:Plants_in_my_Home_garden_2026_August_15.jpg](https://commons.wikimedia.org/wiki/File:Plants_in_my_Home_garden_2026_August_15.jpg) (bản gốc `cay-xanh-phong-thuy/kim-tien-2.jpg`, chuyển webp) | Rajasekhar1961 | CC0 (không bắt buộc ghi tên, vẫn ghi để minh bạch). Ảnh thật loài cây, không phải ảnh sản phẩm của shop | Ảnh nhóm Cây xanh phong thủy (carousel 7 nhóm) |
+| photos/plant-sen-da.webp | Wikimedia Commons, [File:Pots_of_Echeveria_huthspinke.jpg](https://commons.wikimedia.org/wiki/File:Pots_of_Echeveria_huthspinke.jpg) (bản gốc `cay-xanh-phong-thuy/sen-da-2.jpg`, chuyển webp 1600px) | Tbatb | CC BY-SA 4.0: **bắt buộc ghi tác giả + license** → đã hiện dòng "Ảnh: Tbatb, CC BY-SA 4.0" có link nguồn ngay trên slide | Slide "Cây phong thủy" của hero |
 | photos/homemade-drinks.webp | Figma AI | – | AI | Nước ép, yaourt, bowl |
 | photos/banh-bo.webp | Figma AI | – | AI | Bánh bò rễ tre, bánh bò bông |
 | photos/garden-supplies.webp | Figma AI | – | AI | Nhóm khác (vật tư) |
@@ -32,10 +34,14 @@
 
 ## Ảnh tham khảo tải về (07/12/2026) – CHƯA được phép dùng trên web go-live
 
+> **Chế độ demo nội bộ (chốt 07/12/2026 theo yêu cầu khách):** một số ảnh dưới đây được ghép theo đúng món trong `config/demo.ts`, chỉ hiện khi đặt `NEXT_PUBLIC_DEMO_REFERENCE_IMAGES=1` lúc trình chiếu. Mặc định TẮT. Chỉ chọn ảnh không có logo, watermark, chữ tên shop hay thiệp ghi tên người. Trước go-live: tắt biến, chuyển 3 thư mục `flowers/`, `fruits/`, `thuc-pham-dinh-duong/` ra khỏi `public/`, thay bằng ảnh thật của Ngọc An.
+
 | Thư mục | Nguồn | Tác giả | License / ghi chú | Dùng ở |
 |---|---|---|---|---|
-| images/flowers/ (239 ảnh) | flowercorner.vn (CDN `flowercorner.b-cdn.net`), danh sách ở `public/flowercorner_9_danh_muc.json` | Flower Corner | ⚠️ Ảnh sản phẩm của **cửa hàng khác**, có bản quyền, **không có giấy phép**. Chỉ dùng tham khảo nội bộ; không đăng trên web Ngọc An (sẽ thành giới thiệu sản phẩm của shop khác là của Ngọc An) | Chưa dùng |
-| images/cay-xanh-phong-thuy/ (11 ảnh) | Wikimedia Commons, tác giả + license từng ảnh ở `nguon_anh` trong `public/cay_phong_thuy.json` | Nhiều tác giả | CC0 / CC BY-SA 3.0 / 4.0: dùng được, ảnh CC BY-SA **phải ghi tác giả + license** ngay cạnh ảnh hoặc trang credit. Là ảnh minh họa loài cây, không phải ảnh sản phẩm của shop | Chưa dùng |
+| images/flowers/ (239 ảnh) | flowercorner.vn (CDN `flowercorner.b-cdn.net`), danh sách ở `public/flowercorner_9_danh_muc.json` | Flower Corner | ⚠️ Ảnh sản phẩm của **cửa hàng khác**, có bản quyền, **không có giấy phép**. Chỉ dùng tham khảo nội bộ; không đăng trên web Ngọc An (sẽ thành giới thiệu sản phẩm của shop khác là của Ngọc An) | `data/demoProducts.ts` (13 món hoa, chỉ demo nội bộ) |
+| images/cay-xanh-phong-thuy/ (11 ảnh) | Wikimedia Commons, tác giả + license từng ảnh ở `nguon_anh` trong `public/cay_phong_thuy.json` | Nhiều tác giả | CC0 / CC BY-SA 3.0 / 4.0: dùng được, ảnh CC BY-SA **phải ghi tác giả + license** ngay cạnh ảnh hoặc trang credit. Là ảnh minh họa loài cây, không phải ảnh sản phẩm của shop | `photos/plant-kim-tien.webp`; `data/demoProducts.ts` (9 món cây, giá/tên lấy từ thegioicaycanhsaigon.com, chỉ demo nội bộ) |
 | images/cay-xanh-phong-thuy/imgi_276_gio_qua_cay_xanh_tu_quy_vuong_phat_3_…jpg | Không rõ (không có trong `cay_phong_thuy.json`) | Không rõ | ⚠️ Chưa rõ nguồn, không dùng | Chưa dùng |
-| images/thuc-pham-dinh-duong/ (73 ảnh, 7 thư mục con) | chiaki.vn (ảnh người bán), danh sách ở `public/thuc-pham-dinh-duong.json` | Người bán / thương hiệu | ⚠️ Ảnh sản phẩm của người bán khác, **không có giấy phép**. Chỉ tham khảo; cần ảnh thật của Ngọc An hoặc xin phép thương hiệu | Chưa dùng |
+| images/fruits/ (165 ảnh) | Không rõ; nhiều ảnh có logo/watermark "EUS fruit", "Trái Cây Quận 1", biển "Healthy food works for diet" | Shop khác | ⚠️ Không có giấy phép, chỉ dùng ở chế độ demo nội bộ | `config/demo.ts`, `data/demoProducts.ts` (16 món ảnh không logo/watermark, nguồn giotraicaydep.vn theo `public/trai_cay.json`) |
+| images/thuc-pham-dinh-duong/ (73 ảnh, 7 thư mục con) | chiaki.vn (ảnh người bán), danh sách ở `public/thuc-pham-dinh-duong.json` | Người bán / thương hiệu | ⚠️ Ảnh sản phẩm của người bán khác, **không có giấy phép**. Chỉ tham khảo; cần ảnh thật của Ngọc An hoặc xin phép thương hiệu | `config/demo.ts`, `data/demoProducts.ts` (13 món, chỉ demo nội bộ; đã bỏ ảnh in số điện thoại shop khác, ảnh quảng cáo giảm cân) |
+| images/hero/hero-banner-1.webp, -2.webp, -3.webp | Người dùng cung cấp (`public/images/hero-banner-1/2/3.png`), ảnh tham khảo đã chỉnh bằng AI (Gemini); đã cắt bỏ dấu ✦ Gemini ở góc, resize 2400px WebP | Không rõ | ⚠️ Không có giấy phép; ảnh 3 in nhãn hiệu "BAZAN – Đặc sản Bình Phước". Chỉ dùng ở chế độ demo nội bộ. Trước go-live: chuyển cả `hero/` và 3 file PNG gốc ra khỏi `public/` | `config/demo.ts` → slide Hoa tươi, Trái cây, Dinh dưỡng của hero |
 

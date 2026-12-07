@@ -1,220 +1,98 @@
 {
-  "nhom": "Nhóm cây xanh, phong thủy",
-  "ngay_thu_thap": "2026-12-07",
-  "ghi_chu": "Giá lấy từ trang bán hàng tại ngày thu thập (xem ghi_chu_gia). Ảnh trong thư mục anh/ lấy từ Wikimedia Commons, không có logo shop; ảnh minh họa loài cây, không phải ảnh sản phẩm của shop. Ảnh CC BY-SA cần ghi tác giả và giấy phép khi đăng lại (xem nguon_anh).",
-  "san_pham": [
-    {
-      "ten": "Cây phát tài búp sen",
-      "ten_khac": [
-        "Phát tài bông súng",
-        "Phát tài trồng nước"
-      ],
-      "ten_khoa_hoc": "Dracaena deremensis",
-      "gia": 40000,
-      "gia_goc": 45000,
-      "don_vi_tien": "VND",
-      "gia_hien_thi": "40.000 đ (giá gốc 45.000 đ)",
-      "ghi_chu_gia": "Chưa gồm chậu trồng và phí ship",
-      "kich_thuoc": "Cao 20–35 cm",
-      "mo_ta": "Cây thân bụi nhỏ, ưa mát, lá xanh đậm xếp quanh thân giống búp sen. Hợp đặt bàn làm việc, bàn tiếp tân hoặc cắm nước. Mang ý nghĩa tài lộc, may mắn, thường dùng làm quà tân gia, khai trương.",
-      "nguon": "https://thegioicaycanhsaigon.com/cay-de-ban/cay-phat-tai-bup-sen.html",
-      "anh": [
-        "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-1.jpg",
-        "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-2.jpg"
-      ],
-      "bien_the": [
-        {
-          "ten": "Cây phát tài búp sen thủy sinh 5 ngọn",
-          "gia": 190000,
-          "gia_goc": 200000,
-          "ghi_chu_gia": "Chưa gồm bình thủy tinh và phí ship",
-          "kich_thuoc": "Cao 20–35 cm, diện tích đặt 20×20 cm",
-          "nguon": "https://thegioicaycanhsaigon.com/sp-dang-ban-chay/cay-phat-tai-bup-sen-thuy-sinh-5-ngon.html"
-        }
-      ],
-      "nguon_anh": [
-        {
-          "file": "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-1.jpg",
-          "tac_gia": "KENPEI",
-          "giay_phep": "CC BY-SA 3.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Dracaena_deremensis_Compacta.jpg"
-        },
-        {
-          "file": "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-2.jpg",
-          "tac_gia": "Yercaud-elango",
-          "giay_phep": "CC BY-SA 4.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Dracaena_dermensis_compacta-3-xavier_cottage-yercaud-salem-India.JPG"
-        }
-      ]
-    },
-    {
-      "ten": "Cây hồng lộc",
-      "ten_khoa_hoc": "Syzygium oleinum, Syzygium campanulatum",
-      "gia": 400000,
-      "don_vi_tien": "VND",
-      "gia_hien_thi": "400.000 đ",
-      "ghi_chu_gia": "Chưa gồm chậu trồng và chi phí vận chuyển",
-      "kich_thuoc": "Cao 100–140 cm",
-      "mo_ta": "Cây thân gỗ nhỏ, lộc non màu hồng đỏ/cam vàng nổi bật. Thường trồng sân vườn, cắt tỉa tạo hình, trồng viền lối đi hoặc khuôn viên nhà máy. Ý nghĩa phong thủy: thu hút tài lộc, may mắn.",
-      "nguon": "https://thegioicaycanhsaigon.com/cay-ngoai-that-san-vuon/cay-hong-loc.html",
-      "anh": [
-        "/images/cay-xanh-phong-thuy/hong-loc-1.jpg",
-        "/images/cay-xanh-phong-thuy/hong-loc-2.jpg"
-      ],
-      "nguon_anh": [
-        {
-          "file": "/images/cay-xanh-phong-thuy/hong-loc-1.jpg",
-          "tac_gia": "Mokkie",
-          "giay_phep": "CC BY-SA 3.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Kelat_Paya_(Syzygium_campanulatum)_2.jpg"
-        },
-        {
-          "file": "/images/cay-xanh-phong-thuy/hong-loc-2.jpg",
-          "tac_gia": "Mokkie",
-          "giay_phep": "CC BY-SA 3.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Kelat_Paya_(Syzygium_campanulatum).jpg"
-        }
-      ]
-    },
-    {
-      "ten": "Cây kim tiền",
-      "ten_khac": [
-        "Kim phát tài"
-      ],
-      "ten_khoa_hoc": "Zamioculcas zamiifolia",
-      "gia": 140000,
-      "don_vi_tien": "VND",
-      "gia_hien_thi": "140.000 đ (loại để bàn)",
-      "ghi_chu_gia": "Chưa gồm chậu trồng và phí ship",
-      "kich_thuoc": "Chậu để bàn 5–10 cây",
-      "mo_ta": "Cây bụi lá xanh bóng, chịu bóng râm tốt, ít cần tưới, giúp lọc không khí. Biểu tượng giàu sang, phú quý; phổ biến trong nhà ở và văn phòng.",
-      "nguon": "https://thegioicaycanhsaigon.com/cay-de-ban/cay-kim-tien-de-ban.html",
-      "anh": [
-        "/images/cay-xanh-phong-thuy/kim-tien-1.jpg",
-        "/images/cay-xanh-phong-thuy/kim-tien-2.jpg"
-      ],
-      "bien_the": [
-        {
-          "ten": "Cây kim tiền (bụi lớn, đặt sàn)",
-          "gia": 370000,
-          "ghi_chu_gia": "Chưa gồm chậu trồng và phí ship",
-          "kich_thuoc": "Bụi 5–20 cây chính",
-          "nguon": "https://thegioicaycanhsaigon.com/cay-noi-that-van-phong/cay-kim-tien.html"
-        }
-      ],
-      "nguon_anh": [
-        {
-          "file": "/images/cay-xanh-phong-thuy/kim-tien-1.jpg",
-          "tac_gia": "Philsacor",
-          "giay_phep": "CC0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Zz_plant.jpg"
-        },
-        {
-          "file": "/images/cay-xanh-phong-thuy/kim-tien-2.jpg",
-          "tac_gia": "Rajasekhar1961",
-          "giay_phep": "CC0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Plants_in_my_Home_garden_2026_August_15.jpg"
-        }
-      ]
-    },
-    {
-      "ten": "Cây hạnh phúc",
-      "ten_khac": [
-        "Cây phúc"
-      ],
-      "ten_khoa_hoc": "Radermachera sinica",
-      "gia": 420000,
-      "don_vi_tien": "VND",
-      "gia_hien_thi": "420.000 đ (dạng bụi)",
-      "ghi_chu_gia": "Chưa gồm chậu trồng và phí ship",
-      "kich_thuoc": "Chậu 1–3 cây, cao 70–120 cm",
-      "mo_ta": "Cây nội thất tán lá xanh mướt, xum xuê. Tượng trưng cho hòa khí, hạnh phúc và sung túc của gia đình; thường dùng làm quà tặng người thân, bạn bè.",
-      "nguon": "https://thegioicaycanhsaigon.com/cay-noi-that-van-phong/cay-hanh-phuc.html",
-      "anh": [
-        "/images/cay-xanh-phong-thuy/hanh-phuc-1.jpg",
-        "/images/cay-xanh-phong-thuy/hanh-phuc-2.jpg"
-      ],
-      "bien_the": [
-        {
-          "ten": "Cây hạnh phúc 2 tầng",
-          "gia": 940000,
-          "ghi_chu_gia": "Chưa gồm chậu trồng và phí ship",
-          "kich_thuoc": "1 cây gốc 2 tầng tán, cao 1,4–2 m",
-          "nguon": "https://thegioicaycanhsaigon.com/cay-noi-that-van-phong/cay-hanh-phuc-2-tang.html"
-        }
-      ],
-      "nguon_anh": [
-        {
-          "file": "/images/cay-xanh-phong-thuy/hanh-phuc-1.jpg",
-          "tac_gia": "David J. Stang",
-          "giay_phep": "CC BY-SA 4.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_3zz.jpg"
-        },
-        {
-          "file": "/images/cay-xanh-phong-thuy/hanh-phuc-2.jpg",
-          "tac_gia": "Margaret Donald",
-          "giay_phep": "CC0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_MG_7522.jpg"
-        }
-      ]
-    },
-    {
-      "ten": "Cây sống đời",
-      "ten_khac": [
-        "Hoa sống đời",
-        "Cây lá bỏng",
-        "Cây thuốc bỏng"
-      ],
-      "ten_khoa_hoc": "Kalanchoe pinnata",
-      "gia": 90000,
-      "don_vi_tien": "VND",
-      "gia_hien_thi": "90.000 đ",
-      "ghi_chu_gia": "",
-      "kich_thuoc": "Cao 20–30 cm",
-      "mo_ta": "Cây thân thảo mọng nước, hoa nhỏ nhiều màu, rất dễ trồng. Dùng trang trí bàn học, bệ cửa sổ, tiểu cảnh hoặc làm quà tặng; lá còn được dùng đắp vết bỏng. Tượng trưng cho sức sống bền bỉ, trường thọ.",
-      "nguon": "https://caycanhphuongnam.vn/cay-de-ban/cay-song-doi-93.html",
-      "anh": [
-        "/images/cay-xanh-phong-thuy/song-doi.jpg"
-      ],
-      "nguon_anh": [
-        {
-          "file": "/images/cay-xanh-phong-thuy/song-doi.jpg",
-          "tac_gia": "Slyronit",
-          "giay_phep": "CC BY-SA 4.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Flaming_Katy_in_a_ceramic_pot.jpg"
-        }
-      ]
-    },
-    {
-      "ten": "Chậu sen đá",
-      "ten_khac": [
-        "Succulent"
-      ],
-      "gia": 179000,
-      "don_vi_tien": "VND",
-      "gia_hien_thi": "179.000 đ",
-      "ghi_chu_gia": "Gồm cây và chậu (để bàn)",
-      "kich_thuoc": "Chậu để bàn",
-      "mo_ta": "Cây mọng nước nhỏ gọn, hình dáng như đóa sen, dễ chăm, cần ít đất. Mang ý nghĩa bình an, an yên; theo shop, hợp hầu hết các mệnh (trừ mệnh Thủy) tùy màu sen đá.",
-      "nguon": "https://shop.greensculpture.vn/625955-chau-sen-da",
-      "anh": [
-        "/images/cay-xanh-phong-thuy/sen-da-1.jpg",
-        "/images/cay-xanh-phong-thuy/sen-da-2.jpg"
-      ],
-      "nguon_anh": [
-        {
-          "file": "/images/cay-xanh-phong-thuy/sen-da-1.jpg",
-          "tac_gia": "Anne Jea.",
-          "giay_phep": "CC BY-SA 4.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Echeveria_on_white_background.jpg"
-        },
-        {
-          "file": "/images/cay-xanh-phong-thuy/sen-da-2.jpg",
-          "tac_gia": "Tbatb",
-          "giay_phep": "CC BY-SA 4.0",
-          "nguon": "https://commons.wikimedia.org/wiki/File:Pots_of_Echeveria_huthspinke.jpg"
-        }
-      ]
-    }
-  ]
+  "Cây xanh, phong thủy": {
+    "source": "https://thegioicaycanhsaigon.com",
+    "count": 9,
+    "products": [
+      {
+        "id": 1,
+        "name": "Cây phát tài búp sen",
+        "price": 40000,
+        "old_price": 45000,
+        "image": "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-1.jpg",
+        "description": "Cây thân bụi nhỏ, ưa mát, lá xanh đậm xếp quanh thân giống búp sen. Hợp đặt bàn làm việc, bàn tiếp tân hoặc cắm nước. Mang ý nghĩa tài lộc, may mắn, thường dùng làm quà tân gia, khai trương. Kích thước: Cao 20–35 cm. Chưa gồm chậu trồng và phí ship.",
+        "category": "Cây để bàn",
+        "url": "https://thegioicaycanhsaigon.com/cay-de-ban/cay-phat-tai-bup-sen.html"
+      },
+      {
+        "id": 2,
+        "name": "Cây phát tài búp sen thủy sinh 5 ngọn",
+        "price": 190000,
+        "old_price": 200000,
+        "image": "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-1.jpg",
+        "description": "Cây thân bụi nhỏ, ưa mát, lá xanh đậm xếp quanh thân giống búp sen. Hợp đặt bàn làm việc, bàn tiếp tân hoặc cắm nước. Mang ý nghĩa tài lộc, may mắn, thường dùng làm quà tân gia, khai trương. Kích thước: Cao 20–35 cm, diện tích đặt 20×20 cm. Chưa gồm bình thủy tinh và phí ship.",
+        "category": "Cây để bàn",
+        "url": "https://thegioicaycanhsaigon.com/sp-dang-ban-chay/cay-phat-tai-bup-sen-thuy-sinh-5-ngon.html"
+      },
+      {
+        "id": 3,
+        "name": "Cây hồng lộc",
+        "price": 400000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/hong-loc-1.jpg",
+        "description": "Cây thân gỗ nhỏ, lộc non màu hồng đỏ/cam vàng nổi bật. Thường trồng sân vườn, cắt tỉa tạo hình, trồng viền lối đi hoặc khuôn viên nhà máy. Ý nghĩa phong thủy: thu hút tài lộc, may mắn. Kích thước: Cao 100–140 cm. Chưa gồm chậu trồng và chi phí vận chuyển.",
+        "category": "Cây ngoại thất, sân vườn",
+        "url": "https://thegioicaycanhsaigon.com/cay-ngoai-that-san-vuon/cay-hong-loc.html"
+      },
+      {
+        "id": 4,
+        "name": "Cây kim tiền",
+        "price": 140000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/kim-tien-1.jpg",
+        "description": "Cây bụi lá xanh bóng, chịu bóng râm tốt, ít cần tưới, giúp lọc không khí. Biểu tượng giàu sang, phú quý; phổ biến trong nhà ở và văn phòng. Kích thước: Chậu để bàn 5–10 cây. Chưa gồm chậu trồng và phí ship.",
+        "category": "Cây để bàn",
+        "url": "https://thegioicaycanhsaigon.com/cay-de-ban/cay-kim-tien-de-ban.html"
+      },
+      {
+        "id": 5,
+        "name": "Cây kim tiền (bụi lớn, đặt sàn)",
+        "price": 370000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/kim-tien-1.jpg",
+        "description": "Cây bụi lá xanh bóng, chịu bóng râm tốt, ít cần tưới, giúp lọc không khí. Biểu tượng giàu sang, phú quý; phổ biến trong nhà ở và văn phòng. Kích thước: Bụi 5–20 cây chính. Chưa gồm chậu trồng và phí ship.",
+        "category": "Cây nội thất, văn phòng",
+        "url": "https://thegioicaycanhsaigon.com/cay-noi-that-van-phong/cay-kim-tien.html"
+      },
+      {
+        "id": 6,
+        "name": "Cây hạnh phúc",
+        "price": 420000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/hanh-phuc-1.jpg",
+        "description": "Cây nội thất tán lá xanh mướt, xum xuê. Tượng trưng cho hòa khí, hạnh phúc và sung túc của gia đình; thường dùng làm quà tặng người thân, bạn bè. Kích thước: Chậu 1–3 cây, cao 70–120 cm. Chưa gồm chậu trồng và phí ship.",
+        "category": "Cây nội thất, văn phòng",
+        "url": "https://thegioicaycanhsaigon.com/cay-noi-that-van-phong/cay-hanh-phuc.html"
+      },
+      {
+        "id": 7,
+        "name": "Cây hạnh phúc 2 tầng",
+        "price": 940000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/hanh-phuc-1.jpg",
+        "description": "Cây nội thất tán lá xanh mướt, xum xuê. Tượng trưng cho hòa khí, hạnh phúc và sung túc của gia đình; thường dùng làm quà tặng người thân, bạn bè. Kích thước: 1 cây gốc 2 tầng tán, cao 1,4–2 m. Chưa gồm chậu trồng và phí ship.",
+        "category": "Cây nội thất, văn phòng",
+        "url": "https://thegioicaycanhsaigon.com/cay-noi-that-van-phong/cay-hanh-phuc-2-tang.html"
+      },
+      {
+        "id": 8,
+        "name": "Cây sống đời",
+        "price": 90000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/song-doi.jpg",
+        "description": "Cây thân thảo mọng nước, hoa nhỏ nhiều màu, rất dễ trồng. Dùng trang trí bàn học, bệ cửa sổ, tiểu cảnh hoặc làm quà tặng; lá còn được dùng đắp vết bỏng. Tượng trưng cho sức sống bền bỉ, trường thọ. Kích thước: Cao 20–30 cm.",
+        "category": "Cây để bàn",
+        "url": "https://caycanhphuongnam.vn/cay-de-ban/cay-song-doi-93.html"
+      },
+      {
+        "id": 9,
+        "name": "Chậu sen đá",
+        "price": 179000,
+        "old_price": null,
+        "image": "/images/cay-xanh-phong-thuy/sen-da-1.jpg",
+        "description": "Cây mọng nước nhỏ gọn, hình dáng như đóa sen, dễ chăm, cần ít đất. Mang ý nghĩa bình an, an yên; theo shop, hợp hầu hết các mệnh (trừ mệnh Thủy) tùy màu sen đá. Kích thước: Chậu để bàn. Gồm cây và chậu (để bàn).",
+        "category": "Cây để bàn",
+        "url": "https://shop.greensculpture.vn/625955-chau-sen-da"
+      }
+    ]
+  }
 }
