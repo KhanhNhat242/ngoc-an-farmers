@@ -218,6 +218,36 @@ body {
     background: rgb(233 201 136 / 0.5);
   }
 
+  /*
+   * Hero nằm dưới header trong suốt (trang chủ, sản phẩm, giới thiệu, liên hệ):
+   * kéo section lên đúng chiều cao header và bù lại bằng padding → nội dung không bị che.
+   * Đi kèm data-header-overlay để Header biết khi nào còn ở trong vùng hero.
+   */
+  .under-header {
+    --header-h: 4rem;
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: var(--header-h);
+  }
+
+  @media (min-width: 1024px) {
+    .under-header {
+      --header-h: 4.5rem;
+    }
+  }
+
+  /* Header dự phòng (trước khi Header client sẵn sàng): trong suốt + logo sáng nếu trang có hero dưới header */
+  body:has([data-header-overlay]) .header-fallback {
+    background: transparent;
+  }
+
+  body:has([data-header-overlay]) .header-fallback .logo-dark {
+    display: none;
+  }
+
+  body:has([data-header-overlay]) .header-fallback .logo-light {
+    display: block;
+  }
+
   .card {
     background: var(--color-ivory);
     border: 1px solid var(--color-line);

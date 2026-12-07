@@ -14,7 +14,7 @@ import { IconZalo } from '@/components/common/Icons'
 export default function ProductsBanner({ title }: { title: string }) {
   const ref = sectionRef('products-banner')
   return (
-    <section className="relative isolate overflow-hidden bg-earth-deep">
+    <section data-header-overlay className="under-header relative isolate overflow-hidden bg-earth-deep">
       <Image
         src={ref?.src ?? '/images/photos/fruit-fresh.webp'}
         alt=""

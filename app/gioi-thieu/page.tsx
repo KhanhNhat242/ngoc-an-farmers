@@ -45,7 +45,7 @@ export default function AboutPage() {
   return (
     <>
       {/* ── Hero: dải nâu đất cắt chéo, chữ trái, ảnh phải đè qua đường chéo ── */}
-      <section className="relative isolate overflow-hidden pb-4 lg:pb-0" aria-labelledby="about-title">
+      <section data-header-overlay className="under-header relative isolate overflow-hidden pb-4 lg:pb-0" aria-labelledby="about-title">
         {/* Nền nâu đất, mép dưới chéo lên bên phải. Nền dưới là kem của section kế tiếp. */}
         <div
           aria-hidden

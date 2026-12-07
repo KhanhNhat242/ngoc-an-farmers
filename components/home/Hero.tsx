@@ -151,7 +151,8 @@ export default function Hero() {
     <section
       aria-roledescription="carousel"
       aria-label="Các nhóm hàng của Ngọc An"
-      className="relative isolate h-[calc(100svh-4rem)] min-h-[34rem] w-full select-none overflow-hidden bg-earth-deep lg:h-[calc(100svh-4.5rem)]"
+      data-header-overlay
+      className="under-header relative isolate h-svh max-h-[52rem] min-h-[38rem] w-full select-none overflow-hidden bg-earth-deep"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
@@ -217,7 +218,7 @@ export default function Hero() {
                 href={s.credit.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute right-3 top-3 z-10 rounded-full bg-earth-deep/55 px-2.5 py-1 text-[0.75rem] text-ivory/90 hover:underline"
+                className="absolute right-3 top-[calc(var(--header-h)+0.75rem)] z-10 rounded-full bg-earth-deep/55 px-2.5 py-1 text-[0.75rem] text-ivory/90 hover:underline"
               >
                 {s.credit.text}
               </a>

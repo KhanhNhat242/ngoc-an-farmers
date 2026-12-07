@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { siteConfig } from '@/config/site'
 import { categories } from '@/data/categories'
 import { useCart } from '@/lib/cart'
@@ -14,18 +14,41 @@ import { IconCart, IconChevronDown, IconClose, IconMenu, IconPhone, IconZalo } f
 const isActive = (pathname: string, href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href)
 
+/** Trang có hero nằm dưới header trong suốt (section đánh dấu data-header-overlay + .under-header) */
+const OVERLAY_ROUTES = ['/', '/san-pham', '/gioi-thieu', '/lien-he']
+
 export default function Header() {
   const pathname = usePathname()
   const { count } = useCart()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  // Còn ở trong vùng hero? Mặc định true để lần render đầu (đầu trang) đã trong suốt, không nháy nền kem
+  const [inHero, setInHero] = useState(true)
+  // Dropdown "Sản phẩm" mở bằng CSS hover/focus-within → sau khi bấm 1 mục thì ép đóng,
+  // giữ đóng cho tới khi chuột rời khỏi mục menu (tránh mở lại ngay vì chuột còn nằm trên đó)
+  const [dropdownShut, setDropdownShut] = useState(false)
+  const shutDropdown = () => {
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    setDropdownShut(true)
+  }
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      const hero = document.querySelector<HTMLElement>('[data-header-overlay]')
+      const h = headerRef.current?.offsetHeight ?? 64
+      // Hết hero khi mép dưới hero đi qua mép dưới header
+      setInHero(!!hero && hero.getBoundingClientRect().bottom > h)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
 
   // Đóng menu khi chuyển trang
   const [lastPath, setLastPath] = useState(pathname)
@@ -41,15 +64,45 @@ export default function Header() {
     }
   }, [open])
 
+  // Trong suốt: trang có hero, còn trong vùng hero, menu mobile đang đóng
+  const clear = OVERLAY_ROUTES.includes(pathname) && inHero && !open
+  // Chữ/icon trên nền trong suốt dùng màu sáng
+  const tone = clear ? 'text-ivory' : 'text-earth-deep'
+
   return (
     <header
+      ref={headerRef}
+      data-clear={clear || undefined}
       className={cx(
-        'sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300',
-        scrolled
-          ? 'border-b border-line bg-ivory'
-          : 'border-b border-transparent bg-cream',
+        'group/header sticky top-0 z-50 border-b transition-[border-color,box-shadow] duration-500 ease-[var(--ease-nature)]',
+        clear ? 'border-transparent' : scrolled ? 'border-line shadow-[var(--shadow-soft)]' : 'border-transparent',
       )}
     >
+      {/* Nền đặc: "rèm" kéo từ trên xuống khi rời hero, cuộn ngược lên thì thu lại (tắt khi reduced-motion) */}
+      <div
+        aria-hidden
+        className={cx(
+          'absolute inset-0 -z-10 origin-top transition-[scale,background-color] duration-500 ease-[var(--ease-nature)] motion-reduce:transition-none',
+          clear ? 'scale-y-0' : 'scale-y-100',
+          scrolled ? 'bg-ivory' : 'bg-cream',
+        )}
+      />
+      {/* Đã cuộn nhưng vẫn trong hero: nền nâu đất mờ (cùng tông lớp phủ hero) để chữ hero không chồng lên menu */}
+      <div
+        aria-hidden
+        className={cx(
+          'absolute inset-0 -z-20 bg-earth-deep/85 transition-opacity duration-500 motion-reduce:transition-none',
+          clear && scrolled ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      {/* Lớp tối nhẹ phía trên để chữ sáng luôn đọc được trên mọi ảnh hero */}
+      <div
+        aria-hidden
+        className={cx(
+          'pointer-events-none absolute inset-x-0 top-0 -z-20 h-[160%] bg-linear-to-b from-earth-deep/55 to-transparent transition-opacity duration-500 motion-reduce:transition-none',
+          clear && !scrolled ? 'opacity-100' : 'opacity-0',
+        )}
+      />
       <div className="container-x flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         {/* Logo */}
         <Link href="/" className="relative z-10 shrink-0" aria-label={`${siteConfig.name} – Trang chủ`}>
@@ -59,7 +112,21 @@ export default function Header() {
             width={1200}
             height={363}
             preload
-            className="h-10 w-auto lg:h-12"
+            className={cx('h-10 w-auto transition-opacity duration-500 lg:h-12', clear && 'opacity-0')}
+            sizes="180px"
+          />
+          {/* Logo sáng (dùng ở footer) chồng lên khi header trong suốt */}
+          <Image
+            src="/images/brand/logo-wordmark-light.png"
+            alt=""
+            aria-hidden
+            width={1200}
+            height={363}
+            preload
+            className={cx(
+              'absolute inset-0 h-10 w-auto transition-opacity duration-500 lg:h-12',
+              clear ? 'opacity-100' : 'opacity-0',
+            )}
             sizes="180px"
           />
         </Link>
@@ -71,7 +138,14 @@ export default function Header() {
               const active = isActive(pathname, item.href)
               const linkCls = cx(
                 'relative inline-flex items-center gap-1 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
-                active ? 'text-terracotta-deep' : 'text-earth-deep hover:text-terracotta-deep',
+                'transition-colors duration-500',
+                clear
+                  ? active
+                    ? 'text-sand'
+                    : 'text-ivory hover:text-sand'
+                  : active
+                    ? 'text-terracotta-deep'
+                    : 'text-earth-deep hover:text-terracotta-deep',
               )
               if (!('hasMenu' in item)) {
                 return (
@@ -84,14 +158,28 @@ export default function Header() {
                 )
               }
               return (
-                <li key={item.href} className="group relative">
+                <li key={item.href} className="group relative" onMouseLeave={() => setDropdownShut(false)}>
                   <Link href={item.href} className={linkCls} aria-current={active ? 'page' : undefined} aria-haspopup="true">
                     {item.label}
-                    <IconChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
+                    <IconChevronDown
+                      className={cx(
+                        'h-4 w-4 transition-transform duration-300',
+                        !dropdownShut && 'group-hover:rotate-180 group-focus-within:rotate-180',
+                      )}
+                    />
                     {active && <ActiveDot />}
                   </Link>
                   {/* Dropdown 7 nhóm */}
-                  <div className="invisible absolute left-1/2 top-full w-[40rem] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div
+                    onClick={(e) => {
+                      if ((e.target as HTMLElement).closest('a')) shutDropdown()
+                    }}
+                    className={cx(
+                      'invisible absolute left-1/2 top-full w-[40rem] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300',
+                      !dropdownShut &&
+                        'group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100',
+                    )}
+                  >
                     <div className="card grid grid-cols-2 gap-1 p-3 shadow-[var(--shadow-lift)]">
                       {categories.map((c, i) => (
                         <Link
@@ -131,14 +219,17 @@ export default function Header() {
             href={siteConfig.links.zalo}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-ghost hidden min-h-0! px-4! py-2.5! xl:inline-flex"
+            className={cx(
+              'btn btn-ghost hidden min-h-0! px-4! py-2.5! transition-colors duration-500 xl:inline-flex',
+              clear && 'bg-ivory/15! text-ivory! hover:bg-ivory/25!',
+            )}
           >
             <IconPhone className="h-4 w-4" />
             {siteConfig.contact.phoneDisplay}
           </a>
           <Link
             href="/gio-hang"
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-earth-deep transition-colors hover:bg-sand/30"
+            className={cx('relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-500 hover:bg-sand/30', tone)}
             aria-label={`Giỏ hàng, ${count} sản phẩm`}
           >
             <IconCart className="h-6 w-6" />
@@ -155,7 +246,7 @@ export default function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-earth-deep hover:bg-sand/30 lg:hidden"
+            className={cx('inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-500 hover:bg-sand/30 lg:hidden', tone)}
             aria-label={open ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
