@@ -316,6 +316,22 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
+/* Thanh tiến trình slider hero: animation (không phải transition) để tạm dừng được bằng animation-play-state */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress 6.5s linear both;
+}
+
 @keyframes lightbox-fade {
   from {
     opacity: 0;
@@ -423,7 +439,8 @@ body {
   .badge-pop,
   .qty-tick,
   .lightbox-fade,
-  .hero-in {
+  .hero-in,
+  .hero-progress {
     animation: none;
   }
 }

@@ -1,0 +1,993 @@
+{
+  "nhom": "Nhóm 3 – Thực phẩm dinh dưỡng",
+  "nguon": "chiaki.vn",
+  "ngay_thu_thap": "2026-12-07",
+  "don_vi_tien": "VND",
+  "ghi_chu": "Giá là giá hiển thị trên trang tại thời điểm thu thập, có thể thay đổi theo khuyến mãi. Mô tả được viết lại ngắn gọn; công dụng là thông tin quảng cáo của người bán. Đường dẫn 'file' trong images là vị trí ảnh sau khi chạy script tải ảnh. Ảnh có co_logo=true (logo shop, watermark, tem chèn đè) không được tải về.",
+  "danh_muc": [
+    {
+      "slug": "tra-ca-phe-ca-cao-sam",
+      "ten_nhom": "Trà, cà phê, ca cao, sâm",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "hong-sam-tra-thao-moc-500g",
+          "name": "Trà thảo mộc Hồng Sâm túi 500gr",
+          "price": 90000,
+          "original_price": 80000,
+          "price_note": "Trang hiển thị giá sau voucher (90.000đ) cao hơn giá gốc (80.000đ) – nên kiểm tra lại trên trang.",
+          "packaging": "Túi 500g",
+          "brand": "Trà My Shop (người bán)",
+          "origin": "Việt Nam",
+          "description": "Trà thảo mộc phối từ trà dây, kim ngân hoa, la hán và cỏ ngọt, nguyên liệu trồng ở vùng núi cao phía Bắc. Người bán giới thiệu đây là thức uống thanh nhiệt, hỗ trợ giải độc và tăng đề kháng.",
+          "url": "https://chiaki.vn/tra-thao-moc-hong-sam-tui-500gr",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1788437211617/cloud-image-1788437211617-tra_son_mat_hong_sam_tac_dung_va_luu_y_khi_dung1_b899fd7323.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/hong-sam-tra-thao-moc-500g_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1788436955511/cloud-image-1788436955511-tra_son_mat_hong_sam_tac_dung_va_luu_y_khi_dung1_b899fd7323.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/hong-sam-tra-thao-moc-500g_2.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 2
+        },
+        {
+          "id": "ca-phe-bazan-coffee-47-1kg",
+          "name": "1kg Cà Phê Rang Xay Nguyên Chất - Gu Mạnh, Đậm Vị Tây Nguyên, Pha Phin, Pha Máy, Cà Phê Hạt, Bột, BAZAN COFFEE 47",
+          "price": 131000,
+          "original_price": 268999,
+          "packaging": "1kg, đóng gói kín",
+          "brand": "BAZAN COFFEE 47",
+          "origin": "Việt Nam (Tây Nguyên)",
+          "description": "Cà phê Robusta Tây Nguyên rang mộc, không bơ, không hương liệu hay phụ gia. Vị đắng đậm, hậu vị dài, dùng được cho pha phin lẫn pha máy.",
+          "url": "https://chiaki.vn/1kg-ca-phe-rang-xay-nguyen-chat-gu-manh-dam-vi-tay-nguyen-pha-phin-pha-may-ca-phe-hat-bot-bazan-coffee-47",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/upload/1792224200387/cloud-image-1792224200387-d7e05ba5-c725-4fdf-be71-0ec82620fa98.png",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/ca-phe-bazan-coffee-47-1kg_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/upload/1792224210507/cloud-image-1792224210507-c024618a-ea6c-49fb-a6e7-7f9f50ec3fa3.png",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/ca-phe-bazan-coffee-47-1kg_2.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/upload/1792224241258/cloud-image-1792224241258-3a6919a1-0e45-45b3-880d-9406830e3f64.png",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/ca-phe-bazan-coffee-47-1kg_3.png",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        },
+        {
+          "id": "bot-cacao-dak-lak-cao-food",
+          "name": "Bột Cacao Đắk Lắk Nguyên Chất CAO Food 100% Tự Nhiên - Hương Vị Đậm Đà, Giàu Dinh Dưỡng, Dễ Pha Chế",
+          "price": 247500,
+          "original_price": 350000,
+          "packaging": "Không ghi trên trang",
+          "brand": "Nông Sản CAOFOOD (người bán)",
+          "origin": "Việt Nam (Đắk Lắk)",
+          "description": "Bột cacao nguyên chất 100% từ vùng đất bazan Đắk Lắk, màu nâu đậm, vị đắng thơm khi pha. Dễ dùng cho đồ uống và làm bánh, hạn dùng 12 tháng.",
+          "url": "https://chiaki.vn/bot-cacao-daklak-nguyen-chat-cao-food-loai-ngon-dac-biet-cam-ket-nguyen-chat-tu-nhien-100",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1788945313261/cloud-image-1788945313261-86.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo shop (quanminh)"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753500225342/cloud-image-1753500225342-26072025102345-bot-cacao-daklak-nguyen-chat-cao-food-loai-ngon-dac-biet-cam-ket-nguyen-chat-tu-nhien-100.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/bot-cacao-dak-lak-cao-food_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753500225766/cloud-image-1753500225766-26072025102345-bot-cacao-daklak-nguyen-chat-cao-food-loai-ngon-dac-biet-cam-ket-nguyen-chat-tu-nhien-100.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/bot-cacao-dak-lak-cao-food_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753500226106/cloud-image-1753500226106-26072025102346-bot-cacao-daklak-nguyen-chat-cao-food-loai-ngon-dac-biet-cam-ket-nguyen-chat-tu-nhien-100.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/bot-cacao-dak-lak-cao-food_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        },
+        {
+          "id": "tra-hoa-sam-kho-han-quoc-500g",
+          "name": "Trà Hoa Sâm Khô Hàn Quốc 500g - Giúp Ngủ Ngon, Tăng Cường Sức Khỏe, Hỗ Trợ Giải Độc, Làm Đẹp Da – Thảo Mộc Tự Nhiên",
+          "price": 450000,
+          "original_price": 550000,
+          "packaging": "Gói 500g",
+          "brand": "Korea Ginseng Bio Science",
+          "origin": "Hàn Quốc",
+          "description": "Hoa sâm được hấp cách thủy, phơi rồi sao khô thủ công để pha trà. Người bán giới thiệu trà giúp ngủ ngon, tăng đề kháng; sản phẩm không phải là thuốc.",
+          "url": "https://chiaki.vn/tra-hoa-sam-kho-han-quoc-goi-500g-cho-nguoi-bi-mat-ngu",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1781674505332/cloud-image-1781674505332-f978cbe3-d98b-4022-8737-3bb0c41aa5cc.png",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/tra-hoa-sam-kho-han-quoc-500g_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/seller/blobid1692003353591-e05c6a4cee1d9331371813ebffbe0cce.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/tra-hoa-sam-kho-han-quoc-500g_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/seller/1692003101-z3106264389904-da67e273376cf15f42c8a38f6d06faf5.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tra-ca-phe-ca-cao-sam/tra-hoa-sam-kho-han-quoc-500g_3.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        }
+      ]
+    },
+    {
+      "slug": "bot-ngu-coc-hat-banh-hat",
+      "ten_nhom": "Bột, tinh bột, ngũ cốc, các loại hạt, bánh hạt",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "bot-ngu-coc-5-thu-dau-vitapro-500g",
+          "name": "Bột Ngũ Cốc 5 Thứ Đậu Vitapro 500G - Không Đường - Dạng Túi Zip",
+          "price": 98000,
+          "original_price": 106000,
+          "packaging": "Túi zip 500g (có loại 1kg)",
+          "brand": "Vitapro – Công ty TNHH Bột dinh dưỡng Thăng Long",
+          "origin": "Việt Nam",
+          "description": "Bột xay từ năm loại đậu: xanh, đen, đỏ, nành và trắng, không đường, không chất bảo quản. Pha với nước ấm 60–70°C, hợp cho bữa sáng hoặc trước/sau khi tập.",
+          "url": "https://chiaki.vn/bot-ngu-coc-5-thu-dau-vitapro-500g-khong-duong-dang-tui-zip",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1789002210250/cloud-image-1789002210250-10092026080432-bot-ngu-coc-5-thu-dau-vitapro-500g-khong-duong-dang-tui-zip.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo shop Thuần Dưỡng + Vitapro"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1789002210246/cloud-image-1789002210246-10092026080432-bot-ngu-coc-5-thu-dau-vitapro-500g-khong-duong-dang-tui-zip.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo shop Thuần Dưỡng"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1789002210249/cloud-image-1789002210249-10092026080432-bot-ngu-coc-5-thu-dau-vitapro-500g-khong-duong-dang-tui-zip.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo shop Thuần Dưỡng + Vitapro"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1789002210248/cloud-image-1789002210248-10092026080432-bot-ngu-coc-5-thu-dau-vitapro-500g-khong-duong-dang-tui-zip.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo shop Thuần Dưỡng + Vitapro"
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 0
+        },
+        {
+          "id": "bot-gao-lut-linh-chi-gorino",
+          "name": "Bột Gạo Lứt Linh Chi GORINO Bột Ngũ Cốc dinh dưỡng giúp hỗ trợ giảm cân, giữ dáng, đẹp da (hộp 15 gói-15gr)",
+          "price": 109000,
+          "original_price": 210000,
+          "packaging": "Hộp 15 gói x 15g",
+          "brand": "Mộc Tâm",
+          "origin": "Việt Nam",
+          "description": "Bột ngũ cốc từ gạo lứt, nấm linh chi và thảo mộc, chia gói nhỏ 15g tiện pha với nước ấm. Được giới thiệu là món bổ sung cho người giữ dáng.",
+          "url": "https://chiaki.vn/bot-gao-lut-linh-chi-gorino-bot-ngu-coc-dinh-duong-giup-ho-tro-giam-can-giu-dang-dep-da-hop15-goi-15gr",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1772764856536/cloud-image-1772764856536-20.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Mộc Tâm chèn góc"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1772764853702/cloud-image-1772764853701-20.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Mộc Tâm chèn góc"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1772764872254/cloud-image-1772764872254-12.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/bot-gao-lut-linh-chi-gorino_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1772764891716/cloud-image-1772764891716-13.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/bot-gao-lut-linh-chi-gorino_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 2
+        },
+        {
+          "id": "hat-dieu-rang-muoi-bazan",
+          "name": "Hạt Điều Rang Muối Bazan Nguyên Hạt Tách Vỏ Sẵn - Hộp 235g, 400g, 500g",
+          "price": 134000,
+          "original_price": 169000,
+          "packaging": "Hộp 235g / 400g / 500g",
+          "brand": "Công ty TNHH MTV Bazan",
+          "origin": "Việt Nam",
+          "description": "Hạt điều loại 1 nguyên hạt, đã tách vỏ và rang muối, vị bùi béo. Ăn trực tiếp hoặc nghiền rắc lên cháo, ngũ cốc, sữa chua.",
+          "url": "https://chiaki.vn/hat-dieu-rang-muoi-bazan-nguyen-hat-tach-vo-san",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2021/09/hat-dieu-rang-muoi-bazan-nguyen-hat-tach-vo-san-6138725355cc7-08092021152035.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2021/09/hat-dieu-rang-muoi-bazan-nguyen-hat-tach-vo-san-613869600be60-08092021144224.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2021/09/hat-dieu-rang-muoi-bazan-nguyen-hat-tach-vo-san-61386a86131b5-08092021144718.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_3.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        },
+        {
+          "id": "banh-biscotti-mixed-nuts-mamafood",
+          "name": "Bánh Biscotti Mixed Nuts Mamafood 150g - Bánh Hạnh Nhân và Hạt Dinh Dưỡng Vị Truyền Thống & Matcha",
+          "price": 157000,
+          "original_price": 210000,
+          "packaging": "Hộp 150g",
+          "brand": "Mamafood",
+          "origin": "Việt Nam",
+          "description": "Bánh biscotti giòn hai vị truyền thống và matcha, nhiều hạt dẻ cười, hạnh nhân, hạt bí, hạt điều và nho khô. Không chất bảo quản, hợp làm món ăn vặt dinh dưỡng.",
+          "url": "https://chiaki.vn/banh-biscotti-mixed-nuts-mamafood",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/10/banh-biscotti-mixed-nuts-mamafood-634f657d3cc9c-19102022094829.png",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/banh-biscotti-mixed-nuts-mamafood_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/10/banh-biscotti-mixed-nuts-mamafood-634f65b0c0429-19102022094920.png",
+              "file": "/images/thuc-pham-dinh-duong/bot-ngu-coc-hat-banh-hat/banh-biscotti-mixed-nuts-mamafood_2.png",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 2
+        }
+      ]
+    },
+    {
+      "slug": "trai-cay-say-deo-mut",
+      "ten_nhom": "Trái cây sấy dẻo, mứt",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "trai-cay-say-deo-mix-12-loai-ximafarm",
+          "name": "Trái Cây Sấy Dẻo Mix 12 Loại Túi Mini - Ximafarm",
+          "price": 155999,
+          "original_price": 259999,
+          "packaging": "Túi mini 40g, HSD 6 tháng",
+          "brand": "Ximafarm (người bán)",
+          "origin": "Không ghi trên trang",
+          "description": "Hỗn hợp 12 loại trái cây sấy dẻo như dâu, việt quất, cam, xoài, ổi hồng, đóng túi nhỏ 40g. Tiện ăn vặt hoặc làm quà.",
+          "url": "https://chiaki.vn/trai-cay-say-deo-mix-12-loai-tui-mini-ximafarm",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1790230389687/cloud-image-1790230389687-24092026131426-trai-cay-say-deo-mix-12-loai-tui-mini-ximafarm.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/trai-cay-say-deo-mix-12-loai-ximafarm_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1790230389691/cloud-image-1790230389691-24092026131426-trai-cay-say-deo-mix-12-loai-tui-mini-ximafarm.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/trai-cay-say-deo-mix-12-loai-ximafarm_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1790230389694/cloud-image-1790230389694-24092026131426-trai-cay-say-deo-mix-12-loai-tui-mini-ximafarm.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/trai-cay-say-deo-mix-12-loai-ximafarm_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1790230389699/cloud-image-1790230389699-24092026131426-trai-cay-say-deo-mix-12-loai-tui-mini-ximafarm.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/trai-cay-say-deo-mix-12-loai-ximafarm_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "xoai-say-deo-mamafood-180g",
+          "name": "Xoài Sấy Dẻo Mamafood 180g - Món Ăn Vặt Tự Nhiên Giàu Vitamin",
+          "price": 125000,
+          "original_price": 190000,
+          "packaging": "Hộp 180g",
+          "brand": "Mamafood",
+          "origin": "Việt Nam",
+          "stock_note": "Trang ghi tình trạng hết hàng / sắp hết.",
+          "description": "Xoài sấy dẻo giữ được hương vị và phần lớn dưỡng chất của trái tươi. Ăn trực tiếp, kết hợp món khác hoặc làm nhân bánh.",
+          "url": "https://chiaki.vn/xoai-say-deo-mamafood",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/10/xoai-say-deo-mamafood-634e592111ddf-18102022144329.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/xoai-say-deo-mamafood-180g_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2022/10/xoai-say-deo-mamafood-chiaki-vn-1-jpg-1666079013-18102022144333.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/xoai-say-deo-mamafood-180g_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2022/10/xoai-say-deo-mamafood-chiaki-vn-2-jpg-1666079018-18102022144338.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/xoai-say-deo-mamafood-180g_3.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        },
+        {
+          "id": "hop-qua-moc-huong-son-5-loai-mut-saffron",
+          "name": "Hộp Quà Tết Mộc Hương Sơn - Set 5 Loại Mứt Mix Saffron",
+          "price": 390000,
+          "original_price": 450000,
+          "packaging": "Hộp quà 5 hũ: mứt sen 90g, gừng 40g, lạc 100g, dừa 65g, bí 70g",
+          "brand": "Mộc Hương Sơn",
+          "origin": "Việt Nam",
+          "stock_note": "Trang ghi tình trạng hết hàng.",
+          "description": "Bộ năm loại mứt truyền thống (sen, gừng, lạc, dừa, bí) phối cùng saffron, vị ngọt nhẹ. Đóng hộp quà, hợp biếu tặng và tiếp khách ngày Tết.",
+          "url": "https://chiaki.vn/hop-qua-tet-moc-huong-son-5-loai-mut-mix-saffron",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/63a909e073daf-26122022094136.png",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-moc-huong-son-5-loai-mut-saffron_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/63a909e2815c3-26122022094138.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-moc-huong-son-5-loai-mut-saffron_2.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 2
+        },
+        {
+          "id": "hop-qua-tao-do-say-mut-gung-saffron",
+          "name": "Hộp Quà Tết Saffron - Táo Đỏ Sấy Khô & Mứt Gừng Cao Cấp",
+          "price": 159000,
+          "original_price": 220000,
+          "packaging": "1 lọ mứt gừng saffron + 1 lọ táo đỏ sấy + túi quà",
+          "brand": "Mộc Hương Sơn",
+          "origin": "Việt Nam",
+          "description": "Set quà gồm mứt gừng phối saffron và táo đỏ sấy khô, đóng gói đẹp. Phù hợp làm quà sức khỏe cho người thân, đồng nghiệp dịp Tết.",
+          "url": "https://chiaki.vn/hop-qua-tet-tao-do-say-kho-va-mut-gung-mix-saffron",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/hop-qua-tet-tao-do-say-kho-va-mut-gung-mix-saffron-63a90ea9e4576-26122022100201.png",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-tao-do-say-mut-gung-saffron_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/hop-qua-tet-tao-do-say-kho-va-mut-gung-mix-saffron-63a90ea9eaa71-26122022100201.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-tao-do-say-mut-gung-saffron_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/hop-qua-tet-tao-do-say-kho-va-mut-gung-mix-saffron-63a90ea9ef620-26122022100201.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-tao-do-say-mut-gung-saffron_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/hop-qua-tet-tao-do-say-kho-va-mut-gung-mix-saffron-63a90eaa005ad-26122022100202.jpg",
+              "file": "/images/thuc-pham-dinh-duong/trai-cay-say-deo-mut/hop-qua-tao-do-say-mut-gung-saffron_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        }
+      ]
+    },
+    {
+      "slug": "hai-san-an-lien",
+      "ten_nhom": "Hải sản ăn liền",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "kho-muc-rim-cat-tien-250g",
+          "name": "Khô Mực Rim Cát Tiên Hủ 250g",
+          "price": 65000,
+          "original_price": 90000,
+          "packaging": "Hũ 250g (có loại 100g)",
+          "brand": "Cát Tiên (người bán)",
+          "origin": "Việt Nam",
+          "description": "Mực khô rim đường, nước mắm, ớt, tỏi, mở nắp là ăn được. Hợp ăn với cơm nóng hoặc nhâm nhi; bảo quản tủ mát sau khi mở.",
+          "url": "https://chiaki.vn/kho-muc-rim-cat-tien-hu-250g",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791602693479/cloud-image-1791602693479-7.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/kho-muc-rim-cat-tien-250g_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791602669481/cloud-image-1791602669481-7.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/kho-muc-rim-cat-tien-250g_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791602684014/cloud-image-1791602684014-2aoboqoqaclqszqcspmnwzwjjsgztoi856phdhlm.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/kho-muc-rim-cat-tien-250g_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791602684014/cloud-image-1791602684014-2aoboqoqankxlbdo3redchr3gfy1crosarmfck6i.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/kho-muc-rim-cat-tien-250g_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "ca-danh-rim-250g",
+          "name": "Cá Dảnh Rim 250g",
+          "price": 43000,
+          "original_price": 65000,
+          "packaging": "Hũ 250g (có túi 100g)",
+          "brand": "Cát Tiên (người bán)",
+          "origin": "Việt Nam",
+          "description": "Cá khô rim với đường, nước mắm, ớt, tỏi và mè, ăn liền. Dùng kèm cơm hoặc làm món ăn vặt.",
+          "url": "https://chiaki.vn/ca-danh-rim-250g",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604081191/cloud-image-1791604081191-9.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/ca-danh-rim-250g_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604030740/cloud-image-1791604030740-9.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/ca-danh-rim-250g_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604042316/cloud-image-1791604042316-2aoboqoqanrizfrvmf49tj7fxsc0c1dteqeqssss.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/ca-danh-rim-250g_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604042315/cloud-image-1791604042315-2aoboqoqanea4qqvjgg9goflaifdyqcqt7cgsq2k.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/ca-danh-rim-250g_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "muc-rim-nha-lam-250g",
+          "name": "Mực rim nhà làm hủ 250g",
+          "price": 60000,
+          "original_price": 82000,
+          "packaging": "Hũ 250g (có túi 100g)",
+          "brand": "Không ghi",
+          "origin": "Việt Nam",
+          "description": "Mực khô rim kiểu nhà làm với đường, nước mắm, ớt và tỏi. Ăn ngay từ hũ, hợp cơm nóng hoặc ăn vặt.",
+          "url": "https://chiaki.vn/muc-rim-nha-lam-hu-250g",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604866326/cloud-image-1791604866326-11.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/muc-rim-nha-lam-250g_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604843232/cloud-image-1791604843232-11.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/muc-rim-nha-lam-250g_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604855308/cloud-image-1791604855308-2aoboqoqao5hldr35rqghqfeshx45nsexpi1inrs.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/muc-rim-nha-lam-250g_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1791604855313/cloud-image-1791604855313-2aoboqoqaofwffbzsdy7bp1ksubkgc3b1icte9gw.jpg",
+              "file": "/images/thuc-pham-dinh-duong/hai-san-an-lien/muc-rim-nha-lam-250g_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "ca-sot-ca-ktc-food-combo-9-lon",
+          "name": "Cá Sốt Cà Đóng Hộp KTC FOOD - Combo 9 Lon 155gr Cá Mòi, Cá Nục, Cá Trích",
+          "price": 124999,
+          "original_price": 127999,
+          "packaging": "9 lon x 155g",
+          "brand": "KTC FOOD",
+          "origin": "Không ghi trên trang",
+          "description": "Combo chín lon cá mòi, cá nục hoặc cá trích sốt cà chua, ăn liền hoặc hâm nóng. Tiện cho bữa nhanh ở nhà hay khi đi xa.",
+          "url": "https://chiaki.vn/ca-sardine-ca-moi-ca-nuc-ca-trich-sot-ca-chua-ktc-food-combo-9-lon-155gr-lun",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753088023693/cloud-image-1753088023693-21072025155343-ca-sardine-ca-moi-ca-nuc-ca-trich-sot-ca-chua-ktc-food-combo-9-lon-155gr-lun.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Tem/logo chứng nhận chèn đè"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753088024072/cloud-image-1753088024072-21072025155343-ca-sardine-ca-moi-ca-nuc-ca-trich-sot-ca-chua-ktc-food-combo-9-lon-155gr-lun.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Tem/logo chứng nhận chèn đè"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753088024365/cloud-image-1753088024365-21072025155344-ca-sardine-ca-moi-ca-nuc-ca-trich-sot-ca-chua-ktc-food-combo-9-lon-155gr-lun.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Tem/logo chứng nhận chèn đè"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1753088024703/cloud-image-1753088024703-21072025155344-ca-sardine-ca-moi-ca-nuc-ca-trich-sot-ca-chua-ktc-food-combo-9-lon-155gr-lun.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Tem/logo chứng nhận chèn đè"
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 0
+        }
+      ]
+    },
+    {
+      "slug": "bo-ga-heo",
+      "ten_nhom": "Bò, gà, heo",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "kho-bo-thao-moc-quang-hien-100g",
+          "name": "Khô Bò Thảo Mộc Quang Hiển Hũ 100g - Thịt Bò Tự Nhiên Đậm Đà Hương Vị",
+          "price": 126000,
+          "original_price": 173000,
+          "packaging": "Hũ 100g",
+          "brand": "Quang Hiển",
+          "origin": "Việt Nam",
+          "stock_note": "Trang ghi tình trạng hết hàng.",
+          "description": "Khô bò khoảng 90% thịt bò, tẩm thảo mộc như hương thảo, thảo quả, đinh hương. Món ăn vặt giàu đạm, hợp người ăn kiêng, tập gym.",
+          "url": "https://chiaki.vn/kho-bo-thao-moc-beef-jerky-herb-quang-hien-hu-100gr",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/seller/1743232867-17432327836166694b40a-1da0-43b0-aa40-4e52cff157ef.jpeg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/seller/1743233002-blobid1743233003287.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/seller/1743233059-blobid1743233060028.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/seller/1743232867-kho-bo-thao-moc--3-.jpeg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 0
+        },
+        {
+          "id": "kho-bo-nguyen-ban-quang-hien-100g",
+          "name": "Khô Bò Nguyên Bản Quang Hiển - Beef Jerky Hũ 100g",
+          "price": 126000,
+          "original_price": 173000,
+          "packaging": "Hũ 100g, HSD 1 năm",
+          "brand": "Quang Hiển",
+          "origin": "Việt Nam",
+          "description": "Khô bò hũ 100g, thịt bò chiếm khoảng 90%, còn có các vị xông khói, thảo mộc, Tây Bắc. Ăn liền hoặc dùng kèm burger, salad.",
+          "url": "https://chiaki.vn/kho-bo-nguyen-ban-beef-jerky-original-quang-hien-thom-ngon-hu-100gr",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/seller/1743213724-1743213681322757d2c15-d0d7-42ed-b5ed-d7264796e011.jpeg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/seller/1743213615-kho-b-nguyen-ban-quang-hien--11-.jpeg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/seller/1743213629-kho-b-nguyen-ban-quang-hien--1-.jpeg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/seller/1743214028-blobid1743214028970.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo Quang Hiển chèn góc"
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 0
+        },
+        {
+          "id": "kho-heo-chay-toi-yumi",
+          "name": "Khô Heo Cháy Tỏi Yumi - Đồ Ăn Vặt Thịt Lợn Xé Sợi, Thích Hợp Ăn Liền",
+          "price": 89999,
+          "original_price": 124999,
+          "packaging": "200g / 300g (tính cả bao bì), HSD 6 tháng",
+          "brand": "Yumi (người bán)",
+          "origin": "Việt Nam",
+          "description": "Thịt heo khô xé sợi tẩm tỏi phi, muối, ớt, ăn liền. Bảo quản ở nhiệt độ thường.",
+          "url": "https://chiaki.vn/kho-heo-chay-toi-yumi-do-an-vat-thit-lon-xe-soi-tam-vi-thom-ngon-an-toan-ve-sinh",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1765958552394/cloud-image-1765958552394-17122025150232-kho-heo-chay-toi-yumi-do-an-vat-thit-lon-xe-soi-tam-vi-thom-ngon-an-toan-ve-sinh.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo + mascot Yumi chèn đè"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1765958553049/cloud-image-1765958553049-17122025150233-kho-heo-chay-toi-yumi-do-an-vat-thit-lon-xe-soi-tam-vi-thom-ngon-an-toan-ve-sinh.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Logo + mascot Yumi chèn đè"
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1767946670565/cloud-image-1767946670565-z4199329952776_86c24c12f94532de836d98f1fda43b6b.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bo-ga-heo/kho-heo-chay-toi-yumi_3.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 1
+        },
+        {
+          "id": "combo-sk-food-com-chay-kho-ga-da-heo-rong-bien",
+          "name": "Combo 3 Hộp SK FOOD Rong Biển, Da Heo & Cơm Cháy Khô Gà",
+          "price": 135000,
+          "original_price": 190000,
+          "packaging": "Da heo 100g + rong biển 100g + cơm cháy lắc khô gà 350g",
+          "brand": "SK FOOD",
+          "origin": "Việt Nam",
+          "description": "Combo ba hộp ăn vặt: cơm cháy lắc khô gà, da heo sấy muối ớt và rong biển cháy tỏi. Vị đậm đà, giòn, tiện ăn liền.",
+          "url": "https://chiaki.vn/combo-3-hop-sk-food-rong-bien-da-heo-com-chay-kho-ga",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2023/11/combo-3-hop-sk-food-rong-bien-da-heo-com-chay-kho-ga-6541d809502e0-01112023114601.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bo-ga-heo/combo-sk-food-com-chay-kho-ga-da-heo-rong-bien_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2023/11/combo-3-hop-sk-food-jpg-1698813975-01112023114615.jpg",
+              "file": "/images/thuc-pham-dinh-duong/bo-ga-heo/combo-sk-food-com-chay-kho-ga-da-heo-rong-bien_2.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 2
+        }
+      ]
+    },
+    {
+      "slug": "thuc-uong-thuc-duong",
+      "ten_nhom": "Thức uống thực dưỡng: trà tỏi đen, sâm, yến, mật ong",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "nuoc-toi-den-hansusam-30-goi",
+          "name": "Nước Tỏi Đen Hansusam - Hộp 30 Gói x 50ml",
+          "price": 299000,
+          "original_price": 450000,
+          "packaging": "Hộp 30 gói x 50ml",
+          "brand": "Hansusam",
+          "origin": "Hàn Quốc",
+          "description": "Nước tỏi đen đóng gói tiện uống, được giới thiệu hỗ trợ đề kháng và miễn dịch. Không phải thuốc, hiệu quả tùy cơ địa.",
+          "url": "https://chiaki.vn/nuoc-toi-den-black-garlic-hansusam",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product-gallery/55049/nuoc-toi-den-black-garlic-hansusam-172351695055049.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Chữ HANSUSAM + icon cam kết chèn đè"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/07/nuoc-toi-den-black-garlic-hansusam-62dfa3486d43e-26072022151816.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/nuoc-toi-den-hansusam-30-goi_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2024/08/nuoc-toi-den-black-garlic-hansusam-66bac7d9c6bb0-13082024094129.png",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/nuoc-toi-den-hansusam-30-goi_3.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2024/08/nuoc-toi-den-black-garlic-hansusam-66bac7dbefa17-13082024094131.png",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/nuoc-toi-den-hansusam-30-goi_4.png",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        },
+        {
+          "id": "toi-den-hvqy-500g",
+          "name": "Tỏi Đen HVQY 500gr - Học Viện Quân Y",
+          "price": 419000,
+          "original_price": 550000,
+          "packaging": "Hộp 500g",
+          "brand": "Học viện Quân Y",
+          "origin": "Việt Nam",
+          "description": "Tỏi đen lên men do Học viện Quân Y sản xuất, có thể ăn trực tiếp, ngâm mật ong hoặc pha trà. Được giới thiệu hỗ trợ đề kháng và tiêu hóa; không thay thế thuốc.",
+          "url": "https://chiaki.vn/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2021/09/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang-613ad8e8465c7-10092021110248.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/toi-den-hvqy-500g_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2021/09/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang-613ad8e80dfdb-10092021110248.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/toi-den-hvqy-500g_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2021/09/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang-613ad8e81604c-10092021110248.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Watermark nhỏ góc phải"
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2021/09/toi-den-hvqy-chiaki-jpg-1631246602-10092021110322.jpg",
+              "file": null,
+              "co_logo": true,
+              "ly_do_loai": "Watermark nhỏ góc phải"
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 2
+        },
+        {
+          "id": "yen-chung-nhan-sam-hvnest-6-hu",
+          "name": "Combo 6 Hũ Tổ Yến Chưng Nhân Sâm Hoàng Việt HVNEST",
+          "price": 319000,
+          "original_price": 410000,
+          "packaging": "6 hũ x 70ml",
+          "brand": "HVNEST",
+          "origin": "Việt Nam",
+          "description": "Yến chưng sẵn kết hợp nhân sâm, dùng yến tươi, không chất bảo quản. Uống trực tiếp, hợp bồi bổ sức khỏe và làm quà.",
+          "url": "https://chiaki.vn/combo-6-hu-to-yen-chung-nhan-sam-hoang-viet-hvnest",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/combo-6-hu-to-yen-chung-nhan-sam-hoang-viet-hvnest-63ac078fafb1f-28122022160831.png",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/yen-chung-nhan-sam-hvnest-6-hu_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/combo-6-hu-to-yen-chung-nhan-sam-hoang-viet-hvnest-63ac079306566-28122022160835.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/yen-chung-nhan-sam-hvnest-6-hu_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/combo-6-hu-to-yen-chung-nhan-sam-hoang-viet-hvnest-63ac07961e4e2-28122022160838.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/yen-chung-nhan-sam-hvnest-6-hu_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/combo-6-hu-to-yen-chung-nhan-sam-hoang-viet-hvnest-63ac0798d7dda-28122022160840.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/yen-chung-nhan-sam-hvnest-6-hu_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "mat-ong-khoai-honey-rung-500ml",
+          "name": "Mật Ong Khoái Honey Rừng 100% Nguyên Chất - Mật Ong Rừng Tây Nguyên 500ml",
+          "price": 348000,
+          "original_price": 450000,
+          "packaging": "Chai 500ml",
+          "brand": "Mohodo Farm",
+          "origin": "Việt Nam (Tây Nguyên)",
+          "description": "Mật ong lấy từ tổ ong Khoái tự nhiên ở rừng Tây Nguyên, không pha tạp, màu sậm, vị ngọt chua nhẹ. Pha nước ấm uống hoặc dùng tẩm ướp món ăn.",
+          "url": "https://chiaki.vn/mat-ong-khoai-honey-rung-100-nguyen-chat",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/mat-ong-khoai-honey-rung-100-nguyen-chat-63899b5b588b2-02122022132947.png",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/mat-ong-khoai-honey-rung-500ml_1.png",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/12/mat-ong-khoai-honey-rung-100-nguyen-chat-63899b5dcf4a8-02122022132949.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/mat-ong-khoai-honey-rung-500ml_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2022/12/mat-ong-khoai-honey-rung-100-jpg-1669962596-02122022132956.jpg",
+              "file": "/images/thuc-pham-dinh-duong/thuc-uong-thuc-duong/mat-ong-khoai-honey-rung-500ml_3.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        }
+      ]
+    },
+    {
+      "slug": "tinh-dau-tram",
+      "ten_nhom": "Tinh dầu, trầm",
+      "so_san_pham": 4,
+      "san_pham": [
+        {
+          "id": "tinh-dau-tram-hue-hong-tam-100ml",
+          "name": "Tinh Dầu Tràm Huế Nguyên Chất Hồng Tâm 100ml",
+          "price": 126000,
+          "original_price": 170000,
+          "packaging": "Lọ 100ml",
+          "brand": "Hồng Tâm",
+          "origin": "Việt Nam (Huế)",
+          "description": "Tinh dầu tràm nguyên chất chưng cất từ lá tràm tươi, dùng giữ ấm, phòng gió và xua côn trùng. Dùng được cho cả trẻ nhỏ lẫn người lớn tuổi (theo hướng dẫn trên nhãn).",
+          "url": "https://chiaki.vn/tinh-dau-tram-hue-nguyen-chat-hong-tam",
+          "images": [
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x480/left/top/smart/filters:quality(75)/https://chiaki.vn/upload/product/2022/09/tinh-dau-tram-hue-nguyen-chat-hong-tam-6318465941e0a-07092022142057.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-tram-hue-hong-tam-100ml_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2022/09/tinh-dau-tram-hue-nguyen-chat-100ml-chinh-hang-hong-tam-jpg-1662535350-07092022142230.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-tram-hue-hong-tam-100ml_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://cdn.chiaki.vn/unsafe/0x640/left/top/smart/filters:quality(70)/https://chiaki.vn/upload/news/content/2022/09/06b7cf5b86953230c8a494cc2960b5ca-jpg-1662535668-07092022142748.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-tram-hue-hong-tam-100ml_3.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 3
+        },
+        {
+          "id": "tinh-dau-sa-chanh-cam-eva-oil-20ml",
+          "name": "Tinh dầu sả chanh / cam Eva Oil - 20ml",
+          "price": 419000,
+          "original_price": 519000,
+          "price_note": "Giá trang hiển thị khá cao so với dung tích 20ml – có thể là giá combo, nên kiểm tra lại.",
+          "packaging": "20ml",
+          "brand": "Eva Oil",
+          "origin": "Việt Nam",
+          "description": "Tinh dầu chưng cất từ sả và chanh tươi, dùng xông phòng, khử mùi, xua côn trùng. Có thể pha vào nước tắm hoặc nước lau nhà.",
+          "url": "https://chiaki.vn/tinh-dau-sa-chanh-cam-eva-oil-20ml",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1775739497278/cloud-image-1775739497278-1.jpeg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-sa-chanh-cam-eva-oil-20ml_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1775739495262/cloud-image-1775739495262-1.jpeg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-sa-chanh-cam-eva-oil-20ml_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1775739495263/cloud-image-1775739495263-2.jpeg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-sa-chanh-cam-eva-oil-20ml_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1775739495263/cloud-image-1775739495263-3.jpeg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/tinh-dau-sa-chanh-cam-eva-oil-20ml_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "nhang-nu-tram-huong-nguyen-chat",
+          "name": "Nhang Nụ Trầm Hương Nguyên Chất 100% – Giải Tỏa Stress Và Tạo Không Gian Thanh Tịnh",
+          "price": 98999,
+          "original_price": 328999,
+          "packaging": "Hộp (không ghi khối lượng)",
+          "brand": "Không ghi",
+          "origin": "Không ghi",
+          "description": "Nhang nụ làm từ bột trầm hương, bột bời lời và nước, mùi thơm dịu, ít khói. Dùng thư giãn, thanh lọc không gian trong nhà.",
+          "url": "https://chiaki.vn/nhang-nu-tram-huong-nguyen-chat-100-giai-toa-stress-va-tao-khong-gian-thanh-tinh",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1773621621309/cloud-image-1773621621309-16032026074021-nhang-nu-tram-huong-nguyen-chat-100-giai-toa-stress-va-tao-khong-gian-thanh-tinh.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/nhang-nu-tram-huong-nguyen-chat_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1774102268921/cloud-image-1774102268921-21032026211108-nhang-nu-tram-huong-nguyen-chat-100-giai-toa-stress-va-tao-khong-gian-thanh-tinh.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/nhang-nu-tram-huong-nguyen-chat_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1773621627052/cloud-image-1773621627052-16032026074027-nhang-nu-tram-huong-nguyen-chat-100-giai-toa-stress-va-tao-khong-gian-thanh-tinh.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/nhang-nu-tram-huong-nguyen-chat_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1773621633823/cloud-image-1773621633823-16032026074033-nhang-nu-tram-huong-nguyen-chat-100-giai-toa-stress-va-tao-khong-gian-thanh-tinh.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/nhang-nu-tram-huong-nguyen-chat_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        },
+        {
+          "id": "hop-nu-tram-huong-tue-nhien",
+          "name": "Hộp Nụ Trầm Hương Cao Cấp Tuệ Nhiên - Không Hóa Chất - Xông Phòng Tự Nhiên Thư Giãn, Khử Mùi",
+          "price": 121000,
+          "original_price": 121000,
+          "packaging": "Hộp (không ghi khối lượng)",
+          "brand": "Tuệ Nhiên",
+          "origin": "Không ghi",
+          "description": "Hộp nụ trầm hương cao cấp không hóa chất, dùng xông phòng tạo cảm giác thư thái. Giúp khử mùi và làm thơm không gian sống một cách tự nhiên.",
+          "url": "https://chiaki.vn/hop-nu-tram-huong-cao-cap-khong-hoa-chat-tue-nhien",
+          "images": [
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1755099655305/cloud-image-1755099655305-13082025224055-hop-nu-tram-huong-cao-cap-khong-hoa-chat-tue-nhien.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/hop-nu-tram-huong-tue-nhien_1.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1755099655673/cloud-image-1755099655673-13082025224055-hop-nu-tram-huong-cao-cap-khong-hoa-chat-tue-nhien.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/hop-nu-tram-huong-tue-nhien_2.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1755099655992/cloud-image-1755099655992-13082025224055-hop-nu-tram-huong-cao-cap-khong-hoa-chat-tue-nhien.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/hop-nu-tram-huong-tue-nhien_3.jpg",
+              "co_logo": false
+            },
+            {
+              "url": "https://s3-images.chiaki.vn/seller/1755099656330/cloud-image-1755099656330-13082025224056-hop-nu-tram-huong-cao-cap-khong-hoa-chat-tue-nhien.jpg",
+              "file": "/images/thuc-pham-dinh-duong/tinh-dau-tram/hop-nu-tram-huong-tue-nhien_4.jpg",
+              "co_logo": false
+            }
+          ],
+          "currency": "VND",
+          "so_anh_khong_logo": 4
+        }
+      ]
+    }
+  ],
+  "tong_san_pham": 28
+}

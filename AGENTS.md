@@ -14,6 +14,7 @@ Các quy tắc dưới đây **bắt buộc** với mọi thay đổi trong repo
 
 ## 0. Nguồn sự thật
 - Yêu cầu gốc: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). **Đọc trước khi làm bất kỳ việc gì.**
+- Chính sách bán hàng của khách: REQUIREMENTS **mục 14** (từ PDF "Chính sách bán hàng – Ngoc An Farmers Market"). Mọi nội dung về giao hàng, phí ship, thanh toán, đặt cọc, đổi trả, bảo quản, bảo mật, ưu đãi **phải khớp mục 14** (xem §10 bên dưới).
 - Thêm hoặc sửa tính năng ngoài tài liệu: cập nhật `docs/REQUIREMENTS.md` trước (kể cả mục 13 – Nhật ký thay đổi), rồi mới code.
 - Không tự thêm tính năng nằm trong mục "Ngoài phạm vi demo" khi chưa được yêu cầu.
 - **Hạn demo: 09/12/2026, ưu tiên Gấp.** Làm đủ F1–F9 trước, đánh bóng sau.
@@ -68,7 +69,7 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 - 6 slogan và câu logo dùng **nguyên văn**, lấy từ `config/site.ts`.
 - **Cấm**:
   - Đưa thông tin cá nhân trong giấy chứng nhận hộ kinh doanh lên web (tên chủ hộ, CCCD, địa chỉ thường trú…). Không hiển thị tên người liên hệ.
-  - Bịa đánh giá khách hàng, số liệu ("1000+ khách hàng"), chứng nhận, giải thưởng, giờ mở cửa, phí ship.
+  - Bịa đánh giá khách hàng, số liệu ("1000+ khách hàng"), chứng nhận, giải thưởng, giờ mở cửa. Phí ship, thời gian giao, đổi trả… **chỉ** được dùng đúng số trong REQUIREMENTS mục 14, không thêm số nào khác.
   - Thu thông tin thanh toán (thẻ, tài khoản) trong demo.
 - Dữ liệu chưa xác nhận (hotline, địa chỉ, giá) để trong `config/site.ts`/`data/` với comment `// TODO(xac-nhan): ...`. Giá ghi rõ là giá tham khảo.
 
@@ -76,7 +77,7 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 - Màu: vàng cát, cam đất, nâu đất, đỏ cam trên **nền sáng**. Khai báo thành CSS variables / Tailwind `@theme` token (`--brand-*`, xem REQUIREMENTS 9.1) và antd `ConfigProvider` theme. Không dùng mã màu rời rạc trong component.
 - Đỏ cam (`--brand-vermilion` = `--color-cta` **#B8462A**) dành cho nền nút CTA chính (Thêm vào giỏ, Đặt hàng). Không lạm dụng, **không** dùng làm màu chữ giá tiền.
 - Tương phản (REQUIREMENTS 9.1): chữ cam cỡ thường dùng `text-terracotta-deep` (#A9552C); `text-terracotta` chỉ cho chữ ≥ 24px hoặc trang trí; vàng cát chỉ làm nền, chữ trên nền vàng cát dùng nâu đất (`Section tone="sand"` tự đổi `text-muted` → `text-earth`); viền ô nhập/stepper/chip lọc dùng nâu đất (≥ 3:1).
-- Ngôn ngữ hình ảnh (REQUIREMENTS 9.2): Nature Distilled + Conversion-Optimized, họa tiết hữu cơ chỉ lấy từ ảnh thật và icon logo (không rắc SVG lá/lúa trang trí), Bento cho 7 nhóm (ô lớn cho Nutrition/OCOP và hàng nhà làm). Cấm: đếm ngược, màu khẩn cấp, grain overlay, parallax, 3D, màu xanh lạnh.
+- Ngôn ngữ hình ảnh (REQUIREMENTS 9.2): Nature Distilled + Conversion-Optimized, họa tiết hữu cơ chỉ lấy từ ảnh thật và icon logo (không rắc SVG lá/lúa trang trí), 7 nhóm ở trang chủ là carousel theo cuộn (`components/home/CategoryCarousel.tsx`: khối ghim sticky, thẻ active phóng to bên trái và mới hiện chữ, thẻ chưa active chỉ ảnh; bấm/Tab thẻ nhỏ → cuộn tới bước đó; giữ đúng thứ tự 7 nhóm; sticky cần tổ tiên không có `overflow: hidden`, dùng `overflow-x: clip`). Cấm: đếm ngược, màu khẩn cấp, grain overlay, parallax, 3D, màu xanh lạnh.
 - **Mobile-first**: kiểm tra ở 360px, 768px, 1280px. Nút Zalo và nút Gọi nổi cố định, không che nút CTA hay giỏ hàng.
 - Tương phản chữ/nền đạt WCAG AA. Ảnh có `alt` tiếng Việt mô tả đúng. Phần tử bấm được ≥ 44×44px.
 - Dùng lại hiệu ứng có sẵn trong `globals.css` (`data-reveal`, `.reveal-zoom`, `.lift-soft`, `.zoom-soft`, `.badge-pop`) thay vì viết mới. Giữ hỗ trợ `prefers-reduced-motion`.
@@ -95,6 +96,8 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 - Form đặt hàng bắt buộc: họ tên, SĐT (validate số VN), địa chỉ giao, ngày giao, khung giờ giao. Tùy chọn: lời nhắn/nội dung thiệp, ghi chú.
 - Không cho chọn ngày giờ giao trong quá khứ.
 - Sau khi đặt: màn xác nhận kèm tóm tắt đơn và nút gửi đơn qua Zalo. Không giả vờ đã thanh toán.
+- Theo chính sách (REQUIREMENTS 14.2–14.3, F4): form có **người nhận** (họ tên + SĐT, mặc định = người đặt); khung giờ giao trong ngày bắt đầu **≥ 120 phút** sau thời điểm đặt; nhắc kiểm tra kỹ thiệp/người nhận/địa chỉ; màn xác nhận nói rõ **đơn chỉ được xác nhận khi Ngọc An phản hồi** (giá trị đơn, phí, giờ giao dự kiến) và Ngọc An gửi ảnh thành phẩm qua Zalo trước khi giao.
+- Tổng tiền trên web là **tạm tính**. Không tự tính phí ship, không tự giảm 5%/10%, không tự trừ điểm; chỉ hiển thị chữ quy định.
 
 ## 8. Definition of Done (mỗi thay đổi)
 - [ ] Khớp `docs/REQUIREMENTS.md`, không vi phạm mục "Cấm".
@@ -112,7 +115,7 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
   - Tiêu đề → nội dung: `SectionHeading` đã có `mb-8 lg:mb-12` (32/48px). Đoạn văn tối đa ~600px (`max-w-[38rem]`).
   - Lưới sản phẩm: `ProductGrid` (2 cột gap 16 mobile → 4 cột gap 24–28 desktop), thẻ bo `--radius-card` 20px, viền 1px `#EFE8DC`.
   - Cỡ chữ: đoạn văn ≥ 16px (thẻ sản phẩm trên mobile tối thiểu 15px), nhãn/ghi chú ≥ 12px.
-- **Hero** luôn vừa 1 màn hình: `min-h-[calc(100svh-header)]`, cỡ chữ h1 theo `vh`. Không thêm khối vào hero làm vượt màn hình.
+- **Hero** là slider 5 lĩnh vực (hoa tươi, trái cây, dinh dưỡng, cây phong thủy, dụng cụ trồng cây) trong `components/home/Hero.tsx`, cao đúng `100svh - header`, cỡ chữ theo `vh`. h1 ẩn (sr-only) mang slogan 1. Tự chạy 6,5s/slide, dừng khi hover/focus và có nút dừng (WCAG 2.2.2); `prefers-reduced-motion` thì không tự chạy. Slide không active đặt `inert`. Lớp phủ dùng nâu đất, không dùng đen. Thanh điều khiển chừa chỗ cho nút Zalo/Gọi nổi. Không thêm khối vào hero làm vượt màn hình.
 - **Hiệu ứng**: dùng `data-reveal="up|left|right|…"` + `--reveal-delay`; `RevealObserver` tự gắn `.is-revealed`. Hero dùng `.hero-in` + `--d`.
 - **Nút**: `.btn .btn-primary` (CTA `--color-cta` #B8462A, chữ trắng 5.32:1), `.btn-earth` (giọng thành kính), `.btn-outline`, `.btn-ghost`. Mọi nút/chip/link dạng nút cao ≥ 44px (`min-h-11`). Icon Zalo đổi màu chữ qua biến `--zalo-text` (dùng `var(--color-*)`, không mã hex).
 - **Hai giọng**: hoa, trái cây, nhà làm dùng `.lift-soft` (nhấc nhẹ) + `.zoom-soft` (ảnh phóng nhẹ). Mảng cúng lễ / đám giỗ / mâm lễ thêm class `.solemn` (tắt nảy, tắt phóng), nền kem trơn, nâu đất, nút `.btn-earth`, không họa tiết lá. Dịp thờ cúng đánh dấu `solemn: true` trong `data/occasions.ts`; sản phẩm dùng `isSolemnProduct()`.
@@ -121,3 +124,14 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 - **antd + cacheComponents**: KHÔNG dùng `AntdRegistry` và antd `App`/`message` ở layout (gọi `Math.random()`/`Date.now()` khi render → build lỗi prerender). antd chỉ dùng bên trong `AntdProvider` (`components/providers/AntdProvider.tsx`) cho component render sau hydrate (form đặt hàng). Thông báo dùng `toast()` từ `lib/toast.tsx`.
 - **Client hook URL**: component dùng `useSearchParams`/`usePathname` phải nằm trong `<Suspense>` (đã làm cho Header, RevealObserver, ProductListing).
 - **Ảnh**: ảnh sản phẩm/nền để ở `public/images/photos/*.webp` (≤ 250KB), ảnh thương hiệu ở `public/images/brand/`. Ưu tiên ảnh có sẵn; chỉ tạo ảnh mới khi thật cần và ghi vào `docs/IMAGE_CREDITS.md`. Dùng `preload` (không dùng `priority` – deprecated ở Next 16) cho ảnh trên màn hình đầu.
+
+## 10. Chính sách bán hàng (REQUIREMENTS mục 14, bắt buộc từ 07/12/2026)
+- **Nguồn duy nhất** cho mọi câu chữ về chất lượng, giao hàng, phí ship, thanh toán, đặt cọc, hủy/đổi đơn, đổi trả, hoàn tiền, bảo quản, bảo mật, ưu đãi là REQUIREMENTS mục 14. Không viết điều khoản nào không có trong đó.
+- **Đúng nguyên số**: miễn phí giao từ 600.000 ₫ trong 5 km · hỏa tốc nội thành 120–180 phút (mẫu có sẵn) · hàng thiết kế riêng/đơn lớn đặt trước ≥ 1 ngày · hỏa tốc: khách không phản hồi ảnh sau 15 phút thì shop giao · cọc 30–50% cho đơn ≥ 2.000.000 ₫ (lẵng sự kiện, giỏ quà thiết kế, đơn doanh nghiệp) · đổi/dời lịch miễn phí khi báo trước giờ giao ≥ 6 tiếng · khiếu nại hoa: ngay khi nhận, trái cây & thực phẩm: 24 giờ · hoàn 100% giá trị sản phẩm lỗi trong 12 giờ · tích điểm 1% · giảm 5% từ đơn thứ 3 (≥ 3.000.000 ₫) · giảm 10% tháng sinh nhật · hoa giống mẫu 80–90%. Không làm tròn, không phóng đại ("giao 1 giờ", "miễn phí ship toàn TP", "đổi trả 7 ngày"…).
+- Các số trên khai báo **một chỗ** trong `config/` (vd. `config/policy.ts`), component đọc từ đó; cấm hard-code trong component. Chính sách đổi → sửa REQUIREMENTS 14 + config trước.
+- Thanh toán: chỉ **liệt kê** hình thức (tiền mặt, chuyển khoản, MoMo, ZaloPay, quẹt thẻ tại cửa hàng). Không thu thông tin thanh toán, không hiện số tài khoản, không cổng thanh toán.
+- Ưu đãi thành viên, B2B: chỉ hiển thị chữ (trang chính sách), không làm tích điểm/tài khoản/mã giảm giá.
+- Cam kết "VietGAP/GlobalGAP, OCOP" trong chính sách là cam kết chung; **không** dùng để bật huy hiệu OCOP hay gắn nhãn chứng nhận cho từng sản phẩm (REQUIREMENTS Q4, Q11).
+- Lỗi gõ trong PDF gốc ("OCCOP", "p chỉ tiến hành") sửa khi đưa lên web, không đổi ý (Q10).
+- Trang `/chinh-sach-ban-hang` (F10) là nơi đầy đủ; giỏ hàng, form đặt hàng, chi tiết sản phẩm chỉ tóm tắt phần liên quan (F11) và link sang trang này.
+- Danh sách chỗ code chưa khớp chính sách: REQUIREMENTS 14.12. Làm xong mục nào thì cập nhật bảng đó.

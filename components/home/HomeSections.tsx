@@ -2,15 +2,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { SLOGANS } from '@/config/site'
-import { categories } from '@/data/categories'
 import { occasions } from '@/data/occasions'
 import { getProductsByCategory, imageCropStyle, isSolemnProduct, products, sortProducts } from '@/data/products'
 import { cx, formatPrice, nb } from '@/lib/format'
-import type { CategoryId, Product } from '@/types'
+import type { Product } from '@/types'
 import { Section, SectionHeading } from '@/components/common/Section'
 import { IconArrowRight, IconHeart, IconHome, IconLeaf, OccasionIcon } from '@/components/common/Icons'
 import ProductGrid from '@/components/product/ProductGrid'
 import AddToCartButton from '@/components/product/AddToCartButton'
+import CategoryCarousel from '@/components/home/CategoryCarousel'
 
 const delay = (i: number, step = 70) => ({ '--reveal-delay': `${i * step}ms` }) as CSSProperties
 
@@ -27,81 +27,20 @@ function HeadingLink({ href, children }: { href: string; children: ReactNode }) 
   )
 }
 
-/* ─────────────── 2. 7 nhóm sản phẩm – Bento ─────────────── */
+/* ─────────────── 2. 7 nhóm sản phẩm – carousel theo cuộn ─────────────── */
 /**
- * Bento 4 cột (lg) / 2 cột (mobile), đúng thứ tự 7 nhóm trong DOM.
- * Ô lớn cho hàng Việt / OCOP (Nutrition) và hàng nhà làm (REQUIREMENTS 3.2, 9.2).
+ * Bố cục: thẻ lớn bên trái (nhóm đang active, có chữ), tiêu đề + dải thẻ nhỏ bên phải (chỉ ảnh).
+ * Cuộn trong section → dải trượt phải sang trái, nhóm kế tiếp phóng to vào khung lớn. Đúng thứ tự 7 nhóm.
  */
-const BIG: Partial<Record<CategoryId, string>> = {
-  nutrition: 'col-span-2 lg:row-span-2',
-  'nha-ngoc-an': 'col-span-2',
-}
-
 export function CategoriesSection() {
   return (
-    <Section id="nhom-san-pham" tone="ivory" aria-labelledby="cat-title" padding="pt-14 pb-16 lg:pt-20 lg:pb-26">
-      <div className="container-x">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-10">
-          <SectionHeading
-            title="Bảy nhóm hàng, một chỗ đủ đầy"
-            lead="Từ bó hoa, giỏ trái cây đến mâm lễ, cây xanh và đồ nhà làm."
-            id="cat-title"
-            className="mb-0!"
-          />
-          <HeadingLink href="/san-pham">{`Tất cả ${products.length} sản phẩm`}</HeadingLink>
-        </div>
-
-        <ul className="grid auto-rows-[11.5rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[15.5rem] lg:gap-5">
-          {categories.map((c, i) => {
-            const big = BIG[c.id]
-            const solemn = c.id === 'qua-tang-mam-le'
-            return (
-              <li key={c.id} className={cx(big)} data-reveal="up" style={delay(i, 50)}>
-                <Link
-                  href={`/san-pham?nhom=${c.id}`}
-                  className={cx(
-                    'group relative flex h-full flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-cream p-4 sm:p-5 lg:p-6',
-                    solemn && 'solemn',
-                  )}
-                >
-                  <Image
-                    src={c.image}
-                    alt=""
-                    fill
-                    sizes={big ? '(min-width: 1024px) 46vw, 100vw' : '(min-width: 1024px) 23vw, 50vw'}
-                    className="zoom-soft object-cover"
-                  />
-                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-earth-deep/85 to-transparent" />
-                  <span
-                    className={cx(
-                      'relative font-display font-semibold leading-tight text-ivory [text-wrap:balance]',
-                      big ? 'text-[1.5rem] sm:text-[1.875rem] lg:text-[2.25rem]' : 'text-[1.0625rem] sm:text-[1.3rem]',
-                    )}
-                  >
-                    {nb(c.name)}
-                  </span>
-                  <span className={cx('relative mt-1 text-[0.9375rem] leading-snug text-ivory/90', !big && 'hidden sm:block')}>
-                    {nb(c.hint)}
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
-          {/* Ô thứ 8 lấp lưới: lối tắt có ích thay vì ô trang trí */}
-          <li data-reveal="up" style={delay(categories.length, 50)}>
-            <Link
-              href="/san-pham"
-              className="group flex h-full flex-col justify-end rounded-[var(--radius-card)] border border-earth/20 bg-cream p-4 transition-colors duration-300 hover:border-earth sm:p-5 lg:p-6"
-            >
-              <span className="font-display text-[1.0625rem] font-semibold leading-tight text-earth-deep sm:text-[1.3rem]">
-                {nb('Xem tất cả sản phẩm')}
-              </span>
-              <span className="mt-1 hidden text-[0.9375rem] text-earth sm:block">{nb('Lọc theo nhóm và dịp')}</span>
-              <IconArrowRight className="mt-3 h-6 w-6 text-earth-deep transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </li>
-        </ul>
-      </div>
+    <Section id="nhom-san-pham" tone="ivory" aria-labelledby="cat-title" padding="py-0">
+      <CategoryCarousel
+        title="Bảy nhóm hàng, một chỗ đủ đầy"
+        lead="Từ bó hoa, giỏ trái cây đến mâm lễ, cây xanh và đồ nhà làm."
+        allHref="/san-pham"
+        allLabel={`Tất cả ${products.length} sản phẩm`}
+      />
     </Section>
   )
 }

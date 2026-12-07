@@ -1,98 +1,311 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
 import { SLOGANS, siteConfig } from '@/config/site'
+import { categoryById } from '@/data/categories'
 import { nb } from '@/lib/format'
-import BrandIcon from '@/components/common/BrandIcon'
-import { IconArrowRight, IconZalo } from '@/components/common/Icons'
-import type { CategoryIconKey, CategoryId } from '@/types'
+import { IconArrowRight, IconChevronLeft, IconChevronRight, IconZalo } from '@/components/common/Icons'
+import type { CategoryId } from '@/types'
 
-const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
+/** Thời gian mỗi slide (ms). Thanh tiến trình chạy bằng CSS animation → tạm dừng được khi hover/focus/bấm dừng. */
+const AUTOPLAY_MS = 6500
 
-/** 4 biểu tượng vẽ tay trên logo → lối tắt vào nhóm hàng (giống hàng icon của logo gốc) */
-const LOGO_ROW: { icon: CategoryIconKey; label: string; id: CategoryId }[] = [
-  { icon: 'fruit', label: 'Trái cây tươi', id: 'trai-cay-tuoi' },
-  { icon: 'flowers', label: 'Hoa tươi', id: 'hoa-tuoi' },
-  { icon: 'nutrition', label: 'Nutrition', id: 'nutrition' },
-  { icon: 'gifts', label: 'Quà tặng', id: 'qua-tang-mam-le' },
+type Slide = {
+  cat: CategoryId
+  tab: string
+  title: [string, string]
+  sub: string
+  desc: string
+  cta: string
+  alt: string
+  /** object-position cho ảnh vuông trên khung ngang */
+  focus?: string
+}
+
+/** 5 lĩnh vực chính. Ảnh lấy từ data/categories (đã có credit), slogan nguyên văn từ config/site. */
+const SLIDES: Slide[] = [
+  {
+    cat: 'hoa-tuoi',
+    tab: 'Hoa tươi',
+    title: ['Hoa tươi', 'cho mọi dịp'],
+    sub: SLOGANS.yeuThuong,
+    desc: 'Bó hoa, lẵng hoa, bình hoa để bàn cho sinh nhật, khai trương, ngày kỷ niệm. Chọn ngày giờ giao tận nơi.',
+    cta: 'Xem hoa tươi',
+    alt: 'Bó hoa tươi nhiều màu được gói sẵn để làm quà tặng',
+  },
+  {
+    cat: 'trai-cay-tuoi',
+    tab: 'Trái cây',
+    title: ['Trái cây', 'Việt tươi ngon'],
+    sub: SLOGANS.tuoiMoi,
+    desc: 'Xoài cát Hòa Lộc, bưởi da xanh, nho xanh chọn theo mùa, mua lẻ hoặc gói thành giỏ biếu tặng.',
+    cta: 'Xem trái cây',
+    alt: 'Trái cây Việt tươi chín mọng bày trên bàn gỗ',
+  },
+  {
+    cat: 'nutrition',
+    tab: 'Dinh dưỡng',
+    title: ['Thực phẩm', 'dinh dưỡng'],
+    sub: 'Thực dưỡng · Eat clean · Nông sản Việt',
+    desc: 'Gạo lứt đỏ, mật ong hoa cà phê, hạt điều rang muối, trà Thái Nguyên cho bữa ăn lành mỗi ngày.',
+    cta: 'Xem nhóm dinh dưỡng',
+    alt: 'Nông sản dinh dưỡng: gạo lứt, hạt và mật ong đựng trong lọ thủy tinh',
+  },
+  {
+    cat: 'cay-xanh-phong-thuy',
+    tab: 'Cây phong thủy',
+    title: ['Cây xanh', 'phong thủy'],
+    sub: SLOGANS.sinhKhi,
+    desc: 'Kim ngân, phát lộc trong chậu gốm, đặt bàn làm việc hay làm quà khai trương, tân gia.',
+    cta: 'Xem cây phong thủy',
+    alt: 'Chậu cây xanh phong thủy đặt trong phòng sáng',
+  },
+  {
+    cat: 'nhom-khac',
+    tab: 'Dụng cụ trồng cây',
+    title: ['Dụng cụ', 'trồng cây'],
+    sub: 'Phân bón · Chậu cây · Đất trồng · Hạt giống',
+    desc: 'Đủ đồ để tự tay trồng một chậu cây hay một góc rau nhỏ: phân bón, chậu đất nung, đất sạch và hạt giống.',
+    cta: 'Xem dụng cụ trồng cây',
+    alt: 'Chậu đất nung, bao đất trồng và gói hạt giống bày cạnh nhau',
+  },
 ]
 
+const TOTAL = SLIDES.length
+
+/** Chữ trồi lên từ sau mặt nạ overflow-hidden */
+function Reveal({ show, delay = 0, children }: { show: boolean; delay?: number; children: ReactNode }) {
+  return (
+    <div className="overflow-hidden py-1">
+      <div
+        className={`transition-[translate,opacity] duration-[900ms] ease-[var(--ease-nature)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
+          show ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+        }`}
+        style={{ transitionDelay: show ? `${delay}ms` : '0ms' }}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+const IconPause = (p: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
+    <rect x="6.5" y="5" width="3.5" height="14" rx="1" />
+    <rect x="14" y="5" width="3.5" height="14" rx="1" />
+  </svg>
+)
+const IconPlay = (p: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
+    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+  </svg>
+)
+
+const ctrlBtn =
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ivory/60 bg-earth-deep/30 text-ivory transition-colors duration-300 hover:bg-ivory hover:text-earth-deep active:scale-95'
+
 /**
- * Hero 1 màn hình. Giữ tối giản có chủ đích: slogan, 1 câu mô tả, 2 nút, hàng icon của logo, 1 ảnh.
- * Không dùng: họa tiết rắc nền, thẻ kính nổi, vòng chữ xoay, đốm màu mờ, chỉ báo "cuộn xuống", sóng SVG (REQUIREMENTS 13 – 07/12).
+ * Hero dạng slider 5 lĩnh vực, vừa 1 màn hình.
+ * Tự chạy 6,5 giây/slide, dừng khi rê chuột/focus vào hero hoặc bấm nút dừng (WCAG 2.2.2).
+ * prefers-reduced-motion: không tự chạy, không Ken Burns, không hiệu ứng chữ.
  */
 export default function Hero() {
-  const [head, tail] = SLOGANS.binhAn.split(' – ')
+  const [{ current, prev }, setPos] = useState({ current: 0, prev: -1 })
+  const [ready, setReady] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [hold, setHold] = useState(false)
+  const touchX = useRef<number | null>(null)
+
+  const goTo = useCallback(
+    (i: number) => setPos((p) => (p.current === i ? p : { current: i, prev: p.current })),
+    [],
+  )
+  const next = useCallback(() => setPos((p) => ({ current: (p.current + 1) % TOTAL, prev: p.current })), [])
+  const back = useCallback(
+    () => setPos((p) => ({ current: (p.current - 1 + TOTAL) % TOTAL, prev: p.current })),
+    [],
+  )
+
+  // Bật hiệu ứng mở đầu sau lần render đầu (SSR vẫn có ảnh slide 1)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setReady(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
+
+  const running = ready && !paused && !hold
+
   return (
-    <section className="relative isolate overflow-hidden bg-cream" aria-labelledby="hero-title">
-      <div className="container-x grid min-h-[calc(100svh-4rem)] content-center items-center gap-8 pb-10 pt-8 sm:pb-13 sm:pt-13 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-[min(5.5rem,8vh)] xl:gap-20">
-        {/* ── Cột chữ ── */}
-        <div className="relative z-10 max-w-[44rem]">
-          <h1
-            id="hero-title"
-            className="hero-in text-[clamp(2.5rem,min(9vw,7.6vh),6rem)] font-semibold leading-[1.06] tracking-[-0.01em]"
-            style={d(0)}
+    <section
+      aria-roledescription="carousel"
+      aria-label="Các nhóm hàng của Ngọc An"
+      className="relative isolate h-[calc(100svh-4rem)] min-h-[34rem] w-full select-none overflow-hidden bg-earth-deep lg:h-[calc(100svh-4.5rem)]"
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+      onFocus={() => setHold(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHold(false)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') next()
+        if (e.key === 'ArrowLeft') back()
+      }}
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0].clientX
+      }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return
+        const dx = e.changedTouches[0].clientX - touchX.current
+        if (Math.abs(dx) > 50) (dx < 0 ? next : back)()
+        touchX.current = null
+      }}
+    >
+      <h1 className="sr-only">
+        {siteConfig.name}: {SLOGANS.binhAn}
+      </h1>
+
+      {SLIDES.map((s, i) => {
+        const c = categoryById[s.cat]
+        const active = i === current
+        const leaving = i === prev
+        const play = ready && active
+        return (
+          <article
+            key={s.cat}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${TOTAL}: ${s.tab}`}
+            aria-hidden={!active}
+            inert={!active}
+            className={
+              active
+                ? 'absolute inset-0 z-20 transition-[clip-path] duration-[1300ms] ease-[cubic-bezier(0.77,0,0.18,1)] [clip-path:inset(0_0_0_0)] motion-reduce:transition-none'
+                : leaving
+                  ? 'absolute inset-0 z-10 [clip-path:inset(0_0_0_0)]'
+                  : 'absolute inset-0 z-0 [clip-path:inset(0_0_0_100%)]'
+            }
           >
-            <span className="block">{nb(`${head} –`)}</span>
-            <span className="block italic text-terracotta">{nb(tail)}</span>
-          </h1>
-
-          <p
-            className="hero-in mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink/80 sm:text-[1.1875rem] lg:mt-7"
-            style={d(90)}
-          >
-            {nb('Hoa tươi, trái cây Việt, mâm lễ và quà biếu. Đặt online, chọn ngày giờ giao.')}
-          </p>
-
-          <div className="hero-in mt-7 flex flex-wrap gap-3 lg:mt-9" style={d(180)}>
-            <Link href="/san-pham" className="btn btn-primary px-6! sm:px-7!">
-              Xem sản phẩm <IconArrowRight className="h-5 w-5" />
-            </Link>
-            <a
-              href={siteConfig.links.zalo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline px-5! sm:px-6!"
-            >
-              <IconZalo className="h-5 w-5 text-[#0068FF] sm:h-6 sm:w-6" /> Hỏi qua Zalo
-            </a>
-          </div>
-
-          {/* Hàng icon như logo – lối tắt vào nhóm hàng */}
-          <ul
-            className="hero-in mt-10 hidden max-w-[34rem] grid-cols-4 border-t border-earth/15 pt-6 sm:grid lg:mt-[min(3.5rem,6vh)]"
-            style={d(270)}
-            aria-label="Nhóm hàng"
-          >
-            {LOGO_ROW.map((it) => (
-              <li key={it.id}>
-                <Link
-                  href={`/san-pham?nhom=${it.id}`}
-                  className="group flex min-h-11 flex-col items-start gap-2 pr-2"
-                >
-                  <BrandIcon icon={it.icon} className="h-10 w-10 sm:h-11 sm:w-11" />
-                  <span className="text-[0.9375rem] font-medium text-earth-deep underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">
-                    {it.label}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* ── Cột ảnh: 1 ảnh, không trang trí chồng lên ── */}
-        <figure className="hero-in relative mx-auto w-full max-w-[34rem] lg:max-w-none" style={d(60)}>
-          <div className="relative ml-auto h-[clamp(14rem,36svh,24rem)] w-full overflow-hidden rounded-[var(--radius-card)] bg-sand/30 sm:h-[28rem] lg:h-[min(74vh,50rem)] lg:rounded-b-[var(--radius-card)] lg:rounded-t-full">
+            {/* Ảnh nền + Ken Burns nhẹ */}
             <Image
-              src="/images/photos/hero.webp"
-              alt="Giỏ mây đầy trái cây Việt tươi ngon bên bó cúc vàng và vạn thọ trong nắng sớm"
+              src={c.image}
+              alt={s.alt}
               fill
-              preload
-              sizes="(min-width: 1024px) 44vw, 100vw"
-              className="object-cover object-[50%_60%]"
+              sizes="100vw"
+              preload={i === 0}
+              className={`object-cover motion-reduce:scale-100 motion-reduce:transition-none ${
+                play || leaving ? 'scale-100 transition-[scale] duration-[8000ms] ease-out' : 'scale-[1.1]'
+              }`}
+              style={s.focus ? { objectPosition: s.focus } : undefined}
             />
+
+            {/* Lớp phủ nâu đất ấm (không dùng đen) để chữ trắng đạt tương phản */}
+            <div className="absolute inset-0 bg-linear-to-t from-earth-deep/90 via-earth-deep/45 to-earth-deep/10 lg:bg-linear-to-r lg:from-earth-deep/85 lg:via-earth-deep/40 lg:to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t from-earth-deep/60 to-transparent lg:block" />
+
+            <div className="absolute inset-0 flex flex-col justify-end">
+              <div className="container-x w-full pb-28 sm:pb-32 lg:pb-[min(11rem,18vh)]">
+                <div className="max-w-[44rem] text-ivory">
+                  <h2 className="text-[clamp(2.5rem,min(9vw,8.5vh),6rem)] font-semibold leading-[1.04] tracking-[-0.01em] text-ivory">
+                    <Reveal show={play} delay={150}>
+                      <span className="block">{nb(s.title[0])}</span>
+                    </Reveal>
+                    <Reveal show={play} delay={280}>
+                      <span className="block italic text-sand">{nb(s.title[1])}</span>
+                    </Reveal>
+                  </h2>
+
+                  <Reveal show={play} delay={420}>
+                    <p className="mt-2 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-sand sm:text-[0.9375rem]">
+                      {nb(s.sub)}
+                    </p>
+                  </Reveal>
+
+                  <Reveal show={play} delay={520}>
+                    <p className="mt-3 max-w-[34rem] text-[1rem] leading-relaxed text-ivory/90 sm:text-[1.125rem] lg:mt-4">
+                      {nb(s.desc)}
+                    </p>
+                  </Reveal>
+
+                  <Reveal show={play} delay={620}>
+                    <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
+                      <Link href={`/san-pham?nhom=${s.cat}`} className="btn btn-primary px-6! sm:px-7!">
+                        {s.cta} <IconArrowRight className="h-5 w-5" />
+                      </Link>
+                      <a
+                        href={siteConfig.links.zalo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn border-[1.5px] border-ivory/70 px-5! text-ivory transition-colors hover:bg-ivory hover:text-earth-deep sm:px-6!"
+                      >
+                        <IconZalo className="h-5 w-5 sm:h-6 sm:w-6" /> Hỏi qua Zalo
+                      </a>
+                    </div>
+                  </Reveal>
+                </div>
+              </div>
+            </div>
+          </article>
+        )
+      })}
+
+      {/* Thanh điều khiển: tab theo nhóm + tiến trình, dừng/chạy, trước/sau */}
+      <div className="absolute inset-x-0 bottom-0 z-30">
+        {/* pr chừa chỗ cột nút Zalo/Gọi nổi (52px, cách mép 16–24px) để không che nút điều khiển */}
+        <div className="container-x flex items-end justify-between gap-4 pb-5 pr-[4.75rem]! sm:gap-6 sm:pb-7 sm:pr-[5.5rem]!">
+          <div className="flex max-w-[52rem] flex-1 gap-2 sm:gap-4" role="group" aria-label="Chọn nhóm hàng">
+            {SLIDES.map((s, i) => {
+              const on = i === current
+              return (
+                <button
+                  key={s.cat}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Xem slide ${s.tab}`}
+                  aria-current={on ? 'true' : undefined}
+                  className="group flex min-h-11 flex-1 cursor-pointer flex-col justify-end text-left text-ivory"
+                >
+                  <span
+                    className={`hidden truncate text-[0.875rem] font-medium transition-opacity sm:block ${
+                      on ? 'opacity-100' : 'opacity-65 group-hover:opacity-100'
+                    }`}
+                  >
+                    {s.tab}
+                  </span>
+                  <span className="mt-2.5 block h-[3px] w-full overflow-hidden rounded-full bg-ivory/30">
+                    {on && ready && (
+                      <span
+                        key={current}
+                        className="hero-progress block h-full rounded-full bg-ivory"
+                        style={{
+                          animationDuration: `${AUTOPLAY_MS}ms`,
+                          animationPlayState: running ? 'running' : 'paused',
+                        }}
+                        onAnimationEnd={next}
+                      />
+                    )}
+                  </span>
+                </button>
+              )
+            })}
           </div>
-        </figure>
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setPaused((v) => !v)}
+              aria-label={paused ? 'Tiếp tục tự chuyển slide' : 'Dừng tự chuyển slide'}
+              className={ctrlBtn}
+            >
+              {paused ? <IconPlay className="h-4 w-4" /> : <IconPause className="h-4 w-4" />}
+            </button>
+            <button type="button" onClick={back} aria-label="Slide trước" className={`${ctrlBtn} hidden md:grid`}>
+              <IconChevronLeft className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={next} aria-label="Slide sau" className={`${ctrlBtn} hidden md:grid`}>
+              <IconChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
 # Tài liệu yêu cầu: Website Ngọc An Farmers Market
 
-> Nguồn: **Phiếu DEV 91 – Ngọc An Farmers** (sale ghi). Đây là tài liệu gốc (single source of truth) của dự án.
+> Nguồn: **Phiếu DEV 91 – Ngọc An Farmers** (sale ghi) và **"Chính sách bán hàng – Ngoc An Farmers Market"** (PDF khách gửi, ghi ở mục 14). Đây là tài liệu gốc (single source of truth) của dự án.
 > Mọi tính năng, nội dung, màu sắc thêm vào đều phải khớp với tài liệu này. Khi yêu cầu thay đổi, **sửa file này trước** (ghi vào mục 13 – Nhật ký thay đổi) rồi mới sửa code.
 
 ---
@@ -62,6 +62,13 @@
 
 > Hệ quả: trái cây nhập khẩu vẫn bán, nhưng **không được làm nổi bật** hơn hàng Việt. Hero, banner, sản phẩm nổi bật phải ưu tiên hàng Việt / OCOP / hàng xuất khẩu / nhà làm.
 
+**Cam kết dịch vụ lấy từ Chính sách bán hàng (mục 14), được phép dùng làm nội dung bán hàng, nguyên ý, không phóng đại:**
+4. **Duyệt mẫu trước khi giao**: chụp ảnh / quay video thành phẩm gửi qua Zalo/Viber cho khách xem trước khi xuất kho.
+5. **Giao hỏa tốc nội thành TP.HCM trong 120–180 phút** với mẫu có sẵn.
+6. **Miễn phí giao hàng** cho đơn từ 600.000 ₫ trong bán kính 5 km.
+7. **Tặng kèm** thiệp thiết kế riêng, bảng chúc mừng, hỗ trợ soạn lời chúc theo dịp.
+8. **Hoàn tiền 100% giá trị sản phẩm lỗi** (đủ điều kiện mục 14.7) qua chuyển khoản trong 12 giờ, hoặc đổi sản phẩm tương đương.
+
 ---
 
 ## 4. Khách hàng mục tiêu
@@ -115,7 +122,9 @@ Một sản phẩm có thể thuộc nhiều dịp. Bộ lọc theo dịp dùng 
 | F1 | **Danh mục sản phẩm 7 nhóm** | Trang danh sách có lọc theo nhóm (mục 5) |
 | F2 | **Lọc theo dịp** | Theo mục 6; lọc được kết hợp với nhóm |
 | F3 | **Giỏ hàng** | Thêm, bớt, xóa, đổi số lượng; giỏ còn nguyên khi tải lại trang (lưu phía client); hiện số lượng trên header |
-| F4 | **Đặt hàng** | Form gồm: họ tên, SĐT, địa chỉ giao, **chọn ngày giờ giao**, **lời nhắn / nội dung thiệp**, ghi chú. Không cho chọn ngày giờ trong quá khứ. Có màn xác nhận đặt hàng |
+| F4 | **Đặt hàng** | Form gồm: họ tên, SĐT người đặt, **người nhận (họ tên + SĐT, mặc định = người đặt, cho nhập riêng khi tặng quà)**, địa chỉ giao, **chọn ngày giờ giao**, **lời nhắn / nội dung thiệp**, ghi chú. Không cho chọn ngày giờ trong quá khứ; khung giờ trong ngày phải bắt đầu **≥ 120 phút** sau thời điểm đặt (mục 14.2). Nhắc khách kiểm tra kỹ nội dung thiệp, người nhận, địa chỉ (14.3). Màn xác nhận ghi rõ: **đơn chỉ được xác nhận khi Ngọc An phản hồi** giá trị đơn, phí phát sinh và giờ giao dự kiến (14.3, 14.4); không ghi "đã đặt thành công/đã thanh toán" |
+| F10 | **Trang Chính sách bán hàng** | Route `/chinh-sach-ban-hang`, đủ 10 mục của mục 14, có mục lục neo (anchor) từng mục. Link ở footer, giỏ hàng, form đặt hàng |
+| F11 | **Thông tin chính sách tại điểm mua** | Giỏ hàng/đặt hàng: quy định phí giao (14.2), hình thức thanh toán (14.6), ghi chú đặt cọc khi tổng đơn ≥ 2.000.000 ₫ (14.6), 1 dòng bảo mật thông tin (14.10). Chi tiết sản phẩm: tóm tắt giao hàng + đổi trả theo nhóm (14.7) và hướng dẫn bảo quản theo nhóm (14.9); hoa tươi thêm câu "giống mẫu 80–90%" (14.1) |
 | F5 | **Biểu tượng OCOP** | Huy hiệu OCOP **nhỏ ở góc ảnh** sản phẩm nhóm Nutrition (khách yêu cầu riêng). **Chỉ gắn cho sản phẩm đã đạt OCOP thật** (dữ liệu có cờ riêng, mặc định là không) |
 | F6 | **Trang giới thiệu thương hiệu** | Câu chuyện Ngọc An, USP (mục 3.2), slogan, giọng văn theo cẩm nang |
 | F7 | **Nút Zalo, nút Gọi** | Nổi cố định (floating), luôn thấy trên mobile |
@@ -124,6 +133,7 @@ Một sản phẩm có thể thuộc nhiều dịp. Bộ lọc theo dịp dùng 
 
 ### Ngoài phạm vi demo (không tự làm nếu chưa được yêu cầu)
 - Thanh toán online thật (cổng thanh toán), tài khoản khách hàng, trang quản trị, đa ngôn ngữ.
+- Hệ thống tích điểm, mã giảm giá thành viên, tính phí ship theo khoảng cách (mục 14.8, 14.2): chỉ **hiển thị chữ** chính sách, không làm logic.
 - Demo đặt hàng **không thu thông tin thanh toán** (thẻ, tài khoản ngân hàng). Đơn hàng của demo chỉ cần hiện màn xác nhận và/hoặc mở Zalo kèm nội dung đơn.
 
 ---
@@ -176,7 +186,7 @@ Toàn bộ thông tin trên phải nằm ở **một file cấu hình duy nhất
 
 **Ngôn ngữ hình ảnh (dev chốt 07/12):**
 - Chính: *Nature Distilled* (nền kem, tông đất ấm, ảnh sản phẩm là điểm màu, chuyển động ease-out nhẹ) + *Conversion-Optimized* cho luồng mua (thẻ có nút "Thêm vào giỏ", giỏ, form, xác nhận). **Không** dùng màu khẩn cấp, đếm ngược, "sắp hết hàng".
-- Bổ trợ: *Organic Biophilic* chỉ mượn bo góc mềm 16–24px và chất liệu từ ảnh thật, icon logo (rà soát 07/12: bỏ SVG lá/lúa rắc nền vì thành trang trí lặp). Không dùng xanh rừng, xanh trời. *Bento grid* cho 7 nhóm, khối "Sản phẩm nhà Ngọc An", USP: hàng Việt, OCOP, nhà làm có ô lớn nhất. *Micro-interactions* cho chip lọc, số giỏ hàng nảy nhẹ, tăng giảm số lượng, nút nổi Zalo/Gọi. *Accessible*: chữ ≥ 16px, vùng chạm 44px, form có label, focus rõ.
+- Bổ trợ: *Organic Biophilic* chỉ mượn bo góc mềm 16–24px và chất liệu từ ảnh thật, icon logo (rà soát 07/12: bỏ SVG lá/lúa rắc nền vì thành trang trí lặp). Không dùng xanh rừng, xanh trời. *Bento grid* cho khối "Sản phẩm nhà Ngọc An", USP: hàng Việt, OCOP, nhà làm có ô lớn nhất. *Micro-interactions* cho chip lọc, số giỏ hàng nảy nhẹ, tăng giảm số lượng, nút nổi Zalo/Gọi. *Accessible*: chữ ≥ 16px, vùng chạm 44px, form có label, focus rõ.
 - Hai giọng: hoa, trái cây, hàng nhà làm tươi và ấm; mảng mâm lễ, cúng giỗ, thờ cúng tiết chế (nền kem trơn, nhiều nâu đất, ít hoạ tiết lá, không hiệu ứng nảy). Chung một bảng màu.
 - Không dùng lớp grain/texture phủ ảnh. Huy hiệu OCOP nhỏ, nền đặc, viền trắng, không lấp lánh.
 - Tránh: parallax, xem 3D, vintage/film grain, monochrome, claymorphism, khối màu chói.
@@ -199,9 +209,13 @@ Toàn bộ thông tin trên phải nằm ở **một file cấu hình duy nhất
 | Q4 | Sản phẩm nào đã đạt OCOP thật? | Demo: chưa có xác nhận thì `ocopCertified = false` cho tất cả, **chỉ** bật cho sản phẩm minh họa có ghi chú "mẫu", hoặc hỏi sale danh sách |
 | Q5 | Thiếu file Cẩm nang thương hiệu (.docx), ảnh mẫu 23/11, ảnh Zalo 6/12, logo bản chuẩn | Xin sale; tạm dùng `temp-logo.png` |
 | Q6 | Bảng giá chưa có | Giá minh họa, có dòng ghi "giá tham khảo" |
-| Q7 | Giờ mở cửa, khu vực giao hàng, phí ship chưa có | Để trống/ghi "liên hệ", không bịa |
+| Q7 | Giờ mở cửa, khu vực giao hàng, phí ship chưa có | **Đã có một phần (07/12):** phí ship, thời gian giao lấy theo mục 14.2. **Giờ mở cửa vẫn chưa có**: để trống/ghi "liên hệ", không bịa. Khung giờ giao 08:00–20:00 trong form là giả định của dev, cần hỏi sale |
 | Q8 | Link Google Maps khách gửi đang gắn với "Cửa Hàng Hạt Giống Chậu Hoa Minh Khôi, **84** An Mỹ – Phú Mỹ", trong khi logo ghi **số 70** | Bản đồ nhúng dùng tọa độ của link (11.0166992, 106.6801765), không hiện tên tiệm kia; hỏi sale vị trí ghim chính xác |
 | Q9 | Demo đang dùng ảnh AI, trong khi 9.3 yêu cầu ảnh có bản quyền (stock) | Giữ ảnh AI cho bản demo nội bộ, ghi rõ trong IMAGE_CREDITS; hỏi sale khách có chấp nhận không |
+| Q10 | Bản PDF chính sách có lỗi gõ: "OCCOP" (14.1), "p chỉ tiến hành" (14.3), dấu cách trước dấu chấm (14.4) | Trên web sửa thành "OCOP", "Ngọc An chỉ tiến hành"; giữ nguyên nội dung. Báo sale để khách sửa bản gốc |
+| Q11 | Chính sách 14.1 nói trái cây đạt "VietGAP/GlobalGAP, OCOP" chung cho cả nhóm, không nói sản phẩm nào | **Không** dùng câu này để bật huy hiệu OCOP hay ghi VietGAP cho từng sản phẩm. Q4 vẫn mở |
+| Q12 | Khu vực "nội thành" và tâm bán kính 5 km chưa rõ (cửa hàng ở phường Bình Dương, đã nhập vào TP.HCM) | Ghi đúng chữ của chính sách, không tự vẽ vùng giao hay tính khoảng cách; hỏi sale |
+| Q13 | Đơn cần đặt trước ≥ 1 ngày (hàng thiết kế riêng, đơn lớn): dữ liệu sản phẩm chưa có cờ phân biệt "mẫu có sẵn" và "thiết kế riêng" | Demo: chỉ hiện ghi chú ở form đặt hàng, chưa chặn ngày; hỏi sale danh sách mẫu có sẵn |
 
 ---
 
@@ -221,6 +235,7 @@ Toàn bộ thông tin trên phải nằm ở **một file cấu hình duy nhất
 | `/dat-hang` | Form đặt hàng (ngày giờ giao, lời nhắn/thiệp) và màn xác nhận |
 | `/gioi-thieu` | Giới thiệu thương hiệu |
 | `/lien-he` | Liên hệ: Maps, Zalo, gọi, Facebook, TikTok |
+| `/chinh-sach-ban-hang` | Chính sách bán hàng (mục 14, F10) |
 
 Slug tiếng Việt **không dấu**, nối bằng `-`.
 
@@ -234,3 +249,89 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 07/12/2026 | Dev | Dựng demo đa trang theo brief thiết kế (hero 1 màn hình, 8 khối trang chủ, bảng định mức khoảng cách). Địa chỉ số 70 được xác nhận trên ảnh logo `main-logo.png` (vẫn chờ sale xác nhận lần cuối). Thêm Q8 (lệch địa chỉ trên Google Maps). Ảnh minh họa tạo bằng AI (docs/IMAGE_CREDITS.md). OCOP đang bật cho 2 sản phẩm mẫu (mật ong, hạt điều) để minh họa huy hiệu – phải tắt nếu chưa có xác nhận |
 | 07/12/2026 | Dev | Chốt ngôn ngữ hình ảnh (9.2) và sửa tương phản (9.1): CTA `#D9482B` → `#B8462A`; thêm `--brand-terracotta-deep #A9552C` cho chữ cam; viền ô nhập dùng nâu đất; giá tiền dùng nâu đất đậm. Thêm Q9 (ảnh AI vs 9.3). Thẻ 2 sản phẩm OCOP mẫu có nhãn "Mẫu" nhìn thấy được |
 | 07/12/2026 | Dev | Rà soát "AI slop": hero chỉ còn slogan, 1 câu mô tả, 2 nút, hàng icon logo, 1 ảnh (bỏ thẻ kính, vòng chữ xoay, đốm mờ, thẻ "Đặc sản chuẩn OCOP" vì OCOP chưa xác nhận); bỏ huy hiệu lúa giữa section, eyebrow lặp, số 01–07, họa tiết lá rắc trên ô; dịp chia 2 nhóm Tặng quà / Cúng lễ; khối nhà làm không lặp ảnh (cắt theo `imageFocus`); USP thành cột chữ; "Giá tham khảo" ghi 1 lần mỗi lưới (vẫn đáp ứng Q6) |
+| 07/12/2026 | Dev | Hero đổi thành slider 5 lĩnh vực: hoa tươi, trái cây tươi, thực phẩm dinh dưỡng, cây xanh phong thủy, dụng cụ trồng cây (phân bón, chậu, đất, hạt giống → nhóm "Nhóm khác"). Slogan 1 giữ ở h1 (ẩn, cho SEO/đọc màn hình); mỗi slide dùng slogan nhóm nguyên văn, riêng slide dinh dưỡng không dùng slogan OCOP (OCOP chưa xác nhận). Ảnh dùng lại ảnh nhóm 1024px, sẽ hơi mềm trên màn ≥ 1920px; cần ảnh ngang ≥ 2400px khi có ảnh thật |
+| 07/12/2026 | Dev | Nhận file "Chính sách bán hàng – Ngoc An Farmers Market" (PDF 4 trang). Thêm mục 14 (nội dung chính sách + hệ quả cho web), F4 thêm người nhận / giao ≥ 120 phút / câu "đơn chỉ được xác nhận khi Ngọc An phản hồi", thêm F10 (trang chính sách), F11 (thông tin chính sách tại điểm mua), route `/chinh-sach-ban-hang`, USP 4–8 (mục 3.2). Q7 đã có một phần (phí ship, thời gian giao). Thêm Q10–Q13. Code hiện tại **chưa** cập nhật theo các mục này (xem 14.12) |
+
+| 07/12/2026 | Dev | Khối 7 nhóm trang chủ đổi từ Bento sang carousel theo cuộn (theo ảnh mẫu khách gửi): thẻ lớn bên trái có chữ, tiêu đề + dải thẻ nhỏ chỉ ảnh bên phải; cuộn trong section → dải trượt phải sang trái, nhóm kế tiếp phóng to. Thêm ô "Xem tất cả sản phẩm" cuối dải. Giữ đúng thứ tự 7 nhóm (mục 5) |
+| 07/12/2026 | Dev | Trang Giới thiệu đổi bố cục theo ảnh mẫu khách gửi: hero dải nâu đất cắt chéo (chữ + 2 nút trái, ảnh phải đè qua đường chéo; dùng nâu đất thay xanh lá theo 9.2), thêm khối "Quy trình đặt hàng" 3 bước có đánh số (thứ tự thật) lấy nội dung từ mục 14.2–14.3, 14.8. Tạo `config/policy.ts` chứa số liệu mục 14 |
+---
+
+## 14. Chính sách bán hàng (nguồn: PDF khách gửi 07/12/2026)
+
+> Đây là chính sách **của khách**, không phải dev đặt ra. Mọi con số dưới đây được phép hiển thị trên web, **đúng nguyên số, không làm tròn, không phóng đại, không thêm điều khoản**. Câu chữ trên web có thể rút gọn nhưng giữ nguyên ý. Số liệu chính sách khai báo một chỗ trong `config/` (xem AGENTS.md), không hard-code trong component.
+
+### 14.1. Cam kết chất lượng sản phẩm
+- **Hoa tươi:** 100% hoa tuyển chọn, nhập mới mỗi ngày. Mẫu thiết kế giống mẫu **80–90%**; chênh lệch nhỏ do độ nở tự nhiên và mùa vụ, Ngọc An có thể thay một số hoa / chi tiết nhỏ bằng loại có chất lượng tương đương.
+- **Trái cây:** nguồn gốc rõ ràng (nhập khẩu chính ngạch; nông sản đạt chuẩn VietGAP/GlobalGAP, OCOP, sản xuất sạch, an toàn), tuyển chọn kỹ, tươi, không dập nát. (Xem Q10, Q11.)
+- **Quà tặng & bao bì:** đóng gói chỉn chu, sang trọng, đúng định lượng, chủng loại, thương hiệu như đã tư vấn.
+
+### 14.2. Xác nhận & giao hàng
+- **Duyệt mẫu trước khi giao:** chụp ảnh / quay video thành phẩm thật gửi qua Zalo/Viber cho khách kiểm tra trước khi xuất kho. Đơn hỏa tốc: sau **15 phút** gửi ảnh mà khách chưa phản hồi thì shop giao để kịp giờ.
+- **Giao hỏa tốc:** nội thành TP.HCM trong **120–180 phút**, áp dụng cho mẫu có sẵn.
+- **Hàng thiết kế riêng, đơn lớn** (hoa, giỏ trái cây, hộp quà theo yêu cầu): đặt trước tối thiểu **1 ngày**.
+
+| Hạng mục | Chính sách |
+|---|---|
+| Miễn phí giao hàng | Đơn từ **600.000 ₫** trong bán kính **5 km** |
+| Ngoài bán kính | Tính theo biểu phí thực tế của đối tác vận chuyển (Grab, Ahamove…) |
+| Quy định giao nhận | Vận chuyển theo quy trình chống sốc và giữ nhiệt chuyên biệt |
+| Xác nhận giao quà | Nhân viên giao chụp ảnh xác nhận tại điểm nhận gửi cho người đặt. Chữ ký / xác nhận của người nhận hộ được tính là hoàn tất giao hàng về mặt ngoại quan |
+
+### 14.3. Đặt hàng & xác nhận đơn
+- Khách cung cấp: sản phẩm, số lượng, nội dung thiệp (nếu có), thời gian giao, địa chỉ và **SĐT người nhận**.
+- Đơn **chỉ được xem là xác nhận khi Ngọc An đã phản hồi** xác nhận thông tin, giá trị đơn và thời gian giao dự kiến. Đơn thuộc diện đặt cọc chỉ được chuẩn bị sau khi nhận tiền cọc.
+- Khách kiểm tra kỹ nội dung thiệp, thông tin người nhận, địa chỉ trước khi xác nhận; Ngọc An không chịu trách nhiệm với sai sót từ thông tin khách đã cung cấp và xác nhận.
+
+### 14.4. Giá bán & thay thế sản phẩm
+- Giá được thông báo và xác nhận với khách trước khi chốt đơn. Phí phát sinh (giao hàng, phụ phí giao gấp, yêu cầu đặc biệt) được báo rõ trước khi thực hiện.
+- Hoa, trái cây phụ thuộc mùa vụ và nguồn cung nên giá có thể thay đổi; giá mới chỉ áp dụng sau khi khách đồng ý. → Khớp với quy ước "giá tham khảo" (Q6).
+- Hết hàng: Ngọc An đề xuất sản phẩm thay thế tương đương về giá trị và chất lượng, **chỉ thay khi khách xác nhận**.
+
+### 14.5. Giao hàng không thành công
+- Khách đảm bảo người nhận (hoặc người nhận thay) có mặt đúng địa chỉ, khung giờ; cung cấp SĐT chính xác.
+- Giao không thành công (không nghe máy, vắng mặt, từ chối nhận, sai địa chỉ/SĐT): Ngọc An liên hệ người đặt để thống nhất giao lại hoặc nhận tại cửa hàng.
+- Chi phí, thời gian giao lại và cách xử lý hàng tươi được trao đổi theo thực tế; chi phí phát sinh từ phía khách thì khách thanh toán khoản phí hợp lý đã được báo.
+
+### 14.6. Thanh toán, đặt cọc, hủy / đổi đơn
+- **Hình thức thanh toán:** tiền mặt, chuyển khoản ngân hàng, ví điện tử (MoMo, ZaloPay), quẹt thẻ trực tiếp tại cửa hàng. → Web chỉ **liệt kê**, không thu thông tin thanh toán, không hiện số tài khoản (mục 7, ngoài phạm vi).
+- **Đặt cọc:** **30–50%** giá trị đơn với đơn từ **2.000.000 ₫** trở lên thuộc lẵng hoa sự kiện lớn, giỏ quà thiết kế riêng hoặc đơn doanh nghiệp số lượng nhiều.
+- **Hủy / thay đổi:** báo trước giờ giao từ **6 tiếng** → đổi mẫu, dời lịch miễn phí hoặc bảo lưu cọc cho đơn kế tiếp. Báo khi shop đã cắm hoa / lên giỏ xong → không hoàn cọc.
+
+### 14.7. Bảo hành, đổi trả, hoàn tiền
+- **Thời hạn khiếu nại:** hoa tươi: ngay khi nhận hàng; trái cây & thực phẩm: trong **24 giờ** kể từ khi nhận.
+- **Điều kiện:** hư hỏng, dập nát do vận chuyển; trái cây lỗi chất lượng bên trong; giao sai mẫu đã chốt. Khách chụp ảnh / quay video tình trạng ngay khi phát hiện.
+- **Miễn trừ:** hư hỏng do bảo quản sai hướng dẫn sau khi nhận (để dưới nắng gắt, trong cốp xe nóng, không cấp nước / làm mát đúng cách).
+- **Xử lý:** đổi sản phẩm tương đương sớm nhất, hoặc hoàn **100%** giá trị sản phẩm lỗi qua chuyển khoản trong **12 giờ**.
+
+### 14.8. Ưu đãi khách thân thiết & doanh nghiệp
+- Tích điểm **1%** giá trị mỗi hóa đơn, quy đổi cho lần mua sau.
+- Giảm **5%** từ đơn thứ 3 trở đi với đơn từ **3.000.000 ₫**; giảm **10%** đơn hàng trong tháng sinh nhật.
+- Miễn phí: thiệp thiết kế riêng, bảng chúc mừng, hỗ trợ soạn lời chúc theo dịp.
+- Doanh nghiệp (B2B), cơ quan, tổ chức: xuất hóa đơn VAT, chiết khấu theo số lượng, giao đa điểm theo danh sách.
+- → Web chỉ hiển thị chữ; không làm tích điểm, tài khoản, mã giảm giá (ngoài phạm vi demo).
+
+### 14.9. Hướng dẫn bảo quản
+- **Hoa tươi:** nơi thoáng mát, tránh nắng trực tiếp, nguồn nhiệt, gió mạnh; cấp nước theo hướng dẫn; hoa cắm bình thì vệ sinh bình, thay nước định kỳ.
+- **Trái cây:** theo hướng dẫn riêng từng loại; phân loại để nhiệt độ phòng / bảo quản lạnh; rửa trước khi dùng; tránh nơi nhiệt độ cao.
+- **Quà tặng, sản phẩm đóng gói:** nơi khô ráo, sạch, tránh nắng, ẩm, va đập; theo nhãn / hướng dẫn đi kèm nếu có hạn dùng hoặc yêu cầu riêng.
+
+### 14.10. Bảo mật thông tin & phản hồi
+- Thông tin cá nhân, đơn hàng chỉ dùng để tư vấn, xác nhận, giao nhận, chăm sóc khách; không tự ý cung cấp cho bên thứ ba, trừ khi cần để giao hàng hoặc theo yêu cầu cơ quan có thẩm quyền.
+- Góp ý / khiếu nại: liên hệ qua kênh đã dùng khi đặt, kèm mã đơn (nếu có) và ảnh/video.
+- Ngọc An giải quyết trên tinh thần thiện chí, minh bạch, bảo đảm quyền lợi hợp lý của khách.
+
+### 14.11. Quy tắc khi đưa chính sách lên web (dev)
+- Không hứa vượt chính sách: không viết "giao 1 giờ", "miễn phí ship toàn thành phố", "đổi trả 7 ngày", "hoàn tiền ngay"…
+- Không tự áp chính sách thành logic tính tiền (không tự trừ 5%/10%, không tự cộng/miễn phí ship): tổng tiền trên web vẫn là tạm tính, phí giao "Ngọc An báo khi xác nhận".
+- Khi chính sách đổi: sửa mục 14 + config trước, rồi mới sửa giao diện.
+- Câu "đặc sản chuẩn OCOP" / "VietGAP" trong chính sách là cam kết chung, **không** thay thế cờ `ocopCertified` của từng sản phẩm (Q4, Q11).
+
+### 14.12. Chỗ trong code hiện tại chưa khớp (việc cần làm)
+| # | Vị trí | Hiện tại | Cần đổi |
+|---|---|---|---|
+| 1 | `components/cart/CartView.tsx` (Phí giao hàng) | Chỉ ghi "xác nhận sau" | Ghi quy định 14.2: miễn phí từ 600.000 ₫ trong 5 km, ngoài bán kính theo phí đối tác |
+| 2 | `components/cart/CheckoutForm.tsx` | Chưa có người nhận; khung giờ chỉ chặn giờ đã qua | Thêm người nhận (F4); khung giờ trong ngày bắt đầu ≥ 120 phút sau hiện tại; ghi chú đặt trước 1 ngày cho hàng thiết kế riêng / đơn lớn; ghi chú đặt cọc khi tổng ≥ 2.000.000 ₫; liệt kê hình thức thanh toán; 1 dòng bảo mật + link chính sách |
+| 3 | Màn xác nhận đơn | "Đã ghi nhận đơn hàng!" | Thêm: đơn chỉ được xác nhận khi Ngọc An phản hồi; Ngọc An sẽ gửi ảnh thành phẩm qua Zalo trước khi giao |
+| 4 | Chi tiết sản phẩm | Chưa có | Tóm tắt giao hàng, đổi trả theo nhóm, bảo quản theo nhóm; hoa: "giống mẫu 80–90%" |
+| 5 | Footer, route | Chưa có | Trang `/chinh-sach-ban-hang` (F10), link ở footer |
+| 6 | Trang chủ / Giới thiệu (USP) | 3 USP | Có thể thêm USP 4–8 (mục 3.2) vào `UspList`, đúng nguyên số |
