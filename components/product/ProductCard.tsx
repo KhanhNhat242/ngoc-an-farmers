@@ -1,0 +1,78 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import type { CSSProperties } from 'react'
+import type { Product } from '@/types'
+import { categoryById } from '@/data/categories'
+import { imageCropStyle, isSolemnProduct } from '@/data/products'
+import { cx, formatPrice, nb } from '@/lib/format'
+import AddToCartButton from './AddToCartButton'
+import OcopBadge, { showOcop } from './OcopBadge'
+
+export const originLabel = (p: Product) =>
+  p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : p.origin === 'viet' ? 'Hàng Việt' : null
+
+/** Nhãn trên thẻ: chỉ hiện khi phân biệt được món (gần như mọi món đều là hàng Việt → không lặp nhãn đó) */
+const cardTag = (p: Product) => (p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : null)
+
+export default function ProductCard({
+  product: p,
+  index = 0,
+  className,
+}: {
+  product: Product
+  index?: number
+  className?: string
+}) {
+  const href = `/san-pham/${p.slug}`
+  const tag = cardTag(p)
+  const solemn = isSolemnProduct(p)
+  return (
+    <article
+      data-reveal="up"
+      style={{ '--reveal-delay': `${(index % 4) * 80}ms` } as CSSProperties}
+      className={cx(
+        'card lift-soft group flex h-full flex-col overflow-hidden',
+        solemn && 'solemn',
+        className,
+      )}
+    >
+      <Link href={href} className="relative block aspect-square overflow-hidden bg-cream" tabIndex={-1} aria-hidden>
+        <Image
+          src={p.images[0]}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
+          className="zoom-soft object-cover"
+          style={imageCropStyle(p)}
+        />
+        {tag && (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-ivory/90 px-2.5 py-1 text-[0.75rem] font-semibold text-earth-deep backdrop-blur sm:left-3 sm:top-3 sm:text-[0.8125rem]">
+            {tag}
+          </span>
+        )}
+        {showOcop(p) && <OcopBadge sample={p.ocopSample} className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3" />}
+      </Link>
+
+      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+        <p className="mb-1 truncate text-[0.875rem] text-muted">
+          {categoryById[p.category].name}
+        </p>
+        <h3 className="font-display text-[1rem] font-semibold leading-snug [text-wrap:pretty] sm:text-[1.15rem]">
+          <Link href={href} className="transition-colors hover:text-terracotta-deep">
+            {nb(p.name)}
+          </Link>
+        </h3>
+        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted sm:line-clamp-2 sm:text-base">
+          {nb(p.short)}
+        </p>
+        <div className="mt-auto pt-4 [&>p]:mb-3">
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-[1.05rem] font-bold text-earth-deep sm:text-[1.2rem]">{formatPrice(p.price)}</span>
+            <span className="text-[0.8125rem] text-muted">/ {p.unit}</span>
+          </p>
+          <AddToCartButton slug={p.slug} name={p.name} compact className="w-full" />
+        </div>
+      </div>
+    </article>
+  )
+}
