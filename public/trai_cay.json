@@ -10,7 +10,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-005_gio-trai-cay-sinh-nhat-tone-trang.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -20,7 +22,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-006_khay-qua-trai-cay-sinh-nhat-850k.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -30,7 +34,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-007_gio-qua-sinh-nhat-trai-cay-mon-qua-sinh-nhat-dac-biet.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -40,7 +46,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-008_hop-hoa-qua-trai-tim-hop-qua-cherry.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -50,7 +58,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-009_hop-trai-cay-tron-mung-ngay-quoc-te-phu-nu.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -60,7 +70,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-010_hop-trai-cay-tinh-yeu-ngay-8-3.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -70,7 +82,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-011_gio-trai-cay-qua-tang-8-3-sang-trong-y-nghia.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -80,7 +94,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-012_hop-trai-cay-cao-cap-qua-tang-y-nghia-ngay-8-3.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -90,7 +106,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-013_hop-trai-cay-tuoi-qua-tang-8-3-ngot-ngao-tinh-te.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -100,7 +118,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-014_hop-qua-dau-kem-hoa-tuoi-mon-qua-ngay-8-3.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -110,7 +130,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-015_khay-qua-trai-cay-vuong-hoa-tuoi-ngay-quoc-te-phu-nu.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -120,7 +142,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-016_khay-qua-trai-cay-mung-ngay-quoc-te-phu-nu.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -130,7 +154,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-017_gio-qua-trai-cay-8-3-tang-vo.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -140,7 +166,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-018_gio-trai-cay-mung-ngay-phu-nu-viet-nam-20-10.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -150,7 +178,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-019_hop-trai-cay-hoa-tuoi-20-11.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -160,7 +190,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-020_hop-qua-trai-cay-mung-ngay-20-11.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -170,7 +202,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-021_hop-qua-20-11.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -180,7 +214,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-022_hop-qua-trai-cay-don-gian-tien-loi-20-11.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -190,7 +226,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-023_hop-qua-trai-cay-kiwi-20-11.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -200,7 +238,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-025_gio-trai-cay-chia-buon.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -210,7 +250,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-026_gio-trai-cay-thanh-kinh-phan-uu.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -220,7 +262,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-027_xoai-cat-hoa-loc-loai-vip.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -230,7 +274,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-030_mang-cut-lai-thieu.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -240,7 +286,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-031_mang-cut-thai-sieu-vip.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -250,7 +298,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-032_mang-cuc-vuon-thai-lan.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -260,7 +310,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-034_cam-xoan-mien-tay-vietgap.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -270,7 +322,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-035_cam-sanh-mien-tay-loai-1.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -280,7 +334,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-036_cam-canh.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -290,7 +346,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-038_nhan-xuong-com-vang-loai-1.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -300,7 +358,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-039_nhan-thai-indo.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -310,7 +370,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-041_cha-la-vang-tuoi.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -320,7 +382,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-042_cha-la-do-tuoi-thai-lan.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -330,7 +394,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-043_cha-la-tuoi-peru.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -340,7 +406,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-044_cha-la-peru-sale-1kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -350,7 +418,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-045_cha-la-chin-an-lien.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -360,7 +430,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-046_cha-la-nam-phi-cha-la-chin.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -370,7 +442,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-047_cha-la-tuoi-nam-phi.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -380,7 +454,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-048_man-hau-dac-san-nui-rung-tay-bac.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -390,7 +466,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-049_man-roc-hat.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -400,7 +478,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-050_man-duong-roc-hat.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -410,7 +490,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-051_man-uc-ruot-do.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -420,7 +502,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-052_man-uc-ruot-vang.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -430,7 +514,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-053_man-uc-sale.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -440,7 +526,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-054_man-do-my-hang-bay.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -450,7 +538,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-055_man-duong-chile.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -460,7 +550,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-056_man-chile-ruot-do.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -470,7 +562,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-057_man-cherry-sale.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -480,7 +574,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-058_hong-gion-moc-chau.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -490,7 +586,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-059_hong-mat-van-son.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -500,7 +598,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-060_hong-gion-han-quoc.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -510,7 +610,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-061_hong-gion-new-zealand.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -520,7 +622,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-062_hong-tao-nhap-khau.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -530,7 +634,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-063_hong-tao-tuoi.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -540,7 +646,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-064_hong-tao-milk.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -550,7 +658,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-065_hong-tao-vip-1-chibi-1-3kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -560,7 +670,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-066_hong-tao-tuoi-nhap-khau-uc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -570,7 +682,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-067_hong-tao-nhap-khau-uc-1kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -580,7 +694,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-068_hong-tao-uc-tuoi-vip.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -590,7 +706,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-069_tao-envy-size-88-100.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -600,7 +718,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-070_tao-envy-new-zealand-cuoi-mua-co-trung-size-70.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -610,7 +730,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-071_tao-envy-my-size-30.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -620,7 +742,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-072_tao-envy-new-zealand-size-30.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -630,7 +754,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-073_tao-envy-size-trung.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -640,7 +766,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-074_tao-envy-size-dai.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -650,7 +778,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-075_tao-envy-size-nho.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -660,7 +790,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-076_tao-envy-nzl-3-trai.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -670,7 +802,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-077_tao-envy-nzl-12-trai.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -680,7 +814,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-078_tao-envy-cat-san-khay-500g.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -690,7 +826,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-079_tao-envy-thung-si-hot-deal-combo-tao-mua-he.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -700,7 +838,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-080_tao-envy-size-88-thung-18kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -710,7 +850,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-081_tao-envy-size-72-thung-18kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -720,7 +862,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-082_quyt-jph.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -730,7 +874,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-083_quyt-h-citrus.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -740,7 +886,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-084_quyt-uc-iron-bark.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -750,7 +898,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-085_quyt-uc-nhap-khau-thung.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -760,7 +910,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-086_quyt-uc-2ph.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -770,7 +922,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-087_quyt-chum-giong-nhat-nhap-khau.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -780,7 +934,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-088_quyt-chum-han-quoc-thung-3-kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -790,7 +946,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-089_quyt-nhat-ban-wokan-hop-2-kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -800,7 +958,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-090_nho-mau-don-han-quoc.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -810,7 +970,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-091_nho-mau-don-han-quoc-hop-450gr.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -820,7 +982,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-092_nho-mau-don-dai-loan.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -830,7 +994,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-093_nho-mau-don-sale-cuong-se-rung-cuong.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -840,7 +1006,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-094_nho-do-uc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -850,7 +1018,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-095_nho-do-crimson.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -860,7 +1030,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-096_nho-do-khong-hat-my.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -870,7 +1042,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-097_nho-keo-peru.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -880,7 +1054,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-098_nho-keo-do-candy-snaps-anthony-hop-550g.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -890,7 +1066,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-099_nho-keo-my-candy.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -900,7 +1078,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-100_nho-keo-den.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -910,7 +1090,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-101_nho-keo-do-hello-uc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -920,7 +1102,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-102_nho-den-keo-candy-crunch-uc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -930,7 +1114,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-103_nho-den-khong-hat-my.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -940,7 +1126,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-104_nho-den-nam-phi.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -950,7 +1138,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-105_nho-den-uc.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -960,7 +1150,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-106_nho-den-black-grapes.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -970,7 +1162,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-107_nho-sua-2-chum-3kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -980,7 +1174,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-108_nho-sua-co-gai.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -990,7 +1186,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-109_nho-sua-cao-cap.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1000,7 +1198,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-110_nho-sua-6-hop.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1010,7 +1210,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-111_nho-do-trai-tim.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1020,7 +1222,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-112_nho-ngon-tay-my.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1030,7 +1234,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-113_nho-xanh-my.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1040,7 +1246,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-114_nho-xanh-my-sale.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1050,7 +1258,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-115_nho-xanh-my-autumn-crisp.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1060,7 +1270,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-116_nho-xanh-autumn-sweet.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1070,7 +1282,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-117_nho-xanh-my-royalty.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1080,7 +1294,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-118_nho-xanh-sugar-drop-my.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1090,7 +1306,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-119_nho-xanh-nhap-khau-khong-hat-gion-ngot-tuoi.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1100,7 +1318,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-120_nho-xanh-uc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1110,7 +1330,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-121_nho-xanh-uc-hello.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1120,7 +1342,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-122_nho-xanh-uc-sale-80k-kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1130,7 +1354,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-123_nho-xanh-khong-hat-uc-hang-air.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1140,7 +1366,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-124_nho-xanh-air-chief.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1150,7 +1378,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-125_nho-xanh-bella.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1160,7 +1390,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-126_nho-xanh-nam-phi-thung-4-5-kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1170,7 +1402,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-127_nho-xanh-nam-phi-autumn-crisp.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1180,7 +1414,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-128_nho-xanh-peru-ipg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1190,7 +1426,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-129_kiwi-vang-new-zealand.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1200,7 +1438,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-130_kiwi-vang-phap.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1210,7 +1450,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-131_kiwi-vang-phap-sale-hang-chin-an-lien.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1220,7 +1462,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-132_kiwi-vang-dai-loan-size-22.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1230,7 +1474,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-133_kiwi-xanh-zespri-new-zealand.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1240,7 +1486,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-134_kiwi-ruot-do-zespri-new-zealand.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1250,7 +1498,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-135_kiwi-berry.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1260,7 +1510,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-136_kiwi-xanh-cat-san-500g.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1270,7 +1522,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-137_kiwi-vang-cat-san-500g.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1280,7 +1534,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-138_mam-trai-cay-cao-cap.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1290,7 +1546,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-139_mam-trai-cay-le-tet.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1300,7 +1558,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-140_mam-ngu-qua-nhap-khau.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1310,7 +1570,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-141_mam-ngu-qua-tet.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1320,7 +1582,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-142_gio-trai-cay-cung-gio.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1330,7 +1594,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-143_gio-trai-cay-dam-gio.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1340,7 +1606,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-144_gio-trai-cay-kinh-le.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1350,7 +1618,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-147_gio-trai-cay-300k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1360,7 +1630,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-148_gio-trai-cay-400k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1370,7 +1642,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-149_gio-trai-cay-450k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1380,7 +1654,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-150_gio-trai-cay-500k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1390,7 +1666,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-151_gio-qua-500k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1400,7 +1678,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-152_gio-trai-cay-tron-550k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1410,7 +1690,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-153_gio-qua-trai-cay-750k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1420,7 +1702,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-154_gio-qua-trai-cay-1-000-000k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1430,7 +1714,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-155_gio-qua-trai-cay-1-200k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1440,7 +1726,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-156_gio-trai-cay-1200k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1450,7 +1738,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-157_gio-qua-trai-cay-cao-cap-1-100k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1460,7 +1750,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-158_gio-trai-cay-cao-cap-vip-01.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1470,7 +1762,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-159_gio-qua-trai-cay-co-ban.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1480,7 +1774,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-160_gio-qua-trai-cay-cao-cap.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1490,7 +1786,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-161_gio-trai-cay-cao-cap-qua-bieu-sang-trong-y-nghia.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1500,7 +1798,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-162_gio-qua-don-gian.png",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1510,7 +1810,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-163_gio-qua-tang-dip-le.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1520,7 +1822,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-164_gio-qua-trai-cay-qua-tang-ngay-le.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1530,7 +1834,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-165_gio-trai-cay-tang-le-1500k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1540,7 +1846,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-166_gio-trai-cay-tham-tang.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -1550,7 +1858,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-167_gio-trai-cay-mung-khai-truong.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1560,7 +1870,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-168_gio-trai-cay-vuong-mung-tan-gia.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1570,7 +1882,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-169_gio-qua-trai-cay-tang-doi-tac-kinh-doanh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1580,7 +1894,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-170_gio-trai-cay-tang-doi-tac-tone-xanh-sang-trong.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1590,7 +1906,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-171_gio-trai-cay-tron-tone-trang-gio-qua-tang.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1600,7 +1918,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-172_gio-trai-cay-tone-trang.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1610,7 +1930,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-173_gio-trai-cay-tone-cam-mung-le.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1620,7 +1942,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-174_gio-trai-cay-tone-nau.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1630,7 +1954,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-175_gio-trai-cay-qua-tang-tone-do.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1640,7 +1966,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-176_gio-trai-cay-tone-tim.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1650,7 +1978,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-177_gio-qua-nho-mau-don-gio-qua-nho-sua-han-quoc.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1660,7 +1990,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-178_gio-trai-cay-mung-giang-sinh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1670,7 +2002,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-179_hop-qua-giang-sinh-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1680,7 +2014,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-180_gio-qua-tet-trai-cay-cao-cap.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1690,7 +2026,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-181_gio-trai-cay-tet-900k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1700,7 +2038,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-182_gio-trai-cay-tet-giap-thin-500k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1710,7 +2050,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-183_gio-trai-cay-tet-giap-thin-2000k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1720,7 +2062,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-184_gio-qua-tet-2024-xuan-nhu-y.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1730,7 +2074,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-185_gio-nho-cherry-nhap-khau-qua-bieu-tet.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1740,7 +2086,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-186_gio-tao-envy-do-cao-cap-qua-bieu-tet.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1750,7 +2098,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-187_gio-qua-trai-cay-tet-hong-phuc.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1760,7 +2110,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-188_gio-qua-trai-cay-tet-do-may-man.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1770,7 +2122,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-189_gio-qua-trai-cay-nhap-khau-xanh-tai-loc.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1780,7 +2134,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-190_gio-qua-trai-cay-cao-cap-qua-bieu-tet-sang-trong.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1790,7 +2146,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-191_gio-trai-cay-cam-quyt-uc.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1800,7 +2158,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-192_hop-trai-cay-qua-tang.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1810,7 +2170,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-193_hop-trai-cay-vuong-mini.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1820,7 +2182,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-194_hop-trai-cay-nhap-khau-qua-tang-dip-le.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1830,7 +2194,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-195_hop-qua-trai-cay-kem-tien-mat.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1840,7 +2206,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-196_hop-trai-cay-tron.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1850,7 +2218,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-197_hop-trai-cay-nho-cherry-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1860,7 +2230,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-198_hop-trai-cay-nho-quyt-cherry.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1870,7 +2242,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-199_hop-qua-tang-ban-be-nguoi-than.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1880,7 +2254,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-200_hop-qua-trai-cay-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1890,7 +2266,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-201_hop-trai-cay-qua-tang-vip.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1900,7 +2278,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-202_hop-qua-trai-cay-le-han-quoc.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1910,7 +2290,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-203_hop-qua-tet-nho-sua-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1920,7 +2302,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-204_hop-qua-tet-tao-dazzle-my-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1930,7 +2314,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-205_hop-qua-tet-tao-geewhiz-xanh-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1940,7 +2326,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-206_hop-qua-tet-tao-envy-nzl-8-trai-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1950,7 +2338,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-207_hop-qua-tet-tao-rockit.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1960,7 +2350,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-208_hop-qua-le-nau-4-trai-qua-tet.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1970,7 +2362,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-209_hop-qua-le-nau-6-trai-qua-tet.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -1980,7 +2374,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-210_kiwi-vang-zespri-hop-qua-tet-cao-cap-10-trai.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -1990,7 +2386,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-211_hop-qua-trai-cay-tet-nap-mica.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2000,7 +2398,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-212_hop-qua-tet-2024-xuan-phat-tai.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2010,7 +2410,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-213_set-qua-tang-tet-tao-envy-new-zealand.jpg",
         "description": null,
-        "category": "Set quà trái cây",
+        "category_goc": "Set quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2020,7 +2422,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-214_set-qua-tet-tao-envy.jpg",
         "description": null,
-        "category": "Set quà trái cây",
+        "category_goc": "Set quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2030,7 +2434,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-215_khay-qua-tet-2024-xuan-phat-loc.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2040,7 +2446,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-216_khay-trai-cay-cao-cap.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2050,7 +2458,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-217_khay-trai-cay-cao-cap-nho-mau-don-han-quoc-va-na-dai-dai-loa.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2060,7 +2470,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-218_khay-qua-trai-cay-nho-mau-don-han-quoc.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2070,7 +2482,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-219_khay-qua-trai-cay-le-sua.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2080,7 +2494,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-220_khay-qua-tao-envy-my.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2090,7 +2506,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-221_khay-trai-cay-luc-giac-mung-khai-truong.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2100,7 +2518,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-222_khay-trai-cay-tone-do.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2110,7 +2530,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-223_thung-qua-cherry.jpg",
         "description": null,
-        "category": "Thùng quà trái cây",
+        "category_goc": "Thùng quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2120,7 +2542,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-224_thung-qua-dau-han-quoc.jpg",
         "description": null,
-        "category": "Thùng quà trái cây",
+        "category_goc": "Thùng quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2130,7 +2554,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-225_gio-trai-cay-hoa-tuoi.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2140,7 +2566,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-226_gio-trai-cay-hoa-tuoi-cao-cap.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2150,7 +2578,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-227_gio-trai-cay-hoa-tuoi-vip.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2160,7 +2590,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-228_gio-qua-mix-hoa-tuoi-1-000-000k.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2170,7 +2602,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-229_gio-trai-cay-tron-hoa-tuoi.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2180,7 +2614,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-230_gio-trai-cay-tron-mix-hoa-tuoi.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2190,7 +2626,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-231_gio-trai-cay-hoa-tuoi-tone-trang.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2200,7 +2638,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-232_gio-qua-tang-bia-va-hoa-tuoi.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2210,7 +2650,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-233_khay-trai-cay-luc-giac-mix-hoa-tuoi.jpg",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2220,7 +2662,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-234_hop-qua-trai-cay-mix-hoa-tuoi-500k.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2230,7 +2674,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-235_hop-qua-trai-cay-mix-hoa-tuoi.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2240,7 +2686,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-236_hop-qua-trai-cay-mix-hoa-tuoi-1000k.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2250,7 +2698,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-237_hop-qua-trai-cay-kem-hoa-tuoi-01.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2260,7 +2710,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-238_hop-qua-trai-cay-kem-hoa-tuoi-02.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2270,7 +2722,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-239_hop-qua-cherry-dau-quyt-mix-hoa-tuoi.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2280,7 +2734,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-240_hop-qua-socola-mix-hoa-tuoi.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2290,7 +2746,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-241_hop-qua-trai-cay-mix-hoa-tuoi-va-ruou-vang-1500k.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Hoa kết hợp trái cây",
         "url": null
       },
       {
@@ -2300,7 +2758,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-242_tra-richard-tra-den-ba-tuoc-nga.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trà, cà phê, ca cao, sâm",
         "url": null
       },
       {
@@ -2310,7 +2770,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-243_tra-den-richard-royal-love-nga-hop-80g.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trà, cà phê, ca cao, sâm",
         "url": null
       },
       {
@@ -2320,7 +2782,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-244_sua-bot-milo-uc-750g-lon.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Bột, ngũ cốc, các loại hạt",
         "url": null
       },
       {
@@ -2330,7 +2794,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-245_bot-ngu-coc-dinh-duong-damtuh.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Bột, ngũ cốc, các loại hạt",
         "url": null
       },
       {
@@ -2340,7 +2806,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-246_hat-chia-den-mexico-500g.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Bột, ngũ cốc, các loại hạt",
         "url": null
       },
       {
@@ -2350,7 +2818,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-247_nho-kho-sunview-chinh-ngach-jumbo-size.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2360,7 +2830,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-248_nho-kho-lon-sunview-mix-my.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2370,7 +2842,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-249_nho-kho-uc-nguyen-canh-thung-premium-australian-clusters-tho.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2380,7 +2854,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-250_hong-say-deo-hop.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2390,7 +2866,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-251_mo-say-deo-tho-nhi-ky.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2400,7 +2878,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-252_ky-tu-say-kho-thuong-hang-organic-healthy-garden.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2410,7 +2890,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-253_ky-tu-nuts-talk-goji-berries-350g.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2420,7 +2902,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-254_tao-do-kho-han-quoc-hop-1kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2430,7 +2914,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-255_tao-do-kho-han-quoc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2440,7 +2926,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-256_tao-do-kho.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2450,7 +2938,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-257_cha-la-kho-nguyen-canh-sanwan.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2460,7 +2950,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-258_cha-la-kho-canh-hosna.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2470,7 +2962,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-259_cha-la-mat-say-kho-1kg.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Trái cây sấy dẻo, mứt",
         "url": null
       },
       {
@@ -2480,7 +2974,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-262_sam-wonkisam-han-quoc-dong-chai-120ml.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Dinh dưỡng đặc biệt",
         "url": null
       },
       {
@@ -2490,7 +2986,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-263_tinh-chat-nghe-nano-han-quoc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2500,7 +2998,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-264_nuoc-trai-cay-len-men-nho.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2510,7 +3010,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-265_nuoc-trai-cay-len-men-tao.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2520,7 +3022,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-266_nuoc-trai-cay-len-men-cherry.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2530,7 +3034,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-275_nuoc-ep-luu-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2540,7 +3046,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-276_nuoc-ep-dua-luoi-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2550,7 +3058,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-277_nuoc-ep-le-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2560,7 +3070,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-278_nuoc-ep-nho-do-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2570,7 +3082,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-279_nuoc-ep-nho-xanh-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2580,7 +3094,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-280_nuoc-ep-tao-xanh-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2590,7 +3106,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-281_nuoc-ep-tao-tuoi-500ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2600,7 +3118,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-282_nuoc-ep-tao-xanh-330ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2610,7 +3130,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-283_nuoc-ep-nho-xanh-330ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2620,7 +3142,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-284_nuoc-ep-luu-tuoi-330ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2630,7 +3154,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-285_nuoc-ep-oi-tuoi-330ml.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2640,7 +3166,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-286_nuoc-ep-tao-tuoi-nhap-khau-nguyen-chat-330ml.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2650,7 +3178,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-287_nuoc-hat-chia-basil-seed.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": "Bột, ngũ cốc, các loại hạt",
         "url": null
       },
       {
@@ -2660,7 +3190,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-288_nuoc-soda-welch-s.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2670,7 +3202,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-289_nuoc-soda-nhat.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2680,7 +3214,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-290_coca-nhat-mini.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2690,7 +3226,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-291_banh-mi-hoa-cuc-phap-500gr.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2700,7 +3238,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-292_banh-mi-hoa-cuc-phap-210g.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2710,7 +3250,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-293_banh-pocket-bread-dua-taiwan.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2720,7 +3262,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-294_banh-trung-thu-taithong-malaysia.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2730,7 +3274,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-295_banh-trung-thu-lava-khoai-mon.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2740,7 +3286,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-296_banh-trung-thu-lava-joysweet.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2750,7 +3298,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-297_sua-meiji-0-1-tuoi-vien-nen-nhat-27g-x-24-goi-hop.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       },
       {
@@ -2760,7 +3310,9 @@
         "old_price": null,
         "image": "/images/trai-cay/traicaytonyteo/dong-298_mi-mug-vang-cho-be-nhat-24gr-goi.png",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Thực phẩm dinh dưỡng",
+        "nhom_con": null,
         "url": null
       }
     ]
@@ -2776,7 +3328,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-299_hoa-mau-1.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2786,7 +3340,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-300_hoa-mau-2.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2796,7 +3352,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-301_hoa-mau-3.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2806,7 +3364,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-302_gio-trai-cay-sinh-nhat-tang-nguoi-yeu.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2816,7 +3376,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-303_gio-trai-cay-sinh-nhat-tang-vo.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2826,7 +3388,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-304_gio-trai-cay-sinh-nhat-tang-bo.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2836,7 +3400,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-305_gio-trai-cay-chuc-mung-sinh-nhat-me-eus710.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2846,7 +3412,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-306_gio-trai-cay-sinh-nhat-tang-sep.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2856,7 +3424,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-307_gio-trai-cay-sinh-nhat-tang-doi-tac.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2866,7 +3436,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-308_gio-trai-cay-sinh-nhat-tang-khach-hang.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2876,7 +3448,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-309_gio-trai-cay-tang-sinh-nhat-dong-nghiep-eus703.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2886,7 +3460,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-310_hop-qua-trai-cay-sinh-nhat-cao-cap.jpg",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2896,7 +3472,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-311_gio-trai-cay-sinh-nhat-cao-cap-eus701.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2906,7 +3484,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-312_gio-trai-cay-tang-sinh-nhat-eus1800.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2916,7 +3496,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-313_gio-trai-cay-mung-sinh-nhat.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2926,7 +3508,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-314_gio-trai-cay-sinh-nhat-sang-trong-eus107.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2936,7 +3520,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-315_gio-trai-cay-sinh-nhat-tphcm-eus110.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2946,7 +3532,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-316_gio-trai-cay-sinh-nhat-dep-eus105.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2956,7 +3544,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-317_gio-trai-cay-chuc-mung-sinh-nhat-eus103.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2966,7 +3556,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-318_gio-trai-cay-qua-tang-sinh-nhat-eus401.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2976,7 +3568,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-319_gio-trai-cay-tang-sinh-nhat-eus-500.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2986,7 +3580,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-320_gio-trai-cay-sinh-nhat-quan-1.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -2996,7 +3592,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-321_gio-trai-cay-sinh-nhat-quan-2.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3006,7 +3604,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-322_gio-trai-cay-sinh-nhat-quan-3-eus1300.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3016,7 +3616,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-323_gio-trai-cay-sinh-nhat-quan-4-eus505.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3026,7 +3628,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-324_gio-trai-cay-sinh-nhat-quan-5-eus5009.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3036,7 +3640,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-325_gio-trai-cay-sinh-nhat-quan-7.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3046,7 +3652,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-326_gio-trai-cay-sinh-nhat-quan-8.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3056,7 +3664,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-327_gio-trai-cay-sinh-nhat-quan-11.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3066,7 +3676,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-328_gio-trai-cay-sinh-nhat-quan-binh-thanh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3076,7 +3688,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-329_gio-trai-cay-sinh-nhat-quan-phu-nhuan.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3086,7 +3700,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-330_gio-trai-cay-sinh-nhat-quan-tan-binh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3096,7 +3712,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-331_gio-trai-cay-tang-vo-2010.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3106,7 +3724,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-332_gio-qua-trai-cay-2010-dep.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3116,7 +3736,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-333_gio-trai-cay-ngay-phu-nu-viet-nam-eus534.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3126,7 +3748,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-334_qua-tang-trai-cay-2010-eus536.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3136,7 +3760,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-335_gio-trai-cay-tang-co-giao-2010-eus533.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3146,7 +3772,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-336_gio-trai-cay-2010-eus532.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3156,7 +3784,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-337_gio-trai-cay-cung-vieng-eus627.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3166,7 +3796,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-338_gio-trai-cay-dam-tang-eus304.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3176,7 +3808,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-339_gio-trai-cay-chia-buon-eus303.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3186,7 +3820,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-340_gio-trai-cay-chia-buon-quan-4.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3196,7 +3832,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-341_gio-trai-cay-kinh-vieng.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3206,7 +3844,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-342_gio-trai-cay-tham-vieng-2.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3216,7 +3856,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-343_gio-trai-cay-vieng-dam-tang-01.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3226,7 +3868,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-344_mang-cut.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -3236,7 +3880,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-345_tao-envy-s72.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3246,7 +3892,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-346_tao-envy-s28.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3256,7 +3904,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-347_quyt-uc.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3266,7 +3916,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-348_khay-quyt-uc.webp",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3276,7 +3928,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-349_nho-mau-don-han.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3286,7 +3940,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-350_nho-xanh-uc.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3296,7 +3952,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-351_kiwi-vang-phap.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3306,7 +3964,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-352_cherry-my-ngot-don.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3316,7 +3976,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-353_cherry-chile.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3326,7 +3988,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-354_viet-quat.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3336,7 +4000,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-355_tao-rockit.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3346,7 +4012,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-356_tao-xanh-my.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3356,7 +4024,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-357_gio-qua-cherry.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3366,7 +4036,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-358_cam-kieng.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -3376,7 +4048,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-359_le-nau.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3386,7 +4060,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-360_le-sua.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3396,7 +4072,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-361_le-nam-phi.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây nhập khẩu",
         "url": null
       },
       {
@@ -3406,7 +4084,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-362_bo-sap-034-sieu-deo-sieu-ngon.jpg",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -3416,7 +4096,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-363_dua-luoi-viet.webp",
         "description": null,
-        "category": "Trái cây",
+        "category_goc": "Trái cây",
+        "category": "Trái cây tươi",
+        "nhom_con": "Trái cây trong nước",
         "url": null
       },
       {
@@ -3426,7 +4108,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-364_gio-trai-cay-cung-chua-eus628.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3436,7 +4120,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-365_gio-trai-cay-kinh-le.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3446,7 +4132,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-366_gio-trai-cay-cung-gio-dep.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3456,7 +4144,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-367_gio-trai-cay-dam-gio-nhap-khau-eus607.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3466,7 +4156,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-368_gio-trai-cay-dam-gio-truyen-thong-eus606.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3476,7 +4168,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-369_gio-trai-cay-thap-huong-dam-gio.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3486,7 +4180,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-370_gio-trai-cay-dam-gio-ong-ba-eus604.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3496,7 +4192,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-371_gio-trai-cay-cung-gio-gia-tien-eus603.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3506,7 +4204,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-372_gio-trai-cay-dam-gio-cao-cap-eus602.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3516,7 +4216,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-373_gio-trai-cay-dam-gio-sang-trong-dang-le-trang-nha.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3526,7 +4228,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-374_gio-trai-cay-dam-gio-tphcm-eus610.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3536,7 +4240,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-375_gio-trai-cay-dam-gio-tphcm-eus0531.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3546,7 +4252,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-376_gio-trai-cay-dam-gio-vip.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3556,7 +4264,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-377_gio-trai-cay-dam-gio.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3566,7 +4276,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-378_gio-trai-cay-kinh-gio-600.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3576,7 +4288,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-379_gio-trai-cay-dam-gio-quan-1.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3586,7 +4300,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-380_gio-trai-cay-dam-gio-quan-5-eus509.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3596,7 +4312,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-381_gio-trai-cay-dam-gio-quan-7-giao-nhanh-trang-trong.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3606,7 +4324,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-382_gio-trai-cay-dam-gio-quan-11.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3616,7 +4336,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-383_gio-trai-cay-dam-gio-quan-phu-nhuan.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3626,7 +4348,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-384_gio-trai-cay-dam-gio-quan-tan-binh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Mâm lễ hoa – trái cây",
         "url": null
       },
       {
@@ -3636,7 +4360,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-385_gio-trai-cay-300k-tphcm.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3646,7 +4372,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-386_gio-trai-cay-500k-gan-day.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3656,7 +4384,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-387_gio-qua-duoi-1-trieu1.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3666,7 +4396,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-388_gio-trai-cay-khong-hoa-duoi-1tr.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3676,7 +4408,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-389_gio-qua.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3686,7 +4420,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-390_gio-qua-tu-1tr-den-2tr.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3696,7 +4432,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-391_gio-trai-cay-16tr.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3706,7 +4444,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-392_gio-trai-cay-khong-hoa-cao-cap.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3716,7 +4456,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-393_gio-trai-cay-cao-cap.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3726,7 +4468,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-394_gio-trai-cay-cao-cap-eus2000.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3736,7 +4480,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-395_gio-qua-trai-cay-22-trieu.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3746,7 +4492,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-396_gio-trai-cay-dep-qua-tang-tu-trai-cay-nhap-khau.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3756,7 +4504,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-397_gio-trai-cay-cao-cap-tang-doi-tac.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3766,7 +4516,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-398_gio-trai-cay-tang-doi-tac-vip.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3776,7 +4528,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-399_gio-qua-3-trieu.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3786,7 +4540,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-400_gio-qua-4-trieu.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3796,7 +4552,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-401_gio-qua-5-trieu1.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3806,7 +4564,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-402_gio-qua-5-trieu.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3816,7 +4576,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-403_gio-trai-cay-suc-khoe.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3826,7 +4588,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-404_gio-trai-cay-tang-suc-khoe.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3836,7 +4600,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-405_gio-trai-cay-tinh-hoa.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3846,7 +4612,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-406_gio-trai-cay-loc-phat.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3856,7 +4624,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-407_gio-trai-cay-tri-an.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3866,7 +4636,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-408_gio-trai-cay-huong-sac.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3876,7 +4648,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-409_gio-trai-cay-hanh-phuc.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3886,7 +4660,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-410_gio-trai-cay-cat-tuong.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3896,7 +4672,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-411_gio-trai-cay-an-nhien.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3906,7 +4684,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-412_gio-trai-cay-ngot-ngao-eus658.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3916,7 +4696,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-413_gio-trai-cay-vung-buoc.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3926,7 +4708,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-414_gio-trai-cay-thanh-tao.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3936,7 +4720,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-415_gio-trai-cay-hai-hoa.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3946,7 +4732,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-416_gio-trai-cay-ban-mai.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3956,7 +4744,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-417_gio-trai-cay-quan-2-dich-vu-giao-hang-nhanh-trong-1-gio.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3966,7 +4756,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-418_gio-trai-cay-mung-ngay-thay-thuoc-viet-nam.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3976,7 +4768,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-419_gio-trai-cay-tang-tan-gia.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3986,7 +4780,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-420_gio-trai-cay-mung-tan-gia-nha-moi.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -3996,7 +4792,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-421_gio-trai-cay-mung-tan-gia.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4006,7 +4804,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-422_gio-trai-cay-khai-truong-eus201.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4016,7 +4816,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-423_gio-trai-cay-khai-truong-cua-hang-eus205.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4026,7 +4828,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-424_gio-trai-cay-khai-truong-sang-trong-eus204.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4036,7 +4840,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-425_gio-trai-cay-khai-truong-hong-phat.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4046,7 +4852,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-426_gio-trai-cay-khai-truong.webp",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4056,7 +4864,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-427_gio-trai-cay-khai-truong-quan-1.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4066,7 +4876,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-428_gio-trai-cay-khai-truong-quan-2-eus502.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4076,7 +4888,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-429_gio-trai-cay-khai-truong-quan-4-sang-trong-giao-nhanh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4086,7 +4900,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-430_gio-trai-cay-khai-truong-quan-5-eus508.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4096,7 +4912,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-431_gio-trai-cay-khai-truong-quan-7-eus513.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4106,7 +4924,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-432_gio-trai-cay-khai-truong-quan-11.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4116,7 +4936,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-433_gio-trai-cay-khai-truong-quan-phu-nhuan.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4126,7 +4948,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-434_gio-trai-cay-khai-truong-quan-tan-binh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4136,7 +4960,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-435_gio-trai-cay-tham-benh-quan-1.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4146,7 +4972,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-436_gio-trai-cay-tham-benh-quan-7.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4156,7 +4984,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-437_gio-trai-cay-tham-benh-quan-11.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4166,7 +4996,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-438_gio-trai-cay-tham-benh-quan-phu-nhuan.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4176,7 +5008,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-439_gio-trai-cay-tham-benh-quan-tan-binh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4186,7 +5020,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-440_gio-trai-cay-cao-cap-quan-1.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4196,7 +5032,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-441_gio-trai-cay-nhap-khau-quan-1-cao-cap-giao-nhanh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4206,7 +5044,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-442_gio-trai-cay-quan-2-eus501.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4216,7 +5056,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-443_gio-trai-cay-nhap-khau-quan-3.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4226,7 +5068,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-444_gio-trai-cay-quan-3-cao-cap.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4236,7 +5080,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-445_gio-trai-cay-quan-4-eus504.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4246,7 +5092,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-446_gio-trai-cay-quan-5-eus507.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4256,7 +5104,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-447_gio-trai-cay-nhap-khau-quan-6.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4266,7 +5116,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-448_gio-trai-cay-quan-6-cao-cap.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4276,7 +5128,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-449_gio-trai-cay-qua-tang-quan-7.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4286,7 +5140,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-450_gio-trai-cay-quan-7-eus510.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4296,7 +5152,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-451_gio-trai-cay-cao-cap-quan-7.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4306,7 +5164,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-452_gio-trai-cay-quan-8-eus522.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4316,7 +5176,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-453_gio-trai-cay-quan-10-eus519.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4326,7 +5188,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-454_gio-trai-cay-cao-cap-quan-11.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4336,7 +5200,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-455_gio-trai-cay-cao-cap-quan-phu-nhuan.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4346,7 +5212,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-456_gio-trai-cay-cao-cap-quan-tan-binh.jpg",
         "description": null,
-        "category": "Giỏ trái cây",
+        "category_goc": "Giỏ trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4356,7 +5224,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-457_hop-qua-mau-1.webp",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4366,7 +5236,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-458_hop-qua-mau-2.webp",
         "description": null,
-        "category": "Hộp quà trái cây",
+        "category_goc": "Hộp quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4376,7 +5248,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-459_khay-qua-mau-1.webp",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4386,7 +5260,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-460_khay-qua-mau-2.webp",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4396,7 +5272,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-461_khay-qua-mau-3.webp",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4406,7 +5284,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-462_khay-qua-trai-cay.webp",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       },
       {
@@ -4416,7 +5296,9 @@
         "old_price": null,
         "image": "/images/trai-cay/giotraicaydep/dong-463_khay-qua-1000k.webp",
         "description": null,
-        "category": "Khay quà trái cây",
+        "category_goc": "Khay quà trái cây",
+        "category": "Quà tặng",
+        "nhom_con": "Quà tặng trái cây",
         "url": null
       }
     ]

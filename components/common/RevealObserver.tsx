@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation'
 /**
  * Thêm .is-revealed cho phần tử [data-reveal] khi cuộn tới (hiện 1 lần).
  * Theo dõi cả phần tử thêm mới (lọc sản phẩm, chuyển trang).
+ * Lưu ý: khối client trong <Suspense> có thể hydrate SAU khi observer đã gắn class → phần tử [data-reveal]
+ * render trong component client phải có `suppressHydrationWarning` (React không vá lại className, class giữ nguyên).
  */
 export default function RevealObserver() {
   const pathname = usePathname()

@@ -35,22 +35,22 @@ const PRODUCT_REFS: Record<string, string> = {
   p11: `${NU}/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_3.jpg`, // Hạt điều rang muối
 }
 
-/** Ảnh nhóm (carousel 7 nhóm + slide hero). Trái cây dùng măng cụt – hàng Việt làm điểm nhấn (AGENTS.md §3). */
+/** Ảnh nhóm (carousel nhóm + slide hero). Trái cây dùng măng cụt – hàng Việt làm điểm nhấn (AGENTS.md §3). */
 const CATEGORY_REFS: Record<string, Ref> = {
   'hoa-tuoi': { src: `${FL}/vuon-hong.webp`, alt: 'Bó hồng phấn gói giấy hồng làm quà tặng' },
   'trai-cay-tuoi': { src: `${FR}/dong-344_mang-cut.webp`, alt: 'Măng cụt Việt vừa bổ, múi trắng ngà' },
-  nutrition: {
+  'dinh-duong': {
     src: `${NU}/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_3.jpg`,
     alt: 'Hạt điều rang muối còn vỏ lụa',
   },
-  'qua-tang-mam-le': { src: `${FR}/dong-463_khay-qua-1000k.webp`, alt: 'Khay quà trái cây thắt nơ đỏ' },
+  'qua-tang': { src: `${FR}/dong-463_khay-qua-1000k.webp`, alt: 'Khay quà trái cây thắt nơ đỏ' },
 }
 
-/** Ảnh nền slide hero (khổ ngang, chỉ đổi ở hero – carousel 7 nhóm vẫn dùng CATEGORY_REFS) */
+/** Ảnh nền slide hero (khổ ngang, chỉ đổi ở hero – carousel nhóm vẫn dùng CATEGORY_REFS) */
 const HERO_REFS: Record<string, Ref> = {
   'hoa-tuoi': { src: `${HE}/hero-banner-1.webp`, alt: 'Bó hồng phấn gói giấy hồng trên nền cây xanh' },
   'trai-cay-tuoi': { src: `${HE}/hero-banner-2.webp`, alt: 'Măng cụt Việt chín, vài trái bổ đôi lộ múi trắng' },
-  nutrition: { src: `${HE}/hero-banner-3.webp`, alt: 'Hũ hạt điều rang muối bên chén hạt điều trên bàn gỗ' },
+  'dinh-duong': { src: `${HE}/hero-banner-3.webp`, alt: 'Hũ hạt điều rang muối bên chén hạt điều trên bàn gỗ' },
 }
 
 /** Ảnh lẻ trong các section (key tự đặt) */

@@ -2,12 +2,13 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SLOGANS, siteConfig } from '@/config/site'
+import { POLICY_LINKS } from '@/config/policy'
 import { categories } from '@/data/categories'
 import { nb } from '@/lib/format'
 import { IconFacebook, IconPhone, IconPin, IconTiktok, IconZalo } from '@/components/common/Icons'
 
 export default function Footer() {
-  const { contact, links } = siteConfig
+  const { contact, links, business } = siteConfig
   return (
     <footer className="relative overflow-hidden bg-earth text-ivory/85">
       {/* Họa tiết nhánh lúa mờ */}
@@ -20,7 +21,7 @@ export default function Footer() {
         aria-hidden
       />
       <div className="container-x relative py-12 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.8fr_1.25fr] lg:gap-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.75fr_1fr_1.15fr] lg:gap-10 xl:gap-12">
           {/* Thương hiệu */}
           <div>
             <Link href="/" aria-label={`${siteConfig.name} – Trang chủ`} className="inline-block">
@@ -39,6 +40,17 @@ export default function Footer() {
                 'Chợ nông sản Việt giữa lòng Bình Dương: hoa tươi, trái cây, đặc sản OCOP, mâm lễ, quà tặng và cây xanh – tuyển chọn tận tâm cho mọi nhà.',
               )}
             </p>
+            {/* Thông tin pháp lý của hộ kinh doanh (không có thông tin cá nhân chủ hộ) */}
+            <dl className="mt-5 max-w-[26rem] space-y-1.5 border-t border-ivory/15 pt-5 text-[0.875rem] leading-relaxed text-ivory/80">
+              <div>
+                <dt className="sr-only">Đơn vị kinh doanh</dt>
+                <dd className="font-semibold text-ivory">{nb(business.legalName)}</dd>
+              </div>
+              <FooterFact label="Giấy CNĐK hộ kinh doanh số">
+                {business.registrationNo}, cấp lần đầu ngày {business.registeredOn}
+              </FooterFact>
+              <FooterFact label="Mã số thuế">{business.taxCode}</FooterFact>
+            </dl>
             <div className="mt-6 flex gap-3">
               <Social href={links.facebook} label="Facebook Ngọc An">
                 <IconFacebook className="h-5 w-5" />
@@ -77,6 +89,20 @@ export default function Footer() {
             </ul>
           </nav>
 
+          {/* Chính sách (REQUIREMENTS mục 14, F10) */}
+          <nav aria-label="Chính sách">
+            <h2 className="mb-4 font-sans text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-sand!">Chính sách</h2>
+            <ul className="space-y-2.5 text-[0.92rem]">
+              {POLICY_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="transition-colors hover:text-sand">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           {/* Liên hệ (NAP) */}
           <div>
             <h2 className="mb-4 font-sans text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-sand!">Liên hệ</h2>
@@ -87,7 +113,6 @@ export default function Footer() {
                   <a href={links.googleMaps} target="_blank" rel="noopener noreferrer" className="hover:text-sand">
                     {nb(contact.address)}
                   </a>
-                  {!contact.addressConfirmed && <Pending />}
                 </span>
               </li>
               <li className="flex gap-3">
@@ -96,19 +121,26 @@ export default function Footer() {
                   <a href={links.tel} className="font-semibold text-ivory hover:text-sand">
                     {contact.phoneDisplay}
                   </a>
-                  {!contact.hotlineConfirmed && <Pending text="Số liên hệ tạm, chờ hotline chính thức" />}
                 </span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-[0.875rem] text-ivory/80 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 border-t border-ivory/15 pt-6 text-center text-[0.875rem] text-ivory/80">
           <p>© 2026 {siteConfig.name}. {nb(SLOGANS.binhAn)}.</p>
-          <p>{nb('Ảnh sản phẩm là ảnh minh họa – giá trên web là giá tham khảo.')}</p>
         </div>
       </div>
     </footer>
+  )
+}
+
+function FooterFact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="inline">{label}: </dt>
+      <dd className="inline text-ivory">{children}</dd>
+    </div>
   )
 }
 
@@ -126,8 +158,3 @@ function Social({ href, label, children }: { href: string; label: string; childr
   )
 }
 
-function Pending({ text = 'Chờ xác nhận lần cuối' }: { text?: string }) {
-  return (
-    <span className="mt-1 block text-[0.8125rem] italic text-sand/80">({text})</span>
-  )
-}

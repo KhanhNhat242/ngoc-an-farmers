@@ -81,19 +81,19 @@
 
 ---
 
-## 5. Danh mục sản phẩm: 7 nhóm (bắt buộc đúng 7 nhóm, đúng thứ tự)
+## 5. Danh mục sản phẩm: 6 nhóm (bắt buộc đúng 6 nhóm, đúng thứ tự – khách chốt 08/12/2026)
 
-| # | Nhóm | Gồm |
-|---|---|---|
-| 1 | **Hoa tươi** | Hoa để bàn, sinh nhật, chúc mừng, 20/11, tốt nghiệp, khai giảng, 8/3, 14/2 |
-| 2 | **Trái cây tươi** | Trái cây trong nước và nhập khẩu (hàng xuất khẩu, hữu cơ, canh tác sạch); giỏ trái cây, set trái cây sinh nhật |
-| 3 | **Nutrition** | Thực phẩm thực dưỡng, eat clean, đặc sản OCOP, nông sản Việt phát thải thấp |
-| 4 | **Quà tặng & mâm lễ hoa – trái cây** | Sinh nhật, cúng lễ, đám giỗ |
-| 5 | **Cây xanh phong thủy** | Cây phong thủy, cây trong phòng, cây để bàn |
-| 6 | **Sản phẩm nhà Ngọc An** | Nước ép, sinh tố, bowl trái cây mix hạt, bánh bò bông, bánh bò rễ tre, yaourt |
-| 7 | **Nhóm khác** | Phân bón, giá thể, đất trồng, hạt giống, chậu, vật dụng thờ cúng |
+| # | Nhóm (id) | Nhóm con (id) | Gồm |
+|---|---|---|---|
+| 1 | **Hoa tươi** (`hoa-tuoi`) | – | Hồng 1 bông, sen, hướng dương, hoa sinh nhật, 14/2, 8/3, 20/10, 20/11, hoa hỗn hợp, hoa viếng, hoa cúng lễ |
+| 2 | **Trái cây tươi** (`trai-cay-tuoi`) | Trái cây trong nước (`trong-nuoc`) · Trái cây nhập khẩu (`nhap-khau`) | Xoài cát, chuối, cà chua, măng cụt, bưởi, cam, quýt, nhãn, thanh long, chà là tươi, mận, hồng · táo Envy, quýt Úc, nho, kiwi |
+| 3 | **Sản phẩm thực dưỡng** (`thuc-duong`) | – | Sản phẩm kèm biểu tượng OCOP, VietGAP, GlobalGAP, nông sản xuất khẩu, phát thải thấp (xem Q4/Q11 – chỉ gắn khi có xác nhận thật; minh họa thì có nhãn "Mẫu") |
+| 4 | **Quà tặng** (`qua-tang`) | Quà tặng hoa · Quà tặng trái cây · Hoa kết hợp trái cây · Mâm lễ hoa – trái cây (giao thừa, giỗ, chùa…) · Hộp quà thực dưỡng | Giỏ, khay, hộp quà; mâm cúng trái cây, trái cây kết hợp hoa |
+| 5 | **Dụng cụ trồng cây** (`dung-cu-trong-cay`) | Cây xanh · Đất trồng & giá thể · Chậu · Phân bón & dụng cụ trồng | Phát tài búp sen, hồng lộc, kim tiền, hạnh phúc, sống đời, sen đá; phân bón, giá thể, chậu, đất trồng, hạt giống |
+| 6 | **Thực phẩm dinh dưỡng** (`dinh-duong`) | Trà, cà phê, ca cao, sâm · Bột, ngũ cốc, các loại hạt · Trái cây sấy dẻo, mứt · Hải sản ăn liền · Bò, gà, heo · Dinh dưỡng đặc biệt (yến, sâm, tỏi đen) · Sản phẩm sinh học (tinh dầu, trầm, nhang, xịt côn trùng) | Bánh hạt, tinh bột thuộc nhóm "Bột, ngũ cốc, các loại hạt" |
 
-Phiếu ghi "5 mục + Thêm", nhưng phần chức năng ghi rõ **"danh mục sản phẩm theo 7 nhóm"**, nên mục 6 và 7 là nhóm riêng.
+Bộ nhóm cũ (7 nhóm, có "Sản phẩm nhà Ngọc An" và "Nhóm khác") **bỏ** từ 08/12/2026: cây xanh gộp vào Dụng cụ trồng cây; món nhà làm và vật dụng thờ cúng không còn trên web.
+Trang chủ có khối "sản phẩm tượng trưng" theo từng nhóm (`data/showcase.ts`), bấm ô → `/san-pham?nhom=…&loai=…`.
 
 ---
 
@@ -265,6 +265,16 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 07/12/2026 | Dev | Đầu trang `/san-pham` đổi theo ảnh mẫu khách gửi: ảnh tràn ngang phủ nâu đất, breadcrumb + tiêu đề trắng ở giữa, mép dưới là cung tròn màu nền (**ngoại lệ AGENTS.md §5** theo yêu cầu khách, như mép xé giấy trang Liên hệ), nút bo tròn "Tư vấn chọn quà" (mở Zalo) đặt trên đỉnh cung – thay nút "Shop now" của mẫu, không dùng làm nút cuộn xuống. Sửa 3 sản phẩm dùng chung ảnh `mam-ngu-qua.webp`: Thành Kính giữ ảnh nguyên khung, Bình An phóng vào mâm ngũ quả, Bộ lư hương phóng vào lư đồng (thêm trường `imageZoom`) |
 | 07/12/2026 | Dev | Slide "Cây phong thủy" của hero đổi ảnh sang chậu sen đá thật (Wikimedia, Tbatb, CC BY-SA 4.0 → ghi nguồn nhỏ ngay trên slide); câu mô tả slide thêm "sen đá" cho khớp ảnh. Carousel 7 nhóm vẫn dùng ảnh kim tiền |
 | 07/12/2026 | Dev | Header hòa vào hero ở 4 trang có hero (trang chủ, `/san-pham`, `/gioi-thieu`, `/lien-he`): đầu trang trong suốt, chữ và logo sáng; cuộn trong hero hiện nền nâu đất mờ; ra khỏi hero thì nền kem kéo xuống như rèm (tắt hiệu ứng khi `prefers-reduced-motion`). Hero trang chủ cao `100svh` nhưng tối đa `52rem`, màn hình lớn không còn bị hero chiếm hết |
+| 08/12/2026 | Dev | Khách yêu cầu: dòng chữ nhỏ trên slide "Hoa tươi" của hero đổi từ slogan 3 sang câu logo dạng "Trao gửi yêu thương – đong đầy Bình An" (`siteConfig.taglineHero`). Slogan 3 vẫn dùng ở các chỗ khác |
+| 08/12/2026 | Dev | Khách yêu cầu: header nền trắng đặc trên mọi trang, bỏ hiệu ứng trong suốt/đổi màu khi ở hero (thay mục 07/12 về header hòa vào hero). Hero 4 trang nằm ngay dưới header; hero trang chủ cao `100svh` trừ chiều cao header, tối đa `52rem` |
+| 08/12/2026 | Dev | Khách đổi danh mục: 7 nhóm → **6 nhóm** có nhóm con (mục 5). Bộ lọc `/san-pham` thêm nhóm con (`?loai=`), mở dưới nhóm đang chọn. Nhóm Sản phẩm thực dưỡng có biểu tượng OCOP / VietGAP / GlobalGAP / Xuất khẩu / Phát thải thấp (`certs`), hiện chưa có danh sách đạt chuẩn → 5 món minh họa gắn nhãn "Mẫu" (TODO xác nhận). Bỏ khối "Nhà Ngọc An" ở trang chủ; thêm khối sản phẩm tượng trưng theo nhóm (26 ảnh AI tạm, docs/IMAGE_CREDITS.md). Phân loại lại từng sản phẩm trong 4 file JSON (`category` = nhóm mới, `nhom_con`, giữ `category_goc`) |
+| 08/12/2026 | Dev | Footer thêm thông tin pháp lý từ Giấy chứng nhận đăng ký hộ kinh doanh: tên hộ kinh doanh, mã số hộ kinh doanh + ngày đăng ký lần đầu, mã số thuế (TODO xác nhận: dùng mã số hộ kinh doanh), địa chỉ trụ sở, điện thoại. Địa chỉ và SĐT coi là đã xác nhận theo giấy. Không đưa tên chủ hộ, email cá nhân |
+| 08/12/2026 | Dev | Trang Giới thiệu: hero đổi đoạn mô tả thành danh sách "Chuyên kinh doanh" theo khách; thêm section "Nhãn hàng và chứng nhận uy tín" – dải logo (`public/images/brands/`) chạy ngang phải → trái, dừng khi hover/focus, có nút Tạm dừng (WCAG 2.2.2), tooltip chú thích khi hover/focus từng logo; tắt chạy khi `prefers-reduced-motion`. Câu chú thích khách gửi; "Gạo ngon nhất" và việc dùng logo chứng nhận cần xác nhận (TODO) |
+| 08/12/2026 | Dev | Trang Giới thiệu: thêm lưới ảnh không gian cửa hàng theo mẫu khách (5 cột so le, chữ góc trên trái, danh sách điểm nhấn), giữ màu gốc ảnh; 9 ảnh phối cảnh nén WebP ≤ 140KB; ghi chú "Ảnh phối cảnh thiết kế cửa hàng". Tiêu đề "Nhãn hàng và chứng nhận uy tín" căn giữa |
+| 08/12/2026 | Dev | Trang Giới thiệu: hero rút gọn chữ (tiêu đề "Hàng Việt chất lượng cho người Việt", 4 nhãn lĩnh vực, dòng "Đặc biệt"). Lưới ảnh không gian cửa hàng: hover ảnh phóng nhẹ (`.zoom-soft`), bấm ảnh mở modal xem ảnh lớn (`<dialog>` gốc: Esc/nút đóng/bấm nền để đóng, nút và phím ← → chuyển ảnh, trả focus về ảnh đã bấm) |
+| 08/12/2026 | Dev | Footer: thông tin pháp lý chuyển lên cột 1 (dưới đoạn giới thiệu); dòng © căn giữa; thêm cột "Chính sách" (8 mục, đầu tiên là "Chính sách bán hàng") link tới `/chinh-sach-ban-hang` và các neo `#doi-tra #giao-hang #thanh-toan #bao-mat #khieu-nai #gia-ban #dat-hang` (khai báo `POLICY_LINKS` trong `config/policy.ts`). Trang F10 **chưa làm** → các link hiện ra 404 |
+| 08/12/2026 | Dev | Làm F10 – trang `/chinh-sach-ban-hang` theo ảnh mẫu khách: banner ảnh tối bo góc dưới, mục lục dính bên trái (tô mục đang đọc, mobile thu gọn), nội dung 10 mục nguyên văn PDF (sửa lỗi gõ theo Q10), bảng vận chuyển, khối liên hệ Zalo/Gọi cuối trang. Nội dung ở `config/policyContent.ts`, mọi con số đọc từ `POLICY` (thêm số ưu đãi 14.8). Neo các mục khớp cột "Chính sách" ở footer; "Giải quyết khiếu nại" neo vào dòng thời hạn khiếu nại (14.7); "Điều kiện cung cấp" neo mục 14.3 (TODO xác nhận) |
+| 08/12/2026 | Dev | Trang Sản phẩm: sidebar lọc đổi dấu +/− thành mũi tên ▾ (xoay khi mở); "Nhóm sản phẩm" – nhóm có nhóm con bỏ số lượng, thay bằng nút ▾ mở/đóng danh sách nhóm con (nhóm con giữ số lượng; nhóm đang chọn mở sẵn), nhóm không có nhóm con giữ số lượng. Thêm phân trang 12 sản phẩm/trang: `?trang=n` (trang 1 không ghi URL, đổi lọc về trang 1), nút ‹ › + số trang rút gọn (1 … 4 5 6 … 10), chuyển trang cuộn về đầu lưới, dòng "Đang hiển thị 13–24 / N sản phẩm" |
 
 ---
 
@@ -345,5 +355,5 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 2 | `components/cart/CheckoutForm.tsx` | Chưa có người nhận; khung giờ chỉ chặn giờ đã qua | Thêm người nhận (F4); khung giờ trong ngày bắt đầu ≥ 120 phút sau hiện tại; ghi chú đặt trước 1 ngày cho hàng thiết kế riêng / đơn lớn; ghi chú đặt cọc khi tổng ≥ 2.000.000 ₫; liệt kê hình thức thanh toán; 1 dòng bảo mật + link chính sách |
 | 3 | Màn xác nhận đơn | "Đã ghi nhận đơn hàng!" | Thêm: đơn chỉ được xác nhận khi Ngọc An phản hồi; Ngọc An sẽ gửi ảnh thành phẩm qua Zalo trước khi giao |
 | 4 | Chi tiết sản phẩm | Chưa có | Tóm tắt giao hàng, đổi trả theo nhóm, bảo quản theo nhóm; hoa: "giống mẫu 80–90%" |
-| 5 | Footer, route | Chưa có | Trang `/chinh-sach-ban-hang` (F10), link ở footer |
+| 5 | Footer, route | **Đã làm 08/12** | Trang `/chinh-sach-ban-hang` (F10), link ở footer (cột "Chính sách") |
 | 6 | Trang chủ / Giới thiệu (USP) | 3 USP | Có thể thêm USP 4–8 (mục 3.2) vào `UspList`, đúng nguyên số |

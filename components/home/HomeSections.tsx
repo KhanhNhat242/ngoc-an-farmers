@@ -3,13 +3,11 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { SLOGANS } from '@/config/site'
 import { occasions } from '@/data/occasions'
-import { getProductsByCategory, imageCropStyle, isSolemnProduct, products, sortProducts } from '@/data/products'
-import { cx, nb, priceText } from '@/lib/format'
-import type { Product } from '@/types'
-import { Section, SectionHeading } from '@/components/common/Section'
+import { products, sortProducts } from '@/data/products'
+import { cx, nb } from '@/lib/format'
+import { Section, SectionHeading, type Tone } from '@/components/common/Section'
 import { IconArrowRight, IconHeart, IconHome, IconLeaf, OccasionIcon } from '@/components/common/Icons'
 import ProductGrid from '@/components/product/ProductGrid'
-import AddToCartButton from '@/components/product/AddToCartButton'
 import CategoryCarousel from '@/components/home/CategoryCarousel'
 import { sectionRef } from '@/config/demo'
 
@@ -28,17 +26,17 @@ function HeadingLink({ href, children }: { href: string; children: ReactNode }) 
   )
 }
 
-/* ─────────────── 2. 7 nhóm sản phẩm – carousel theo cuộn ─────────────── */
+/* ─────────────── 2. 6 nhóm sản phẩm – carousel theo cuộn ─────────────── */
 /**
  * Bố cục: thẻ lớn bên trái (nhóm đang active, có chữ), tiêu đề + dải thẻ nhỏ bên phải (chỉ ảnh).
- * Cuộn trong section → dải trượt phải sang trái, nhóm kế tiếp phóng to vào khung lớn. Đúng thứ tự 7 nhóm.
+ * Cuộn trong section → dải trượt phải sang trái, nhóm kế tiếp phóng to vào khung lớn. Đúng thứ tự 6 nhóm.
  */
 export function CategoriesSection() {
   return (
     <Section id="nhom-san-pham" tone="ivory" aria-labelledby="cat-title" padding="py-0">
       <CategoryCarousel
-        title="Bảy nhóm hàng, một chỗ đủ đầy"
-        lead="Từ bó hoa, giỏ trái cây đến mâm lễ, cây xanh và đồ nhà làm."
+        title="Sáu nhóm hàng, một chỗ đủ đầy"
+        lead="Từ bó hoa, giỏ trái cây, quà tặng, mâm lễ đến cây xanh và thực phẩm dinh dưỡng."
         allHref="/san-pham"
         allLabel={`Tất cả ${products.length} sản phẩm`}
       />
@@ -104,13 +102,13 @@ export function OccasionsSection() {
 }
 
 /* ─────────────── 4. Hàng Việt nổi bật ─────────────── */
-export function VietOcopSection() {
+export function VietOcopSection({ tone = 'ivory', fadeFrom = 'cream' }: { tone?: Tone; fadeFrom?: Tone }) {
   // Chỉ món đã biết là hàng Việt / xuất khẩu (dữ liệu demo có món chưa rõ xuất xứ)
   const list = sortProducts(
-    products.filter((p) => p.featured && !p.homemade && (p.origin === 'viet' || p.origin === 'xuat-khau')),
+    products.filter((p) => p.featured && (p.origin === 'viet' || p.origin === 'xuat-khau')),
   ).slice(0, 8)
   return (
-    <Section tone="ivory" fadeFrom="cream" padding="py-16 lg:py-24" aria-labelledby="ocop-title">
+    <Section tone={tone} fadeFrom={fadeFrom} padding="py-16 lg:py-24" aria-labelledby="ocop-title">
       <div className="container-x">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-10">
           <SectionHeading
@@ -127,81 +125,7 @@ export function VietOcopSection() {
   )
 }
 
-/* ─────────────── 5. Sản phẩm nhà Ngọc An ─────────────── */
-function HomemadeTile({ p, i }: { p: Product; i: number }) {
-  return (
-    <li data-reveal="up" style={delay(i, 60)}>
-      <article className={cx('card lift-soft group flex h-full flex-col overflow-hidden', isSolemnProduct(p) && 'solemn')}>
-        <Link href={`/san-pham/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-cream" tabIndex={-1} aria-hidden>
-          <Image
-            src={p.images[0]}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 20vw, 48vw"
-            className="zoom-soft object-cover"
-            style={imageCropStyle(p)}
-          />
-        </Link>
-        <div className="flex flex-1 flex-col gap-2 p-3.5 sm:p-4">
-          <Link
-            href={`/san-pham/${p.slug}`}
-            className="font-display text-[1rem] font-semibold leading-snug text-earth-deep [text-wrap:pretty] hover:text-terracotta-deep sm:text-[1.1rem]"
-          >
-            {nb(p.name)}
-          </Link>
-          <div className="mt-auto flex items-end justify-between gap-2">
-            <span className="text-[0.9375rem] font-bold leading-tight text-earth-deep sm:text-base">
-              {priceText(p.price)}
-              {p.price !== null && <span className="block text-[0.8125rem] font-normal text-muted">/ {p.unit}</span>}
-            </span>
-            {p.price !== null && <AddToCartButton slug={p.slug} name={p.name} label="Thêm" compact iconOnly />}
-          </div>
-        </div>
-      </article>
-    </li>
-  )
-}
-
-export function HomemadeSection() {
-  const list = getProductsByCategory('nha-ngoc-an')
-  return (
-    <Section tone="cream" fadeFrom="ivory" aria-labelledby="home-title">
-      <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading
-            eyebrow="Nhà Ngọc An làm"
-            title={SLOGANS.tuoiMoi}
-            lead="Nước ép, yaourt, bowl trái cây và bánh bò làm từ trái cây Việt theo công thức gia đình, không chất bảo quản."
-            id="home-title"
-            className="mb-6!"
-          />
-          <Link href="/san-pham?nhom=nha-ngoc-an" className="btn btn-primary" data-reveal="up">
-            Đặt món nhà làm <IconArrowRight className="h-5 w-5" />
-          </Link>
-        </div>
-
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:gap-5">
-          {list.map((p, i) => (
-            <HomemadeTile key={p.id} p={p} i={i} />
-          ))}
-          <li data-reveal="up" style={delay(list.length, 60)}>
-            <Link
-              href="/san-pham?nhom=nha-ngoc-an"
-              className="group flex h-full min-h-[12rem] flex-col justify-end rounded-[var(--radius-card)] border border-earth/20 p-4 transition-colors duration-300 hover:border-earth sm:p-5"
-            >
-              <span className="font-display text-[1.0625rem] font-semibold leading-tight text-earth-deep sm:text-[1.2rem]">
-                {nb('Xem tất cả món nhà làm')}
-              </span>
-              <IconArrowRight className="mt-3 h-6 w-6 text-earth-deep transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </li>
-        </ul>
-      </div>
-    </Section>
-  )
-}
-
-/* ─────────────── 6. Quà tặng & Mâm lễ ─────────────── */
+/* ─────────────── 5. Quà tặng & Mâm lễ ─────────────── */
 const SERVICES = [
   {
     slogan: SLOGANS.yeuThuong,
@@ -210,7 +134,7 @@ const SERVICES = [
     alt: sectionRef('service-gift')?.alt ?? 'Hộp quà nông sản Việt lót rơm thắt nơ cam',
     text: 'Giỏ trái cây, hộp quà nông sản Việt và bó hoa tươi chuẩn bị theo dịp, kèm thiệp ghi đúng lời bạn nhắn.',
     tags: ['Sinh nhật', 'Chúc mừng', '20/11', '8/3'],
-    href: '/san-pham?nhom=qua-tang-mam-le&dip=chuc-mung',
+    href: '/san-pham?nhom=qua-tang&dip=chuc-mung',
     cta: 'Chọn quà tặng',
     solemn: false,
   },
@@ -221,15 +145,15 @@ const SERVICES = [
     alt: 'Mâm ngũ quả trên bàn thờ bên bình hoa cúc vàng',
     text: 'Mâm ngũ quả, mâm lễ hoa – trái cây cho ngày rằm, mùng một, đám giỗ, xếp theo lễ nghi truyền thống và giao theo ngày giờ bạn chọn.',
     tags: ['Cúng lễ', 'Đám giỗ', 'Rằm', 'Lễ Tết'],
-    href: '/san-pham?nhom=qua-tang-mam-le&dip=cung-le',
+    href: '/san-pham?nhom=qua-tang&loai=mam-le',
     cta: 'Đặt mâm lễ',
     solemn: true,
   },
 ] as const
 
-export function GiftsSection() {
+export function GiftsSection({ tone = 'ivory', fadeFrom = 'cream' }: { tone?: Tone; fadeFrom?: Tone }) {
   return (
-    <Section tone="ivory" fadeFrom="cream" aria-labelledby="gift-title">
+    <Section tone={tone} fadeFrom={fadeFrom} aria-labelledby="gift-title">
       <div className="container-x">
         <SectionHeading title="Quà biếu và mâm lễ" id="gift-title" />
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
@@ -266,7 +190,7 @@ export function GiftsSection() {
   )
 }
 
-/* ─────────────── 7. Câu chuyện & 3 USP ─────────────── */
+/* ─────────────── 6. Câu chuyện & 3 USP ─────────────── */
 export const USPS: { icon: ReactNode; title: string; text: string }[] = [
   {
     icon: <IconLeaf className="h-6 w-6" />,

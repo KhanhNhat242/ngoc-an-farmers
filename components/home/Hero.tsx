@@ -8,7 +8,7 @@ import { categoryById } from '@/data/categories'
 import { categoryRef, heroRef } from '@/config/demo'
 import { nb } from '@/lib/format'
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconZalo } from '@/components/common/Icons'
-import type { CategoryId } from '@/types'
+import type { CategoryId, SubcategoryId } from '@/types'
 
 /** Thời gian mỗi slide (ms). Thanh tiến trình chạy bằng CSS animation → tạm dừng được khi hover/focus/bấm dừng. */
 const AUTOPLAY_MS = 6500
@@ -25,6 +25,8 @@ type Slide = {
   focus?: string
   /** Ảnh riêng cho slide (mặc định dùng ảnh nhóm ở data/categories) */
   image?: string
+  /** Nhóm con (nhiều slide cùng nhóm thì phân biệt bằng nhóm con) */
+  loai?: SubcategoryId
   /** Ghi nguồn bắt buộc cho ảnh CC BY-SA (hiện chữ nhỏ góc trên phải slide) */
   credit?: { text: string; href: string }
 }
@@ -34,23 +36,23 @@ const SLIDES: Slide[] = [
   {
     cat: 'hoa-tuoi',
     tab: 'Hoa tươi',
-    title: ['Hoa tươi', 'cho mọi dịp'],
-    sub: SLOGANS.yeuThuong,
-    desc: 'Bó hoa, lẵng hoa, bình hoa để bàn cho sinh nhật, khai trương, ngày kỷ niệm. Chọn ngày giờ giao tận nơi.',
+    title: ['Vào Ngọc An - ', 'chạm Bình An'],
+    sub: siteConfig.taglineHero,
+    desc: 'Hoa tuyển chọn, nhập mới mỗi ngày. Bó hoa, hoa để bàn, hoa chúc mừng và hoa cúng lễ được cắm theo từng dịp, mẫu thực tế giống 80–90% ảnh.',
     cta: 'Xem hoa tươi',
     alt: 'Bó hoa tươi nhiều màu được gói sẵn để làm quà tặng',
   },
   {
     cat: 'trai-cay-tuoi',
     tab: 'Trái cây',
-    title: ['Trái cây', 'Việt tươi ngon'],
+    title: ['Trái cây tươi', ''],
     sub: SLOGANS.tuoiMoi,
-    desc: 'Xoài cát Hòa Lộc, bưởi da xanh, nho xanh chọn theo mùa, mua lẻ hoặc gói thành giỏ biếu tặng.',
+    desc: 'Ưu tiên trái cây Việt chất lượng cao: hàng xuất khẩu, hữu cơ, canh tác sạch đạt VietGAP/GlobalGAP. Bổ sung một số loại nhập khẩu chính ngạch.',
     cta: 'Xem trái cây',
     alt: 'Trái cây Việt tươi chín mọng bày trên bàn gỗ',
   },
   {
-    cat: 'nutrition',
+    cat: 'dinh-duong',
     tab: 'Dinh dưỡng',
     title: ['Thực phẩm', 'dinh dưỡng'],
     sub: 'Thực dưỡng · Eat clean · Nông sản Việt',
@@ -59,28 +61,26 @@ const SLIDES: Slide[] = [
     alt: 'Nông sản dinh dưỡng: gạo lứt, hạt và mật ong đựng trong lọ thủy tinh',
   },
   {
-    cat: 'cay-xanh-phong-thuy',
+    cat: 'dung-cu-trong-cay',
+    loai: 'cay-xanh',
     tab: 'Cây phong thủy',
     title: ['Cây xanh', 'phong thủy'],
     sub: SLOGANS.sinhKhi,
-    desc: 'Kim ngân, phát lộc, sen đá trong chậu nhỏ xinh, đặt bàn làm việc hay làm quà khai trương, tân gia.',
+    desc: 'Cây phong thủy, cây trong phòng và cây để bàn: phát tài búp sen, hồng lộc, kim tiền, hạnh phúc, sống đời, sen đá',
     cta: 'Xem cây phong thủy',
     alt: 'Nhiều chậu sen đá xanh xám bày trên khay ươm',
-    // Ảnh thật Wikimedia, CC BY-SA 4.0 (docs/IMAGE_CREDITS.md) – chỉ đổi ở hero, carousel 7 nhóm giữ ảnh kim tiền
+    // Ảnh thật Wikimedia, CC BY-SA 4.0 (docs/IMAGE_CREDITS.md) – chỉ đổi ở hero, carousel nhóm giữ ảnh kim tiền
     image: '/images/photos/plant-sen-da.webp',
-    credit: {
-      text: 'Ảnh: Tbatb, CC BY-SA 4.0',
-      href: 'https://commons.wikimedia.org/wiki/File:Pots_of_Echeveria_huthspinke.jpg',
-    },
   },
   {
-    cat: 'nhom-khac',
+    cat: 'dung-cu-trong-cay',
     tab: 'Dụng cụ trồng cây',
     title: ['Dụng cụ', 'trồng cây'],
     sub: 'Phân bón · Chậu cây · Đất trồng · Hạt giống',
     desc: 'Đủ đồ để tự tay trồng một chậu cây hay một góc rau nhỏ: phân bón, chậu đất nung, đất sạch và hạt giống.',
     cta: 'Xem dụng cụ trồng cây',
     alt: 'Chậu đất nung, bao đất trồng và gói hạt giống bày cạnh nhau',
+    image: '/images/photos/garden-supplies.webp',
   },
 ]
 
@@ -151,8 +151,7 @@ export default function Hero() {
     <section
       aria-roledescription="carousel"
       aria-label="Các nhóm hàng của Ngọc An"
-      data-header-overlay
-      className="under-header relative isolate h-svh max-h-[52rem] min-h-[38rem] w-full select-none overflow-hidden bg-earth-deep"
+      className="relative isolate h-[calc(100svh-4rem)] max-h-[52rem] lg:h-[calc(100svh-4.5rem)] min-h-[38rem] w-full select-none overflow-hidden bg-earth-deep"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
@@ -184,7 +183,7 @@ export default function Hero() {
         const play = ready && active
         return (
           <article
-            key={s.cat}
+            key={s.tab}
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${TOTAL}: ${s.tab}`}
             aria-hidden={!active}
@@ -218,7 +217,7 @@ export default function Hero() {
                 href={s.credit.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute right-3 top-[calc(var(--header-h)+0.75rem)] z-10 rounded-full bg-earth-deep/55 px-2.5 py-1 text-[0.75rem] text-ivory/90 hover:underline"
+                className="absolute right-3 top-3 z-10 rounded-full bg-earth-deep/55 px-2.5 py-1 text-[0.75rem] text-ivory/90 hover:underline"
               >
                 {s.credit.text}
               </a>
@@ -250,7 +249,7 @@ export default function Hero() {
 
                   <Reveal show={play} delay={620}>
                     <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
-                      <Link href={`/san-pham?nhom=${s.cat}`} className="btn btn-primary px-6! sm:px-7!">
+                      <Link href={`/san-pham?nhom=${s.cat}${s.loai ? `&loai=${s.loai}` : ''}`} className="btn btn-primary px-6! sm:px-7!">
                         {s.cta} <IconArrowRight className="h-5 w-5" />
                       </Link>
                       <a
@@ -279,7 +278,7 @@ export default function Hero() {
               const on = i === current
               return (
                 <button
-                  key={s.cat}
+                  key={s.tab}
                   type="button"
                   onClick={() => goTo(i)}
                   aria-label={`Xem slide ${s.tab}`}

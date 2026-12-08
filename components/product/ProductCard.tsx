@@ -8,7 +8,7 @@ import { siteConfig } from '@/config/site'
 import { cx, nb, priceText } from '@/lib/format'
 import { IconZalo } from '@/components/common/Icons'
 import AddToCartButton from './AddToCartButton'
-import OcopBadge, { showOcop } from './OcopBadge'
+import CertBadges, { showCerts } from './CertBadges'
 
 export const originLabel = (p: Product) =>
   p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : p.origin === 'viet' ? 'Hàng Việt' : null
@@ -33,6 +33,8 @@ export default function ProductCard({
   const solemn = isSolemnProduct(p)
   return (
     <article
+      // RevealObserver có thể gắn .is-revealed trước khi khối client (ProductListing) hydrate xong → bỏ qua lệch className
+      suppressHydrationWarning
       data-reveal={reveal ? 'up' : undefined}
       style={reveal ? ({ '--reveal-delay': `${(index % 4) * 80}ms` } as CSSProperties) : undefined}
       className={cx(
@@ -55,7 +57,9 @@ export default function ProductCard({
             {tag}
           </span>
         )}
-        {showOcop(p) && <OcopBadge sample={p.ocopSample} className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3" />}
+        {showCerts(p) && (
+          <CertBadges certs={p.certs!} sample={p.certSample} className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3" />
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">

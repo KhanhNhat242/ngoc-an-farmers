@@ -11,7 +11,7 @@ import { nb, priceText } from '@/lib/format'
 import { Section } from '@/components/common/Section'
 import { IconZalo } from '@/components/common/Icons'
 import ProductCarousel from '@/components/product/ProductCarousel'
-import OcopBadge, { showOcop } from '@/components/product/OcopBadge'
+import CertBadges, { showCerts } from '@/components/product/CertBadges'
 import ProductCard, { originLabel } from '@/components/product/ProductCard'
 import BuyBox from '@/components/product/BuyBox'
 
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                     className="object-cover"
                     style={imageCropStyle(p)}
                   />
-                  {showOcop(p) && <OcopBadge size="md" sample={p.ocopSample} className="absolute right-4 top-4" />}
+                  {showCerts(p) && <CertBadges certs={p.certs!} size="md" sample={p.certSample} className="absolute right-4 top-4" />}
                 </div>
                 {extraImages.length > 0 && (
                   <div className="grid content-start gap-3 lg:gap-4">
@@ -141,9 +141,9 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                   </>
                 )}
               </div>
-              {showOcop(p) && p.ocopSample && (
+              {showCerts(p) && p.certSample && (
                 <p className="mt-3 inline-flex rounded-xl bg-sand-soft px-3.5 py-2 text-[0.9375rem] text-earth">
-                  {nb('Huy hiệu OCOP trên ảnh là mẫu minh họa, chưa phải chứng nhận thật.')}
+                  {nb('Biểu tượng chứng nhận trên ảnh là mẫu minh họa, chưa phải chứng nhận thật.')}
                 </p>
               )}
 

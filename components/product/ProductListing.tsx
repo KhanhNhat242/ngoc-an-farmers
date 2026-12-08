@@ -2,23 +2,39 @@
 
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { categoryById } from '@/data/categories'
+import { categoryById, subcategoryById } from '@/data/categories'
 import { occasionById } from '@/data/occasions'
 import { priceRanges } from '@/data/priceRanges'
 import { products, sortProducts } from '@/data/products'
-import { filtersHref, matchFilters, parseFilters, type ProductFilters } from '@/lib/productFilters'
+import {
+  LISTING_ANCHOR,
+  PAGE_SIZE,
+  filtersHref,
+  matchFilters,
+  pageHref,
+  parseFilters,
+  parsePage,
+  type ProductFilters,
+} from '@/lib/productFilters'
 import { nb } from '@/lib/format'
 import { IconClose } from '@/components/common/Icons'
 import ProductGrid from './ProductGrid'
 import FilterSidebar from './FilterSidebar'
+import Pagination from './Pagination'
 
 /** Bố cục sidebar lọc trái + lưới phải. Dùng cả làm fallback tĩnh (filters rỗng) trước khi đọc URL. */
-export function ListingLayout({ filters: f }: { filters: ProductFilters }) {
+export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: ProductFilters; page?: number }) {
   const list = sortProducts(products.filter((p) => matchFilters(p, f)))
+  // Phân trang 12 sản phẩm / trang; trang vượt quá thì về trang cuối
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE))
+  const page = Math.min(pageRaw, totalPages)
+  const start = (page - 1) * PAGE_SIZE
+  const pageItems = list.slice(start, start + PAGE_SIZE)
 
   // Chip các lọc đang chọn, bấm để bỏ riêng từng lọc
   const chips = [
-    f.nhom && { key: 'nhom', label: categoryById[f.nhom].name, href: filtersHref({ ...f, nhom: null }) },
+    f.nhom && { key: 'nhom', label: categoryById[f.nhom].name, href: filtersHref({ ...f, nhom: null, loai: null }) },
+    f.loai && { key: 'loai', label: subcategoryById[f.loai].name, href: filtersHref({ ...f, loai: null }) },
     f.dip && { key: 'dip', label: occasionById[f.dip].label, href: filtersHref({ ...f, dip: null }) },
     f.gia && { key: 'gia', label: priceRanges.find((r) => r.id === f.gia)!.label, href: filtersHref({ ...f, gia: null }) },
   ].filter((c): c is { key: string; label: string; href: string } => !!c)
@@ -27,10 +43,22 @@ export function ListingLayout({ filters: f }: { filters: ProductFilters }) {
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr] lg:gap-10 xl:grid-cols-[17.5rem_1fr]">
       <FilterSidebar filters={f} count={list.length} />
 
-      <div className="min-w-0">
+      <div id={LISTING_ANCHOR} className="min-w-0 scroll-mt-24">
         <div className="mb-5 flex flex-wrap items-center gap-2 lg:mb-6">
           <p aria-live="polite" className="mr-2 text-[0.9375rem] text-muted">
-            Đang hiển thị <b className="text-earth-deep">{list.length}</b> sản phẩm
+            {totalPages > 1 ? (
+              <>
+                Đang hiển thị{' '}
+                <b className="text-earth-deep">
+                  {start + 1}–{start + pageItems.length}
+                </b>{' '}
+                / {list.length} sản phẩm
+              </>
+            ) : (
+              <>
+                Đang hiển thị <b className="text-earth-deep">{list.length}</b> sản phẩm
+              </>
+            )}
           </p>
           {chips.map((c) => (
             <Link
@@ -47,7 +75,10 @@ export function ListingLayout({ filters: f }: { filters: ProductFilters }) {
         </div>
 
         {list.length > 0 ? (
-          <ProductGrid products={list} layout="sidebar" key={filtersHref(f)} />
+          <>
+            <ProductGrid products={pageItems} layout="sidebar" key={`${filtersHref(f)}|${page}`} />
+            <Pagination page={page} total={totalPages} href={(n) => pageHref(f, n)} />
+          </>
         ) : (
           <div className="card px-6 py-12 text-center">
             <p className="font-display text-[1.3rem] font-semibold text-earth-deep">Chưa có sản phẩm phù hợp</p>
@@ -66,5 +97,5 @@ export function ListingLayout({ filters: f }: { filters: ProductFilters }) {
 
 export default function ProductListing() {
   const sp = useSearchParams()
-  return <ListingLayout filters={parseFilters((k) => sp.get(k))} />
+  return <ListingLayout filters={parseFilters((k) => sp.get(k))} page={parsePage(sp.get('trang'))} />
 }

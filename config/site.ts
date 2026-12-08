@@ -25,18 +25,33 @@ export const siteConfig = {
   shortName: 'Ngọc An',
   /** Câu chữ trên logo – dùng nguyên văn */
   tagline: 'Trao gửi yêu thương, đong đầy Bình An',
+  /** Câu logo dạng gạch nối – dòng chữ nhỏ trên slide hoa tươi của hero (khách yêu cầu 08/12) */
+  taglineHero: 'Trao gửi yêu thương – đong đầy Bình An',
   description:
     'Ngọc An Farmers Market – hoa tươi, trái cây Việt, đặc sản OCOP, mâm lễ, quà tặng và cây xanh phong thủy, tuyển chọn tận tâm tại TP. Hồ Chí Minh.',
 
   contact: {
-    // TODO(xac-nhan): đây là SĐT/Zalo của người liên hệ, CHƯA phải hotline chính thức.
+    // Khớp mục "Điện thoại" trên Giấy chứng nhận đăng ký hộ kinh doanh (08/12/2026)
     phoneDisplay: '094 518 88 19',
     phoneRaw: '0945188819',
-    hotlineConfirmed: false,
-    // TODO(xac-nhan): địa chỉ lấy từ ảnh logo + phiếu sale, chờ sale xác nhận lần cuối.
+    hotlineConfirmed: true,
+    // Khớp mục "Trụ sở" trên Giấy chứng nhận đăng ký hộ kinh doanh (08/12/2026)
     address:
       'Số 70, đường An Mỹ – Phú Mỹ, khu phố Phú Mỹ 3, phường Bình Dương, TP. Hồ Chí Minh',
-    addressConfirmed: false,
+    addressConfirmed: true,
+  },
+
+  /**
+   * Thông tin pháp lý hiện ở footer, lấy từ Giấy chứng nhận đăng ký hộ kinh doanh.
+   * CHỈ thông tin của hộ kinh doanh – KHÔNG đưa tên chủ hộ, CCCD, địa chỉ thường trú, email cá nhân (AGENTS.md §4).
+   */
+  business: {
+    legalName: 'Hộ kinh doanh Không Gian Kết Nối Xanh Ngọc An',
+    registrationNo: '074187003512',
+    /** Ngày đăng ký lần đầu, dd/mm/yyyy */
+    registeredOn: '02/12/2026',
+    // TODO(xac-nhan): giấy chỉ ghi "Mã số hộ kinh doanh"; theo quy định hiện hành mã này đồng thời là mã số thuế – nhờ khách xác nhận
+    taxCode: '074187003512',
   },
 
   links: {

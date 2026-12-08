@@ -12,7 +12,7 @@ const N = categories.length
 const STEP_SVH = 38
 
 /**
- * Carousel 7 nhóm điều khiển bằng cuộn trang.
+ * Carousel nhóm sản phẩm điều khiển bằng cuộn trang.
  * Khối được ghim (sticky) trong lúc cuộn qua section; mỗi bước cuộn → dải thẻ trượt phải sang trái,
  * thẻ kế tiếp phóng to vào khung lớn bên trái và mới hiện chữ. Thẻ chưa active chỉ có ảnh.
  * - Bấm / Tab tới thẻ nhỏ → cuộn tới bước của thẻ đó; bấm thẻ đang active → vào nhóm.

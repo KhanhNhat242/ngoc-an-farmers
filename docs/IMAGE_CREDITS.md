@@ -30,6 +30,34 @@
 | photos/banh-bo.webp | Figma AI | – | AI | Bánh bò rễ tre, bánh bò bông |
 | photos/garden-supplies.webp | Figma AI | – | AI | Nhóm khác (vật tư) |
 | photos/about-farmer.webp | Figma AI | – | AI | Câu chuyện / Giới thiệu |
+| images/about/*.jpg (11 ảnh gốc 1920×1280) + 9 bản nén `images/about/cua-hang-*.webp` (1400px) | Khách cung cấp 08/12/2026 – ảnh phối cảnh 3D thiết kế cửa hàng Ngọc An | Ngọc An / đơn vị thiết kế | Của khách, dùng được trên web Ngọc An. Là ảnh phối cảnh, không phải ảnh chụp thực tế → chú thích ghi "Ảnh phối cảnh thiết kế cửa hàng" | Trang Giới thiệu – lưới "Không gian mộc, đủ đầy ở một chỗ" (`components/about/StoreGallery.tsx`) |
+| images/brands/brand1.webp … brand5.png (5 ảnh) | Khách cung cấp 08/12/2026: biểu tượng "Gạo Việt xanh phát thải thấp" (VIETRISA), ảnh tỏi đen Mộc Đan, logo OCOP, VietGAP, GlobalG.A.P. | Chủ sở hữu từng nhãn / tổ chức cấp chứng nhận | ⚠️ Nhãn hiệu / dấu chứng nhận của bên thứ ba, chưa rõ giấy phép. TODO(xac-nhan): Ngọc An có bán sản phẩm mang các nhãn này và được phép dùng logo (GlobalG.A.P. chỉ cho đơn vị được chứng nhận dùng logo) | Trang Giới thiệu – dải "Nhãn hàng và chứng nhận uy tín" (`data/trustMarks.ts`) |
+| photos/flower-hong-1-bong.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/flower-sen-3-bong.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/flower-vieng.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/flower-cung-le.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-chuoi.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`); sản phẩm minh họa p30 |
+| photos/fruit-ca-chua.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-buoi.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-cam-sanh.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-quyt-hong.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-nhan.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`); sản phẩm minh họa p29 |
+| photos/fruit-thanh-long.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`); sản phẩm minh họa p28 |
+| photos/fruit-cha-la.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-man.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/fruit-hong.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/gift-hoa-trai-cay.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/mam-cung-hoa-qua.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/garden-phan-bon.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/garden-gia-the.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/garden-chau.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/garden-dat-trong.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/nutri-tra-ca-phe.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/nutri-say-deo-mut.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/nutri-hai-san.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/nutri-bo-ga-heo.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/nutri-dac-biet.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
+| photos/nutri-tinh-dau-tram.webp | Figma AI (gpt-image-2.5-flare), tạo 08/12/2026, 800px WebP | – | AI | Khối sản phẩm tượng trưng trang chủ (`data/showcase.ts`) |
 | temp-logo.png | Template cũ (icon quả địa cầu) | – | Không dùng | – |
 
 ## Ảnh tham khảo tải về (07/12/2026) – CHƯA được phép dùng trên web go-live

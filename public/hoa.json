@@ -10,7 +10,9 @@
         "old_price": null,
         "image": "/images/flowers/mua-thu-2026.webp",
         "description": "Bó hoa Mưa Thu gồm: Hoa sao xanh: 10; Hoa cúc tana: 3; Cỏ đồng tiền: 0.5.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-mua-thu"
       },
       {
@@ -20,7 +22,9 @@
         "old_price": null,
         "image": "/images/flowers/fairy-tale.webp",
         "description": "Bó hoa Fairy Tale gồm: Hoa lam tinh: 2; Cỏ đồng tiền: 1.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/fairy-tale--6961"
       },
       {
@@ -30,7 +34,9 @@
         "old_price": null,
         "image": "/images/flowers/trang-trong.webp",
         "description": "Bó hoa Trắng Trong gồm: Hoa cẩm tú cầu trắng: 7 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/trang-trong"
       },
       {
@@ -40,7 +46,9 @@
         "old_price": 510000,
         "image": "/images/flowers/bo-cam-tu-cau-trang-size-s.webp",
         "description": "Bó Cẩm Tú Cầu Trắng gồm: Hoa cẩm tú cầu trắng: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-cam-tu-cau-trang-size-S"
       },
       {
@@ -50,7 +58,9 @@
         "old_price": null,
         "image": "/images/flowers/niem-vui-tran-day-26.webp",
         "description": "Bó hoa Niềm Vui Tràn Đầy gồm: Hoa ping pong: 8 cành; Hoa hồng kem: 10 cành; Hoa cát tường xoăn phớt hồng: 10 cành; Hoa baby hồng: 50 gram; Tú cầu xanh bơ: 2 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-vui-tuoi-6281"
       },
       {
@@ -60,7 +70,9 @@
         "old_price": null,
         "image": "/images/flowers/flower-field.webp",
         "description": "Giỏ hoa Hy vọng gồm: Hoa hướng dương: 7 cành; Hoa hoa đồng tiền trắng: 5 cành; Hoa cát tường trắng: 3-5 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4289"
       },
       {
@@ -70,7 +82,9 @@
         "old_price": null,
         "image": "/images/flowers/tuoi-tre.webp",
         "description": "Bó hoa Tuổi Trẻ gồm: Hoa cẩm chướng chùm hồng: 20 cành; Hoa cát tường xoăn phớt hồng: 10 cành; Bướm gỗ: 5.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/BOUQUET-5528"
       },
       {
@@ -80,7 +94,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-de-thuong.webp",
         "description": "Giỏ Hoa Dễ Thương gồm: Hoa cẩm chướng đơn hồng: 30 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4252"
       },
       {
@@ -90,7 +106,9 @@
         "old_price": 1130000,
         "image": "/images/flowers/bo-hoa-hong-do-tinh-yeu-ngot-ngao.webp",
         "description": "Bó hoa Tình yêu ngọt ngào gồm: Hoa hồng Ecuador Đà Lạt: 25 cành; Cẩm chướng hồng: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/tinh-yeu-ngot-ngao-7008"
       },
       {
@@ -100,7 +118,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-do-mau-tinh-yeu.webp",
         "description": "Bó hoa Màu Tình Yêu gồm: Ecuador đà lạt: 15 cành; Cẩm chướng đơn hồng: 5 cành; Cẩm chướng đơn đỏ đô: 5 cành; Cát tường hồng phớt: 7 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/mau-tinh-yeu"
       },
       {
@@ -110,7 +130,9 @@
         "old_price": null,
         "image": "/images/flowers/vung-tin-bo.webp",
         "description": "Bó hoa Vững Tin gồm: Hoa hướng dương: 6 cành; Hoa thạch thảo trắng: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4291"
       },
       {
@@ -120,7 +142,9 @@
         "old_price": null,
         "image": "/images/flowers/thien-than.webp",
         "description": "Bó hoa Thiên Thần gồm: Hoa cúc tana: 1.5 bó.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/thien-than-6354"
       },
       {
@@ -130,7 +154,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-cam-tu-cau-just-love.webp",
         "description": "Bó hoa Just Love gồm: Hoa cẩm tú cầu: 6 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/just-love"
       },
       {
@@ -140,7 +166,9 @@
         "old_price": 610000,
         "image": "/images/flowers/dam-me-2026.webp",
         "description": "Bó hoa Đam Mê gồm: Hoa cẩm tú cầu xanh: 6 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/dam-me-7189"
       },
       {
@@ -150,7 +178,9 @@
         "old_price": 340000,
         "image": "/images/flowers/bo-hoa-sunny-26.webp",
         "description": "Bó hoa Sunny gồm: Hoa hướng dương: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4172"
       },
       {
@@ -160,7 +190,9 @@
         "old_price": 690000,
         "image": "/images/flowers/phep-mau-ii.webp",
         "description": "Bó hoa Phép Màu gồm: Hoa hồng chùm: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/phep-mau"
       },
       {
@@ -170,7 +202,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-hong-do-kieu-diem.webp",
         "description": "Bó hoa Kiều Diễm gồm: Hoa hồng đỏ: 12 cành; Chuỗi ngọc đỏ: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/kieu-diem"
       },
       {
@@ -180,7 +214,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-passionate-heart.webp",
         "description": "Bó hoa Passionate Heart gồm: Hoa hồng đỏ: 40 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4170"
       },
       {
@@ -190,7 +226,9 @@
         "old_price": null,
         "image": "/images/flowers/giac-mo-nho-be.webp",
         "description": "Bó hoa Giấc mơ nhỏ bé gồm: Hoa hướng dương: 4 cành; Hoa cát tường xanh: 5 cành; Hoa hồng pastel: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/giac-mo-nho-be-6390"
       },
       {
@@ -200,7 +238,9 @@
         "old_price": null,
         "image": "/images/flowers/close-to-you.webp",
         "description": "Bó hoa Close To You gồm: Hoa cát tường xanh: 10 cành; Hoa cát tường trắng: 5 cành; Hoa hồng trắng: 8 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/close-to-you"
       },
       {
@@ -210,7 +250,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-lost-in-you.webp",
         "description": "Bó hoa Lost In You gồm: Hoa hồng tím: 15 cành; Hoa cẩm chướng đơn tím: 12 cành; Hoa cúc rosy tím: 4 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-lost-in-you"
       },
       {
@@ -220,7 +262,9 @@
         "old_price": null,
         "image": "/images/flowers/da-diet.webp",
         "description": "Bó hoa Da Diết gồm: Hoa cát tường xoăn phớt hồng: 30 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/da-diet"
       },
       {
@@ -230,7 +274,9 @@
         "old_price": null,
         "image": "/images/flowers/touching-you-new.webp",
         "description": "Bó hoa Touching you gồm: Hoa cẩm chướng chùm hồng: 30 cành; Hoa sao xanh: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/touching-you-7328"
       },
       {
@@ -240,7 +286,9 @@
         "old_price": null,
         "image": "/images/flowers/men-thuong-2026.webp",
         "description": "Bó hoa Mến Thương gồm: Hoa cẩm chướng đơn hồng côn minh: 40 cành; Hoa sao xanh: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-men-thuong"
       },
       {
@@ -250,7 +298,9 @@
         "old_price": null,
         "image": "/images/flowers/tinh-te.webp",
         "description": "Bó hoa Tình Yêu gồm: Hoa hồng đỏ: 5 cành; Hoa hướng dương: 2 cành; Hoa cẩm chướng đỏ: 12 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4225"
       },
       {
@@ -260,7 +310,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-keo-bong-gon.webp",
         "description": "Bó hoa Kẹo Bông Gòn gồm: Hoa hồng dâu: 18 cành; Hoa cẩm chướng hồng: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4213"
       },
       {
@@ -270,7 +322,9 @@
         "old_price": null,
         "image": "/images/flowers/niem-vui.webp",
         "description": "Bó hoa Niềm Vui gồm: Hoa cúc họa mi: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/niem-vui"
       },
       {
@@ -280,7 +334,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-cuc-hoa-mi-khong-lo.webp",
         "description": "Bó Cúc Họa Mi Khổng Lồ gồm: Hoa cúc họa mi: 60 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-cuc-hoa-mi-sieu-to"
       },
       {
@@ -290,7 +346,9 @@
         "old_price": 470000,
         "image": "/images/flowers/bo-cuc-hoa-mi-size-s.webp",
         "description": "Bó Cúc Họa Mi - Size S gồm: Hoa cúc họa mi: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-cuc-hoa-mi-size-S"
       },
       {
@@ -300,7 +358,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-baby-cutie-pie.webp",
         "description": "Bó hoa Cutie Pie gồm: Hoa baby trắng: 500 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/cutie-pie"
       },
       {
@@ -310,7 +370,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-baby-hong-mong-mo.webp",
         "description": "Bó hoa Mây Mộng Mơ gồm: Hoa baby phun hồng: 250 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-hong-4259"
       },
       {
@@ -320,7 +382,9 @@
         "old_price": null,
         "image": "/images/flowers/khuc-tinh-ca.webp",
         "description": "Bó hoa Khúc Tình Ca gồm: Hoa cúc ping pong: 10 cành; Hoa hồng pastel: 5 cành; Hoa cát tường: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/khuc-tinh-ca"
       },
       {
@@ -330,7 +394,9 @@
         "old_price": null,
         "image": "/images/flowers/vuon-hong.webp",
         "description": "Bó hoa Vườn Hồng gồm: Hoa hồng chùm chiết xạ: 5 cành; Hoa hồng kem cồ: 15 cành; Cúc tana: 2 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/vuo--n-ho--ng-7171"
       },
       {
@@ -340,7 +406,9 @@
         "old_price": 860000,
         "image": "/images/flowers/bo-hong-do-nong-nan-giay-den.webp",
         "description": "Bó hoa Đỏ Nồng Nàn gồm: Hoa hồng Ecuador Đà Lạt: 25 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4166"
       },
       {
@@ -350,7 +418,9 @@
         "old_price": 580000,
         "image": "/images/flowers/your-day-1.webp",
         "description": "Bó hoa Your Day gồm: Hoa hồng kem: 9 cành; Hoa cẩm chướng trắng: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/your-day-7345"
       }
     ]
@@ -366,7 +436,9 @@
         "old_price": null,
         "image": "/images/flowers/flower-field.webp",
         "description": "Giỏ hoa Hy vọng gồm: Hoa hướng dương: 7 cành; Hoa hoa đồng tiền trắng: 5 cành; Hoa cát tường trắng: 3-5 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4289"
       },
       {
@@ -376,7 +448,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-khoi-dau-thuan-loi.webp",
         "description": "Hoa Khai Trương - Đại Thành Công gồm: Cúc mẫu đơn xanh: 5 cành; Hoa hồng Phun xanh dương: 35 cành; Hoa hồng victor vàng lặn cánh: 35 cành; Lan vũ nữ vàng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4181"
       },
       {
@@ -386,7 +460,9 @@
         "old_price": 1560000,
         "image": "/images/flowers/thien-loc.webp",
         "description": "Lẵng hoa Thiên Lộc gồm: Hoa hồng đỏ: 25 cành; Hoa hồng kem pastel: 30 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/thien-loc-6475"
       },
       {
@@ -396,7 +472,9 @@
         "old_price": 3050000,
         "image": "/images/flowers/hoa-khai-truong-vung-tien-26.webp",
         "description": "Hoa Khai Trương - Vững tiến gồm: Lan hồ điệp trắng: 2 cành; Hoa hồng kem: 60 cành; Hoa hồng tím: 40 cành; Cát tường cam: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4147"
       },
       {
@@ -406,7 +484,9 @@
         "old_price": 1980000,
         "image": "/images/flowers/ke-hoa-chuc-mung-vuon-hoa-xinh.webp",
         "description": "Kệ hoa Vườn Hoa Xinh gồm: Hoa hồng kem bẻ cánh: 10 cành; Hoa hồng lạc thần: 10 cành; Hoa hồng trắng: 10 cành; Hoa cát tường hồng: 10 cành; Hoa cẩm chướng hồng: 15; Lá môn xanh: 5.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chuc-mung-vuon-hoa-xinh-7059"
       },
       {
@@ -416,7 +496,9 @@
         "old_price": 2520000,
         "image": "/images/flowers/hoa-chuc-mung-buoc-tien-vung-chac-1.webp",
         "description": "Kệ hoa Bước Tiến Vững Chắc gồm: Hoa hồng kem: 50 cành; Hoa hồng Ohara: 50 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-khai-truong-buoc-tien-vung-chac"
       },
       {
@@ -426,7 +508,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-dong-tien-vu-dieu-sac-mau.webp",
         "description": "Lẵng hoa Vũ Điệu Sắc Màu gồm: Hoa đồng tiền hồng: 15 cành; Hoa đồng tiền hột gà: 15 cành; Hoa cẩm chướng chùm hồng: 15 cành; Hoa baby trắng: 50 gram.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/Gio-hoa-4338"
       },
       {
@@ -436,7 +520,9 @@
         "old_price": 1370000,
         "image": "/images/flowers/hoa-chuc-mung-vung-tin.webp",
         "description": "Hoa Khai Trương - Vững Tin gồm: Hoa hồng đỏ: 40 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chuc-mung-vung-tin-6250"
       },
       {
@@ -446,7 +532,9 @@
         "old_price": 2900000,
         "image": "/images/flowers/hoa-khai-truong-buoc-thanh-cong.webp",
         "description": "Kệ hoa Bước Thành Công gồm: Hoa Lan Hồ Điệp Trắng: 2 cành (6-8 bông / cành ); Hoa hồng kem: 100 cành; Hoa cát tường xanh: 10 cành; Hoa baby trắng: 100 gram.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4127"
       },
       {
@@ -456,7 +544,9 @@
         "old_price": 1670000,
         "image": "/images/flowers/hoa-khai-truong-nhu-y-cat-tuong-2.webp",
         "description": "Kệ hoa Như Ý Cát Tường gồm: Hoa hồng kem: 50 cành; Hoa đồng tiền đỏ: 40 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-khai-truong-nhu-y-cat-tuong-6506"
       },
       {
@@ -466,7 +556,9 @@
         "old_price": 1820000,
         "image": "/images/flowers/hong-phat-2.webp",
         "description": "Hoa Khai Trương - Hồng Phát 2 gồm: Hoa hồng đỏ: 40 cành; Hoa đồng tiền đỏ: 40 cành; Hoa cúc calimero trắng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chuc-mung-hong-phat-2-6254"
       },
       {
@@ -476,7 +568,9 @@
         "old_price": null,
         "image": "/images/flowers/tan-loc.webp",
         "description": "Hoa Khai Trương - Tấn Lộc gồm: Hoa hồng đỏ: 100 cành; Hoa hồng trắng: 40 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4137"
       },
       {
@@ -486,7 +580,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-vang-danh-2.webp",
         "description": "Hoa Khai Trương - Vang Danh gồm: Tú cầu xanh: 10 cành; Hồng kem: 25 cành; Cát tường hồng: 15 cành; Cẩm chướng hồng: 15 cành; Baby phun hồng: 50 gram.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4132"
       },
       {
@@ -496,7 +592,9 @@
         "old_price": null,
         "image": "/images/flowers/chien-thang-ii.webp",
         "description": "Hoa Khai Trương - Chiến Thắng.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4313"
       },
       {
@@ -506,7 +604,9 @@
         "old_price": 4190000,
         "image": "/images/flowers/ke-hoa-khai-truong-song-bien.webp",
         "description": "Hoa Khai Trương - Sóng Biển gồm: Hoa cát tường trắng: 5 cành; Hoa hồng trắng phun xanh: 30 cành; Hoa hồng trắng lặn cánh: 20 cành; Hoa thanh liễu: 1 bó; Hoa đồng tiền tua rua: 20 cành; Hoa cúc rossi: 10 cành; Hoa cúc calimero: 10 cành; Hoa cúc mẫu đơn xanh: 10 cành; Hoa cúc mẫu đơn trắng: 5 cành; Hoa lan hồ điệp trắng: 2 cành (6-8 bông/cành); Hồng môn trắng phun xanh: 7 cành; Hồng môn trắng: 3 cành; Hoa phi yến: 1 bó.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-khai-truong-song-bien"
       },
       {
@@ -516,7 +616,9 @@
         "old_price": null,
         "image": "/images/flowers/nhiet-huyet.webp",
         "description": "Hoa Khai Trương - Nhiệt Huyết gồm: Đồng tiền đỏ: 60 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4220"
       },
       {
@@ -526,7 +628,9 @@
         "old_price": null,
         "image": "/images/flowers/thinh-vuong-iii.webp",
         "description": "Hoa Khai Trương - Thịnh Vượng gồm: Cúc Mẫu Đơn Hồng Nhạt: 10 cành; Hoa Ohara Hồng: 30 cành; Hoa hồng tím: 80 cành; Cúc pingpong trắng: 10 cành; Thuỷ Tiên hồng: 20 cành; Phi Yến hồng: 20 Cành; Lan Hồ Điệp tím: 2 cành ( 6-8 bông/cành ).",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4183"
       },
       {
@@ -536,7 +640,9 @@
         "old_price": null,
         "image": "/images/flowers/vuot-vu-mon.webp",
         "description": "Kệ hoa Khởi Đầu Mới gồm: Hoa cúc mẫu đơn đỏ: 5; Cúc mẫu đơn vàng: 10; Hoa hồng đỏ: 100 cành; Hoa hồng vàng: 80 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4148"
       },
       {
@@ -546,7 +652,9 @@
         "old_price": null,
         "image": "/images/flowers/loc-tai.webp",
         "description": "Hoa Khai Trương - Lộc Tài gồm: Hoa hướng dương: 35 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chuc-mung-loc-tai-6256"
       },
       {
@@ -556,7 +664,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chuc-mung-lucky.webp",
         "description": "Hoa Khai Trương - Lucky gồm: Hoa hồng lạc thần: 50 cành; Hoa đồng tiền hồng: 40 cành; Hoa cúc pingpong hồng: 20 cành; Hoa cúc lưới hồng: 10 cành; Hoa mõm sói hồng: 20 cành; Hoa lan bò cạp: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chuc-mung-lucky-6244"
       },
       {
@@ -566,7 +676,9 @@
         "old_price": 1520000,
         "image": "/images/flowers/ke-hoa-khai-truong-good-luck.webp",
         "description": "Hoa Khai Trương - Good Luck gồm: Hoa đồng tiền đỏ: 40 cành; Hoa hồng đỏ: 30 cành; Hồng môn đỏ: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chuc-mung-good-luck-6249"
       },
       {
@@ -576,7 +688,9 @@
         "old_price": null,
         "image": "/images/flowers/thang-loi.webp",
         "description": "Hoa Khai Trương - Thắng Lợi gồm: Hoa hồng hột gà: 40 cành; Hoa hồng cam free spirit: 40 cành; Cúc mẫu đơn cam: 5; Lan hồ điệp trắng: 1; Hoa baby trắng: 150 gram.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4150"
       },
       {
@@ -586,7 +700,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-dai-loi.webp",
         "description": "Hoa Khai Trương - Đại Lợi gồm: Hoa hướng dương: 14 cành; Hoa hồng vàng: 50 cành; Hoa cẩm tú cầu: 1 cành; Hoa đồng tiền nhí vàng: 10 cành; Lan Vũ Nữ: 10 cành; Cúc Mai Vàng: 10 cành; Hoa hồng hột gà lật cánh: 6 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4130"
       },
       {
@@ -596,7 +712,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-tan-tien.webp",
         "description": "Hoa Khai Trương - Tấn Tiến gồm: Hoa đồng tiền đỏ: 20 cành; Hoa đồng tiền vàng: 20 cành; Hoa hồng dâu: 35 cành; Cẩm tú cầu xanh: 12 cành; Hoa ly hồng: 5 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4151"
       },
       {
@@ -606,7 +724,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-khoi-sac.webp",
         "description": "Hoa Khai Trương - Khởi Sắc gồm: Hoa tulip nhuộm xanh: 10 cành; Hoa cẩm chướng nhuộm xanh skyblue: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4126"
       },
       {
@@ -616,7 +736,9 @@
         "old_price": null,
         "image": "/images/flowers/ffl-003.webp",
         "description": "Hoa Khai Trương - Vinh Quang gồm: Hoa cúc mẫu đơn: 10 cành; Hoa cẩm chướng đơn hồng: 10 cành; Hoa hồng kem: 70 cành; Hoa hồng dâu: 40 cành; Hoa mõm sói: 10 cành; Hoa lan dendro: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4138"
       },
       {
@@ -626,7 +748,9 @@
         "old_price": null,
         "image": "/images/flowers/ke-hoa-chuc-mung-tan-toi.webp",
         "description": "Hoa Khai Trương - Tấn Tới gồm: Cúc mẫu đơn cam: 10 cành; Lan hồ điệp trắng: 5 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chuc-mung-tan-toi-7056"
       },
       {
@@ -636,7 +760,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-tan-dat.webp",
         "description": "Hoa Khai Trương - Tấn Đạt gồm: Hoa hồng vàng: 80 cành; Hoa hồng hột gà: 20 cành; Hoa lan hồ điệp trắng: 3 cành (6-8 bông/cành).",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4186"
       },
       {
@@ -646,7 +772,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chuc-mung-van-phat.webp",
         "description": "Hoa Khai Trương - Vạn Phát gồm: Hoa hướng dương: 25 cành; Lá môn trắng: 10 cành; Hoa hồng vàng: 20 cành; Hoa đồng tiền vàng: 20 cành; Hoa ly trắng: 1 cành; Hoa lan mokara vàng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chuc-mung-van-phat-6627"
       },
       {
@@ -656,7 +784,9 @@
         "old_price": null,
         "image": "/images/flowers/vuon-xa.webp",
         "description": "Hoa Khai Trương Mini - Vươn Xa gồm: Hoa hồng hồng hột gà: 20 cành; Hoa cẩm chướng viền cam chùm: 12 cành; Hoa lan vũ nữ: 10 cành; Hoa hướng dương: 5 cành.",
-        "category": "Hoa khai trương để bàn",
+        "category_goc": "Hoa khai trương để bàn",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chuc-mung-vuon-xa-7165"
       },
       {
@@ -666,7 +796,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-khai-truong-nhu-y.webp",
         "description": "Hoa Khai Trương - Như Ý gồm: Hoa đồng tiền cam: 20 cành; Đồng tiền hồng: 20 cành; Hoa ly vàng: 5 cành; Lá môn đỏ: 15 cành; Hoa lan denro trắng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4175"
       },
       {
@@ -676,7 +808,9 @@
         "old_price": null,
         "image": "/images/flowers/ke-hoa-khai-truong-gia-cat-luong.webp",
         "description": "Kệ hoa Khởi Đầu May Mắn gồm: Hoa hồng đỏ: 45 cành; Hoa cát tường trắng: 20 cành; Hoa cúc zingzang: 10 cành; Hoa đồng tiền đỏ: 40 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-khai-truong-gia-cat-luong"
       },
       {
@@ -686,7 +820,9 @@
         "old_price": null,
         "image": "/images/flowers/ke-hoa-khai-truong-cat-tuong.webp",
         "description": "Hoa Khai Trương - Đại Cát gồm: Hoa hồng kem: 30 cành; Hoa đồng tiền cam: 30 cành; Hoa đồng tiền vàng: 30 cành; Hoa cát tường hột gà: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4144"
       },
       {
@@ -696,7 +832,9 @@
         "old_price": 1410000,
         "image": "/images/flowers/hoa-khai-truong-van-dat.webp",
         "description": "Hoa Khai Trương - Vạn Đạt gồm: Hoa hồng vàng: 40 cành; Hoa đồng tiền vàng: 20 cành; Hoa mõm sói trắng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chuc-mung-van-dat-6257"
       },
       {
@@ -706,7 +844,9 @@
         "old_price": 1660000,
         "image": "/images/flowers/hoa-khai-truong-vung-ben.webp",
         "description": "Hoa Khai Trương - Vững Bền gồm: Hoa hồng pastel: 20 cành; Hoa hướng dương: 20 cành; Hoa lan mokara vàng: 5 cành; Hoa cúc calimero: 10 cành; Hoa cát tường xanh: 5 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chuc-mung-vung-ben-6243"
       }
     ]
@@ -722,7 +862,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-mua-doan-vien.webp",
         "description": "Chậu lan hồ điệp Mùa Đoàn Viên gồm: Hoa lan hồ điệp mini vàng: 30 cành; Hoa sen đá: 3 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/mua-doan-vien"
       },
       {
@@ -732,7 +874,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-108.webp",
         "description": "Chậu Lan Hồ Điệp - 108 gồm: Hoa lan hồ điệp tím: 30 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-108"
       },
       {
@@ -742,7 +886,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-xuan-huong-tet.webp",
         "description": "Chậu Lan Hồ Điệp - 110 gồm: Cây lan hồ điệp: 10 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-017"
       },
       {
@@ -752,7 +898,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-tet-0526.webp",
         "description": "Chậu Lan Hồ Điệp Tết - 05 gồm: Lan hồ điệp vàng: 6 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lan-ho-diep-005"
       },
       {
@@ -762,7 +910,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-105.webp",
         "description": "Chậu Lan Hồ Điệp - 105 gồm: Hoa lan hồ điệp mini: 10 cành (2 vòi/cành); Hoa sen đá: 4 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-105"
       },
       {
@@ -772,7 +922,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-65-2.webp",
         "description": "Chậu Lan Hồ Điệp - 065 gồm: Hoa lan hồ điệp tím: 8.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-065"
       },
       {
@@ -782,7 +934,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-039-2.webp",
         "description": "Chậu Lan Hồ Điệp - 039 gồm: Lan hồ điệp tím: 2 cành; Lan hồ điệp trắng: 3 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep---039-5620"
       },
       {
@@ -792,7 +946,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-051-2.webp",
         "description": "Chậu Lan Hồ Điệp - 051 gồm: Hoa lan hồ điệp trắng: 8 cành; Hoa sen đá: 5 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/Chau-Lan-051"
       },
       {
@@ -802,7 +958,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-hoa-ho-diep-011.webp",
         "description": "Chậu Lan Hồ Điệp - 011 gồm: Lan hồ điệp vàng: 10 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/tet-doan-vien-01"
       },
       {
@@ -812,7 +970,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-021-2.webp",
         "description": "Chậu Lan Hồ Điệp - 021 gồm: Hoa lan hồ điệp tím: 4 cành; Hoa lan hồ điệp trắng: 4 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-tan-tai"
       },
       {
@@ -822,7 +982,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-041-v2.webp",
         "description": "Chậu Lan Hồ Điệp - 041 gồm: Lan hồ điệp trắng: 5 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ORCHID-4115"
       },
       {
@@ -832,7 +994,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-102.webp",
         "description": "Chậu Lan Hồ Điệp - 102 gồm: Hoa lan hồ điệp mini: 4 cành (2 vòi/cành); Hoa sen đá: 1 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-102"
       },
       {
@@ -842,7 +1006,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-100.webp",
         "description": "Chậu Lan Hồ Điệp - 100 gồm: Hoa lan hồ điệp mini: 8 cành (2 vòi/cành); Hoa sen đá: 4 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-100"
       },
       {
@@ -852,7 +1018,9 @@
         "old_price": null,
         "image": "/images/flowers/lan-ho-diep-02.webp",
         "description": "Chậu Lan Hồ Điệp Tết - 02 gồm: Lan hồ điệp vàng: 20 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lan-ho-diep-002"
       },
       {
@@ -862,7 +1030,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-phat-tai-tet.webp",
         "description": "Chậu Lan Hồ Điệp Tết - Phát Tài gồm: Cây lan hồ điệp trắng: 5 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-011"
       },
       {
@@ -872,7 +1042,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-026-v2.webp",
         "description": "Chậu Lan Hồ Điệp - 026 gồm: Lan hồ điệp trắng: 2 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep---026-5632"
       },
       {
@@ -882,7 +1054,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-may-man-v3.webp",
         "description": "Chậu Lan Hồ Điệp - May Mắn gồm: Hoa lan hồ điệp vàng: 3 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-049---may-man-7216"
       },
       {
@@ -892,7 +1066,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-5-canh-tim-dam.webp",
         "description": "Chậu Lan Hồ Điệp - 037 gồm: Hoa lan hồ điệp tím: 5 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-mau-tim"
       },
       {
@@ -902,7 +1078,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-057-2.webp",
         "description": "Chậu Lan Hồ Điệp - 057 gồm: Hoa lan hồ điệp màu tím: 10 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-Lan-057"
       },
       {
@@ -912,7 +1090,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-tet-08.webp",
         "description": "Chậu Lan Hồ Điệp Tết - 08 gồm: Hoa lan hồ điệp vàng đậm: 3 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-tet-08"
       },
       {
@@ -922,7 +1102,9 @@
         "old_price": null,
         "image": "/images/flowers/lan-ho-diep-06.webp",
         "description": "Chậu Lan Hồ Điệp Tết - 06 gồm: Lan hồ điệp vàng: 10 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lan-ho-diep-006"
       },
       {
@@ -932,7 +1114,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-an-nhien-phat-tai.webp",
         "description": "Chậu Lan Hồ Điệp - 077 gồm: Hoa lan hồ điệp vàng: 10 cành; Hoa sen đá: 5 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep--077"
       },
       {
@@ -942,7 +1126,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-012-v3.webp",
         "description": "Chậu Lan Hồ Điệp - 012 gồm: Hoa lan hồ điệp tím: 5 cành; Hoa lan hồ điệp hồng: 5 cành; Hoa sen đá: 4 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep---012-5631"
       },
       {
@@ -952,7 +1138,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-mini-3-canh.webp",
         "description": "Chậu Lan Hồ Điệp - 043 gồm: Hoa lan hồ điệp mini tím: 3 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ORCHID-4114"
       },
       {
@@ -962,7 +1150,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-045-new.webp",
         "description": "Chậu Lan Hồ Điệp - 045 gồm: Hoa lan hồ điệp tím nhung: 7 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep---045-5894"
       },
       {
@@ -972,7 +1162,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-vang-005.webp",
         "description": "Chậu Lan Hồ Điệp - 005 gồm: Hoa lan hồ điệp vàng: 10 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-lan-ho-diep-005"
       },
       {
@@ -982,7 +1174,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-004.webp",
         "description": "Chậu Lan Hồ Điệp - 004 gồm: Hoa lan hồ điệp tím: 2 cành; Hoa lan hồ điệp hồng: 3 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/Chau-Lan-4079"
       },
       {
@@ -992,7 +1186,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-060.webp",
         "description": "Chậu Lan Hồ Điệp - 060 gồm: Hoa lan hồ điệp trắng: 8 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-060"
       },
       {
@@ -1002,7 +1198,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-027.webp",
         "description": "Chậu Lan Hồ Điệp - 027 gồm: Hoa lan hồ điệp tím: 5 cành; Hoa lan hồ điệp trắng: 5 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-hao-hoa"
       },
       {
@@ -1012,7 +1210,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-trang-130.webp",
         "description": "Chậu Lan Hồ Điệp - 130 gồm: Cây lan hồ điệp trắng: 1 cây.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-002"
       },
       {
@@ -1022,7 +1222,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-an-binh.webp",
         "description": "Châu Lan Hồ Điệp An Bình gồm: Lan hồ điệp tím: 20 cành; Lan hồ điệp trắng: 20 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-an-binh"
       },
       {
@@ -1032,7 +1234,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-122.webp",
         "description": "Chậu Lan Hồ Điệp - 120 gồm: Hoa lan hồ điệp tím nhạt: 20 cành; Lan hồ điệp vàng: 10 cành; Sen đá: 10.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep-122"
       },
       {
@@ -1042,7 +1246,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-040.webp",
         "description": "Chậu Lan Hồ Điệp - 040 gồm: Hoa lan hồ điệp tím nhạt: 8 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-ho-diep---040-5645"
       },
       {
@@ -1052,7 +1258,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-ho-diep-008-new.webp",
         "description": "Chậu Lan Hồ Điệp - 008 gồm: Lan hồ điệp trắng: 10 cành.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-hoa-lan-ho-diep-008"
       },
       {
@@ -1062,7 +1270,9 @@
         "old_price": null,
         "image": "/images/flowers/chau-lan-45-canh.webp",
         "description": "Chậu Lan Hồ Điệp - 120 gồm: Hoa lan hồ điệp tím: 45 cành; Sen đá: 5.",
-        "category": "Chậu lan hồ điệp",
+        "category_goc": "Chậu lan hồ điệp",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/chau-lan-120"
       }
     ]
@@ -1078,7 +1288,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-tiec-thuong.webp",
         "description": "Vòng hoa Tiếc thương gồm: Hoa lan dendro trắng: 50-60 cành; Hoa ly vàng: 5 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4195"
       },
       {
@@ -1088,7 +1300,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-di-vang-v2.webp",
         "description": "Kệ Hoa Chia Buồn Dĩ Vãng gồm: Hoa cúc chùm trắng: 30 cành; Hoa cúc lưới trắng: 20 cành; Hoa cúc pingpong trắng: 10 cành; Hoa đồng tiền trắng: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4228"
       },
       {
@@ -1098,7 +1312,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-not-tram.webp",
         "description": "Hoa Tang Lễ Nốt Trầm gồm: Hoa lan dendro tím: 40-50 cành; Hoa ly vàng: 5 cành; Hoa tú cầu xanh bơ: 10 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4191"
       },
       {
@@ -1108,7 +1324,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-vinh-hang.webp",
         "description": "Kệ Hoa Chia Buồn Vĩnh Hằng gồm: Hoa lan tím: 24 cành; Hoa lan hồ điệp tím: 2 cành; Hoa lan denro trắng: 12 cành; Hoa cúc trắng: 10.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4113"
       },
       {
@@ -1118,7 +1336,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-tien-biet.webp",
         "description": "Hoa Chia Buồn Tiễn Biệt gồm: Hoa lan tím: 50 cành; Hoa ly vàng: 5 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4233"
       },
       {
@@ -1128,7 +1348,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-phut-biet-ly-new.webp",
         "description": "Vòng hoa Phút Biệt Ly gồm: Hoa hồng trắng: 40 cành; Hoa lan thái trắng: 80 cành; Cát tường trắng: 25 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4213"
       },
       {
@@ -1138,7 +1360,9 @@
         "old_price": null,
         "image": "/images/flowers/hoi-uc.webp",
         "description": "Kệ hoa Hồi Ức gồm: Hoa lan dendro trắng: 40 cành; Hoa ly vàng: 5 cành; Hoa cát tường trắng: 10.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4200"
       },
       {
@@ -1148,7 +1372,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-dong-cam.webp",
         "description": "Hoa Chia Buồn Đồng Cảm gồm: Lan denro trắng: 30 cành; Lan denro tím: 30 cành; Hoa Ly vàng: 5 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chia-buon-dong-cam-6629"
       },
       {
@@ -1158,7 +1384,9 @@
         "old_price": null,
         "image": "/images/flowers/tinh-tai-new.webp",
         "description": "Kệ hoa Tĩnh Tại gồm: Lan hồ điệp trắng: 7 cành; Cúc mẫu đơn trắng: 20 cành; Cẩm tú cầu: 15 cành; Hồng O'Hara trắng: 100 bông; Hoa cúc lưới: 40 cành; Lá mật cật: 4 bó; Lá nguyệt quế: 5 bó.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4214"
       },
       {
@@ -1168,7 +1396,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-tiec-thuong.webp",
         "description": "Hoa Chia Buồn Tiếc Thương gồm: Hoa hồng kem: 60 cành; Hoa cúc mai trắng: 20 cành; Hoa cúc lưới trắng: 20 cành; Hoa lan hồ điệp trắng: 4 cành (6-8 bông/cành); Hoa lan trắng: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chia-buon-tiec-thuong-6626"
       },
       {
@@ -1178,7 +1408,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-ngan-thu.webp",
         "description": "Hoa Chia Buồn Ngàn Thu gồm: Hoa đồng tiền trắng nhuỵ đen: 80 cành; Hoa cúc chùm trắng: 30 cành; Hoa mõm sói trắng: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chia-buon-ngan-thu-6489"
       },
       {
@@ -1188,7 +1420,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-thanh-kinh.webp",
         "description": "Kệ hoa Thành Kính gồm: Hoa lan hồ điệp trắng: 5 cành; Hoa môn trắng: 20 cành; Hoa cúc mai trắng: 30 cành; Hoa hồng trắng: 15.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4159"
       },
       {
@@ -1198,7 +1432,9 @@
         "old_price": null,
         "image": "/images/flowers/standee-4112-1.webp",
         "description": "Kệ hoa Mãi Nhớ gồm: Lan hồ điệp trắng: 8 cành (6-8 bông/cành); Cát tường xanh: 20 cành; Lan mokara trắng: 12 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4112"
       },
       {
@@ -1208,7 +1444,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-nguyen-cau-2.webp",
         "description": "Hoa Tang Lễ Nguyện Cầu gồm: Hoa lan hồ điệp trắng: 2 cành; Hoa Lan thái trắng: 10 cành; Hoa cúc lưới trắng: 10 cành; Hoa cúc trắng: 10 cành; Calimero: 10 cành; Cúc nút xanh: 5 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4206"
       },
       {
@@ -1218,7 +1456,9 @@
         "old_price": null,
         "image": "/images/flowers/vong-hoa-lang-yen.webp",
         "description": "Hoa Chia Buồn Lặng Yên gồm: Hoa lan thái trắng: 48 cành; Hoa cát tường trắng: 20 cành; Hoa ly trắng: 5 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4152"
       },
       {
@@ -1228,7 +1468,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-hu-vo.webp",
         "description": "Kệ Hoa Chia Buồn Hư Vô gồm: Hoa hồng trắng: 60 cành; Lan hồ điệp trắng: 6 cành; Lan thái trắng: 36 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4114"
       },
       {
@@ -1238,7 +1480,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-binh-yen-trang.webp",
         "description": "Bình Yên Trắng gồm: Hoa cúc lưới trắng: 20 cành; Hoa cúc mai trắng: 10 cành; Hoa lan hồ điệp trắng: 5 cành (6-8 bông/ cành); Hoa thạch thảo trắng: 5 bó.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4216"
       },
       {
@@ -1248,7 +1492,9 @@
         "old_price": null,
         "image": "/images/flowers/anh-chieu-ta.webp",
         "description": "Hoa Chia Buồn Ánh Chiều Tà gồm: Hoa hồng trắng: 30 cành; Hoa môn trắng: 10 cành; Lan thái tím: 2 bó; Hoa ly vàng: 5.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4225"
       },
       {
@@ -1258,7 +1504,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-hoi-uc.webp",
         "description": "Hoa Chia Buồn Hồi Ức gồm: Cúc chùm trắng: 25 cành; Cúc chùm tím: 25 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4227"
       },
       {
@@ -1268,7 +1516,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-coi-lanh-26.webp",
         "description": "Hoa Chia Buồn Cõi Lành gồm: Hoa cúc chùm trắng: 35-40 cành; Hoa ly vàng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/coi-lanh-5358"
       },
       {
@@ -1278,7 +1528,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-an-nghi.webp",
         "description": "Hoa Tang Lễ An Nghỉ 2 gồm: Hoa cúc lưới trắng: 50.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/vong-hoa-tang-le-an-nghi-7324"
       },
       {
@@ -1288,7 +1540,9 @@
         "old_price": 1940000,
         "image": "/images/flowers/loi-gia-tu-v3.webp",
         "description": "Vòng hoa Lời Giã Từ gồm: Hoa cúc trắng: 30 cành; Hồng trắng: 25 cành; Hoa lan hồ điệp: 1 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4110"
       },
       {
@@ -1298,7 +1552,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-tron-ven.webp",
         "description": "Hoa Chia Buồn Trọn Vẹn gồm: Hoa cúc chùm vàng: 6-8 bó; Hoa hồng vàng: 25 cành; Lan thán: 10 cành; Hướng dương: 3 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4231"
       },
       {
@@ -1308,7 +1564,9 @@
         "old_price": 1210000,
         "image": "/images/flowers/vong-hoa-tang-le-chia-xa.webp",
         "description": "Hoa Tang Lễ - Chia Xa gồm: Hoa hồng trắng: 20 cành; Hoa hồng pastel: 15 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4162"
       },
       {
@@ -1318,7 +1576,9 @@
         "old_price": null,
         "image": "/images/flowers/ke-hoa-chia-buon-3-tang.webp",
         "description": "Kệ Hoa Chia Buồn Vĩnh Hằng 2 gồm: Hoa lan thái trắng: 250 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4197"
       },
       {
@@ -1328,7 +1588,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-mot-kiep-nguoi.webp",
         "description": "Hoa Chia Buồn Một Kiếp Người gồm: Hoa hồng trắng: 20 cành; Lan Hồ Điệp trắng: 1 cành ( 6-8 bông/ cành ); Cúc lưới trắng: 20 cành; Cúc Calimero trắng: 10 cành; Cúc mai trắng: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chia-buon-mot-kiep-nguoi-6630"
       },
       {
@@ -1338,7 +1600,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-tang-le-loi-tam-biet.webp",
         "description": "Vòng hoa Lời Tạm Biệt gồm: Hoa Hồng trắng: 30 cành; Cúc calimero: 10 cành; Hoa Lan Denro trắng: 12 cành.",
-        "category": "Vòng hoa",
+        "category_goc": "Vòng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4155"
       },
       {
@@ -1348,7 +1612,9 @@
         "old_price": 3080000,
         "image": "/images/flowers/thanh-kinh-2.webp",
         "description": "Hoa Chia Buồn Thành kính 2 gồm: Hoa cúc zingzang trắng: 5 bó; Hoa mõm sói trắng: 10 cành; Hoa hồng trắng: 40 cành; Hoa lan thái trắng: 24 cành (2 bó); Lá môn xanh: 10 cành; Hoa lan hồ điệp trắng: 1 cành (6-8 bông/cành).",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hoa-chia-buon-thanh-kinh-2-6727"
       },
       {
@@ -1358,7 +1624,9 @@
         "old_price": null,
         "image": "/images/flowers/thuan-khiet.webp",
         "description": "Kệ hoa Thuần Khiết gồm: Cúc mẫu đơn trắng: 30; Lan thái trắng: 10; Ly kép trắng: 5; Cúc ping pong: 10; Cẩm tú cầu xanh bơ: 3; Green wicky: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4170"
       },
       {
@@ -1368,7 +1636,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-vinh-biet-moi.webp",
         "description": "Hoa Tang Lễ Vĩnh biệt gồm: Cúc chùm trắng: 6-8 bó; Cúc lưới trắng: 10 cành; Hoa hồng trắng: 15; Hoa lan thái: 12.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/vinh-biet--6260"
       },
       {
@@ -1378,7 +1648,9 @@
         "old_price": null,
         "image": "/images/flowers/hoa-chia-buon-an-lac.webp",
         "description": "Hoa Chia Buồn An Lạc gồm: Hoa lan thái trắng: 40 cành; Hoa cúc trắng: 30 cành; Hồng trắng: 20 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4234"
       },
       {
@@ -1388,7 +1660,9 @@
         "old_price": 1760000,
         "image": "/images/flowers/hoa-chia-buon-tan-thu.webp",
         "description": "Hoa Chia Buồn Tàn Thu gồm: Hoa cẩm tú cầu xanh: 20 cành; Hoa cát tường trắng: 30 cành; Green Wicky: 10 cành; Hoa Luýt ( Loa Kèn Trắng): 10 cành; Lá môn TRẮNG: 10 cành.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4121"
       },
       {
@@ -1398,7 +1672,9 @@
         "old_price": null,
         "image": "/images/flowers/loi-cuoi-v3.webp",
         "description": "Kệ Hoa Chia Buồn Lời Cuối gồm: Hoa cúc chùm trắng: 30; Hoa đồng tiền trắng: 20; Hoa cúc chùm tím: 30; Hoa cát tường tím: 20.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4111"
       },
       {
@@ -1408,7 +1684,9 @@
         "old_price": null,
         "image": "/images/flowers/yen-nghi.webp",
         "description": "Kệ hoa Yên Nghỉ.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-4169"
       },
       {
@@ -1418,7 +1696,9 @@
         "old_price": null,
         "image": "/images/flowers/hoai-niem.webp",
         "description": "Hoa Chia Buồn Hoài Niệm gồm: Cúc trắng: 6 bó; Loa kèn trắng: 2 bó; Đồng tiền trắng nhuỵ đen: 2 bó; Lan thái trắng: 1 bó.",
-        "category": "Kệ hoa",
+        "category_goc": "Kệ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ke-hoa-chia-buon-hoai-niem-6310"
       }
     ]
@@ -1434,7 +1714,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-hong-do-kieu-diem.webp",
         "description": "Bó hoa Kiều Diễm gồm: Hoa hồng đỏ: 12 cành; Chuỗi ngọc đỏ: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/kieu-diem"
       },
       {
@@ -1444,7 +1726,9 @@
         "old_price": 830000,
         "image": "/images/flowers/bo-hoa-hong-do-rieng-minh-em.webp",
         "description": "Bó hoa Riêng Mình Em.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4200"
       },
       {
@@ -1454,7 +1738,9 @@
         "old_price": 680000,
         "image": "/images/flowers/bo-hoa-hong-do-red-wine.webp",
         "description": "Bó hoa Red Wine gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/BOUQUET-5646"
       },
       {
@@ -1464,7 +1750,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-hong-do-an-dau-n.webp",
         "description": "Bó hoa Ẩn Dấu gồm: Hoa hồng đỏ: 12 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/an-dau"
       },
       {
@@ -1474,7 +1762,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-ruc-ro.webp",
         "description": "Bó Hoa Rực Rỡ.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-ruc-ro-6278"
       },
       {
@@ -1484,7 +1774,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-46.webp",
         "description": "Bó hoa 08.03 - 09.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-09"
       },
       {
@@ -1494,7 +1786,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-79.webp",
         "description": "Bó hoa Dreamy Love gồm: Hoa hồng đỏ pháp: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo_hoa_dreamy_love"
       },
       {
@@ -1504,7 +1798,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-47.webp",
         "description": "Bó hoa Ti Amo gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ti-amo"
       },
       {
@@ -1514,7 +1810,9 @@
         "old_price": 640000,
         "image": "/images/flowers/hong-diu-dang-v3.webp",
         "description": "Bó hoa Hồng Dịu Dàng gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4182"
       },
       {
@@ -1524,7 +1822,9 @@
         "old_price": 690000,
         "image": "/images/flowers/bo-hoa-hong-mai-ben-nhau-new.webp",
         "description": "Bó hoa Mãi Bên Nhau gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/mai-ben-nhau"
       },
       {
@@ -1534,7 +1834,9 @@
         "old_price": 610000,
         "image": "/images/flowers/yeu-kieu.webp",
         "description": "Bó hoa Yêu Kiều gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4175"
       },
       {
@@ -1544,7 +1846,9 @@
         "old_price": null,
         "image": "/images/flowers/anh-nang-he.webp",
         "description": "Bó hoa Ánh Nắng Hè gồm: Hoa lan vàng: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-anh-nang-he"
       },
       {
@@ -1554,7 +1858,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-raining-season.webp",
         "description": "Bó hoa Raining Season gồm: Hoa cẩm tú cầu hồng đà lạt: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4331"
       }
     ]
@@ -1570,7 +1876,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-passionate-heart.webp",
         "description": "Bó hoa Passionate Heart gồm: Hoa hồng đỏ: 40 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4170"
       },
       {
@@ -1580,7 +1888,9 @@
         "old_price": 750000,
         "image": "/images/flowers/pure-love.webp",
         "description": "Bó hoa Pure Love gồm: Hoa hồng đỏ: 21 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/sac-xinh"
       },
       {
@@ -1590,7 +1900,9 @@
         "old_price": 680000,
         "image": "/images/flowers/bo-hoa-hong-do-red-wine.webp",
         "description": "Bó hoa Red Wine gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/BOUQUET-5646"
       },
       {
@@ -1600,7 +1912,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-perfect-hong-kem.webp",
         "description": "Bó hoa Perfect gồm: Hoa hồng kem: 22 cành; Hoa baby trắng: 150 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-perfect"
       },
       {
@@ -1610,7 +1924,9 @@
         "old_price": null,
         "image": "/images/flowers/edit-anh-web-intel-600-x-750-px-1.webp",
         "description": "Bó hoa 20 - 10 gồm: Hoa hồng kem: 30 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-02"
       },
       {
@@ -1620,7 +1936,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-hong-do-an-dau-n.webp",
         "description": "Bó hoa Ẩn Dấu gồm: Hoa hồng đỏ: 12 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/an-dau"
       },
       {
@@ -1630,7 +1948,9 @@
         "old_price": 750000,
         "image": "/images/flowers/bo-hoa-hong-do-burning-love.webp",
         "description": "Bó hoa Burning Love gồm: Hoa hồng đỏ: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4161"
       },
       {
@@ -1640,7 +1960,9 @@
         "old_price": null,
         "image": "/images/flowers/great-achievement.webp",
         "description": "Bó hoa Great Achievement gồm: Hoa hướng dương: 25 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/great-achievement"
       },
       {
@@ -1650,7 +1972,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-ban-mai.webp",
         "description": "Bó hoa Ban Mai gồm: Hoa hồng kem: 15 cành; Hoa cát tường xanh: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4223"
       },
       {
@@ -1660,7 +1984,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-huong-duong-huong-he-1.webp",
         "description": "Giỏ hoa Hương Hè gồm: Hoa hướng dương: 10 cành; Hoa baby trắng: 100 gram.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/huong-he-6223"
       },
       {
@@ -1670,7 +1996,9 @@
         "old_price": null,
         "image": "/images/flowers/my-sunshine-1.webp",
         "description": "Bó hoa My Sunshine gồm: Hoa hướng dương: 7 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4283"
       },
       {
@@ -1680,7 +2008,9 @@
         "old_price": 720000,
         "image": "/images/flowers/bo-hoa-giot-suong-mai.webp",
         "description": "Bó hoa Giọt Sương Mai gồm: Hoa hồng kem: 12 cành; Hoa cẩm chướng trắng: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/giot-suong-mai"
       },
       {
@@ -1690,7 +2020,9 @@
         "old_price": 810000,
         "image": "/images/flowers/ps-i-love-you.webp",
         "description": "Bó hoa P/s I Love You gồm: Hoa hồng đỏ: 25 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ps-i-love-you"
       },
       {
@@ -1700,7 +2032,9 @@
         "old_price": 1150000,
         "image": "/images/flowers/lang-hoa-hong-baby-rose.webp",
         "description": "Lẵng hoa Baby Rose gồm: Hoa hồng đỏ: 30 cành; Hoa baby trắng: 100 gram.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/baby-rose"
       },
       {
@@ -1710,7 +2044,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-75.webp",
         "description": "Bó hoa 08.03 - 04 gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-03"
       },
       {
@@ -1720,7 +2056,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-46.webp",
         "description": "Bó hoa 08.03 - 09.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-09"
       },
       {
@@ -1730,7 +2068,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-45.webp",
         "description": "Bó hoa 08.03 - 01 gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-01"
       },
       {
@@ -1740,7 +2080,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-74.webp",
         "description": "Bó hoa 08.03 - 08 gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-08"
       },
       {
@@ -1750,7 +2092,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-73.webp",
         "description": "Bó hoa 08.03 - 06 gồm: Hoa hồng kem: 18 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-06"
       },
       {
@@ -1760,7 +2104,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-do-ruc-ro.webp",
         "description": "Bó hoa Đỏ Rực Rỡ gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4197"
       },
       {
@@ -1770,7 +2116,9 @@
         "old_price": 720000,
         "image": "/images/flowers/edit-anh-web-intel-600-x-750-px-2.webp",
         "description": "Bó hoa 08.03 - 03 gồm: Hoa hồng kem: 10 cành; Hoa cẩm chướng hồng: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-04"
       },
       {
@@ -1780,7 +2128,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-79.webp",
         "description": "Bó hoa Dreamy Love gồm: Hoa hồng đỏ pháp: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo_hoa_dreamy_love"
       },
       {
@@ -1790,7 +2140,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-my-darling.webp",
         "description": "Bó hoa My Darling gồm: Hoa hồng kem: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/my-darling"
       },
       {
@@ -1800,7 +2152,9 @@
         "old_price": 800000,
         "image": "/images/flowers/bo-hoa-hong-do-my-everything.webp",
         "description": "Bó hoa My Everything gồm: Hoa hồng đỏ: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lung-linh"
       },
       {
@@ -1810,7 +2164,9 @@
         "old_price": null,
         "image": "/images/flowers/chao-ngay-moi.webp",
         "description": "Lẵng hoa Chào Ngày Mới gồm: Hoa hướng dương: 5 cành; Hoa hồng đỏ: 18 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4245"
       },
       {
@@ -1820,7 +2176,9 @@
         "old_price": null,
         "image": "/images/flowers/gian-di.webp",
         "description": "Lẵng hoa Giản Dị gồm: Hoa hồng đỏ: 40 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/gian-di"
       },
       {
@@ -1830,7 +2188,9 @@
         "old_price": null,
         "image": "/images/flowers/ket-noi-yeu-thuong.webp",
         "description": "Lẵng hoa Kết Nối Yêu Thương gồm: Hoa hồng đỏ: 30 cành; Hoa hồng pastel: 30 cành; Chuỗi ngọc đỏ: 15 cành; Hoa cát tường hồng: 5 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/arrang-4335"
       },
       {
@@ -1840,7 +2200,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-47.webp",
         "description": "Bó hoa Ti Amo gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/ti-amo"
       },
       {
@@ -1850,7 +2212,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-72.webp",
         "description": "Bó hoa 08.03 - 05 gồm: Hoa cẩm chướng hồng: 6 cành; Hoa hướng dương: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-05"
       },
       {
@@ -1860,7 +2224,9 @@
         "old_price": 610000,
         "image": "/images/flowers/yeu-kieu.webp",
         "description": "Bó hoa Yêu Kiều gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4175"
       },
       {
@@ -1870,7 +2236,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-biet-on.webp",
         "description": "Bó hoa Biết Ơn gồm: Hoa hướng dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/biet-on"
       },
       {
@@ -1880,7 +2248,9 @@
         "old_price": null,
         "image": "/images/flowers/yeu-thuong-am-ap.webp",
         "description": "Bó hoa Yêu Thương Ấm Áp gồm: Hoa hướng dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/nang-ban-mai"
       },
       {
@@ -1890,7 +2260,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-the-new-journey-2.webp",
         "description": "Bó hoa The New Journey gồm: Hoa hướng dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/the-new-journey-5446"
       },
       {
@@ -1900,7 +2272,9 @@
         "old_price": 570000,
         "image": "/images/flowers/bo-hoa-huong-duong-gracias.webp",
         "description": "Bó hoa Gracias gồm: Hoa hướng dương: 8 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/gracias-6943"
       },
       {
@@ -1910,7 +2284,9 @@
         "old_price": null,
         "image": "/images/flowers/bouquet-6875.webp",
         "description": "Bó hoa Rạng rỡ niềm tin gồm: Hoa hướng dương: 8 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/rang-ro-niem-tin-6960"
       }
     ]
@@ -1926,7 +2302,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-de-thuong.webp",
         "description": "Giỏ Hoa Dễ Thương gồm: Hoa cẩm chướng đơn hồng: 30 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4252"
       },
       {
@@ -1936,7 +2314,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-hong-do-kieu-diem.webp",
         "description": "Bó hoa Kiều Diễm gồm: Hoa hồng đỏ: 12 cành; Chuỗi ngọc đỏ: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/kieu-diem"
       },
       {
@@ -1946,7 +2326,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-passionate-heart.webp",
         "description": "Bó hoa Passionate Heart gồm: Hoa hồng đỏ: 40 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4170"
       },
       {
@@ -1956,7 +2338,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-ban-mai.webp",
         "description": "Bó Hoa 20-10 - 18 gồm: Hoa hồng kem: 15 cành; Hoa cát tường xanh: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-18"
       },
       {
@@ -1966,7 +2350,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-be-happy.webp",
         "description": "Lẵng Hoa - 20-10 - 01 gồm: Hoa hướng dương: 5 cành; Hoa hồng kem: 15 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-20-10-01"
       },
       {
@@ -1976,7 +2362,9 @@
         "old_price": null,
         "image": "/images/flowers/ngat-ngay-iii.webp",
         "description": "Bó Hoa 20-10 - 11 gồm: Hoa hồng kem: 10 cành; Hoa cẩm chướng hồng: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-11"
       },
       {
@@ -1986,7 +2374,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-mai-ben-nhau-new.webp",
         "description": "Bó Hoa 20-10 - 16 gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-16"
       },
       {
@@ -1996,7 +2386,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-cuteness.webp",
         "description": "Bó Hoa 20-10 - 01 gồm: Hoa hồng kem: 50 cành; Hoa baby trắng: 500 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-01"
       },
       {
@@ -2006,7 +2398,9 @@
         "old_price": null,
         "image": "/images/flowers/hong-nngot-ngao.webp",
         "description": "Bó hoa 20-10 - 06 gồm: Hoa hồng kem pastel: 100 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-06"
       },
       {
@@ -2016,7 +2410,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-do-chung-doi.webp",
         "description": "Bó Hoa 20-10 - 02 gồm: Hoa hồng đỏ: 50 cành; Hoa baby trắng: 500 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-02"
       },
       {
@@ -2026,7 +2422,9 @@
         "old_price": 550000,
         "image": "/images/flowers/bo-hoa-hong-do-an-dau-n.webp",
         "description": "Bó hoa Ẩn Dấu gồm: Hoa hồng đỏ: 12 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/an-dau"
       },
       {
@@ -2036,7 +2434,9 @@
         "old_price": 750000,
         "image": "/images/flowers/bo-hoa-hong-do-burning-love.webp",
         "description": "Bó hoa Burning Love gồm: Hoa hồng đỏ: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4161"
       },
       {
@@ -2046,7 +2446,9 @@
         "old_price": null,
         "image": "/images/flowers/chua-co-ten-trang-web-47.webp",
         "description": "Bó hoa 20-10 - 07 gồm: Hoa hồng đỏ: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-0803-07"
       },
       {
@@ -2056,7 +2458,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-20-10-13.webp",
         "description": "Bó Hoa 20-10 - 13 gồm: Hoa hồng đỏ: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-13"
       },
       {
@@ -2066,7 +2470,9 @@
         "old_price": null,
         "image": "/images/flowers/vuon-hong.webp",
         "description": "Bó Hoa 20-10 - 09 gồm: Hoa hồng chùm chiết xạ: 5 cành; Hoa hồng kem cồ: 15 cành; Cúc tana: 2 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-09"
       },
       {
@@ -2076,7 +2482,9 @@
         "old_price": 690000,
         "image": "/images/flowers/phep-mau-ii.webp",
         "description": "Bó Hoa 20-10 - 17 gồm: Hoa hồng chùm sophia: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-17"
       },
       {
@@ -2086,7 +2494,9 @@
         "old_price": null,
         "image": "/images/flowers/enigma-roses.webp",
         "description": "Bó Hoa 20-10-03 gồm: Hoa hồng đỏ pháp: 100 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-03"
       },
       {
@@ -2096,7 +2506,9 @@
         "old_price": 920000,
         "image": "/images/flowers/lang-hoa-chuc-mung-toa-sang.webp",
         "description": "Lẵng hoa Toả Nắng gồm: Hoa hướng dương size nhỏ: 20 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4323"
       },
       {
@@ -2106,7 +2518,9 @@
         "old_price": null,
         "image": "/images/flowers/uoc-mo-xanh.webp",
         "description": "Bó hoa Ước mơ xanh gồm: Hoa cẩm chướng hồng: 20 cành; Hoa baby trắng: 50 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/uoc-mo-xanh-6736"
       },
       {
@@ -2116,7 +2530,9 @@
         "old_price": null,
         "image": "/images/flowers/flower-field.webp",
         "description": "Lẵng Hoa 20-10-02 gồm: Hoa hướng dương: 7 cành; Hoa hoa đồng tiền trắng: 5 cành; Hoa cát tường trắng: 3-5 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-20-10-02"
       },
       {
@@ -2126,7 +2542,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-20-10-15.webp",
         "description": "Bó Hoa 20-10 - 15 gồm: Hoa hồng đỏ: 30 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-15"
       },
       {
@@ -2136,7 +2554,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-20-10-12.webp",
         "description": "Bó Hoa 20-10 - 10 gồm: Hoa hồng đỏ: 30 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-12"
       },
       {
@@ -2146,7 +2566,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-20-10-14.webp",
         "description": "Bó Hoa 20-10 - 14 gồm: Hoa hồng đỏ: 35 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-14"
       },
       {
@@ -2156,7 +2578,9 @@
         "old_price": null,
         "image": "/images/flowers/tia-nang.webp",
         "description": "Bó Hoa 20-10 - 10 gồm: Hoa hồng đỏ: 30 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-10"
       },
       {
@@ -2166,7 +2590,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-cau-vong.webp",
         "description": "Bó Hoa 20-10 - 08 gồm: Hoa hướng dương: 8 cành; Hoa hồng đỏ: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-08"
       },
       {
@@ -2176,7 +2602,9 @@
         "old_price": 550000,
         "image": "/images/flowers/ngay-tuoi-sang.webp",
         "description": "Bó Hoa 20-10 - 04 gồm: Hoa Hướng Dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-20-10-04"
       },
       {
@@ -2186,7 +2614,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-nu-cuoi.webp",
         "description": "Giỏ Hoa Nụ Cười gồm: Hướng dương: 15 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4256"
       },
       {
@@ -2196,7 +2626,9 @@
         "old_price": 1150000,
         "image": "/images/flowers/lang-hoa-hong-baby-rose.webp",
         "description": "Lẵng hoa Baby Rose gồm: Hoa hồng đỏ: 30 cành; Hoa baby trắng: 100 gram.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/baby-rose"
       },
       {
@@ -2206,7 +2638,9 @@
         "old_price": 1630000,
         "image": "/images/flowers/gio-hoa-noi-bat.webp",
         "description": "Giỏ hoa Nổi Bật gồm: Hoa hồng đỏ: 50 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/noi-bat"
       },
       {
@@ -2216,7 +2650,9 @@
         "old_price": null,
         "image": "/images/flowers/chao-ngay-moi.webp",
         "description": "Lẵng hoa Chào Ngày Mới gồm: Hoa hướng dương: 5 cành; Hoa hồng đỏ: 18 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4245"
       }
     ]
@@ -2232,7 +2668,9 @@
         "old_price": 920000,
         "image": "/images/flowers/lang-hoa-chuc-mung-toa-sang.webp",
         "description": "Lẵng hoa Toả Nắng gồm: Hoa hướng dương size nhỏ: 20 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4323"
       },
       {
@@ -2242,7 +2680,9 @@
         "old_price": null,
         "image": "/images/flowers/uoc-mo-xanh.webp",
         "description": "Bó hoa Ước mơ xanh gồm: Hoa cẩm chướng hồng: 20 cành; Hoa baby trắng: 50 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/uoc-mo-xanh-6736"
       },
       {
@@ -2252,7 +2692,9 @@
         "old_price": 840000,
         "image": "/images/flowers/lang-hoa-be-happy.webp",
         "description": "Lẵng hoa Be Happy gồm: Hoa hướng dương: 5 cành; Hoa hồng kem: 15 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/gio-hoa-be-happy"
       },
       {
@@ -2262,7 +2704,9 @@
         "old_price": 580000,
         "image": "/images/flowers/ngay-tuoi-sang.webp",
         "description": "Bó hoa Ngày Tươi Sáng gồm: Hoa Hướng Dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4194"
       },
       {
@@ -2272,7 +2716,9 @@
         "old_price": null,
         "image": "/images/flowers/great-achievement.webp",
         "description": "Bó hoa Great Achievement gồm: Hoa hướng dương: 25 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/great-achievement"
       },
       {
@@ -2282,7 +2728,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-ban-mai.webp",
         "description": "Bó hoa Ban Mai gồm: Hoa hồng kem: 15 cành; Hoa cát tường xanh: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4223"
       },
       {
@@ -2292,7 +2740,9 @@
         "old_price": 260000,
         "image": "/images/flowers/bo-hoa-huong-duong-the-hope-2.webp",
         "description": "Bó hoa The Hope gồm: Hoa hướng dương: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/the-hope-6939"
       },
       {
@@ -2302,7 +2752,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-nu-cuoi.webp",
         "description": "Giỏ Hoa Nụ Cười gồm: Hướng dương: 15 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4256"
       },
       {
@@ -2312,7 +2764,9 @@
         "old_price": 1630000,
         "image": "/images/flowers/gio-hoa-noi-bat.webp",
         "description": "Giỏ hoa Nổi Bật gồm: Hoa hồng đỏ: 50 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/noi-bat"
       },
       {
@@ -2322,7 +2776,9 @@
         "old_price": 640000,
         "image": "/images/flowers/hong-diu-dang-v3.webp",
         "description": "Bó hoa Hồng Dịu Dàng gồm: Hoa hồng kem: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4182"
       },
       {
@@ -2332,7 +2788,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-toa-sang.webp",
         "description": "Lẵng hoa Tỏa Sáng gồm: Hoa hướng dương: 8 cành; Cúc calimero trắng: 5 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/toa-sang-5475"
       },
       {
@@ -2342,7 +2800,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-do-hong-de-thuong.webp",
         "description": "Bó hoa Hồng Dễ Thương gồm: Hoa hồng đỏ: 20 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bouquet-4295"
       },
       {
@@ -2352,7 +2812,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-cam-tu-cau-xanh-huyen-mo.webp",
         "description": "Bó hoa Huyền Mơ gồm: Hoa cẩm tú cầu xanh: 2 cành; Hoa tulip xanh: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-huyen-mo"
       },
       {
@@ -2362,7 +2824,9 @@
         "old_price": null,
         "image": "/images/flowers/lan-toa-uoc-mo-2.webp",
         "description": "Bó hoa Lan Tỏa Ước Mơ gồm: Hoa hướng dương: 8 cành; Hoa cẩm chướng trắng: 10 cành; Cát tường xanh: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lan-toa-uoc-mo--6383"
       },
       {
@@ -2372,7 +2836,9 @@
         "old_price": 780000,
         "image": "/images/flowers/cam-on-v2.webp",
         "description": "Bó hoa Cảm Ơn gồm: Hoa hồng vàng: 20 cành; Hoa baby: 1-2 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4210"
       },
       {
@@ -2382,7 +2848,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-cam-fascination.webp",
         "description": "Bó hoa Fascination gồm: Hoa hồng cam shimmer: 30 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/fascination"
       },
       {
@@ -2392,7 +2860,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-biet-on.webp",
         "description": "Bó hoa Biết Ơn gồm: Hoa hướng dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/biet-on"
       },
       {
@@ -2402,7 +2872,9 @@
         "old_price": 420000,
         "image": "/images/flowers/cozy.webp",
         "description": "Bó hoa Cozy gồm: Hoa hướng dương: 3 cành; Hoa cẩm chướng chùm viền cam: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/cozy-5444"
       },
       {
@@ -2412,7 +2884,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-chuc-mung-100.webp",
         "description": "Lẵng hoa Hưng Phát gồm: Hoa hồng cam Free spirit: 25; Hoa cẩm chướng hồng: 5; Hoa cẩm tú cầu hồng: 4 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/hung-phat"
       },
       {
@@ -2422,7 +2896,9 @@
         "old_price": null,
         "image": "/images/flowers/anh-mat-troi.webp",
         "description": "Bó hoa Ánh Mặt Trời gồm: Hoa hướng dương: 7 cành; Hoa baby trắng: 50 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4280"
       },
       {
@@ -2432,7 +2908,9 @@
         "old_price": null,
         "image": "/images/flowers/yeu-thuong-am-ap.webp",
         "description": "Bó hoa Yêu Thương Ấm Áp gồm: Hoa hướng dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/nang-ban-mai"
       },
       {
@@ -2442,7 +2920,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-hong-cam-orange.webp",
         "description": "Bó hoa Orange gồm: Hoa hồng cam nhập khẩu: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/orange"
       },
       {
@@ -2452,7 +2932,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-an-khang.webp",
         "description": "Lẵng hoa An khang gồm: Hoa hồng đỏ: 20; Hoa cẩm chướng đỏ: 10; Hoa đồng tiền đỏ: 20.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/an-khang-6405"
       },
       {
@@ -2462,7 +2944,9 @@
         "old_price": 1010000,
         "image": "/images/flowers/la-rosa.webp",
         "description": "Giỏ hoa La Rosa gồm: Hoa hồng dâu: 30 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/la-rosa"
       },
       {
@@ -2472,7 +2956,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-tia-nang-am.webp",
         "description": "Bó hoa Tia Nắng Ấm gồm: Hướng Dương: 15 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/tia-nang-am-7174"
       },
       {
@@ -2482,7 +2968,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-toa-nang.webp",
         "description": "Bó hoa Tỏa Nắng gồm: Hoa hướng dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4270"
       },
       {
@@ -2492,7 +2980,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-khoe-sac-tham.webp",
         "description": "Lẵng hoa Khoe Sắc Thắm gồm: Hoa hướng dương: 11 cành; Hoa cát tường phớt hồng: 10 cành; Cúc calimero trắng: 10 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4325"
       },
       {
@@ -2502,7 +2992,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-biet-on-2.webp",
         "description": "Bó hoa Biết Ơn 2 gồm: Hoa hướng dương size lớn: 6 cành; Hoa cẩm chướng trắng: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-tri-an"
       },
       {
@@ -2512,7 +3004,9 @@
         "old_price": 410000,
         "image": "/images/flowers/bo-hoa-huong-duong-loi-tri-an.webp",
         "description": "Bó hoa Lời Tri Ân gồm: Hướng dương: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4167"
       },
       {
@@ -2522,7 +3016,9 @@
         "old_price": 410000,
         "image": "/images/flowers/bo-hoa-huong-duong-kinh-trong.webp",
         "description": "Bó hoa Kính trọng gồm: Hoa hướng dương: 6 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4222"
       },
       {
@@ -2532,7 +3028,9 @@
         "old_price": null,
         "image": "/images/flowers/thao-nguyen-1.webp",
         "description": "Bó hoa Thảo Nguyên gồm: Hoa cát tường xanh: 20 cành; Hoa tulip trắng: 5 cành; Hoa cẩm tú cầu: 2 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-tone-xanh-mat-re"
       },
       {
@@ -2542,7 +3040,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-ngay-nang-len.webp",
         "description": "Lẵng hoa Ngày Nắng Lên gồm: Hoa hồng dâu: 20 cành; Hoa hồng kem: 15 cành; Hoa hướng dương: 6 cành; Hoa mõm sói hồng: 10 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4299"
       },
       {
@@ -2552,7 +3052,9 @@
         "old_price": null,
         "image": "/images/flowers/calliope.webp",
         "description": "Bó hoa Calliope gồm: Hoa hồng cam free spirit: 5 cành; Hoa hướng dương: 5 cành; Hoa cát tường xanh: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/Calliope"
       },
       {
@@ -2562,7 +3064,9 @@
         "old_price": null,
         "image": "/images/flowers/sum-hop.webp",
         "description": "Giỏ hoa Sum Họp gồm: Hoa hướng dương: 10 cành; Hoa cát tường hồng phớt: 10 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/sum-hop-7163"
       },
       {
@@ -2572,7 +3076,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-sunny-smile.webp",
         "description": "Bó hoa Sunny Smile gồm: Hướng Dương: 8 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/sunny-smile"
       }
     ]
@@ -2588,7 +3094,9 @@
         "old_price": null,
         "image": "/images/flowers/vung-tin-bo.webp",
         "description": "Bó hoa Vững Tin gồm: Hoa hướng dương: 6 cành; Hoa thạch thảo trắng: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4291"
       },
       {
@@ -2598,7 +3106,9 @@
         "old_price": 340000,
         "image": "/images/flowers/bo-hoa-sunny-26.webp",
         "description": "Bó hoa Sunny gồm: Hoa hướng dương: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4172"
       },
       {
@@ -2608,7 +3118,9 @@
         "old_price": null,
         "image": "/images/flowers/giac-mo-nho-be.webp",
         "description": "Bó hoa Giấc mơ nhỏ bé gồm: Hoa hướng dương: 4 cành; Hoa cát tường xanh: 5 cành; Hoa hồng pastel: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/giac-mo-nho-be-6390"
       },
       {
@@ -2618,7 +3130,9 @@
         "old_price": null,
         "image": "/images/flowers/tinh-te.webp",
         "description": "Bó hoa Tình Yêu gồm: Hoa hồng đỏ: 5 cành; Hoa hướng dương: 2 cành; Hoa cẩm chướng đỏ: 12 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4225"
       },
       {
@@ -2628,7 +3142,9 @@
         "old_price": 380000,
         "image": "/images/flowers/bo-hoa-huong-duong-tin-yeu-2.webp",
         "description": "Bó hoa Tin Yêu gồm: Hoa hướng dương: 3 cành; Hoa baby trắng: 50 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/tin-yeu-6940"
       },
       {
@@ -2638,7 +3154,9 @@
         "old_price": 370000,
         "image": "/images/flowers/nang-mai.webp",
         "description": "Bó hoa Nắng Mai gồm: Hoa hướng dương: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-nang-mai-6317"
       },
       {
@@ -2648,7 +3166,9 @@
         "old_price": 400000,
         "image": "/images/flowers/newbouquet-012.webp",
         "description": "Bó hoa Me Gusta gồm: Hoa hướng dương: 1 cành; Hoa cẩm chướng chùm trắng: 6 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/yeu-thuong"
       },
       {
@@ -2658,7 +3178,9 @@
         "old_price": 920000,
         "image": "/images/flowers/lang-hoa-chuc-mung-toa-sang.webp",
         "description": "Lẵng hoa Toả Nắng gồm: Hoa hướng dương size nhỏ: 20 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4323"
       },
       {
@@ -2668,7 +3190,9 @@
         "old_price": 840000,
         "image": "/images/flowers/lang-hoa-be-happy.webp",
         "description": "Lẵng hoa Be Happy gồm: Hoa hướng dương: 5 cành; Hoa hồng kem: 15 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/gio-hoa-be-happy"
       },
       {
@@ -2678,7 +3202,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-cau-vong.webp",
         "description": "Bó hoa Cầu vồng gồm: Hoa hướng dương: 8 cành; Hoa hồng đỏ: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/cau-vong-6790"
       },
       {
@@ -2688,7 +3214,9 @@
         "old_price": 580000,
         "image": "/images/flowers/ngay-tuoi-sang.webp",
         "description": "Bó hoa Ngày Tươi Sáng gồm: Hoa Hướng Dương: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4194"
       },
       {
@@ -2698,7 +3226,9 @@
         "old_price": null,
         "image": "/images/flowers/great-achievement.webp",
         "description": "Bó hoa Great Achievement gồm: Hoa hướng dương: 25 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/great-achievement"
       },
       {
@@ -2708,7 +3238,9 @@
         "old_price": null,
         "image": "/images/flowers/super-spirit-26.webp",
         "description": "Bó hoa Super Spirit gồm: Hoa hướng dương: 10 cành; Hoa hồng vàng: 10 cành; Hoa tulip cam nhập khẩu: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-super-spirit"
       },
       {
@@ -2718,7 +3250,9 @@
         "old_price": 620000,
         "image": "/images/flowers/gio-hoa-may-man.webp",
         "description": "Giỏ hoa May Mắn gồm: Hoa hướng dương: 3 cành; Hoa cát tường trắng: 5 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/may-man-7338"
       },
       {
@@ -2728,7 +3262,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-huong-duong-tot-nghiep-joyful-life.webp",
         "description": "Bó hoa Joyful Life gồm: Hoa hướng dương: 10 cành; Hoa cát tường trắng: 10 cành; Hoa baby trắng: 50 gram.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-joyful-life-6365"
       },
       {
@@ -2738,7 +3274,9 @@
         "old_price": null,
         "image": "/images/flowers/lap-lanh-anh-duong-26.webp",
         "description": "Bó hoa Lấp lánh ánh dương.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lap-lanh-anh-duong-6658"
       },
       {
@@ -2748,7 +3286,9 @@
         "old_price": 230000,
         "image": "/images/flowers/bo-hoa-thach-thao-mix-huong-duong.webp",
         "description": "Bó hoa Giọt Nắng gồm: Hoa hướng dương: 1 cành; Thạch thảo trắng: 01 bó.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/giot-nang-5966"
       },
       {
@@ -2758,7 +3298,9 @@
         "old_price": 510000,
         "image": "/images/flowers/anh-binh-minh.webp",
         "description": "Bó hoa Ánh Bình Minh gồm: Hoa hướng dương: 6 cành; Hoa cúc tana: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/anh-binh-minh-7154"
       },
       {
@@ -2768,7 +3310,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-huong-duong-huong-he-1.webp",
         "description": "Giỏ hoa Hương Hè gồm: Hoa hướng dương: 10 cành; Hoa baby trắng: 100 gram.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/huong-he-6223"
       },
       {
@@ -2778,7 +3322,9 @@
         "old_price": 410000,
         "image": "/images/flowers/bo-hoa-huong-duong-thanh-van.webp",
         "description": "Bó hoa Thanh Vân gồm: Hoa hướng dương: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/thanh-van"
       },
       {
@@ -2788,7 +3334,9 @@
         "old_price": 570000,
         "image": "/images/flowers/bo-hoa-huong-duong-5-bong-mat-troi-be-con.webp",
         "description": "Bó hoa Mặt Trời Bé Con gồm: Hoa hướng dương: 5 cành; Hoa cúc pingpong: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4205"
       },
       {
@@ -2798,7 +3346,9 @@
         "old_price": null,
         "image": "/images/flowers/my-sunshine-1.webp",
         "description": "Bó hoa My Sunshine gồm: Hoa hướng dương: 7 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4283"
       },
       {
@@ -2808,7 +3358,9 @@
         "old_price": 510000,
         "image": "/images/flowers/bo-hoa-huong-duong-mix-tana-tuoi-vui.webp",
         "description": "Bó hoa Tươi Vui gồm: Hoa hướng dương: 7 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-4233"
       },
       {
@@ -2818,7 +3370,9 @@
         "old_price": 260000,
         "image": "/images/flowers/bo-hoa-huong-duong-the-hope-2.webp",
         "description": "Bó hoa The Hope gồm: Hoa hướng dương: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/the-hope-6939"
       },
       {
@@ -2828,7 +3382,9 @@
         "old_price": null,
         "image": "/images/flowers/gio-hoa-nu-cuoi.webp",
         "description": "Giỏ Hoa Nụ Cười gồm: Hướng dương: 15 cành.",
-        "category": "Giỏ hoa",
+        "category_goc": "Giỏ hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4256"
       },
       {
@@ -2838,7 +3394,9 @@
         "old_price": 430000,
         "image": "/images/flowers/nang-ha.webp",
         "description": "Bó hoa Nắng Hạ gồm: Hoa hướng dương: 6 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/nang-ha-7343"
       },
       {
@@ -2848,7 +3406,9 @@
         "old_price": null,
         "image": "/images/flowers/niem-vui-buoi-som.webp",
         "description": "Lẵng hoa Niềm vui buổi sớm gồm: Hoa hướng dương: 12 cành; Hoa hồng Juliet: 10 cành; Hoa đồng tiền cam: 10 cành; Hoa baby trắng: 50 gram.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/niem-vui-buoi-som-6435"
       },
       {
@@ -2858,7 +3418,9 @@
         "old_price": null,
         "image": "/images/flowers/chao-ngay-moi.webp",
         "description": "Lẵng hoa Chào Ngày Mới gồm: Hoa hướng dương: 5 cành; Hoa hồng đỏ: 18 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4245"
       },
       {
@@ -2868,7 +3430,9 @@
         "old_price": null,
         "image": "/images/flowers/dai-phat.webp",
         "description": "Lẵng hoa Đại Phát gồm: Lan mokara: 10 cành; Hoa cúc mẫu đơn vàng: 5 cành; Hoa hồng vàng: 25 cành; Lan hồ điệp: 2 cành; Cát tường: 5 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/dai-phat-5424"
       },
       {
@@ -2878,7 +3442,9 @@
         "old_price": null,
         "image": "/images/flowers/rang-ngoi-nang.webp",
         "description": "Bó hoa Rạng Ngời Nắng gồm: Hoa hướng dương: 10 cành; Hoa cúc tana: 0,5 bó.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-rang-ngoi-nang"
       },
       {
@@ -2888,7 +3454,9 @@
         "old_price": null,
         "image": "/images/flowers/lang-hoa-toa-sang.webp",
         "description": "Lẵng hoa Tỏa Sáng gồm: Hoa hướng dương: 8 cành; Cúc calimero trắng: 5 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/toa-sang-5475"
       },
       {
@@ -2898,7 +3466,9 @@
         "old_price": null,
         "image": "/images/flowers/bo-hoa-sac-mau-size-l.webp",
         "description": "Bó hoa Sắc Màu gồm: Hoa hướng dương: 3 cành; Hoa cát tường hồng phớt: 5 cành; Hoa cẩm chướng hồng: 10 cành; Hoa hồng kem: 5 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/bo-hoa-sac-mau"
       },
       {
@@ -2908,7 +3478,9 @@
         "old_price": null,
         "image": "/images/flowers/lan-toa-uoc-mo-2.webp",
         "description": "Bó hoa Lan Tỏa Ước Mơ gồm: Hoa hướng dương: 8 cành; Hoa cẩm chướng trắng: 10 cành; Cát tường xanh: 10 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lan-toa-uoc-mo--6383"
       },
       {
@@ -2918,7 +3490,9 @@
         "old_price": null,
         "image": "/images/flowers/passion.webp",
         "description": "Lẵng hoa Passion gồm: Hoa hồng hột gà: 30 cành; Hoa hướng dương: 6 cành; Hoa mõm sói: 10 cành.",
-        "category": "Lẵng hoa",
+        "category_goc": "Lẵng hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/lang-hoa-4300"
       },
       {
@@ -2928,7 +3502,9 @@
         "old_price": null,
         "image": "/images/flowers/sang-ngan.webp",
         "description": "Bó hoa Sáng Ngần gồm: Hoa cẩm chướng hồng: 6 cành; Hoa hướng dương: 3 cành.",
-        "category": "Bó hoa",
+        "category_goc": "Bó hoa",
+        "category": "Hoa tươi",
+        "nhom_con": null,
         "url": "https://www.flowercorner.vn/san-pham/sang-ngan-6432"
       }
     ]

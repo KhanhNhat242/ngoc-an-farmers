@@ -23,8 +23,32 @@ export const POLICY = {
   complaintHoursFood: 24,
   refundHours: 12,
   refundPercent: 100,
+  /** 14.8 – ưu đãi thành viên (chỉ hiển thị chữ, không tự tính) */
+  loyaltyPointPercent: 1,
+  memberDiscountPercent: 5,
+  memberDiscountFromOrder: 3,
+  memberDiscountMinOrder: 3_000_000,
+  birthdayDiscountPercent: 10,
   /** 14.1 – hoa giống mẫu (%) */
   flowerMatchPercent: [80, 90] as const,
   /** 14.6 – hình thức thanh toán (chỉ liệt kê, web không thu thông tin thanh toán) */
   paymentMethods: ['Tiền mặt', 'Chuyển khoản ngân hàng', 'Ví MoMo', 'Ví ZaloPay', 'Quẹt thẻ tại cửa hàng'],
 } as const
+
+/** Route trang Chính sách bán hàng (F10) */
+export const POLICY_PATH = '/chinh-sach-ban-hang'
+
+/**
+ * Cột "Chính sách" ở footer: mỗi mục neo tới phần tương ứng của trang F10 (REQUIREMENTS mục 14).
+ * Trang F10 phải đặt đúng các id này cho từng phần.
+ */
+export const POLICY_LINKS: { label: string; href: string }[] = [
+  { label: 'Chính sách bán hàng', href: POLICY_PATH },
+  { label: 'Chính sách đổi trả', href: `${POLICY_PATH}#doi-tra` }, // 14.7
+  { label: 'Chính sách vận chuyển', href: `${POLICY_PATH}#giao-hang` }, // 14.2, 14.5
+  { label: 'Chính sách thanh toán', href: `${POLICY_PATH}#thanh-toan` }, // 14.6
+  { label: 'Chính sách bảo mật', href: `${POLICY_PATH}#bao-mat` }, // 14.10
+  { label: 'Giải quyết khiếu nại', href: `${POLICY_PATH}#khieu-nai` }, // 14.7 (thời hạn khiếu nại), 14.10 (phản hồi)
+  { label: 'Chính sách giá', href: `${POLICY_PATH}#gia-ban` }, // 14.4
+  { label: 'Điều kiện cung cấp', href: `${POLICY_PATH}#dat-hang` }, // 14.3
+]

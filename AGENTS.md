@@ -34,7 +34,7 @@ Các quy tắc dưới đây **bắt buộc** với mọi thay đổi trong repo
 app/                 # routes (slug tiếng Việt không dấu: san-pham, gio-hang, dat-hang, gioi-thieu, lien-he)
 components/          # UI dùng lại (layout/, product/, cart/, common/)
 config/site.ts       # TẤT CẢ thông tin thương hiệu, liên hệ, link MXH, slogan
-data/                # categories.ts (7 nhóm), occasions.ts, products.ts
+data/                # categories.ts (6 nhóm + nhóm con), occasions.ts, products.ts, showcase.ts
 lib/                 # helpers (formatPrice, cart store, slugify…)
 types/               # kiểu dữ liệu dùng chung
 public/images/       # ảnh; ghi nguồn vào docs/IMAGE_CREDITS.md
@@ -44,22 +44,24 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 - Danh mục, dịp, sản phẩm **chỉ** khai báo trong `data/`. UI đọc từ đó.
 
 ## 3. Dữ liệu (bất biến nghiệp vụ)
-- **Đúng 7 nhóm sản phẩm**, đúng thứ tự và tên như REQUIREMENTS mục 5. Không thêm, bớt, gộp nhóm.
+- **Đúng 6 nhóm sản phẩm** (chốt 08/12/2026), đúng thứ tự, tên và nhóm con như REQUIREMENTS mục 5. Không thêm, bớt, gộp nhóm. Sản phẩm có nhóm con thì đặt `sub` (phải thuộc `subs` của nhóm).
 - Kiểu sản phẩm tối thiểu:
   ```ts
   type Product = {
     id: string; slug: string; name: string;
-    category: CategoryId;          // 1 trong 7 nhóm
+    category: CategoryId;          // 1 trong 6 nhóm
+    sub?: SubcategoryId;           // nhóm con (nếu nhóm có chia)
     occasions: OccasionId[];       // có thể nhiều dịp
     price: number;                 // VND, số nguyên
     images: string[];
     origin?: 'viet' | 'xuat-khau' | 'nhap-khau';
     ocopCertified: boolean;        // mặc định false
-    homemade?: boolean;            // sản phẩm nhà Ngọc An
+    certs?: CertId[];              // biểu tượng chứng nhận (chỉ nhóm thuc-duong)
+    certSample?: boolean;          // chứng nhận minh họa → nhãn "Mẫu"
     description: string;
   }
   ```
-- **OCOP**: chỉ hiện huy hiệu khi `ocopCertified === true` **và** sản phẩm thuộc nhóm Nutrition. Huy hiệu nhỏ, đặt ở góc ảnh. Không gắn OCOP cho sản phẩm chưa được xác nhận đạt chuẩn thật.
+- **Chứng nhận** (OCOP, VietGAP, GlobalGAP, Xuất khẩu, Phát thải thấp): chỉ hiện biểu tượng khi sản phẩm thuộc nhóm **Sản phẩm thực dưỡng** và có `certs` (`showCerts()`). Biểu tượng nhỏ, ở góc ảnh. Chỉ gắn chứng nhận đã xác nhận thật; minh họa thì bắt buộc `certSample: true` (nhãn "Mẫu"). `ocopCertified` chỉ true khi đạt OCOP thật.
 - **Ưu tiên hàng Việt**: hero, sản phẩm nổi bật, banner không dùng hàng nhập khẩu làm điểm nhấn. Khi sắp xếp mặc định, hàng Việt, OCOP, xuất khẩu, nhà làm đứng trước.
 
 ## 4. Nội dung & ngôn ngữ
@@ -77,7 +79,7 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 - Màu: vàng cát, cam đất, nâu đất, đỏ cam trên **nền sáng**. Khai báo thành CSS variables / Tailwind `@theme` token (`--brand-*`, xem REQUIREMENTS 9.1) và antd `ConfigProvider` theme. Không dùng mã màu rời rạc trong component.
 - Đỏ cam (`--brand-vermilion` = `--color-cta` **#B8462A**) dành cho nền nút CTA chính (Thêm vào giỏ, Đặt hàng). Không lạm dụng, **không** dùng làm màu chữ giá tiền.
 - Tương phản (REQUIREMENTS 9.1): chữ cam cỡ thường dùng `text-terracotta-deep` (#A9552C); `text-terracotta` chỉ cho chữ ≥ 24px hoặc trang trí; vàng cát chỉ làm nền, chữ trên nền vàng cát dùng nâu đất (`Section tone="sand"` tự đổi `text-muted` → `text-earth`); viền ô nhập/stepper/chip lọc dùng nâu đất (≥ 3:1).
-- Ngôn ngữ hình ảnh (REQUIREMENTS 9.2): Nature Distilled + Conversion-Optimized, họa tiết hữu cơ chỉ lấy từ ảnh thật và icon logo (không rắc SVG lá/lúa trang trí), 7 nhóm ở trang chủ là carousel theo cuộn (`components/home/CategoryCarousel.tsx`: khối ghim sticky, thẻ active phóng to bên trái và mới hiện chữ, thẻ chưa active chỉ ảnh; bấm/Tab thẻ nhỏ → cuộn tới bước đó; giữ đúng thứ tự 7 nhóm; sticky cần tổ tiên không có `overflow: hidden`, dùng `overflow-x: clip`). Cấm: đếm ngược, màu khẩn cấp, grain overlay, parallax, 3D, màu xanh lạnh.
+- Ngôn ngữ hình ảnh (REQUIREMENTS 9.2): Nature Distilled + Conversion-Optimized, họa tiết hữu cơ chỉ lấy từ ảnh thật và icon logo (không rắc SVG lá/lúa trang trí), các nhóm ở trang chủ là carousel theo cuộn (`components/home/CategoryCarousel.tsx`: khối ghim sticky, thẻ active phóng to bên trái và mới hiện chữ, thẻ chưa active chỉ ảnh; bấm/Tab thẻ nhỏ → cuộn tới bước đó; giữ đúng thứ tự 6 nhóm; sticky cần tổ tiên không có `overflow: hidden`, dùng `overflow-x: clip`). Cấm: đếm ngược, màu khẩn cấp, grain overlay, parallax, 3D, màu xanh lạnh.
 - **Mobile-first**: kiểm tra ở 360px, 768px, 1280px. Nút Zalo và nút Gọi nổi cố định, không che nút CTA hay giỏ hàng.
 - Tương phản chữ/nền đạt WCAG AA. Ảnh có `alt` tiếng Việt mô tả đúng. Phần tử bấm được ≥ 44×44px.
 - Dùng lại hiệu ứng có sẵn trong `globals.css` (`data-reveal`, `.reveal-zoom`, `.lift-soft`, `.zoom-soft`, `.badge-pop`) thay vì viết mới. Giữ hỗ trợ `prefers-reduced-motion`.
@@ -115,13 +117,13 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
   - Tiêu đề → nội dung: `SectionHeading` đã có `mb-8 lg:mb-12` (32/48px). Đoạn văn tối đa ~600px (`max-w-[38rem]`).
   - Lưới sản phẩm: `ProductGrid` (2 cột gap 16 mobile → 4 cột gap 24–28 desktop), thẻ bo `--radius-card` 20px, viền 1px `#EFE8DC`.
   - Cỡ chữ: đoạn văn ≥ 16px (thẻ sản phẩm trên mobile tối thiểu 15px), nhãn/ghi chú ≥ 12px.
-- **Hero** là slider 5 lĩnh vực (hoa tươi, trái cây, dinh dưỡng, cây phong thủy, dụng cụ trồng cây) trong `components/home/Hero.tsx`, nằm dưới header trong suốt (`.under-header` + `data-header-overlay`), cao `100svh` nhưng tối đa `52rem` để màn hình lớn không bị hero chiếm hết, cỡ chữ theo `vh`. h1 ẩn (sr-only) mang slogan 1. Tự chạy 6,5s/slide, dừng khi hover/focus và có nút dừng (WCAG 2.2.2); `prefers-reduced-motion` thì không tự chạy. Slide không active đặt `inert`. Lớp phủ dùng nâu đất, không dùng đen. Thanh điều khiển chừa chỗ cho nút Zalo/Gọi nổi. Không thêm khối vào hero làm vượt màn hình.
-- **Header trong suốt trên hero** (trang chủ, sản phẩm, giới thiệu, liên hệ – danh sách `OVERLAY_ROUTES` trong `components/layout/Header.tsx`): section hero đầu trang thêm class `under-header` và thuộc tính `data-header-overlay`. Đầu trang: header trong suốt, chữ + logo sáng; cuộn trong hero: nền nâu đất mờ; ra khỏi hero: nền kem kéo xuống như rèm. Trang mới có hero ảnh/nền tối muốn hòa header thì làm theo đúng cách này.
-- **Hiệu ứng**: dùng `data-reveal="up|left|right|…"` + `--reveal-delay`; `RevealObserver` tự gắn `.is-revealed`. Hero dùng `.hero-in` + `--d`.
+- **Hero** là slider 5 lĩnh vực (hoa tươi, trái cây, dinh dưỡng, cây phong thủy, dụng cụ trồng cây) trong `components/home/Hero.tsx`, nằm ngay dưới header nền trắng, cao `100svh` trừ chiều cao header nhưng tối đa `52rem` để màn hình lớn không bị hero chiếm hết, cỡ chữ theo `vh`. h1 ẩn (sr-only) mang slogan 1. Tự chạy 6,5s/slide, dừng khi hover/focus và có nút dừng (WCAG 2.2.2); `prefers-reduced-motion` thì không tự chạy. Slide không active đặt `inert`. Lớp phủ dùng nâu đất, không dùng đen. Thanh điều khiển chừa chỗ cho nút Zalo/Gọi nổi. Không thêm khối vào hero làm vượt màn hình.
+- **Header** (chốt 08/12 theo yêu cầu khách): nền trắng đặc trên **mọi trang**, chữ + logo nâu đất, không trong suốt/không đổi màu khi ở hero. Hero các trang nằm ngay dưới header (không kéo lên dưới header). Cuộn xuống chỉ thêm viền + bóng nhẹ.
+- **Hiệu ứng**: dùng `data-reveal="up|left|right|…"` + `--reveal-delay`; `RevealObserver` tự gắn `.is-revealed`. Phần tử `data-reveal` nằm trong component **client** (vd. `ProductCard` trong `ProductListing`) phải có `suppressHydrationWarning`, vì observer có thể gắn class trước khi khối Suspense đó hydrate. Hero dùng `.hero-in` + `--d`.
 - **Nút**: `.btn .btn-primary` (CTA `--color-cta` #B8462A, chữ trắng 5.32:1), `.btn-earth` (giọng thành kính), `.btn-outline`, `.btn-ghost`. Mọi nút/chip/link dạng nút cao ≥ 44px (`min-h-11`). Icon Zalo đổi màu chữ qua biến `--zalo-text` (dùng `var(--color-*)`, không mã hex).
-- **Hai giọng**: hoa, trái cây, nhà làm dùng `.lift-soft` (nhấc nhẹ) + `.zoom-soft` (ảnh phóng nhẹ). Mảng cúng lễ / đám giỗ / mâm lễ thêm class `.solemn` (tắt nảy, tắt phóng), nền kem trơn, nâu đất, nút `.btn-earth`, không họa tiết lá. Dịp thờ cúng đánh dấu `solemn: true` trong `data/occasions.ts`; sản phẩm dùng `isSolemnProduct()`.
+- **Hai giọng**: hoa, trái cây, quà tặng dùng `.lift-soft` (nhấc nhẹ) + `.zoom-soft` (ảnh phóng nhẹ). Mảng cúng lễ / đám giỗ / mâm lễ thêm class `.solemn` (tắt nảy, tắt phóng), nền kem trơn, nâu đất, nút `.btn-earth`, không họa tiết lá. Dịp thờ cúng đánh dấu `solemn: true` trong `data/occasions.ts`; sản phẩm dùng `isSolemnProduct()`.
 - **Micro-interactions**: số giỏ hàng nảy `.badge-pop` (key = count), icon nút thêm giỏ `.qty-tick`, chip lọc có dấu ✓ khi chọn, stepper co nhẹ khi nhấn. Tất cả tắt khi `prefers-reduced-motion`. Easing chung `--ease-nature`.
-- **OCOP**: `OcopBadge` nền nâu đất đặc, viền trắng, không lấp lánh; sản phẩm OCOP minh họa đặt `ocopSample: true` → huy hiệu tự hiện nhãn "Mẫu" và trang chi tiết có dòng ghi chú.
+- **Chứng nhận**: `CertBadges` (components/product/CertBadges.tsx) nền nâu đất đặc, viền trắng, không lấp lánh; sản phẩm minh họa đặt `certSample: true` → tự hiện nhãn "Mẫu" và trang chi tiết có dòng ghi chú.
 - **antd + cacheComponents**: KHÔNG dùng `AntdRegistry` và antd `App`/`message` ở layout (gọi `Math.random()`/`Date.now()` khi render → build lỗi prerender). antd chỉ dùng bên trong `AntdProvider` (`components/providers/AntdProvider.tsx`) cho component render sau hydrate (form đặt hàng). Thông báo dùng `toast()` từ `lib/toast.tsx`.
 - **Client hook URL**: component dùng `useSearchParams`/`usePathname` phải nằm trong `<Suspense>` (đã làm cho Header, RevealObserver, ProductListing).
 - **Ảnh**: ảnh sản phẩm/nền để ở `public/images/photos/*.webp` (≤ 250KB), ảnh thương hiệu ở `public/images/brand/`. Ưu tiên ảnh có sẵn; chỉ tạo ảnh mới khi thật cần và ghi vào `docs/IMAGE_CREDITS.md`. Dùng `preload` (không dùng `priority` – deprecated ở Next 16) cho ảnh trên màn hình đầu.

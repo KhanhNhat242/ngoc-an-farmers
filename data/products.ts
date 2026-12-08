@@ -89,6 +89,7 @@ const baseProducts: Product[] = [
     slug: 'xoai-cat-hoa-loc',
     name: 'Xoài cát Hòa Lộc',
     category: 'trai-cay-tuoi',
+    sub: 'trong-nuoc',
     occasions: ['cung-le'],
     price: 95000,
     unit: 'kg',
@@ -107,6 +108,7 @@ const baseProducts: Product[] = [
     slug: 'buoi-da-xanh',
     name: 'Bưởi da xanh ruột hồng',
     category: 'trai-cay-tuoi',
+    sub: 'trong-nuoc',
     occasions: ['cung-le', 'dam-gio'],
     price: 85000,
     unit: 'trái',
@@ -123,7 +125,8 @@ const baseProducts: Product[] = [
     id: 'p07',
     slug: 'gio-trai-cay-sum-vay',
     name: 'Giỏ trái cây Sum Vầy',
-    category: 'trai-cay-tuoi',
+    category: 'qua-tang',
+    sub: 'qua-trai-cay',
     occasions: ['sinh-nhat', 'chuc-mung', 'cung-le'],
     price: 650000,
     unit: 'giỏ',
@@ -141,7 +144,8 @@ const baseProducts: Product[] = [
     id: 'p08',
     slug: 'set-trai-cay-sinh-nhat',
     name: 'Set trái cây sinh nhật Ngọt Ngào',
-    category: 'trai-cay-tuoi',
+    category: 'qua-tang',
+    sub: 'qua-trai-cay',
     occasions: ['sinh-nhat'],
     price: 420000,
     unit: 'set',
@@ -158,6 +162,7 @@ const baseProducts: Product[] = [
     slug: 'nho-xanh-khong-hat',
     name: 'Nho xanh không hạt',
     category: 'trai-cay-tuoi',
+    sub: 'nhap-khau',
     occasions: ['sinh-nhat', 'chuc-mung'],
     price: 180000,
     unit: 'kg',
@@ -170,20 +175,21 @@ const baseProducts: Product[] = [
     originNote: 'Hàng nhập khẩu, có nguồn gốc rõ ràng.',
   },
 
-  // ───────────── 3. Nutrition ─────────────
+  // ───────────── 3. Sản phẩm thực dưỡng & 6. Thực phẩm dinh dưỡng ─────────────
   {
     id: 'p10',
     slug: 'mat-ong-hoa-ca-phe',
     name: 'Mật ong hoa cà phê',
-    category: 'nutrition',
+    category: 'thuc-duong',
     occasions: ['chuc-mung', '20-11'],
     price: 210000,
     unit: 'hũ 500 ml',
     images: [`${P}/honey.webp`],
     origin: 'viet',
-    // TODO(xac-nhan): bật OCOP để minh họa huy hiệu – chỉ giữ true nếu sản phẩm thật đã đạt OCOP.
-    ocopCertified: true,
-    ocopSample: true,
+    ocopCertified: false,
+    // TODO(xac-nhan): biểu tượng OCOP chỉ để minh họa nhóm Sản phẩm thực dưỡng (nhãn "Mẫu"), chờ danh sách đạt chuẩn thật
+    certs: ['ocop'],
+    certSample: true,
     featured: true,
     short: 'Mật ong nguyên chất sánh vàng, hương hoa cà phê dịu nhẹ từ Tây Nguyên.',
     description:
@@ -195,26 +201,79 @@ const baseProducts: Product[] = [
     id: 'p11',
     slug: 'hat-dieu-rang-muoi',
     name: 'Hạt điều rang muối',
-    category: 'nutrition',
+    category: 'thuc-duong',
     occasions: ['chuc-mung', 'sinh-nhat'],
     price: 230000,
     unit: 'hũ 500 g',
     images: [`${P}/cashew.webp`],
     origin: 'viet',
-    // TODO(xac-nhan): chỉ giữ true nếu sản phẩm thật đã đạt OCOP.
-    ocopCertified: true,
-    ocopSample: true,
+    ocopCertified: false,
+    // TODO(xac-nhan): biểu tượng OCOP chỉ để minh họa (nhãn "Mẫu"), chờ danh sách đạt chuẩn thật
+    certs: ['ocop'],
+    certSample: true,
     featured: true,
     short: 'Hạt điều loại to, rang củi giòn bùi, vị mặn nhẹ, ăn vặt lành mạnh.',
     description:
       'Hạt điều loại to, rang củi còn nguyên vỏ lụa, giòn bùi và mặn nhẹ. Món ăn vặt lành mạnh cho cả nhà và là lựa chọn quà biếu được ưa chuộng.',
     originNote: 'Đặc sản nông sản Việt, ưu tiên sản phẩm đạt chuẩn OCOP.',
   },
+  // 3 món dưới: minh họa các biểu tượng còn lại của nhóm thực dưỡng (nhãn "Mẫu"), chưa có giá
+  // TODO(xac-nhan): thay bằng sản phẩm thật kèm chứng nhận thật + giá
+  {
+    id: 'p28',
+    slug: 'thanh-long-ruot-trang-xuat-khau',
+    name: 'Thanh long ruột trắng chuẩn xuất khẩu',
+    category: 'thuc-duong',
+    occasions: [],
+    price: null,
+    unit: 'kg',
+    images: [`${P}/fruit-thanh-long.webp`],
+    origin: 'xuat-khau',
+    ocopCertified: false,
+    certs: ['xuat-khau', 'globalgap'],
+    certSample: true,
+    short: 'Thanh long vỏ hồng tai xanh, ruột trắng ngọt mát, tuyển theo chuẩn hàng xuất khẩu.',
+    description:
+      'Thanh long ruột trắng vỏ đỏ hồng, tai xanh tươi, trái đều. Tuyển theo tiêu chuẩn hàng xuất khẩu, dùng ăn tươi hoặc bày mâm lễ.',
+  },
+  {
+    id: 'p29',
+    slug: 'nhan-xuong-vietgap',
+    name: 'Nhãn xuồng canh tác VietGAP',
+    category: 'thuc-duong',
+    occasions: [],
+    price: null,
+    unit: 'kg',
+    images: [`${P}/fruit-nhan.webp`],
+    origin: 'viet',
+    ocopCertified: false,
+    certs: ['vietgap'],
+    certSample: true,
+    short: 'Nhãn xuồng cơm dày, ráo, ngọt thanh, từ vườn canh tác theo quy trình VietGAP.',
+    description: 'Nhãn xuồng trái to, cơm dày giòn, ngọt thanh. Thu hoạch từ vườn canh tác theo quy trình VietGAP.',
+  },
+  {
+    id: 'p30',
+    slug: 'chuoi-gia-phat-thai-thap',
+    name: 'Chuối già vùng trồng phát thải thấp',
+    category: 'thuc-duong',
+    occasions: [],
+    price: null,
+    unit: 'nải',
+    images: [`${P}/fruit-chuoi.webp`],
+    origin: 'viet',
+    ocopCertified: false,
+    certs: ['phat-thai-thap'],
+    certSample: true,
+    short: 'Nải chuối già chín vàng đều, từ vùng trồng theo hướng phát thải thấp.',
+    description: 'Chuối già chín vàng tự nhiên, thơm ngọt, nải đều trái. Dùng ăn hằng ngày hoặc bày mâm cúng.',
+  },
   {
     id: 'p12',
     slug: 'gao-lut-do-huu-co',
     name: 'Gạo lứt đỏ canh tác hữu cơ',
-    category: 'nutrition',
+    category: 'dinh-duong',
+    sub: 'bot-ngu-coc-hat',
     occasions: [],
     price: 120000,
     unit: 'túi 2 kg',
@@ -231,7 +290,8 @@ const baseProducts: Product[] = [
     id: 'p13',
     slug: 'tra-xanh-thai-nguyen',
     name: 'Trà xanh Thái Nguyên',
-    category: 'nutrition',
+    category: 'dinh-duong',
+    sub: 'tra-ca-phe-ca-cao-sam',
     occasions: ['20-11', 'dam-gio'],
     price: 160000,
     unit: 'gói 200 g',
@@ -244,12 +304,13 @@ const baseProducts: Product[] = [
     originNote: 'Đặc sản trà Việt, tuyển chọn từ vùng trà truyền thống.',
   },
 
-  // ───────────── 4. Quà tặng & mâm lễ ─────────────
+  // ───────────── 4. Quà tặng ─────────────
   {
     id: 'p14',
     slug: 'mam-ngu-qua-binh-an',
     name: 'Mâm ngũ quả Bình An',
-    category: 'qua-tang-mam-le',
+    category: 'qua-tang',
+    sub: 'mam-le',
     occasions: ['cung-le', 'dam-gio'],
     price: 750000,
     unit: 'mâm',
@@ -269,7 +330,8 @@ const baseProducts: Product[] = [
     id: 'p15',
     slug: 'hop-qua-nong-san-viet',
     name: 'Hộp quà Nông Sản Việt',
-    category: 'qua-tang-mam-le',
+    category: 'qua-tang',
+    sub: 'hop-qua-thuc-duong',
     occasions: ['chuc-mung', 'sinh-nhat', '20-11'],
     price: 690000,
     unit: 'hộp',
@@ -286,7 +348,8 @@ const baseProducts: Product[] = [
     id: 'p16',
     slug: 'mam-le-hoa-trai-cay-thanh-kinh',
     name: 'Mâm lễ hoa – trái cây Thành Kính',
-    category: 'qua-tang-mam-le',
+    category: 'qua-tang',
+    sub: 'mam-le',
     occasions: ['dam-gio', 'cung-le'],
     price: 980000,
     unit: 'bộ',
@@ -299,12 +362,13 @@ const baseProducts: Product[] = [
     originNote: 'Trái cây Việt và hoa tươi, chuẩn bị trong ngày giao.',
   },
 
-  // ───────────── 5. Cây xanh phong thủy ─────────────
+  // ───────────── 5. Dụng cụ trồng cây ─────────────
   {
     id: 'p17',
     slug: 'cay-kim-ngan-chau-gom',
     name: 'Cây kim ngân chậu gốm',
-    category: 'cay-xanh-phong-thuy',
+    category: 'dung-cu-trong-cay',
+    sub: 'cay-xanh',
     occasions: ['chuc-mung', 'khai-giang'],
     price: 350000,
     unit: 'chậu',
@@ -321,7 +385,8 @@ const baseProducts: Product[] = [
     id: 'p18',
     slug: 'cay-phat-loc-de-ban',
     name: 'Cây phát lộc để bàn',
-    category: 'cay-xanh-phong-thuy',
+    category: 'dung-cu-trong-cay',
+    sub: 'cay-xanh',
     occasions: ['chuc-mung', 'khai-giang', 'tot-nghiep'],
     price: 180000,
     unit: 'chậu',
@@ -334,106 +399,12 @@ const baseProducts: Product[] = [
     originNote: 'Cây giống từ nhà vườn Việt.',
   },
 
-  // ───────────── 6. Sản phẩm nhà Ngọc An ─────────────
-  {
-    id: 'p19',
-    slug: 'nuoc-ep-trai-cay-tuoi',
-    name: 'Nước ép trái cây tươi',
-    category: 'nha-ngoc-an',
-    occasions: [],
-    price: 45000,
-    unit: 'chai 350 ml',
-    images: [`${P}/homemade-drinks.webp`],
-    imageFocus: '52% 30%',
-    origin: 'viet',
-    ocopCertified: false,
-    homemade: true,
-    featured: true,
-    short: 'Ép mới mỗi ngày từ cam, dưa hấu, ổi, không thêm đường hay chất bảo quản.',
-    description:
-      'Nước ép cam, dưa hấu, ổi và trái cây theo mùa, ép mới mỗi ngày tại cửa hàng. Không thêm đường, không chất bảo quản, uống ngon nhất trong ngày.',
-    originNote: 'Sản phẩm nhà làm của Ngọc An, dùng trái cây Việt tươi trong ngày.',
-  },
-  {
-    id: 'p20',
-    slug: 'yaourt-nha-lam',
-    name: 'Yaourt nhà làm',
-    category: 'nha-ngoc-an',
-    occasions: [],
-    price: 15000,
-    unit: 'hũ',
-    images: [`${P}/homemade-drinks.webp`],
-    imageFocus: '20% 66%',
-    origin: 'viet',
-    ocopCertified: false,
-    homemade: true,
-    short: 'Yaourt ủ thủ công, mịn béo, chua dịu, đựng hũ thủy tinh xinh xắn.',
-    description:
-      'Yaourt ủ thủ công theo công thức gia đình, mịn béo và chua dịu. Ăn kèm trái cây, mật ong hay hạt đều ngon.',
-    originNote: 'Sản phẩm nhà làm của Ngọc An.',
-  },
-  {
-    id: 'p21',
-    slug: 'bowl-trai-cay-mix-hat',
-    name: 'Bowl trái cây mix hạt',
-    category: 'nha-ngoc-an',
-    occasions: [],
-    price: 65000,
-    unit: 'phần',
-    images: [`${P}/homemade-drinks.webp`],
-    imageFocus: '76% 68%',
-    origin: 'viet',
-    ocopCertified: false,
-    homemade: true,
-    short: 'Trái cây nhiệt đới, yaourt và hạt dinh dưỡng trong một bowl tươi mát.',
-    description:
-      'Bowl trái cây nhiệt đới, yaourt nhà làm, hạt điều, hạt chia và chanh dây. Bữa sáng nhanh gọn, đủ chất cho người ăn eat clean.',
-    originNote: 'Sản phẩm nhà làm của Ngọc An, trái cây Việt theo mùa.',
-  },
-  {
-    id: 'p22',
-    slug: 'banh-bo-re-tre',
-    name: 'Bánh bò rễ tre',
-    category: 'nha-ngoc-an',
-    occasions: ['cung-le', 'dam-gio'],
-    price: 40000,
-    unit: 'khay',
-    images: [`${P}/banh-bo.webp`],
-    imageFocus: '22% 60%',
-    origin: 'viet',
-    ocopCertified: false,
-    homemade: true,
-    featured: true,
-    short: 'Bánh bò đường thốt nốt, rễ tre đều đẹp, dai mềm, thơm mùi lá dứa.',
-    description:
-      'Bánh bò rễ tre nướng với đường thốt nốt, thớ bánh rễ tre đều đẹp, dai mềm và thơm. Món quà quê dùng cúng lễ hay đãi khách đều tròn vị.',
-    originNote: 'Sản phẩm nhà làm của Ngọc An, làm mới mỗi ngày.',
-  },
-  {
-    id: 'p23',
-    slug: 'banh-bo-bong',
-    name: 'Bánh bò bông',
-    category: 'nha-ngoc-an',
-    occasions: ['cung-le'],
-    price: 35000,
-    unit: 'khay 6 cái',
-    images: [`${P}/banh-bo.webp`],
-    imageFocus: '78% 45%',
-    origin: 'viet',
-    ocopCertified: false,
-    homemade: true,
-    short: 'Bánh bò hấp nở bông trắng xốp, ngọt nhẹ, vị cốt dừa béo thơm.',
-    description:
-      'Bánh bò hấp nở bông trắng xốp, ngọt nhẹ và thơm béo cốt dừa. Món bánh tuổi thơ hợp ăn sáng, ăn xế hay bày mâm cúng.',
-    originNote: 'Sản phẩm nhà làm của Ngọc An, hấp mới mỗi ngày.',
-  },
-
-  // ───────────── 7. Nhóm khác ─────────────
   {
     id: 'p24',
     slug: 'dat-trong-gia-the-dinh-duong',
     name: 'Đất trồng & giá thể dinh dưỡng',
-    category: 'nhom-khac',
+    category: 'dung-cu-trong-cay',
+    sub: 'dat-trong',
     occasions: [],
     price: 60000,
     unit: 'bao 10 dm³',
@@ -449,7 +420,8 @@ const baseProducts: Product[] = [
     id: 'p25',
     slug: 'chau-dat-nung-thu-cong',
     name: 'Chậu đất nung thủ công',
-    category: 'nhom-khac',
+    category: 'dung-cu-trong-cay',
+    sub: 'chau',
     occasions: [],
     price: 55000,
     unit: 'chậu',
@@ -465,7 +437,8 @@ const baseProducts: Product[] = [
     id: 'p26',
     slug: 'hat-giong-rau-sach',
     name: 'Hạt giống rau sạch',
-    category: 'nhom-khac',
+    category: 'dung-cu-trong-cay',
+    sub: 'dung-cu-trong',
     occasions: [],
     price: 20000,
     unit: 'gói',
@@ -477,25 +450,6 @@ const baseProducts: Product[] = [
       'Hạt giống rau ăn lá dễ trồng như cải, rau muống, xà lách. Nảy mầm khỏe, phù hợp trồng chậu ban công hay sân thượng.',
     originNote: 'Hạt giống có nguồn gốc rõ ràng.',
   },
-  {
-    id: 'p27',
-    slug: 'bo-lu-huong-chan-den-tho',
-    name: 'Bộ lư hương & chân đèn thờ',
-    category: 'nhom-khac',
-    occasions: ['cung-le', 'dam-gio'],
-    price: 450000,
-    unit: 'bộ',
-    images: [`${P}/mam-ngu-qua.webp`],
-    // Dùng chung ảnh mâm lễ → phóng vào lư hương đồng
-    imageFocus: '100% 85%',
-    imageZoom: 3.2,
-    origin: 'viet',
-    ocopCertified: false,
-    short: 'Bộ lư hương và chân đèn đồng vàng, trang nghiêm cho bàn thờ gia tiên.',
-    description:
-      'Bộ lư hương và đôi chân đèn bằng đồng vàng, kiểu dáng truyền thống, trang nghiêm. Phù hợp bàn thờ gia tiên, thờ Thần Tài.',
-    originNote: 'Sản phẩm làng nghề đồng Việt.',
-  },
 ]
 
 /** Demo nội bộ: thay ảnh bằng ảnh tham khảo khớp món khi bật công tắc (config/demo.ts). Mặc định giữ nguyên. */
@@ -504,15 +458,16 @@ const withRefImages: Product[] = baseProducts.map((p) => {
   return ref ? { ...p, images: [ref], imageFocus: undefined } : p
 })
 
-/** Nhóm có dữ liệu demo thay thế hoàn toàn (Quà tặng, Nhóm khác: dữ liệu demo được cộng thêm) */
-const DEMO_REPLACES: Product['category'][] = ['hoa-tuoi', 'trai-cay-tuoi', 'nutrition', 'cay-xanh-phong-thuy']
+/** Phần dữ liệu demo thay thế hoàn toàn (Quà tặng, Sản phẩm thực dưỡng, đất/chậu/dụng cụ: dữ liệu demo được cộng thêm) */
+const demoReplaces = (p: Product) =>
+  p.category === 'hoa-tuoi' || p.category === 'trai-cay-tuoi' || p.category === 'dinh-duong' || p.sub === 'cay-xanh'
 
 /**
  * Demo nội bộ (NEXT_PUBLIC_DEMO_REFERENCE_IMAGES=1): dùng dữ liệu tham khảo từ 4 file JSON (data/demoProducts.ts).
- * Mặc định: 28 sản phẩm minh họa bên trên.
+ * Mặc định: sản phẩm minh họa bên trên.
  */
 export const products: Product[] = USE_REFERENCE_IMAGES
-  ? [...demoProducts, ...withRefImages.filter((p) => !DEMO_REPLACES.includes(p.category))]
+  ? [...demoProducts, ...withRefImages.filter((p) => !demoReplaces(p))]
   : withRefImages
 
 /** Ưu tiên hàng Việt / OCOP / xuất khẩu / nhà làm; hàng nhập khẩu đứng sau (AGENTS.md mục 3). */

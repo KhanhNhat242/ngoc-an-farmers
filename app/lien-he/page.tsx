@@ -42,7 +42,7 @@ export default function ContactPage() {
   return (
     <>
       {/* ── Banner: ảnh nền + phủ nâu đất, chữ giữa, mép dưới xé giấy (ngoại lệ AGENTS.md §5 theo mẫu khách) ── */}
-      <section data-header-overlay className="under-header relative isolate overflow-hidden bg-earth-deep" aria-labelledby="contact-title">
+      <section className="relative isolate overflow-hidden bg-earth-deep" aria-labelledby="contact-title">
         <Image
           src="/images/photos/flower-table.webp"
           alt=""

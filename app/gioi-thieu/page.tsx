@@ -11,6 +11,8 @@ import { Section, SectionHeading } from '@/components/common/Section'
 import { IconArrowRight, IconCart, IconCheck, IconHome, IconZalo } from '@/components/common/Icons'
 import { USPS } from '@/components/home/HomeSections'
 import { ProcessTimeline } from '@/components/about/ProcessTimeline'
+import TrustMarquee from '@/components/about/TrustMarquee'
+import { StoreGallery } from '@/components/about/StoreGallery'
 
 export const metadata: Metadata = {
   title: 'Giới thiệu',
@@ -41,11 +43,14 @@ const STEPS = [
   },
 ]
 
+/** Lĩnh vực kinh doanh (rút gọn từ nội dung khách gửi 08/12/2026) */
+const BUSINESS_LINES = ['Hoa & trái cây tươi', 'Dinh dưỡng, OCOP', 'Nông sản sạch, phát thải thấp', 'Cây xanh']
+
 export default function AboutPage() {
   return (
     <>
       {/* ── Hero: dải nâu đất cắt chéo, chữ trái, ảnh phải đè qua đường chéo ── */}
-      <section data-header-overlay className="under-header relative isolate overflow-hidden pb-4 lg:pb-0" aria-labelledby="about-title">
+      <section className="relative isolate overflow-hidden pb-4 lg:pb-0" aria-labelledby="about-title">
         {/* Nền nâu đất, mép dưới chéo lên bên phải. Nền dưới là kem của section kế tiếp. */}
         <div
           aria-hidden
@@ -62,15 +67,25 @@ export default function AboutPage() {
             </nav>
             <h1
               id="about-title"
-              className="hero-in mt-6 text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.06] text-ivory! lg:mt-8"
+              className="hero-in mt-6 text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.08] text-ivory! lg:mt-8"
               style={d(60)}
             >
-              <span className="block font-normal">{nb('Người Việt được thưởng thức')}</span>
-              <span className="block font-semibold text-sand">{nb('sản phẩm Việt chất lượng')}</span>
+              <span className="block font-normal">{nb('Hàng Việt chất lượng')}</span>
+              <span className="block font-semibold text-sand">{nb('cho người Việt')}</span>
             </h1>
-            <p className="hero-in mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ivory/85 lg:mt-7 lg:text-[1.1875rem]" style={d(140)}>
-              {nb(`${siteConfig.name}: hoa tươi, trái cây, đặc sản Việt, mâm lễ và cây xanh hội tụ ở một chỗ để trao gửi yêu thương.`)}
-            </p>
+            {/* Lĩnh vực kinh doanh: chip ngắn thay cho danh sách dài */}
+            <div className="hero-in mt-6 max-w-[34rem] lg:mt-8" style={d(140)}>
+              <ul aria-label="Chuyên kinh doanh" className="flex flex-wrap gap-2">
+                {BUSINESS_LINES.map((line) => (
+                  <li key={line} className="rounded-full border border-ivory/30 px-3.5 py-1.5 text-[0.9375rem] text-ivory/90">
+                    {line}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[1.0625rem] text-ivory/85">
+                <span className="font-semibold text-sand">Đặc biệt:</span> quà tặng, mâm cúng lễ
+              </p>
+            </div>
             <div className="hero-in mt-7 flex flex-wrap gap-3 lg:mt-9" style={d(220)}>
               <Link href="/san-pham" className="btn btn-primary">
                 Khám phá sản phẩm <IconArrowRight className="h-5 w-5" />
@@ -116,6 +131,9 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
+
+      {/* Không gian cửa hàng: lưới ảnh so le theo mẫu khách, giữ màu gốc */}
+      <StoreGallery tone="cream" fadeFrom="ivory" />
 
       {/* 3 USP: 2 ảnh tròn nổi bồng bềnh bên trái (ngoại lệ AGENTS.md §5), chữ + danh sách bên phải */}
       <Section tone="sand" fadeFrom="cream" padding="py-16 lg:py-24" aria-labelledby="usp">
@@ -182,8 +200,21 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      {/* Nhãn hàng & chứng nhận: dải logo chạy ngang, hover dừng + tooltip chú thích */}
+      <Section tone="ivory" fadeFrom="sand" padding="pt-16 pb-10 lg:pt-24 lg:pb-14" aria-labelledby="trust">
+        <div className="container-x">
+          <SectionHeading
+            title="Nhãn hàng và chứng nhận uy tín"
+            align="center"
+            id="trust"
+            className="mb-0!"
+          />
+        </div>
+        <TrustMarquee />
+      </Section>
+
       {/* CTA */}
-      <Section tone="ivory" padding="py-14 lg:py-20">
+      <Section tone="cream" fadeFrom="ivory" padding="py-14 lg:py-20">
         <div className="container-x">
           <div
             className="relative overflow-hidden rounded-[var(--radius-card)] bg-earth px-6 py-10 text-center sm:px-10 lg:px-16 lg:py-14"
