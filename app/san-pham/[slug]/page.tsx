@@ -91,7 +91,6 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                   </div>
                 )}
               </div>
-              <p className="mt-3 text-center text-[0.8125rem] italic text-muted">Ảnh minh họa – sản phẩm thực tế có thể khác theo mùa.</p>
             </div>
 
             {/* Thông tin: tiêu đề → mô tả → các dòng thông số có đường kẻ → giá → mua */}
@@ -171,7 +170,7 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
       {suggestions.length > 0 && (
         <Section tone="cream" fadeFrom="ivory">
           <div className="container-x">
-            <ProductCarousel title="Có thể bạn cũng thích" note="Giá trên web là giá tham khảo, có thể thay đổi theo mùa.">
+            <ProductCarousel title="Có thể bạn cũng thích">
               {suggestions.map((x) => (
                 <ProductCard key={x.id} product={x} reveal={false} />
               ))}
