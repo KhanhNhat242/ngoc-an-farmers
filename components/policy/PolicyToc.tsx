@@ -14,20 +14,34 @@ export function PolicyToc({ items }: { items: TocItem[] }) {
 
   useEffect(() => {
     const els = items.map((i) => document.getElementById(i.id)).filter((el): el is HTMLElement => !!el)
-    if (!els.length || typeof IntersectionObserver === 'undefined') return
-    const visible = new Map<string, boolean>()
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) visible.set(e.target.id, e.isIntersecting)
-        // Mục đầu tiên (theo thứ tự trang) đang nằm trong vùng đọc
-        const first = items.find((i) => visible.get(i.id))
-        if (first) setActive(first.id)
-      },
-      // Vùng đọc: dải từ dưới header tới khoảng giữa màn hình
-      { rootMargin: '-96px 0px -55% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    if (!els.length) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      // Mốc đọc: ~35% chiều cao màn hình (luôn thấp hơn scroll-mt-28 = 112px để bấm mục lục là active đúng mục)
+      const line = Math.max(140, window.innerHeight * 0.35)
+      // Mục đang đọc = mục CUỐI CÙNG có đầu mục đã đi qua mốc đọc
+      let current = els[0].id
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= line) current = el.id
+        else break
+      }
+      // Cuộn chạm đáy trang: mục cuối có thể không bao giờ chạm mốc → chọn mục cuối
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      if (atBottom) current = els[els.length - 1].id
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [items])
 
   const list = (

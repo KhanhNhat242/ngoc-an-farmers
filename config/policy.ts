@@ -44,11 +44,12 @@ export const POLICY_PATH = '/chinh-sach-ban-hang'
  */
 export const POLICY_LINKS: { label: string; href: string }[] = [
   { label: 'Chính sách bán hàng', href: POLICY_PATH },
-  { label: 'Chính sách đổi trả', href: `${POLICY_PATH}#doi-tra` }, // 14.7
+  // Thứ tự theo mục lục trang /chinh-sach-ban-hang (config/policyContent.ts)
   { label: 'Chính sách vận chuyển', href: `${POLICY_PATH}#giao-hang` }, // 14.2, 14.5
-  { label: 'Chính sách thanh toán', href: `${POLICY_PATH}#thanh-toan` }, // 14.6
-  { label: 'Chính sách bảo mật', href: `${POLICY_PATH}#bao-mat` }, // 14.10
-  { label: 'Giải quyết khiếu nại', href: `${POLICY_PATH}#khieu-nai` }, // 14.7 (thời hạn khiếu nại), 14.10 (phản hồi)
-  { label: 'Chính sách giá', href: `${POLICY_PATH}#gia-ban` }, // 14.4
   { label: 'Điều kiện cung cấp', href: `${POLICY_PATH}#dat-hang` }, // 14.3
+  { label: 'Chính sách giá', href: `${POLICY_PATH}#gia-ban` }, // 14.4
+  { label: 'Chính sách thanh toán', href: `${POLICY_PATH}#thanh-toan` }, // 14.6
+  { label: 'Chính sách đổi trả', href: `${POLICY_PATH}#doi-tra` }, // 14.7
+  { label: 'Giải quyết khiếu nại', href: `${POLICY_PATH}#khieu-nai` }, // 14.7 (thời hạn khiếu nại), 14.10 (phản hồi)
+  { label: 'Chính sách bảo mật', href: `${POLICY_PATH}#bao-mat` }, // 14.10
 ]

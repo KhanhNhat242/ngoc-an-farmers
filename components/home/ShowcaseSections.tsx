@@ -82,7 +82,6 @@ export function ShowcaseSection({ category, tone, fadeFrom, solemnWords }: ToneP
             </div>
           ))}
         </div>
-        <p className="mt-6 text-[0.875rem] text-muted">Ảnh minh họa, sản phẩm thực tế thay đổi theo mùa.</p>
       </div>
     </Section>
   )

@@ -28,9 +28,6 @@ export default function ProductGrid({
           <ProductCard key={p.id} product={p} index={i} />
         ))}
       </div>
-      <p className={cx('mt-4 text-[0.875rem] text-muted', products.length === 0 && 'hidden')}>
-        Giá trên web là giá tham khảo, có thể thay đổi theo mùa.
-      </p>
     </div>
   )
 }

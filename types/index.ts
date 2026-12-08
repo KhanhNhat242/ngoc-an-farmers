@@ -11,6 +11,10 @@ export type CategoryId =
 
 /** Nhóm con (chỉ một số nhóm có). Id duy nhất trên toàn bộ nhóm. */
 export type SubcategoryId =
+  // Hoa tươi
+  | 'hong-mot-bong'
+  | 'sen-ba-bong'
+  | 'bo-huong-duong'
   // Trái cây tươi
   | 'trong-nuoc'
   | 'nhap-khau'

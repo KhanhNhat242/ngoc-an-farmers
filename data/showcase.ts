@@ -39,10 +39,11 @@ const GROUPS: ShowcaseGroup[] = [
     rows: [
       {
         items: [
-          { name: 'Hồng 1 bông', image: `${P}/flower-hong-1-bong.webp`, alt: 'Một bông hồng đỏ cành dài gói giấy kem' },
-          { name: 'Sen 3 bông', image: `${P}/flower-sen-3-bong.webp`, alt: 'Ba bông sen hồng gói giấy kraft buộc dây gai' },
+          { name: 'Hồng 1 bông', sub: 'hong-mot-bong', image: `${P}/flower-hong-1-bong.webp`, alt: 'Một bông hồng đỏ cành dài gói giấy kem' },
+          { name: 'Sen 3 bông', sub: 'sen-ba-bong', image: `${P}/flower-sen-3-bong.webp`, alt: 'Ba bông sen hồng gói giấy kraft buộc dây gai' },
           {
             name: 'Bó hoa hướng dương',
+            sub: 'bo-huong-duong',
             image: `${P}/flower-bouquet.webp`,
             ref: `${FL}/ngay-tuoi-sang.webp`,
             alt: 'Bó hoa hướng dương vàng rực gói giấy',

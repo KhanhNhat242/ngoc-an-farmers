@@ -10,6 +10,11 @@ const baseCategories: Category[] = [
     slogan: 'yeuThuong',
     image: '/images/photos/flower-bouquet.webp',
     icon: 'flowers',
+    subs: [
+      { id: 'hong-mot-bong', name: 'Hồng một bông' },
+      { id: 'sen-ba-bong', name: 'Sen ba bông' },
+      { id: 'bo-huong-duong', name: 'Bó hoa hướng dương' },
+    ],
   },
   {
     id: 'trai-cay-tuoi',

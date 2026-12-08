@@ -20,6 +20,7 @@ const baseProducts: Product[] = [
     slug: 'bo-hoa-huong-duong-nang-mai',
     name: 'Bó hoa Hướng Dương Nắng Mai',
     category: 'hoa-tuoi',
+    sub: 'bo-huong-duong',
     occasions: ['sinh-nhat', 'chuc-mung', 'tot-nghiep', 'khai-giang'],
     price: 450000,
     unit: 'bó',

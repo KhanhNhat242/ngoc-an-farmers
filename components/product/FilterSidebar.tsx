@@ -46,7 +46,9 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
       onClick={onSelect}
       aria-current={o.active ? 'true' : undefined}
       className={cx(
-        'flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-[0.9375rem] transition-colors duration-300 ease-[var(--ease-nature)]',
+        'flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg pl-2 text-[0.9375rem] transition-colors duration-300 ease-[var(--ease-nature)]',
+        // Có số lượng: cột số rộng 44px sát mép phải, thẳng tâm với nút mũi tên của dòng có nhóm con
+        trailing ? 'pr-0' : 'pr-2',
         o.nested && 'text-[0.875rem]',
         o.active ? 'bg-sand-soft font-semibold text-earth-deep' : 'text-earth-deep hover:bg-cream',
       )}
@@ -70,7 +72,7 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
 /** Số sản phẩm nếu chọn mục này (giữ nguyên các nhóm lọc khác) */
 function Count({ next }: { next: ProductFilters }) {
   const count = products.filter((p) => matchFilters(p, next)).length
-  return <span className={cx('text-[0.8125rem] tabular-nums', count ? 'text-muted' : 'text-muted/70')}>{count}</span>
+  return <span className={cx('w-11 shrink-0 text-center text-[0.8125rem] tabular-nums', count ? 'text-muted' : 'text-muted/70')}>{count}</span>
 }
 
 function OptionList({ options }: { options: Option[] }) {
