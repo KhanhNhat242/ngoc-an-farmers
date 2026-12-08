@@ -27,9 +27,10 @@ export const TRUST_MARKS: TrustMark[] = [
     id: 'toi-den-moc-dan',
     name: 'Tỏi đen Mộc Đan',
     note: 'Tỏi đen Mộc Đan – sức khỏe là vàng',
-    src: '/images/brands/brand2.jpg',
-    width: 794,
-    height: 530,
+    // Logo chữ Mộc Đan (khách thay 08/12, trước là ảnh củ tỏi đen)
+    src: '/images/brands/brand2-moc-dan-logo.jpg',
+    width: 1080,
+    height: 832,
   },
   {
     id: 'ocop',

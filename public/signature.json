@@ -1,0 +1,38 @@
+{
+  "Gạo": {
+    "source": "https://lottemart.vn",
+    "count": 1,
+    "products": [
+      {
+        "id": 1,
+        "name": "Gạo ST25 Neptune túi 5kg",
+        "price": 162900,
+        "old_price": 233000,
+        "image": "/images/signature/signature2.jpg",
+        "description": "Gạo thơm đặc sản làm từ 100% giống lúa ST25 thuần chủng, cơm dẻo, thơm. Quy cách: túi 5kg.",
+        "category_goc": "Gạo ST25",
+        "category": "Thực phẩm",
+        "nhom_con": "Gạo",
+        "url": "https://lottemart.vn/en-nsg/product/gao-deo-thom-dac-san-st25-neptune-tui-5kg-8938516870713-p9392"
+      }
+    ]
+  },
+  "Tỏi đen": {
+    "source": "https://chiaki.vn",
+    "count": 1,
+    "products": [
+      {
+        "id": 2,
+        "name": "Tỏi Đen HVQY 500gr - Học Viện Quân Y",
+        "price": 419000,
+        "old_price": 550000,
+        "image": "/images/signature/signature11.jpg",
+        "description": "Tỏi đen lên men do Học viện Quân Y sản xuất, ăn trực tiếp, ngâm mật ong hoặc pha trà. Quy cách: hộp 500g. Thực phẩm, không thay thế thuốc.",
+        "category_goc": "Tỏi đen",
+        "category": "Thực phẩm",
+        "nhom_con": "Tỏi đen",
+        "url": "https://chiaki.vn/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang"
+      }
+    ]
+  }
+}

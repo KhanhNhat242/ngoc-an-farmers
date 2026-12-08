@@ -11,7 +11,7 @@ import { nb, priceText } from '@/lib/format'
 import { Section } from '@/components/common/Section'
 import { IconZalo } from '@/components/common/Icons'
 import ProductCarousel from '@/components/product/ProductCarousel'
-import CertBadges, { showCerts } from '@/components/product/CertBadges'
+import CertBadges, { CERT_LABELS, CERT_NOTES, hasCertLogo, showCerts } from '@/components/product/CertBadges'
 import ProductCard, { originLabel } from '@/components/product/ProductCard'
 import BuyBox from '@/components/product/BuyBox'
 
@@ -79,7 +79,17 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                     className="object-cover"
                     style={imageCropStyle(p)}
                   />
-                  {showCerts(p) && <CertBadges certs={p.certs!} size="md" sample={p.certSample} className="absolute right-4 top-4" />}
+                  {/* Khách yêu cầu 08/12: góc ảnh chỉ hiện logo chứng nhận (public/images/brands), không nhãn "Mẫu"; dòng ghi chú bên phải vẫn nói rõ là minh họa */}
+                  {showCerts(p) && p.certs!.some(hasCertLogo) && (
+                    <CertBadges
+                      certs={p.certs!.filter(hasCertLogo)}
+                      size="md"
+                      sample={p.certSample}
+                      logo
+                      sampleTag={false}
+                      className="absolute right-4 top-4"
+                    />
+                  )}
                 </div>
                 {extraImages.length > 0 && (
                   <div className="grid content-start gap-3 lg:gap-4">
@@ -97,6 +107,16 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
             <div className="hero-in lg:pt-2" style={{ '--d': '120ms' } as CSSProperties}>
               <h1 className="text-[2rem] font-semibold leading-[1.12] sm:text-[2.5rem] lg:text-[2.75rem]">{nb(p.name)}</h1>
               <p className="mt-4 max-w-[38rem] leading-relaxed text-ink/90">{nb(p.description)}</p>
+              {/* Khách yêu cầu 08/12: sản phẩm có chứng nhận → giải thích từng chứng nhận ngay trong phần mô tả */}
+              {showCerts(p) && (
+                <ul className="mt-3 max-w-[38rem] space-y-1.5 leading-relaxed text-ink/90">
+                  {p.certs!.map((c) => (
+                    <li key={c}>
+                      <strong className="font-semibold text-earth-deep">{CERT_LABELS[c]}:</strong> {nb(CERT_NOTES[c])}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <dl className="mt-6 divide-y divide-line border-y border-line">
                 <SpecRow title="Nhóm sản phẩm">
@@ -104,6 +124,13 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                     {cat.name}
                   </Link>
                 </SpecRow>
+                {p.signature && (
+                  <SpecRow title="Danh mục">
+                    <Link href="/san-pham?dac-trung=1" className="underline-offset-2 hover:text-terracotta-deep hover:underline">
+                      Sản phẩm đặc trưng
+                    </Link>
+                  </SpecRow>
+                )}
                 {p.originNote && <SpecRow title={tag ? `Nguồn gốc · ${tag}` : 'Nguồn gốc'}>{nb(p.originNote)}</SpecRow>}
                 {!p.originNote && tag && <SpecRow title="Nguồn gốc">{tag}</SpecRow>}
                 {p.price === null && <SpecRow title="Đơn vị">{p.unit}</SpecRow>}

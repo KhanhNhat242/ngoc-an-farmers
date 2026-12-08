@@ -240,7 +240,10 @@ const GROUPS: ShowcaseGroup[] = [
 export type ShowcaseTile = { name: string; alt: string; src: string; href: string }
 export type ShowcaseRow = { title?: string; href: string; tiles: ShowcaseTile[] }
 
-/** Khối đã chọn ảnh theo chế độ hiện tại (ẩn ô không có ảnh dùng được) */
+/** Số ô tối đa mỗi dải (khách yêu cầu 08/12: 8 thẻ; desktop 4 cột → 2 hàng). Ô còn lại xem qua "Xem tất cả" / "Xem thêm" */
+export const SHOWCASE_MAX_TILES = 8
+
+/** Khối đã chọn ảnh theo chế độ hiện tại (ẩn ô không có ảnh dùng được), mỗi dải tối đa SHOWCASE_MAX_TILES ô */
 export const showcase = (category: CategoryId) => {
   const g = GROUPS.find((x) => x.category === category)
   if (!g) return null
@@ -253,7 +256,7 @@ export const showcase = (category: CategoryId) => {
         if (!src) return []
         const loai = it.sub ?? r.sub ?? null
         return [{ name: it.name, alt: it.alt, src, href: filtersHref({ ...EMPTY_FILTERS, nhom: category, loai, dip: it.dip ?? null }) }]
-      }),
+      }).slice(0, SHOWCASE_MAX_TILES),
     }))
     .filter((r) => r.tiles.length > 0)
   return { ...g, rows }

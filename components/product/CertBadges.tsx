@@ -8,6 +8,7 @@ export const CERT_LABELS: Record<CertId, string> = {
   globalgap: 'GlobalGAP',
   'xuat-khau': 'Xuất khẩu',
   'phat-thai-thap': 'Phát thải thấp',
+  'dac-san-vung-mien': 'Đặc sản vùng miền',
 }
 
 /**
@@ -18,6 +19,7 @@ const CERT_LOGOS: Partial<Record<CertId, { src: string; width: number; height: n
   ocop: { src: '/images/brands/brand3.jpg', width: 800, height: 320 },
   vietgap: { src: '/images/brands/brand4.webp', width: 975, height: 780 },
   globalgap: { src: '/images/brands/brand5.png', width: 820, height: 381 },
+  'dac-san-vung-mien': { src: '/images/brands/brand6.webp', width: 474, height: 474 },
 }
 
 /**
@@ -55,15 +57,18 @@ export default function CertBadges({
             <span
               key={c}
               aria-hidden
-              className="flex h-9 items-center rounded-lg border-2 border-white bg-white px-1.5 shadow-[var(--shadow-soft)]"
+              className={cx(
+                'flex items-center rounded-lg border-2 border-white bg-white shadow-[var(--shadow-soft)]',
+                size === 'sm' ? 'h-9 px-1.5' : 'h-12 px-2',
+              )}
             >
               <Image
                 src={img.src}
                 alt=""
                 width={img.width}
                 height={img.height}
-                sizes="96px"
-                className="h-7 w-auto max-w-20 object-contain"
+                sizes="128px"
+                className={cx('w-auto object-contain', size === 'sm' ? 'h-7 max-w-20' : 'h-9 max-w-28')}
               />
             </span>
           )
@@ -93,6 +98,25 @@ export default function CertBadges({
 }
 
 /** Chứng nhận có ảnh logo trong public/images/brands */
+/**
+ * Giải thích ngắn từng chứng nhận (định nghĩa chung, không khẳng định thêm về sản phẩm) – hiện ở mục mô tả trang chi tiết.
+ * TODO(xac-nhan): khách duyệt câu chữ.
+ */
+export const CERT_NOTES: Record<CertId, string> = {
+  ocop: 'Chương trình "Mỗi xã một sản phẩm" của Chính phủ, đánh giá và xếp hạng sản phẩm đặc trưng của địa phương từ 3 đến 5 sao.',
+  vietgap: 'Quy trình thực hành sản xuất nông nghiệp tốt của Việt Nam, kiểm soát an toàn thực phẩm, môi trường và truy xuất nguồn gốc.',
+  globalgap: 'Tiêu chuẩn thực hành nông nghiệp tốt toàn cầu (GLOBALG.A.P.), yêu cầu về an toàn thực phẩm, bảo vệ môi trường và điều kiện lao động.',
+  'xuat-khau': 'Sản phẩm được tuyển chọn theo yêu cầu chất lượng của thị trường xuất khẩu.',
+  'phat-thai-thap': 'Canh tác theo hướng giảm phát thải khí nhà kính, thân thiện với môi trường.',
+  'dac-san-vung-mien': 'Trái cây gắn với vùng trồng nổi tiếng, mang hương vị đặc trưng của địa phương.',
+}
+
 export const hasCertLogo = (c: CertId) => c in CERT_LOGOS
 
-export const showCerts = (p: Pick<Product, 'category' | 'certs'>) => p.category === 'thuc-duong' && !!p.certs?.length
+/**
+ * Hiện biểu tượng khi: nhóm Sản phẩm thực dưỡng có `certs`, hoặc nhóm Trái cây tươi gắn nhãn "Đặc sản vùng miền"
+ * (khách yêu cầu 08/12 – trái cây chỉ được gắn nhãn này, không gắn chứng nhận khác).
+ */
+export const showCerts = (p: Pick<Product, 'category' | 'certs'>) =>
+  !!p.certs?.length &&
+  (p.category === 'thuc-duong' || (p.category === 'trai-cay-tuoi' && p.certs.every((c) => c === 'dac-san-vung-mien')))

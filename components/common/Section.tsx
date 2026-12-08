@@ -86,6 +86,8 @@ export function SectionHeading({
   return (
     <div
       data-reveal="up"
+      // RevealObserver có thể gắn .is-revealed trước khi khối này hydrate → bỏ qua lệch className (AGENTS §9)
+      suppressHydrationWarning
       className={cx(
         'mb-8 lg:mb-12',
         align === 'center' ? 'mx-auto max-w-[46rem] text-center' : 'max-w-[44rem]',

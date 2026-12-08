@@ -34,6 +34,7 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
   // Chip các lọc đang chọn, bấm để bỏ riêng từng lọc
   const chips = [
     f.nhom && { key: 'nhom', label: categoryById[f.nhom].name, href: filtersHref({ ...f, nhom: null, loai: null }) },
+    f.dacTrung && { key: 'dac-trung', label: 'Sản phẩm đặc trưng', href: filtersHref({ ...f, dacTrung: false }) },
     f.loai && { key: 'loai', label: subcategoryById[f.loai].name, href: filtersHref({ ...f, loai: null }) },
     f.dip && { key: 'dip', label: occasionById[f.dip].label, href: filtersHref({ ...f, dip: null }) },
     f.gia && { key: 'gia', label: priceRanges.find((r) => r.id === f.gia)!.label, href: filtersHref({ ...f, gia: null }) },

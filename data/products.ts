@@ -97,6 +97,7 @@ const baseProducts: Product[] = [
     images: [`${P}/mango.webp`],
     origin: 'viet',
     ocopCertified: false,
+    certs: ['dac-san-vung-mien'], // nhãn Đặc sản vùng miền (không phải chứng nhận)
     featured: true,
     short: 'Xoài chín cây thơm lừng, thịt vàng mịn, ngọt thanh đặc trưng miền Tây.',
     description:
@@ -116,6 +117,7 @@ const baseProducts: Product[] = [
     images: [`${P}/fruit-fresh.webp`],
     origin: 'xuat-khau',
     ocopCertified: false,
+    certs: ['dac-san-vung-mien'], // nhãn Đặc sản vùng miền (không phải chứng nhận)
     featured: true,
     short: 'Bưởi vỏ mỏng, múi hồng mọng nước, vị ngọt dịu, hợp bày mâm ngũ quả.',
     description:
@@ -483,6 +485,17 @@ export const getProductBySlug = (slug: string) => products.find((p) => p.slug ==
 
 export const getProductsByCategory = (id: Product['category']) =>
   products.filter((p) => p.category === id)
+
+/**
+ * Sản phẩm cho các khối nhóm trang chủ: khi bật demo nội bộ → chỉ lấy sản phẩm thật từ 4 file JSON (data/demoProducts.ts);
+ * nhóm không có món nào từ JSON thì dùng toàn bộ. Tắt demo → sản phẩm minh họa.
+ */
+export const getShowcaseProducts = (id: Product['category']) => {
+  const all = getProductsByCategory(id)
+  if (!USE_REFERENCE_IMAGES) return sortProducts(all)
+  const fromJson = all.filter((p) => demoProducts.includes(p))
+  return sortProducts(fromJson.length ? fromJson : all)
+}
 
 /** Sản phẩm chỉ dành cho dịp thờ cúng → thẻ dùng giọng tiết chế (không nảy, không phóng ảnh) */
 export const isSolemnProduct = (p: Product) =>

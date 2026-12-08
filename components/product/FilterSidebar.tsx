@@ -124,17 +124,19 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
 
   // Nhóm có nhóm con: bấm nút ▾ để mở danh sách con (nhóm đang chọn mở sẵn)
   const groupOptions: Option[] = [
-    { key: 'all', label: 'Tất cả', next: { ...f, nhom: null, loai: null }, active: !f.nhom },
+    { key: 'all', label: 'Tất cả', next: { ...f, nhom: null, loai: null, dacTrung: false }, active: !f.nhom && !f.dacTrung },
+    // Khách yêu cầu 08/12: mục lọc riêng ngay dưới "Tất cả" (không phải nhóm thứ 7)
+    { key: 'dac-trung', label: 'Sản phẩm đặc trưng', next: { ...f, nhom: null, loai: null, dacTrung: true }, active: f.dacTrung },
     ...categories.map((c) => ({
       key: c.id,
       label: c.name,
-      next: { ...f, nhom: c.id, loai: null },
+      next: { ...f, nhom: c.id, loai: null, dacTrung: false },
       active: f.nhom === c.id && !f.loai,
       defaultOpen: f.nhom === c.id,
       subs: (c.subs ?? []).map((sc) => ({
         key: sc.id,
         label: sc.name,
-        next: { ...f, nhom: c.id, loai: sc.id },
+        next: { ...f, nhom: c.id, loai: sc.id, dacTrung: false },
         active: f.loai === sc.id,
         nested: true,
       })),

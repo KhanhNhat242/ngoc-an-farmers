@@ -10,6 +10,7 @@ import { IconArrowRight, IconHeart, IconHome, IconLeaf, OccasionIcon } from '@/c
 import ProductGrid from '@/components/product/ProductGrid'
 import CategoryCarousel from '@/components/home/CategoryCarousel'
 import { sectionRef } from '@/config/demo'
+import { PRODUCT_BLOCK_PADDING } from './ShowcaseSections'
 
 const delay = (i: number, step = 70) => ({ '--reveal-delay': `${i * step}ms` }) as CSSProperties
 
@@ -106,9 +107,9 @@ export function VietOcopSection({ tone = 'ivory', fadeFrom = 'cream' }: { tone?:
   // Chỉ món đã biết là hàng Việt / xuất khẩu (dữ liệu demo có món chưa rõ xuất xứ)
   const list = sortProducts(
     products.filter((p) => p.featured && (p.origin === 'viet' || p.origin === 'xuat-khau')),
-  ).slice(0, 8)
+  ).slice(0, 4) // khách yêu cầu 08/12: 4 thẻ (1 hàng desktop)
   return (
-    <Section tone={tone} fadeFrom={fadeFrom} padding="py-16 lg:py-24" aria-labelledby="ocop-title">
+    <Section tone={tone} fadeFrom={fadeFrom} padding={PRODUCT_BLOCK_PADDING} aria-labelledby="ocop-title">
       <div className="container-x">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-10">
           <SectionHeading
@@ -119,7 +120,7 @@ export function VietOcopSection({ tone = 'ivory', fadeFrom = 'cream' }: { tone?:
           />
           <HeadingLink href="/san-pham">Xem tất cả</HeadingLink>
         </div>
-        <ProductGrid products={list} card="framed" />
+        <ProductGrid products={list} />
       </div>
     </Section>
   )

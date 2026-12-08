@@ -41,7 +41,7 @@ export type SubcategoryId =
 export type Subcategory = { id: SubcategoryId; name: string }
 
 /** Biểu tượng chứng nhận (nhóm Sản phẩm thực dưỡng). Chỉ gắn khi đã xác nhận thật, hoặc certSample = true. */
-export type CertId = 'ocop' | 'vietgap' | 'globalgap' | 'xuat-khau' | 'phat-thai-thap'
+export type CertId = 'ocop' | 'vietgap' | 'globalgap' | 'xuat-khau' | 'phat-thai-thap' | 'dac-san-vung-mien'
 
 export type OccasionId =
   | 'sinh-nhat'
@@ -111,6 +111,8 @@ export type Product = {
   certSample?: boolean
   homemade?: boolean
   featured?: boolean
+  /** Sản phẩm đặc trưng (khối trang chủ + mục lọc "Sản phẩm đặc trưng" trên /san-pham). Không phải nhóm thứ 7 */
+  signature?: boolean
   /** 10 – 15 từ, dùng trên thẻ sản phẩm */
   short: string
   description: string
