@@ -316,9 +316,6 @@ const baseProducts: Product[] = [
     price: 750000,
     unit: 'mâm',
     images: [`${P}/mam-ngu-qua.webp`],
-    // Dùng chung ảnh với "Thành Kính" (ảnh nguyên khung) → thẻ này phóng vào mâm ngũ quả
-    imageFocus: '36% 42%',
-    imageZoom: 1.6,
     origin: 'viet',
     ocopCertified: false,
     featured: true,
@@ -354,7 +351,8 @@ const baseProducts: Product[] = [
     occasions: ['dam-gio', 'cung-le'],
     price: 980000,
     unit: 'bộ',
-    images: [`${P}/mam-ngu-qua.webp`],
+    // Ảnh riêng (mâm trái cây + bình cúc vàng), không dùng chung với "Bình An"
+    images: [`${P}/mam-cung-hoa-qua.webp`],
     origin: 'viet',
     ocopCertified: false,
     short: 'Trọn bộ mâm trái cây và bình cúc vàng cho ngày giỗ, chu đáo thành kính.',

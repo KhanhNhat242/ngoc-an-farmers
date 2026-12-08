@@ -8,13 +8,13 @@ import { siteConfig } from '@/config/site'
 import { cx, nb, priceText } from '@/lib/format'
 import { IconZalo } from '@/components/common/Icons'
 import AddToCartButton from './AddToCartButton'
-import CertBadges, { showCerts } from './CertBadges'
+import CertBadges, { hasCertLogo, showCerts } from './CertBadges'
 
 export const originLabel = (p: Product) =>
   p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : p.origin === 'viet' ? 'Hàng Việt' : null
 
-/** Nhãn trên thẻ: chỉ hiện khi phân biệt được món (gần như mọi món đều là hàng Việt → không lặp nhãn đó) */
-const cardTag = (p: Product) => (p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : null)
+/** Nhãn trên thẻ: chỉ hiện khi phân biệt được món. Bỏ nhãn "Chuẩn xuất khẩu" theo yêu cầu khách 08/12 (đã có trong tên / chứng nhận) */
+const cardTag = (p: Product) => (p.homemade ? 'Nhà làm' : null)
 
 export default function ProductCard({
   product: p,
@@ -31,6 +31,8 @@ export default function ProductCard({
   const href = `/san-pham/${p.slug}`
   const tag = cardTag(p)
   const solemn = isSolemnProduct(p)
+  // Thẻ chỉ hiện chứng nhận có logo (bỏ tag chữ "Xuất khẩu", "Phát thải thấp" – khách yêu cầu 08/12); trang chi tiết vẫn hiện đủ
+  const certs = showCerts(p) ? p.certs!.filter(hasCertLogo) : []
   return (
     <article
       // RevealObserver có thể gắn .is-revealed trước khi khối client (ProductListing) hydrate xong → bỏ qua lệch className
@@ -57,8 +59,8 @@ export default function ProductCard({
             {tag}
           </span>
         )}
-        {showCerts(p) && (
-          <CertBadges certs={p.certs!} sample={p.certSample} className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3" />
+        {certs.length > 0 && (
+          <CertBadges certs={certs} sample={p.certSample} logo sampleTag={false} className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3" />
         )}
       </Link>
 

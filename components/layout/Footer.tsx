@@ -35,11 +35,6 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-5 font-display text-[1.15rem] italic text-sand">“{nb(siteConfig.tagline)}”</p>
-            <p className="mt-3 max-w-[26rem] text-[0.92rem] leading-relaxed text-ivory/75">
-              {nb(
-                'Chợ nông sản Việt giữa lòng Bình Dương: hoa tươi, trái cây, đặc sản OCOP, mâm lễ, quà tặng và cây xanh – tuyển chọn tận tâm cho mọi nhà.',
-              )}
-            </p>
             {/* Thông tin pháp lý của hộ kinh doanh (không có thông tin cá nhân chủ hộ) */}
             <dl className="mt-5 max-w-[26rem] space-y-1.5 border-t border-ivory/15 pt-5 text-[0.875rem] leading-relaxed text-ivory/80">
               <div>
@@ -51,17 +46,6 @@ export default function Footer() {
               </FooterFact>
               <FooterFact label="Mã số thuế">{business.taxCode}</FooterFact>
             </dl>
-            <div className="mt-6 flex gap-3">
-              <Social href={links.facebook} label="Facebook Ngọc An">
-                <IconFacebook className="h-5 w-5" />
-              </Social>
-              <Social href={links.tiktok} label={`TikTok ${links.tiktokHandle}`}>
-                <IconTiktok className="h-5 w-5" />
-              </Social>
-              <Social href={links.zalo} label="Zalo Ngọc An">
-                <IconZalo className="h-6 w-6" />
-              </Social>
-            </div>
           </div>
 
           {/* Sản phẩm */}
@@ -122,6 +106,19 @@ export default function Footer() {
                     {contact.phoneDisplay}
                   </a>
                 </span>
+              </li>
+              <li >
+                <div className="mt-6 flex gap-3">
+                  <Social href={links.facebook} label="Facebook Ngọc An">
+                    <IconFacebook className="h-5 w-5" />
+                  </Social>
+                  <Social href={links.tiktok} label={`TikTok ${links.tiktokHandle}`}>
+                    <IconTiktok className="h-5 w-5" />
+                  </Social>
+                  <Social href={links.zalo} label="Zalo Ngọc An">
+                    <IconZalo className="h-6 w-6" />
+                  </Social>
+                </div>
               </li>
             </ul>
           </div>

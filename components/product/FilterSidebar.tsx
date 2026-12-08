@@ -8,7 +8,7 @@ import { priceRanges } from '@/data/priceRanges'
 import { products } from '@/data/products'
 import { activeFilterCount, filtersHref, matchFilters, type ProductFilters } from '@/lib/productFilters'
 import { cx } from '@/lib/format'
-import { IconCheck, IconChevronDown } from '@/components/common/Icons'
+import { IconChevronDown } from '@/components/common/Icons'
 
 type Option = {
   key: string
@@ -53,16 +53,7 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
         o.active ? 'bg-sand-soft font-semibold text-earth-deep' : 'text-earth-deep hover:bg-cream',
       )}
     >
-      {/* Ô chọn: có dấu ✓ khi chọn (không chỉ dựa vào màu) */}
-      <span
-        aria-hidden
-        className={cx(
-          'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-300',
-          o.active ? 'border-earth bg-earth text-ivory' : 'border-earth bg-ivory',
-        )}
-      >
-        {o.active && <IconCheck className="h-3.5 w-3.5" />}
-      </span>
+      {/* Mục đang chọn: nền cát nhạt + chữ đậm (không chỉ dựa vào màu) */}
       <span className="flex-1">{o.label}</span>
       {trailing}
     </Link>

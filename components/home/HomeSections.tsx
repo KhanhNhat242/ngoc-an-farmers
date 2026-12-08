@@ -119,7 +119,7 @@ export function VietOcopSection({ tone = 'ivory', fadeFrom = 'cream' }: { tone?:
           />
           <HeadingLink href="/san-pham">Xem tất cả</HeadingLink>
         </div>
-        <ProductGrid products={list} />
+        <ProductGrid products={list} card="framed" />
       </div>
     </Section>
   )

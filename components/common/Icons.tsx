@@ -36,6 +36,12 @@ export const IconArrowRight = (p: P) => (
   </svg>
 )
 
+export const IconArrowUpRight = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M7 17 17 7M9 7h8v8" />
+  </svg>
+)
+
 export const IconChevronDown = (p: P) => (
   <svg {...base(p)}>
     <path d="m6 9 6 6 6-6" />

@@ -1,14 +1,13 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { showcase, type ShowcaseRow } from '@/data/showcase'
 import { getProductsByCategory, sortProducts } from '@/data/products'
 import { filtersHref, EMPTY_FILTERS } from '@/lib/productFilters'
-import { cx, nb } from '@/lib/format'
 import type { CategoryId } from '@/types'
 import { Section, SectionHeading, type Tone } from '@/components/common/Section'
 import { IconArrowRight } from '@/components/common/Icons'
 import ProductGrid from '@/components/product/ProductGrid'
+import FramedCard from '@/components/product/FramedCard'
 
 type ToneProps = { tone: Tone; fadeFrom?: Tone }
 
@@ -25,29 +24,27 @@ function MoreLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /**
- * Dải ô sản phẩm tượng trưng: mobile cuộn ngang (snap, ló ô kế tiếp), desktop xếp lưới 6 cột.
- * Ô cúng lễ / viếng không nảy (giọng thành kính) – nhận biết qua tên.
+ * Dải thẻ khung sản phẩm tượng trưng (theo mẫu khách): mobile/tablet cuộn ngang (snap, ló thẻ kế tiếp),
+ * desktop lưới 3 → 4 → 5 cột. Ô cúng lễ / viếng không nảy (giọng thành kính) – nhận biết qua tên.
+ * Ô tượng trưng không có giá → cột phải chỉ có "Xem".
  */
 function TileRow({ row, solemnWords = [] }: { row: ShowcaseRow; solemnWords?: string[] }) {
   return (
-    <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+    <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-4 2xl:grid-cols-5">
       {row.tiles.map((t, i) => {
         const solemn = solemnWords.some((w) => t.name.toLowerCase().includes(w))
         return (
-          <li
-            key={t.name}
-            data-reveal="up"
-            style={{ '--reveal-delay': `${(i % 6) * 60}ms` } as CSSProperties}
-            className="w-[42%] shrink-0 snap-start sm:w-[30%] md:w-[23%] lg:w-auto"
-          >
-            <Link href={t.href} className={cx('group block', solemn ? 'solemn' : 'lift-soft')}>
-              <span className="relative block aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-cream">
-                <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 15vw, (min-width: 768px) 23vw, 42vw" className="zoom-soft object-cover" />
-              </span>
-              <span className="mt-2.5 block font-display text-[1rem] font-semibold leading-snug text-earth-deep [text-wrap:pretty] group-hover:text-terracotta-deep sm:text-[1.0625rem]">
-                {nb(t.name)}
-              </span>
-            </Link>
+          <li key={t.name} className="w-[72%] shrink-0 snap-start sm:w-[45%] md:w-[38%] lg:w-auto">
+            <FramedCard
+              href={t.href}
+              src={t.src}
+              alt={t.alt}
+              sizes="(min-width: 1536px) 19vw, (min-width: 1280px) 24vw, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 72vw"
+              title={t.name}
+              solemn={solemn}
+              revealed="up"
+              style={{ '--reveal-delay': `${(i % 5) * 60}ms` } as CSSProperties}
+            />
           </li>
         )
       })}
@@ -89,7 +86,9 @@ export function ShowcaseSection({ category, tone, fadeFrom, solemnWords }: ToneP
 
 /** Sản phẩm thực dưỡng: dùng thẻ sản phẩm thật (có giá, biểu tượng chứng nhận) */
 export function ThucDuongSection({ tone, fadeFrom }: ToneProps) {
-  const list = sortProducts(getProductsByCategory('thuc-duong')).slice(0, 8)
+  // Khách yêu cầu (08/12): không đưa "Chuối già vùng trồng phát thải thấp" lên khối này (vẫn có ở /san-pham)
+  const hidden = new Set(['chuoi-gia-phat-thai-thap'])
+  const list = sortProducts(getProductsByCategory('thuc-duong').filter((p) => !hidden.has(p.slug))).slice(0, 8)
   if (list.length === 0) return null
   return (
     <Section tone={tone} fadeFrom={fadeFrom} aria-labelledby="sc-thuc-duong">
@@ -103,7 +102,7 @@ export function ThucDuongSection({ tone, fadeFrom }: ToneProps) {
           />
           <MoreLink href={filtersHref({ ...EMPTY_FILTERS, nhom: 'thuc-duong' })}>Xem tất cả</MoreLink>
         </div>
-        <ProductGrid products={list} />
+        <ProductGrid products={list} card="framed-simple" />
       </div>
     </Section>
   )
