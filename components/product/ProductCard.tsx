@@ -56,7 +56,7 @@ export default function ProductCard({
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         <p className="mb-1 truncate text-[0.875rem] text-muted">
           {categoryById[p.category].name}
         </p>
@@ -65,21 +65,27 @@ export default function ProductCard({
             {nb(p.name)}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted sm:line-clamp-2 sm:text-base">
+        {/* Mobile (< 640px) ẩn mô tả để thẻ 2 cột gọn, thấp hơn (khách yêu cầu 09/12); từ sm hiện lại */}
+        <p className="mt-2 hidden text-base leading-relaxed text-muted sm:line-clamp-2">
           {nb(p.short)}
         </p>
         <div className="mt-auto pt-4 [&>p]:mb-3">
-          <p className="flex flex-wrap items-baseline gap-x-2">
+          {/* Giá + đơn vị luôn cùng 1 dòng (không rớt "/ đơn vị" xuống dòng trên thẻ hẹp 2 cột mobile); đơn vị quá dài thì cắt "…" */}
+          <p className="flex items-baseline gap-x-1 whitespace-nowrap sm:gap-x-2">
             <span
               className={
                 p.price === null
                   ? 'text-[0.9375rem] font-medium text-earth'
-                  : 'text-[1.05rem] font-bold text-earth-deep sm:text-[1.2rem]'
+                  : 'shrink-0 text-[1rem] font-bold text-earth-deep max-[399px]:text-[0.9375rem] sm:text-[1.2rem]'
               }
             >
               {priceText(p.price)}
             </span>
-            {p.price !== null && <span className="text-[0.8125rem] text-muted">/ {p.unit}</span>}
+            {p.price !== null && (
+              <span className="min-w-0 truncate text-[0.75rem] text-muted sm:text-[0.8125rem]" title={`/ ${p.unit}`}>
+                / {p.unit}
+              </span>
+            )}
           </p>
           {p.price !== null ? (
             <AddToCartButton slug={p.slug} name={p.name} compact className="w-full" />
@@ -90,7 +96,7 @@ export default function ProductCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Hỏi giá ${p.name} qua Zalo`}
-              className="btn btn-outline min-h-11! w-full gap-1.5! px-3.5! py-2! text-[0.9375rem]!"
+              className="btn btn-outline min-h-11! w-full gap-1.5! px-3! py-2! text-[0.875rem]! sm:px-4! sm:text-[0.9375rem]!"
             >
               <IconZalo className="h-5 w-5" /> Hỏi giá
             </a>

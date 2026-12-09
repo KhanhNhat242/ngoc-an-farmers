@@ -9,15 +9,14 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { siteConfig } from '@/config/site'
 import { useCart, useHydrated, type CartItem } from '@/lib/cart'
+import { DELIVERY_SLOTS, slotLabel } from '@/lib/delivery'
 import { formatPrice, nb, VN_PHONE_RE } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import AntdProvider from '@/components/providers/AntdProvider'
 import { IconCheck, IconPhone, IconShield, IconZalo } from '@/components/common/Icons'
 import { CartSkeleton, EmptyCart } from './CartView'
 
-/** Khung giờ giao – giờ bắt đầu (24h) */
-const SLOTS = [8, 10, 12, 14, 16, 18] as const
-const slotLabel = (h: number) => `${String(h).padStart(2, '0')}:00 – ${String(h + 2).padStart(2, '0')}:00`
+const SLOTS = DELIVERY_SLOTS
 /** Cần tối thiểu 2 giờ chuẩn bị trước khung giờ giao */
 const LEAD_HOURS = 2
 

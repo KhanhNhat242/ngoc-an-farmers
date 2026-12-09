@@ -6,6 +6,7 @@ import { mapEmbedUrl, siteConfig } from '@/config/site'
 import { POLICY } from '@/config/policy'
 import { formatPrice, nb } from '@/lib/format'
 import { Section } from '@/components/common/Section'
+import BulkOrderForm from '@/components/cart/BulkOrderForm'
 import {
   IconArrowRight,
   IconCalendar,
@@ -195,6 +196,21 @@ export default function ContactPage() {
                 allowFullScreen
               />
             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* ── F13: Báo giá quà tặng doanh nghiệp / đặt số lượng lớn (theo mẫu khách, 09/12) ── */}
+      <Section
+        id="dat-hang-so-luong-lon"
+        tone="cream"
+        fadeFrom="ivory"
+        aria-labelledby="bulk-order-title"
+        className="scroll-mt-20"
+      >
+        <div className="container-x">
+          <div data-reveal="up">
+            <BulkOrderForm titleId="bulk-order-title" />
           </div>
         </div>
       </Section>

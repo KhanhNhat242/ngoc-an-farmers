@@ -140,6 +140,7 @@ Một sản phẩm có thể thuộc nhiều dịp. Bộ lọc theo dịp dùng 
 | F10 | **Trang Chính sách bán hàng** | Route `/chinh-sach-ban-hang`, đủ 10 mục của mục 14, có mục lục neo (anchor) từng mục. Link ở footer, giỏ hàng, form đặt hàng |
 | F11 | **Thông tin chính sách tại điểm mua** | Giỏ hàng/đặt hàng: quy định phí giao (14.2), hình thức thanh toán (14.6), ghi chú đặt cọc khi tổng đơn ≥ 2.000.000 ₫ (14.6), 1 dòng bảo mật thông tin (14.10). Chi tiết sản phẩm: tóm tắt giao hàng + đổi trả theo nhóm (14.7) và hướng dẫn bảo quản theo nhóm (14.9); hoa tươi thêm câu "giống mẫu 80–90%" (14.1) |
 | F12 | **Lọc theo khoảng giá** | Trang `/san-pham` có thêm nhóm lọc khoảng giá tham khảo: dưới 100.000 ₫ · 100.000 – 300.000 ₫ · 300.000 – 600.000 ₫ · từ 600.000 ₫ (khai báo ở `data/priceRanges.ts`). Chọn một mức, kết hợp được với nhóm và dịp (query `?gia=…`). Chỉ lọc giá tham khảo, không gợi ý phí giao |
+| F13 | **Báo giá quà tặng doanh nghiệp (đặt số lượng lớn)** | Section form ở trang `/lien-he` (neo `#dat-hang-so-luong-lon`), theo ảnh mẫu khách gửi 09/12/2026. Tiêu đề "Báo giá quà tặng doanh nghiệp", dòng dẫn "Xuất hóa đơn VAT, chiết khấu theo số lượng, giao đa điểm theo danh sách" (mục 14.8). Trường: tên công ty / tổ chức*, người liên hệ*, SĐT / Zalo* (validate số VN), ngân sách dự kiến, sản phẩm + số lượng* (ô nhiều dòng), ngày cần hàng (dd/mm/yyyy, sớm nhất sau 1 ngày theo 14.2), 2 ô chọn *Xuất hóa đơn VAT*, *Giao đa điểm*. Nút "Soạn yêu cầu báo giá" → hiện nội dung yêu cầu, nút gửi qua Zalo (sao chép nội dung) / gọi / sửa yêu cầu; ghi rõ đơn chỉ được xác nhận khi Ngọc An phản hồi. Không gửi về server, không tự tính giá/chiết khấu/phí giao |
 | F5 | **Biểu tượng OCOP** | Huy hiệu OCOP **nhỏ ở góc ảnh** sản phẩm nhóm Nutrition (khách yêu cầu riêng). **Chỉ gắn cho sản phẩm đã đạt OCOP thật** (dữ liệu có cờ riêng, mặc định là không) |
 | F6 | **Trang giới thiệu thương hiệu** | Câu chuyện Ngọc An, USP (mục 3.2), slogan, giọng văn theo cẩm nang |
 | F7 | **Nút Zalo, nút Gọi** | Nổi cố định (floating), luôn thấy trên mobile |
@@ -249,7 +250,7 @@ Toàn bộ thông tin trên phải nằm ở **một file cấu hình duy nhất
 | `/gio-hang` | Giỏ hàng |
 | `/dat-hang` | Form đặt hàng (ngày giờ giao, lời nhắn/thiệp) và màn xác nhận |
 | `/gioi-thieu` | Giới thiệu thương hiệu |
-| `/lien-he` | Liên hệ: Maps, Zalo, gọi, Facebook, TikTok |
+| `/lien-he` | Liên hệ: Maps, Zalo, gọi, Facebook, TikTok; phiếu đặt hàng số lượng lớn (F13, `#dat-hang-so-luong-lon`) |
 | `/chinh-sach-ban-hang` | Chính sách bán hàng (mục 14, F10) |
 
 Slug tiếng Việt **không dấu**, nối bằng `-`.
@@ -310,6 +311,8 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 09/12/2026 | Dev | Khách yêu cầu: bỏ dòng "Biểu tượng chứng nhận trên ảnh là mẫu minh họa, chưa phải chứng nhận thật." ở trang chi tiết mọi sản phẩm. Dev đã báo: đây là chỗ hiển thị duy nhất cho biết logo chứng nhận (`certSample`) là minh họa (nhãn "Mẫu" trên ảnh đã bỏ 08/12) → logo mẫu nay hiện như chứng nhận thật, trái Q4/Q11 và AGENTS §3/§4; khách chọn chỉ bỏ dòng chữ, giữ logo. aria-label vẫn ghi "minh họa". TODO(xac-nhan): trước go-live thay bằng chứng nhận đã xác nhận hoặc ẩn logo mẫu |
 | 09/12/2026 | Dev | Khách yêu cầu: nhóm Sản phẩm nhà Ngọc An có câu nguyên văn "Bán tại quầy; nhận ship số lượng lớn, đặt trước" – hiện ở `/san-pham?nhom=nha-ngoc-an` (khung ghi chú trên lưới) và dưới mô tả trang chi tiết các món của nhóm. Khai báo ở `Category.note` (`data/categories.ts`). Không kèm số liệu; điều kiện giao/đặt trước cụ thể vẫn theo mục 14 |
 | 09/12/2026 | Dev | Khách yêu cầu: footer dùng logo màu gốc (`logo-wordmark.png`, nâu đất) thay logo trắng; nền footer đổi từ nâu đất sang vàng cát nhạt `sand-soft` #FAF0DD để logo không bị chìm; chữ ink/nâu đất, tiêu đề cột và hover cam đất đậm `terracotta-deep`, nút MXH viền nâu đất |
+| 09/12/2026 | Dev | Khách gửi mẫu "Phiếu đặt hàng hoa tươi & trái cây" (PDF 3 trang) và yêu cầu thêm section form phiếu đặt hàng cho khách đặt **số lượng lớn**. Thêm F13, đặt ở trang Liên hệ (sau khối giao hàng/bản đồ). Bỏ "Trạng thái đơn", chữ ký 3 bên của mẫu giấy (việc nội bộ). Mẫu giấy chỉ có 2 hình thức thanh toán (tiền mặt, chuyển khoản) – web dùng danh sách 5 hình thức theo 14.6. Không đặt ngưỡng "số lượng lớn" (mẫu và chính sách không có số). TODO(xac-nhan): ĐVT gợi ý (bó, giỏ, hộp, kg, lẵng, chậu…) |
+| 09/12/2026 | Dev | Khách yêu cầu làm lại section F13 theo ảnh mẫu "Báo giá quà tặng doanh nghiệp": thay phiếu nhiều phần (theo PDF) bằng form gọn 6 trường + 2 ô chọn (xem F13). Bỏ bảng sản phẩm nhiều dòng, giá tham khảo, tạm tính, hình thức giao/nhận, người nhận, thanh toán dự kiến. TODO ĐVT ở dòng trên không còn áp dụng |
 
 ---
 

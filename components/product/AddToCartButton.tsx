@@ -33,7 +33,8 @@ export default function AddToCartButton({
       type="button"
       className={cx(
         'btn btn-primary',
-        compact && 'min-h-11! gap-1.5! px-3.5! py-2! text-[0.9375rem]! sm:px-4!',
+        // Thẻ 2 cột mobile chỉ rộng ~150px: chữ nhỏ hơn, không hiện icon giỏ dưới 640px (khách yêu cầu 09/12)
+        compact && 'min-h-11! gap-1.5! px-3! py-2! text-[0.875rem]! sm:px-4! sm:text-[0.9375rem]!',
         iconOnly && 'h-11 w-11 min-h-11! shrink-0 p-0!',
         className,
       )}
@@ -53,7 +54,7 @@ export default function AddToCartButton({
       }}
     >
       {/* key đổi → icon chạy lại hiệu ứng trượt nhẹ (micro-interaction) */}
-      <span key={String(done)} className="qty-tick inline-flex">
+      <span key={String(done)} className={cx('qty-tick inline-flex', compact && 'max-sm:hidden')}>
         {done ? <IconCheck className="h-[1.15em] w-[1.15em]" /> : <IconCart className="h-[1.15em] w-[1.15em]" />}
       </span>
       {!iconOnly && (done ? 'Đã thêm' : label)}
