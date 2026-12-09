@@ -5,10 +5,10 @@
     "products": [
       {
         "id": 1,
-        "name": "Gạo ST25 Neptune túi 5kg",
+        "name": "Gạo ST25 - Gạo ngon nhất",
         "price": 162900,
         "old_price": 233000,
-        "image": "/images/signature/signature2.jpg",
+        "image": "/images/signature/signature9.jpg",
         "description": "Gạo thơm đặc sản làm từ 100% giống lúa ST25 thuần chủng, cơm dẻo, thơm. Quy cách: túi 5kg.",
         "category_goc": "Gạo ST25",
         "category": "Thực phẩm",
@@ -23,7 +23,7 @@
     "products": [
       {
         "id": 2,
-        "name": "Tỏi Đen HVQY 500gr - Học Viện Quân Y",
+        "name": "Tỏi Đen Mộc Đan",
         "price": 419000,
         "old_price": 550000,
         "image": "/images/signature/signature11.jpg",
@@ -32,6 +32,108 @@
         "category": "Thực phẩm",
         "nhom_con": "Tỏi đen",
         "url": "https://chiaki.vn/toi-den-hvqy-viet-nam-ho-tro-tang-cuong-suc-de-khang"
+      }
+    ]
+  },
+  "Bánh truyền thống": {
+    "source": null,
+    "count": 2,
+    "products": [
+      {
+        "id": 3,
+        "name": "Bánh bò rễ tre",
+        "price": 89000,
+        "old_price": 109000,
+        "image": "/images/signature/signature3.jpg",
+        "description": "Bánh bò rễ tre làm thủ công, bày trên mẹt tre lót lá chuối.",
+        "category_goc": "Bánh bò",
+        "category": "Thực phẩm",
+        "nhom_con": "Bánh truyền thống",
+        "url": null
+      },
+      {
+        "id": 4,
+        "name": "Bánh bò lá dứa",
+        "price": 49000,
+        "old_price": null,
+        "image": "/images/signature/signature4.jpg",
+        "description": "Bánh bò hấp màu xanh lá dứa, mặt bánh nở bông, đựng trong cốc giấy.",
+        "category_goc": "Bánh bò",
+        "category": "Thực phẩm",
+        "nhom_con": "Bánh truyền thống",
+        "url": null
+      }
+    ]
+  },
+  "Rau câu": {
+    "source": null,
+    "count": 1,
+    "products": [
+      {
+        "id": 5,
+        "name": "Rau câu dưỡng nhan (10 khay tim)",
+        "price": 500000,
+        "old_price": null,
+        "image": "/images/signature/signature5.jpg",
+        "description": "Rau câu dưỡng nhan đổ khuôn hình trái tim, có táo đỏ, kỷ tử và hạt chia. Quy cách: 10 khay tim.",
+        "category_goc": "Rau câu",
+        "category": "Thực phẩm",
+        "nhom_con": "Rau câu",
+        "url": null
+      }
+    ]
+  },
+  "Sữa chua": {
+    "source": null,
+    "count": 1,
+    "products": [
+      {
+        "id": 6,
+        "name": "Yaourt úp ngược",
+        "price": 10000,
+        "old_price": null,
+        "image": "/images/signature/signature6.jpg",
+        "description": "Sữa chua nhà làm, ủ trong hũ nhựa nhỏ, mặt sữa chua mịn, dẻo, khi úp ngược hũ vẫn giữ được hình.",
+        "category_goc": "Sữa chua",
+        "category": "Thực phẩm",
+        "nhom_con": "Sữa chua",
+        "url": null
+      }
+    ]
+  },
+  "Nước ép": {
+    "source": null,
+    "count": 1,
+    "products": [
+      {
+        "id": 7,
+        "name": "Nước ép thực dưỡng",
+        "price": 31500,
+        "old_price": 35000,
+        "image": "/images/signature/signature7.jpg",
+        "description": "Nước ép cam tươi nguyên chất, màu vàng cam, phục vụ trong ly thủy tinh.",
+        "category_goc": "Nước ép",
+        "category": "Thực phẩm",
+        "nhom_con": "Nước ép",
+        "url": null
+      }
+    ]
+  },
+  "Trái cây": {
+    "source": null,
+    "count": 1,
+    "products": [
+      {
+        "id": 8,
+        "name": "Bowl trái cây",
+        "price": 169000,
+        "old_price": null,
+        "image": "/images/signature/signature8.jpg",
+        "description": "Bowl trái cây tươi cắt sẵn gồm dưa hấu, cam, kiwi, dâu tây, việt quất và nho, đựng trong hộp giấy tròn.",
+        "category_goc": "Trái cây cắt sẵn",
+        "category": "Thực phẩm",
+        "nhom_con": "Trái cây",
+        "url": null
       }
     ]
   }

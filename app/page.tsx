@@ -21,7 +21,7 @@ export default function HomePage() {
       <ThucDuongSection tone="cream" fadeFrom="ivory" />
       <ShowcaseSection category="qua-tang" tone="ivory" fadeFrom="cream" maxTiles={4} />
       <ShowcaseSection category="dung-cu-trong-cay" tone="cream" fadeFrom="ivory" maxTiles={4} />
-      <ShowcaseSection category="dinh-duong" tone="ivory" fadeFrom="cream" maxTiles={4} />
+      <ShowcaseSection category="thuc-duong" onlyWithSub tone="ivory" fadeFrom="cream" maxTiles={4} />
       <VietOcopSection tone="cream" fadeFrom="ivory" />
       <GiftsSection tone="ivory" fadeFrom="cream" />
     </>

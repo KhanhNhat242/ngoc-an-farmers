@@ -34,7 +34,6 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
   // Chip các lọc đang chọn, bấm để bỏ riêng từng lọc
   const chips = [
     f.nhom && { key: 'nhom', label: categoryById[f.nhom].name, href: filtersHref({ ...f, nhom: null, loai: null }) },
-    f.dacTrung && { key: 'dac-trung', label: 'Sản phẩm đặc trưng', href: filtersHref({ ...f, dacTrung: false }) },
     f.loai && { key: 'loai', label: subcategoryById[f.loai].name, href: filtersHref({ ...f, loai: null }) },
     f.dip && { key: 'dip', label: occasionById[f.dip].label, href: filtersHref({ ...f, dip: null }) },
     f.gia && { key: 'gia', label: priceRanges.find((r) => r.id === f.gia)!.label, href: filtersHref({ ...f, gia: null }) },
@@ -74,6 +73,13 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
             </Link>
           ))}
         </div>
+
+        {/* Ghi chú bán hàng của nhóm đang lọc (vd. Sản phẩm nhà Ngọc An) */}
+        {f.nhom && categoryById[f.nhom].note && (
+          <p className="mb-5 max-w-[38rem] rounded-xl border border-line bg-cream px-4 py-3 text-[0.9375rem] leading-relaxed text-earth-deep lg:mb-6">
+            {nb(categoryById[f.nhom].note!)}.
+          </p>
+        )}
 
         {list.length > 0 ? (
           <>

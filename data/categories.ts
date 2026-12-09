@@ -1,7 +1,7 @@
 import type { Category, CategoryId, SubcategoryId } from '@/types'
 import { categoryRef } from '@/config/demo'
 
-/** Đúng 6 nhóm, đúng thứ tự theo REQUIREMENTS mục 5 (chốt 08/12/2026) – không thêm/bớt/gộp. */
+/** Đúng 6 nhóm, đúng thứ tự theo REQUIREMENTS mục 5 (chốt lại 09/12/2026) – không thêm/bớt/gộp. */
 const baseCategories: Category[] = [
   {
     id: 'hoa-tuoi',
@@ -31,10 +31,20 @@ const baseCategories: Category[] = [
   {
     id: 'thuc-duong',
     name: 'Sản phẩm thực dưỡng',
-    hint: 'OCOP, VietGAP, GlobalGAP, xuất khẩu',
+    hint: 'OCOP, VietGAP, trà, hạt, đồ sấy, yến',
     slogan: 'ocop',
     image: '/images/photos/nutrition.webp',
     icon: 'nutrition',
+    // 7 nhóm con của nhóm Thực phẩm dinh dưỡng cũ (gộp 09/12); món chứng nhận không gắn nhóm con
+    subs: [
+      { id: 'tra-ca-phe-ca-cao-sam', name: 'Trà, cà phê, ca cao, sâm' },
+      { id: 'bot-ngu-coc-hat', name: 'Bột, ngũ cốc, các loại hạt' },
+      { id: 'say-deo-mut', name: 'Trái cây sấy dẻo, mứt' },
+      { id: 'hai-san-an-lien', name: 'Hải sản ăn liền' },
+      { id: 'bo-ga-heo', name: 'Bò, gà, heo' },
+      { id: 'dinh-duong-dac-biet', name: 'Dinh dưỡng đặc biệt' },
+      { id: 'san-pham-sinh-hoc', name: 'Sản phẩm sinh học' },
+    ],
   },
   {
     id: 'qua-tang',
@@ -49,11 +59,25 @@ const baseCategories: Category[] = [
       { id: 'hoa-ket-hop-trai-cay', name: 'Hoa kết hợp trái cây' },
       { id: 'mam-le', name: 'Mâm lễ hoa – trái cây' },
       { id: 'hop-qua-thuc-duong', name: 'Hộp quà thực dưỡng' },
+      // Thêm 09/12: cây của nhóm Cây xanh – Dụng cụ – Đất trồng cũng bán làm quà (Product.alsoIn)
+      { id: 'qua-cay-xanh', name: 'Cây xanh' },
+      { id: 'qua-cay-phong-thuy', name: 'Cây phong thủy' },
     ],
   },
   {
+    id: 'nha-ngoc-an',
+    name: 'Sản phẩm nhà Ngọc An',
+    hint: 'Sản phẩm đặc trưng Ngọc An chọn giới thiệu',
+    slogan: 'binhAn',
+    // Ảnh AI tự tạo (docs/IMAGE_CREDITS.md); bật demo → ảnh sản phẩm signature (config/demo.ts)
+    image: '/images/photos/banh-bo.webp',
+    icon: 'homemade',
+    // Khách cung cấp nguyên văn 09/12
+    note: 'Bán tại quầy; nhận ship số lượng lớn, đặt trước',
+  },
+  {
     id: 'dung-cu-trong-cay',
-    name: 'Dụng cụ trồng cây',
+    name: 'Cây xanh – Dụng cụ – Đất trồng',
     hint: 'Cây xanh, đất trồng, chậu, dụng cụ',
     slogan: 'sinhKhi',
     // Ảnh thật cây kim tiền, Wikimedia Commons CC0 (docs/IMAGE_CREDITS.md)
@@ -64,23 +88,6 @@ const baseCategories: Category[] = [
       { id: 'dat-trong', name: 'Đất trồng & giá thể' },
       { id: 'chau', name: 'Chậu' },
       { id: 'dung-cu-trong', name: 'Phân bón & dụng cụ trồng' },
-    ],
-  },
-  {
-    id: 'dinh-duong',
-    name: 'Thực phẩm dinh dưỡng',
-    hint: 'Trà, hạt, đồ sấy, khô, yến, tinh dầu',
-    slogan: 'binhAn',
-    image: '/images/photos/cashew.webp',
-    icon: 'homemade',
-    subs: [
-      { id: 'tra-ca-phe-ca-cao-sam', name: 'Trà, cà phê, ca cao, sâm' },
-      { id: 'bot-ngu-coc-hat', name: 'Bột, ngũ cốc, các loại hạt' },
-      { id: 'say-deo-mut', name: 'Trái cây sấy dẻo, mứt' },
-      { id: 'hai-san-an-lien', name: 'Hải sản ăn liền' },
-      { id: 'bo-ga-heo', name: 'Bò, gà, heo' },
-      { id: 'dinh-duong-dac-biet', name: 'Dinh dưỡng đặc biệt' },
-      { id: 'san-pham-sinh-hoc', name: 'Sản phẩm sinh học' },
     ],
   },
 ]

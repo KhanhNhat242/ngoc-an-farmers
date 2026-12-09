@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import type { CSSProperties, ReactNode } from 'react'
+import { Suspense, type CSSProperties, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { siteConfig } from '@/config/site'
-import { categoryById } from '@/data/categories'
+import { categoryById, subcategoryById } from '@/data/categories'
 import { occasionById } from '@/data/occasions'
 import { getProductBySlug, getProductsByCategory, imageCropStyle, products, sortProducts } from '@/data/products'
 import { nb, priceText } from '@/lib/format'
@@ -30,7 +30,40 @@ export async function generateMetadata({ params }: PageProps<'/san-pham/[slug]'>
   }
 }
 
-export default async function ProductDetailPage({ params }: PageProps<'/san-pham/[slug]'>) {
+/**
+ * Đọc `params` phải nằm trong <Suspense> (cacheComponents, kể cả slug đã có trong generateStaticParams):
+ * điều hướng phía client hiện ngay khung chờ rồi mới đổ nội dung sản phẩm. Truy cập trực tiếp vẫn nhận HTML prerender đầy đủ.
+ */
+export default function ProductDetailPage({ params }: PageProps<'/san-pham/[slug]'>) {
+  return (
+    <Suspense fallback={<ProductDetailSkeleton />}>
+      <ProductDetail params={params} />
+    </Suspense>
+  )
+}
+
+/** Khung chờ theo đúng bố cục trang chi tiết (đường dẫn, ảnh vuông, cột thông tin) */
+function ProductDetailSkeleton() {
+  return (
+    <section className="bg-ivory" aria-busy="true" aria-label="Đang tải sản phẩm">
+      <div className="container-x pb-14 pt-6 lg:pb-20 lg:pt-8">
+        <div className="mb-6 h-5 w-64 max-w-full animate-pulse motion-reduce:animate-none rounded-full bg-cream lg:mb-8" />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16">
+          <div className="aspect-square animate-pulse motion-reduce:animate-none rounded-[var(--radius-card)] border border-line bg-cream lg:rounded-[1.5rem]" />
+          <div className="space-y-4 lg:pt-2">
+            <div className="h-11 w-4/5 animate-pulse motion-reduce:animate-none rounded-xl bg-cream" />
+            <div className="h-5 w-full animate-pulse motion-reduce:animate-none rounded-full bg-cream" />
+            <div className="h-5 w-11/12 animate-pulse motion-reduce:animate-none rounded-full bg-cream" />
+            <div className="h-5 w-2/3 animate-pulse motion-reduce:animate-none rounded-full bg-cream" />
+            <div className="mt-8 h-40 animate-pulse motion-reduce:animate-none rounded-[var(--radius-card)] bg-cream" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>['params'] }) {
   const { slug } = await params
   const p = getProductBySlug(slug)
   if (!p) notFound()
@@ -107,6 +140,8 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
             <div className="hero-in lg:pt-2" style={{ '--d': '120ms' } as CSSProperties}>
               <h1 className="text-[2rem] font-semibold leading-[1.12] sm:text-[2.5rem] lg:text-[2.75rem]">{nb(p.name)}</h1>
               <p className="mt-4 max-w-[38rem] leading-relaxed text-ink/90">{nb(p.description)}</p>
+              {/* Ghi chú bán hàng của nhóm (data/categories.ts) */}
+              {cat.note && <p className="mt-3 max-w-[38rem] font-medium leading-relaxed text-earth-deep">{nb(cat.note)}.</p>}
               {/* Khách yêu cầu 08/12: sản phẩm có chứng nhận → giải thích từng chứng nhận ngay trong phần mô tả */}
               {showCerts(p) && (
                 <ul className="mt-3 max-w-[38rem] space-y-1.5 leading-relaxed text-ink/90">
@@ -124,13 +159,18 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                     {cat.name}
                   </Link>
                 </SpecRow>
-                {p.signature && (
-                  <SpecRow title="Danh mục">
-                    <Link href="/san-pham?dac-trung=1" className="underline-offset-2 hover:text-terracotta-deep hover:underline">
-                      Sản phẩm đặc trưng
+                {/* Nhóm phụ (Product.alsoIn), vd. cây xanh cũng thuộc Quà tặng */}
+                {p.alsoIn?.map((m) => (
+                  <SpecRow key={`${m.category}-${m.sub ?? ''}`} title="Cũng thuộc">
+                    <Link
+                      href={`/san-pham?nhom=${m.category}${m.sub ? `&loai=${m.sub}` : ''}`}
+                      className="underline-offset-2 hover:text-terracotta-deep hover:underline"
+                    >
+                      {categoryById[m.category].name}
+                      {m.sub && ` › ${subcategoryById[m.sub].name}`}
                     </Link>
                   </SpecRow>
-                )}
+                ))}
                 {p.originNote && <SpecRow title={tag ? `Nguồn gốc · ${tag}` : 'Nguồn gốc'}>{nb(p.originNote)}</SpecRow>}
                 {!p.originNote && tag && <SpecRow title="Nguồn gốc">{tag}</SpecRow>}
                 {p.price === null && <SpecRow title="Đơn vị">{p.unit}</SpecRow>}
@@ -167,11 +207,8 @@ export default async function ProductDetailPage({ params }: PageProps<'/san-pham
                   </>
                 )}
               </div>
-              {showCerts(p) && p.certSample && (
-                <p className="mt-3 inline-flex rounded-xl bg-sand-soft px-3.5 py-2 text-[0.9375rem] text-earth">
-                  {nb('Biểu tượng chứng nhận trên ảnh là mẫu minh họa, chưa phải chứng nhận thật.')}
-                </p>
-              )}
+              {/* Khách yêu cầu 09/12: bỏ dòng ghi chú "chứng nhận mẫu minh họa" (aria-label CertBadges vẫn ghi là minh họa).
+                  TODO(xac-nhan): logo chứng nhận certSample đang hiện như thật – thay bằng chứng nhận đã xác nhận trước go-live */}
 
               {p.price !== null ? (
                 <BuyBox slug={p.slug} name={p.name} />

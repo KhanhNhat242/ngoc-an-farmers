@@ -1,13 +1,13 @@
 import type { SloganKey } from '@/config/site'
 
-/** 6 nhóm sản phẩm (REQUIREMENTS mục 5, chốt 08/12/2026) */
+/** 6 nhóm sản phẩm (REQUIREMENTS mục 5, chốt lại 09/12/2026) */
 export type CategoryId =
   | 'hoa-tuoi'
   | 'trai-cay-tuoi'
   | 'thuc-duong'
   | 'qua-tang'
+  | 'nha-ngoc-an'
   | 'dung-cu-trong-cay'
-  | 'dinh-duong'
 
 /** Nhóm con (chỉ một số nhóm có). Id duy nhất trên toàn bộ nhóm. */
 export type SubcategoryId =
@@ -24,12 +24,14 @@ export type SubcategoryId =
   | 'hoa-ket-hop-trai-cay'
   | 'mam-le'
   | 'hop-qua-thuc-duong'
-  // Dụng cụ trồng cây
+  | 'qua-cay-xanh'
+  | 'qua-cay-phong-thuy'
+  // Cây xanh – Dụng cụ – Đất trồng
   | 'cay-xanh'
   | 'dat-trong'
   | 'chau'
   | 'dung-cu-trong'
-  // Thực phẩm dinh dưỡng
+  // Sản phẩm thực dưỡng (gộp nhóm Thực phẩm dinh dưỡng cũ, 09/12)
   | 'tra-ca-phe-ca-cao-sam'
   | 'bot-ngu-coc-hat'
   | 'say-deo-mut'
@@ -73,6 +75,8 @@ export type Category = {
   icon: CategoryIconKey
   /** Nhóm con hiển thị trong bộ lọc (bỏ trống = không chia) */
   subs?: Subcategory[]
+  /** Ghi chú bán hàng của nhóm: hiện ở /san-pham khi lọc nhóm này và trong phần mô tả trang chi tiết sản phẩm */
+  note?: string
 }
 
 export type Occasion = {
@@ -92,6 +96,9 @@ export type Product = {
   category: CategoryId
   /** Nhóm con, phải thuộc `subs` của nhóm */
   sub?: SubcategoryId
+  /** Nhóm phụ: sản phẩm thuộc thêm nhóm (và nhóm con) khác, vd. cây xanh vừa ở nhóm Cây xanh vừa ở Quà tặng (khách yêu cầu 09/12).
+   *  Bộ lọc /san-pham tính cả nhóm phụ; khối trang chủ và "sản phẩm liên quan" chỉ theo nhóm chính `category`. */
+  alsoIn?: { category: CategoryId; sub?: SubcategoryId }[]
   occasions: OccasionId[]
   /** VND, số nguyên – GIÁ THAM KHẢO. null = chưa có giá → hiện "Liên hệ báo giá", không cho thêm giỏ */
   price: number | null
@@ -111,7 +118,7 @@ export type Product = {
   certSample?: boolean
   homemade?: boolean
   featured?: boolean
-  /** Sản phẩm đặc trưng (khối trang chủ + mục lọc "Sản phẩm đặc trưng" trên /san-pham). Không phải nhóm thứ 7 */
+  /** Sản phẩm đặc trưng từ public/signature.json (thuộc nhóm nha-ngoc-an từ 09/12) */
   signature?: boolean
   /** 10 – 15 từ, dùng trên thẻ sản phẩm */
   short: string

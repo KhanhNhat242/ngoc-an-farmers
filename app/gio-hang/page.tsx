@@ -12,7 +12,7 @@ export default function CartPage() {
   return (
     <>
       <PageBanner
-        title="Giỏ quà của bạn"
+        title="Giỏ hàng của bạn"
         lead="Kiểm tra lại sản phẩm, số lượng rồi chọn ngày giờ giao ở bước tiếp theo."
         crumbs={[{ href: '/', label: 'Trang chủ' }, { label: 'Giỏ hàng' }]}
       />

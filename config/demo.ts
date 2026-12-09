@@ -39,10 +39,11 @@ const PRODUCT_REFS: Record<string, string> = {
 const CATEGORY_REFS: Record<string, Ref> = {
   'hoa-tuoi': { src: `${FL}/vuon-hong.webp`, alt: 'Bó hồng phấn gói giấy hồng làm quà tặng' },
   'trai-cay-tuoi': { src: `${FR}/dong-344_mang-cut.webp`, alt: 'Măng cụt Việt vừa bổ, múi trắng ngà' },
-  'dinh-duong': {
+  'thuc-duong': {
     src: `${NU}/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_3.jpg`,
     alt: 'Hạt điều rang muối còn vỏ lụa',
   },
+  'nha-ngoc-an': { src: '/images/signature/signature2.jpg', alt: 'Gạo trắng trong bát gỗ, muỗng gỗ rót gạo, bên cạnh bông lúa chín' },
   'qua-tang': { src: `${FR}/dong-463_khay-qua-1000k.webp`, alt: 'Khay quà trái cây thắt nơ đỏ' },
 }
 
@@ -50,7 +51,8 @@ const CATEGORY_REFS: Record<string, Ref> = {
 const HERO_REFS: Record<string, Ref> = {
   'hoa-tuoi': { src: `${HE}/hero-banner-1.webp`, alt: 'Bó hồng phấn gói giấy hồng trên nền cây xanh' },
   'trai-cay-tuoi': { src: `${HE}/hero-banner-2.webp`, alt: 'Măng cụt Việt chín, vài trái bổ đôi lộ múi trắng' },
-  'dinh-duong': { src: `${HE}/hero-banner-3.webp`, alt: 'Hũ hạt điều rang muối bên chén hạt điều trên bàn gỗ' },
+  'thuc-duong': { src: `${HE}/hero-banner-3.webp`, alt: 'Hũ hạt điều rang muối bên chén hạt điều trên bàn gỗ' },
+  'nha-ngoc-an': { src: `${HE}/hero-banner-4.webp`, alt: 'Muỗng gỗ rót gạo trắng vào bát trên khay mây, quanh là bó lúa chín và bao gạo' },
 }
 
 /** Ảnh lẻ trong các section (key tự đặt) */

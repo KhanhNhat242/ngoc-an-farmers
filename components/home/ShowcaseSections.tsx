@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { showcase, SHOWCASE_MAX_TILES } from '@/data/showcase'
-import { getProductsByCategory, getShowcaseProducts, products, sortProducts } from '@/data/products'
-import ProductCard from '@/components/product/ProductCard'
+import { getProductsByCategory, getShowcaseProducts, sortProducts } from '@/data/products'
 import { categoryById } from '@/data/categories'
 import { filtersHref, EMPTY_FILTERS } from '@/lib/productFilters'
 import type { CategoryId } from '@/types'
@@ -38,14 +37,17 @@ export function ShowcaseSection({
   fadeFrom,
   maxTiles = SHOWCASE_MAX_TILES,
   splitBySub = false,
+  onlyWithSub = false,
 }: ToneProps & {
   category: CategoryId
   /** Số thẻ tối đa mỗi dải (mặc định SHOWCASE_MAX_TILES = 8) */
   maxTiles?: number
   splitBySub?: boolean
+  /** Chỉ lấy sản phẩm có nhóm con (khối Thực phẩm dinh dưỡng trong nhóm Sản phẩm thực dưỡng) */
+  onlyWithSub?: boolean
 }) {
   const g = showcase(category)
-  const list = getShowcaseProducts(category)
+  const list = getShowcaseProducts(category).filter((p) => !onlyWithSub || !!p.sub)
   if (!g || list.length === 0) return null
   const rows = splitBySub
     ? (categoryById[category].subs ?? [])
@@ -55,7 +57,7 @@ export function ShowcaseSection({
         }))
         .filter((r) => r.items.length > 0)
     : [{ title: undefined, items: list.slice(0, maxTiles) }]
-  const id = `sc-${category}`
+  const id = `sc-${category}${onlyWithSub ? '-loai' : ''}`
   return (
     <Section tone={tone} fadeFrom={fadeFrom} padding={PRODUCT_BLOCK_PADDING} aria-labelledby={id}>
       <div className="container-x">
@@ -80,27 +82,27 @@ export function ShowcaseSection({
 }
 
 /**
- * Sản phẩm đặc trưng (`signature: true`, public/signature.json → data/demoProducts.ts) – ngay dưới khối 6 nhóm (khách yêu cầu 08/12). Nền vàng cát để tách khỏi khối nhóm (ivory)
+ * Sản phẩm nhà Ngọc An (nhóm `nha-ngoc-an`, public/signature.json → data/demoProducts.ts) – ngay dưới khối 6 nhóm (khách yêu cầu 08/12). Nền vàng cát để tách khỏi khối nhóm (ivory)
  * và khối Hoa tươi (cream). Tắt demo → không có sản phẩm → khối tự ẩn.
  */
 export function SignatureSection({ fadeFrom }: { fadeFrom?: Tone }) {
-  const list = products.filter((p) => p.signature)
+  const list = getProductsByCategory('nha-ngoc-an')
   if (list.length === 0) return null
   return (
     <Section tone="sand" fadeFrom={fadeFrom} padding={PRODUCT_BLOCK_PADDING} aria-labelledby="sc-signature">
       <div className="container-x">
-        <SectionHeading
-          title="Sản phẩm đặc trưng"
-          lead="Gạo ST25 và tỏi đen – hai món Ngọc An chọn giới thiệu."
-          id="sc-signature"
-          align="center"
-        />
-        {/* Căn giữa theo chiều ngang (khách yêu cầu 08/12) */}
-        <div className="mx-auto grid max-w-[56rem] grid-cols-2 gap-4 lg:gap-6 xl:gap-7">
-          {list.map((p, i) => (
-            <ProductCard key={p.id} product={p} index={i} />
-          ))}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-10">
+          {/* TODO(xac-nhan): đoạn dẫn */}
+          <SectionHeading
+            title="Sản phẩm nhà Ngọc An"
+            lead="Gạo ST25, tỏi đen, bánh bò, rau câu, sữa chua, nước ép và bowl trái cây Ngọc An chọn giới thiệu."
+            id="sc-signature"
+            className="mb-0!"
+          />
+          <MoreLink href={filtersHref({ ...EMPTY_FILTERS, nhom: 'nha-ngoc-an' })}>Xem tất cả</MoreLink>
         </div>
+        {/* Đủ 8 món signature.json (09/12) → lưới chuẩn 4 cột thay lưới 2 cột căn giữa */}
+        <ProductGrid products={list.slice(0, SHOWCASE_MAX_TILES)} />
       </div>
     </Section>
   )
@@ -110,7 +112,8 @@ export function SignatureSection({ fadeFrom }: { fadeFrom?: Tone }) {
 export function ThucDuongSection({ tone, fadeFrom }: ToneProps) {
   // Khách yêu cầu (08/12): không đưa "Chuối già vùng trồng phát thải thấp" lên khối này (vẫn có ở /san-pham)
   const hidden = new Set(['chuoi-gia-phat-thai-thap'])
-  const list = sortProducts(getProductsByCategory('thuc-duong').filter((p) => !hidden.has(p.slug))).slice(0, 8)
+  // Món có nhóm con (thực phẩm dinh dưỡng, gộp 09/12) đã có khối riêng → khối này chỉ lấy món chứng nhận
+  const list = sortProducts(getProductsByCategory('thuc-duong').filter((p) => !p.sub && !hidden.has(p.slug))).slice(0, 8)
   if (list.length === 0) return null
   return (
     <Section tone={tone} fadeFrom={fadeFrom} padding={PRODUCT_BLOCK_PADDING} aria-labelledby="sc-thuc-duong">

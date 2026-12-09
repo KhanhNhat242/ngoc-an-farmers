@@ -182,7 +182,8 @@ const GROUPS: ShowcaseGroup[] = [
     ],
   },
   {
-    category: 'dinh-duong',
+    // Thực phẩm dinh dưỡng = các món thực dưỡng có nhóm con (gộp nhóm 09/12), khối trang chủ dùng ShowcaseSection onlyWithSub
+    category: 'thuc-duong',
     title: 'Thực phẩm dinh dưỡng',
     lead: 'Bảy nhóm từ trà, hạt, đồ sấy đến dinh dưỡng đặc biệt và sản phẩm sinh học.',
     rows: [

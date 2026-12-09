@@ -89,7 +89,8 @@ export default function ContactPage() {
       </section>
 
       {/* ── 3 thẻ liên hệ: icon tròn đè mép trên (ngoại lệ AGENTS.md §5 theo mẫu khách); hover thẻ nào thì thẻ đó chuyển nền nâu đậm ── */}
-      <Section tone="ivory" padding="pt-14 pb-8 lg:pt-20 lg:pb-12">
+      {/* -mt-px: đè 1px lên banner để không lộ khe nền nâu dưới mép xé giấy (làm tròn subpixel trên mobile) */}
+      <Section tone="ivory" padding="pt-14 pb-8 lg:pt-20 lg:pb-12" className="-mt-px">
         <div className="container-x grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-8">
           <ContactCard
             i={0}

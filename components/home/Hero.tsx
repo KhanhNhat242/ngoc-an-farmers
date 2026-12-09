@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { SLOGANS, siteConfig } from '@/config/site'
 import { categoryById } from '@/data/categories'
+import { products } from '@/data/products'
 import { categoryRef, heroRef } from '@/config/demo'
 import { nb } from '@/lib/format'
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconZalo } from '@/components/common/Icons'
@@ -31,8 +32,8 @@ type Slide = {
   credit?: { text: string; href: string }
 }
 
-/** 5 lĩnh vực chính. Ảnh lấy từ data/categories (đã có credit), slogan nguyên văn từ config/site. */
-const SLIDES: Slide[] = [
+/** 6 nhóm, đúng thứ tự data/categories (REQUIREMENTS mục 5). Ảnh lấy từ data/categories (đã có credit), slogan nguyên văn từ config/site. */
+const ALL_SLIDES: Slide[] = [
   {
     cat: 'hoa-tuoi',
     tab: 'Hoa tươi',
@@ -52,37 +53,55 @@ const SLIDES: Slide[] = [
     alt: 'Trái cây Việt tươi chín mọng bày trên bàn gỗ',
   },
   {
-    cat: 'dinh-duong',
-    tab: 'Dinh dưỡng',
-    title: ['Thực phẩm', 'dinh dưỡng'],
+    cat: 'thuc-duong',
+    tab: 'Thực dưỡng',
+    title: ['Sản phẩm', 'thực dưỡng'],
+    // Không dùng slogan OCOP (OCOP chưa xác nhận – REQUIREMENTS Q4)
     sub: 'Thực dưỡng · Eat clean · Nông sản Việt',
     desc: 'Gạo lứt đỏ, mật ong hoa cà phê, hạt điều rang muối, trà Thái Nguyên cho bữa ăn lành mỗi ngày.',
-    cta: 'Xem nhóm dinh dưỡng',
+    cta: 'Xem sản phẩm thực dưỡng',
     alt: 'Nông sản dinh dưỡng: gạo lứt, hạt và mật ong đựng trong lọ thủy tinh',
   },
   {
-    cat: 'dung-cu-trong-cay',
-    loai: 'cay-xanh',
-    tab: 'Cây phong thủy',
-    title: ['Cây xanh', 'phong thủy'],
-    sub: SLOGANS.sinhKhi,
-    desc: 'Cây phong thủy, cây trong phòng và cây để bàn: phát tài búp sen, hồng lộc, kim tiền, hạnh phúc, sống đời, sen đá',
-    cta: 'Xem cây phong thủy',
-    alt: 'Nhiều chậu sen đá xanh xám bày trên khay ươm',
-    // Ảnh thật Wikimedia, CC BY-SA 4.0 (docs/IMAGE_CREDITS.md) – chỉ đổi ở hero, carousel nhóm giữ ảnh kim tiền
-    image: '/images/photos/plant-sen-da.webp',
+    cat: 'qua-tang',
+    tab: 'Quà tặng',
+    title: ['Quà tặng', 'trọn ý'],
+    sub: SLOGANS.yeuThuong,
+    desc: 'Giỏ quà trái cây, hoa kết hợp trái cây, hộp quà thực dưỡng và mâm lễ hoa – trái cây, chuẩn bị theo từng dịp.',
+    cta: 'Xem quà tặng',
+    alt: 'Hộp quà giấy kraft gồm mật ong, trà, hạt điều và trái cây sấy, thắt nơ cam',
+    // Ảnh AI tự tạo (docs/IMAGE_CREDITS.md) – chỉ đổi ở hero, carousel nhóm giữ ảnh mâm ngũ quả
+    image: '/images/photos/gift-box.webp',
+  },
+  {
+    // Ảnh nhóm lấy từ data/categories (bật demo → ảnh sản phẩm signature, config/demo.ts)
+    cat: 'nha-ngoc-an',
+    tab: 'Nhà Ngọc An',
+    title: ['Sản phẩm', 'nhà Ngọc An'],
+    sub: 'Ngọc An chọn giới thiệu',
+    // TODO(xac-nhan): danh sách sản phẩm nhà Ngọc An thật (hiện theo public/signature.json)
+    desc: 'Những món Ngọc An chọn giới thiệu, như gạo ST25 thơm dẻo và tỏi đen lên men.',
+    cta: 'Xem sản phẩm nhà Ngọc An',
+    alt: 'Gạo trắng trong bát gỗ, muỗng gỗ rót gạo, bên cạnh bông lúa chín',
   },
   {
     cat: 'dung-cu-trong-cay',
-    tab: 'Dụng cụ trồng cây',
-    title: ['Dụng cụ', 'trồng cây'],
-    sub: 'Phân bón · Chậu cây · Đất trồng · Hạt giống',
-    desc: 'Đủ đồ để tự tay trồng một chậu cây hay một góc rau nhỏ: phân bón, chậu đất nung, đất sạch và hạt giống.',
-    cta: 'Xem dụng cụ trồng cây',
-    alt: 'Chậu đất nung, bao đất trồng và gói hạt giống bày cạnh nhau',
-    image: '/images/photos/garden-supplies.webp',
+    tab: 'Cây xanh – Dụng cụ',
+    title: ['Cây xanh – dụng cụ', 'đất trồng'],
+    sub: SLOGANS.sinhKhi,
+    desc: 'Cây phong thủy, cây để bàn cùng phân bón, chậu, đất trồng và giá thể để tự tay chăm một góc xanh.',
+    cta: 'Xem cây xanh & dụng cụ',
+    alt: 'Nhiều chậu sen đá xanh xám xếp trên các khay ươm đặt trên nền đá',
+    // Bản mở rộng ngang (AI) của ảnh sen đá Wikimedia CC BY-SA 4.0 (docs/IMAGE_CREDITS.md).
+    // Khách yêu cầu 09/12 bỏ dòng ghi nguồn trên ảnh. TODO(xac-nhan): CC BY-SA bắt buộc ghi tác giả trên web –
+    // trước go-live cần ghi nguồn ở chỗ khác hoặc đổi ảnh. Bật lại: credit: { text: 'Ảnh: Tbatb, CC BY-SA 4.0 (đã chỉnh sửa)',
+    // href: 'https://commons.wikimedia.org/wiki/File:Pots_of_Echeveria_huthspinke.jpg' }
+    image: '/images/hero/hero-banner-5.webp',
   },
 ]
+
+/** Bỏ slide của nhóm chưa có sản phẩm (vd. Sản phẩm nhà Ngọc An khi tắt demo) – không dẫn tới trang lọc rỗng */
+const SLIDES = ALL_SLIDES.filter((sl) => products.some((p) => p.category === sl.cat))
 
 const TOTAL = SLIDES.length
 
@@ -118,7 +137,7 @@ const ctrlBtn =
   'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ivory/60 bg-earth-deep/30 text-ivory transition-colors duration-300 hover:bg-ivory hover:text-earth-deep active:scale-95'
 
 /**
- * Hero dạng slider 5 lĩnh vực, vừa 1 màn hình.
+ * Hero dạng slider 6 nhóm sản phẩm, vừa 1 màn hình.
  * Tự chạy 6,5 giây/slide, dừng khi rê chuột/focus vào hero hoặc bấm nút dừng (WCAG 2.2.2).
  * prefers-reduced-motion: không tự chạy, không Ken Burns, không hiệu ứng chữ.
  */

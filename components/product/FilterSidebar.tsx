@@ -124,19 +124,18 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
 
   // Nhóm có nhóm con: bấm nút ▾ để mở danh sách con (nhóm đang chọn mở sẵn)
   const groupOptions: Option[] = [
-    { key: 'all', label: 'Tất cả', next: { ...f, nhom: null, loai: null, dacTrung: false }, active: !f.nhom && !f.dacTrung },
-    // Khách yêu cầu 08/12: mục lọc riêng ngay dưới "Tất cả" (không phải nhóm thứ 7)
-    { key: 'dac-trung', label: 'Sản phẩm đặc trưng', next: { ...f, nhom: null, loai: null, dacTrung: true }, active: f.dacTrung },
+    { key: 'all', label: 'Tất cả', next: { ...f, nhom: null, loai: null }, active: !f.nhom },
+    // 6 nhóm đúng thứ tự data/categories.ts (REQUIREMENTS mục 5, chốt lại 09/12)
     ...categories.map((c) => ({
       key: c.id,
       label: c.name,
-      next: { ...f, nhom: c.id, loai: null, dacTrung: false },
+      next: { ...f, nhom: c.id, loai: null },
       active: f.nhom === c.id && !f.loai,
       defaultOpen: f.nhom === c.id,
       subs: (c.subs ?? []).map((sc) => ({
         key: sc.id,
         label: sc.name,
-        next: { ...f, nhom: c.id, loai: sc.id, dacTrung: false },
+        next: { ...f, nhom: c.id, loai: sc.id },
         active: f.loai === sc.id,
         nested: true,
       })),
@@ -167,7 +166,14 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
         <IconChevronDown className={cx('h-5 w-5 transition-transform duration-300', open && 'rotate-180')} aria-hidden />
       </button>
 
-      <div id="bo-loc-san-pham" className={cx('card mt-3 px-4 py-1 lg:mt-0 lg:block lg:px-5', !open && 'hidden')}>
+      {/* Mobile: chọn một mục lọc (link) xong thì tự đóng bảng lọc; nút ▾ mở nhóm con là <button> nên không đóng */}
+      <div
+        id="bo-loc-san-pham"
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest('a')) setOpen(false)
+        }}
+        className={cx('card mt-3 px-4 py-1 lg:mt-0 lg:block lg:px-5', !open && 'hidden')}
+      >
         <FilterGroup title="Nhóm sản phẩm">
           <OptionList options={groupOptions} />
         </FilterGroup>

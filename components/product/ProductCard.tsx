@@ -13,9 +13,6 @@ import CertBadges, { hasCertLogo, showCerts } from './CertBadges'
 export const originLabel = (p: Product) =>
   p.homemade ? 'Nhà làm' : p.origin === 'xuat-khau' ? 'Chuẩn xuất khẩu' : p.origin === 'viet' ? 'Hàng Việt' : null
 
-/** Nhãn trên thẻ: chỉ hiện khi phân biệt được món. Bỏ nhãn "Chuẩn xuất khẩu" theo yêu cầu khách 08/12 (đã có trong tên / chứng nhận) */
-const cardTag = (p: Product) => (p.homemade ? 'Nhà làm' : null)
-
 export default function ProductCard({
   product: p,
   index = 0,
@@ -29,7 +26,6 @@ export default function ProductCard({
   reveal?: boolean
 }) {
   const href = `/san-pham/${p.slug}`
-  const tag = cardTag(p)
   const solemn = isSolemnProduct(p)
   // Thẻ chỉ hiện chứng nhận có logo (bỏ tag chữ "Xuất khẩu", "Phát thải thấp" – khách yêu cầu 08/12); trang chi tiết vẫn hiện đủ
   const certs = showCerts(p) ? p.certs!.filter(hasCertLogo) : []
@@ -54,11 +50,7 @@ export default function ProductCard({
           className="zoom-soft object-cover"
           style={imageCropStyle(p)}
         />
-        {tag && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-ivory/90 px-2.5 py-1 text-[0.75rem] font-semibold text-earth-deep backdrop-blur sm:left-3 sm:top-3 sm:text-[0.8125rem]">
-            {tag}
-          </span>
-        )}
+        {/* Khách chốt 09/12: KHÔNG đặt tag dạng chữ lên ảnh sản phẩm; chỉ được đặt tag dạng hình ảnh (logo) */}
         {certs.length > 0 && (
           <CertBadges certs={certs} sample={p.certSample} logo sampleTag={false} className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3" />
         )}

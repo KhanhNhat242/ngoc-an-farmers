@@ -178,7 +178,7 @@ const baseProducts: Product[] = [
     originNote: 'Hàng nhập khẩu, có nguồn gốc rõ ràng.',
   },
 
-  // ───────────── 3. Sản phẩm thực dưỡng & 6. Thực phẩm dinh dưỡng ─────────────
+  // ───────────── 3. Sản phẩm thực dưỡng (gồm thực phẩm dinh dưỡng – có nhóm con) ─────────────
   {
     id: 'p10',
     slug: 'mat-ong-hoa-ca-phe',
@@ -275,7 +275,7 @@ const baseProducts: Product[] = [
     id: 'p12',
     slug: 'gao-lut-do-huu-co',
     name: 'Gạo lứt đỏ canh tác hữu cơ',
-    category: 'dinh-duong',
+    category: 'thuc-duong',
     sub: 'bot-ngu-coc-hat',
     occasions: [],
     price: 120000,
@@ -293,7 +293,7 @@ const baseProducts: Product[] = [
     id: 'p13',
     slug: 'tra-xanh-thai-nguyen',
     name: 'Trà xanh Thái Nguyên',
-    category: 'dinh-duong',
+    category: 'thuc-duong',
     sub: 'tra-ca-phe-ca-cao-sam',
     occasions: ['20-11', 'dam-gio'],
     price: 160000,
@@ -363,13 +363,14 @@ const baseProducts: Product[] = [
     originNote: 'Trái cây Việt và hoa tươi, chuẩn bị trong ngày giao.',
   },
 
-  // ───────────── 5. Dụng cụ trồng cây ─────────────
+  // ───────────── 6. Cây xanh – Dụng cụ – Đất trồng ─────────────
   {
     id: 'p17',
     slug: 'cay-kim-ngan-chau-gom',
     name: 'Cây kim ngân chậu gốm',
     category: 'dung-cu-trong-cay',
     sub: 'cay-xanh',
+    alsoIn: [{ category: 'qua-tang', sub: 'qua-cay-phong-thuy' }],
     occasions: ['chuc-mung', 'khai-giang'],
     price: 350000,
     unit: 'chậu',
@@ -388,6 +389,7 @@ const baseProducts: Product[] = [
     name: 'Cây phát lộc để bàn',
     category: 'dung-cu-trong-cay',
     sub: 'cay-xanh',
+    alsoIn: [{ category: 'qua-tang', sub: 'qua-cay-phong-thuy' }],
     occasions: ['chuc-mung', 'khai-giang', 'tot-nghiep'],
     price: 180000,
     unit: 'chậu',
@@ -459,9 +461,9 @@ const withRefImages: Product[] = baseProducts.map((p) => {
   return ref ? { ...p, images: [ref], imageFocus: undefined } : p
 })
 
-/** Phần dữ liệu demo thay thế hoàn toàn (Quà tặng, Sản phẩm thực dưỡng, đất/chậu/dụng cụ: dữ liệu demo được cộng thêm) */
+/** Phần dữ liệu demo thay thế hoàn toàn: hoa, trái cây, cây xanh, thực dưỡng có nhóm con (= Thực phẩm dinh dưỡng cũ). Quà tặng, thực dưỡng chứng nhận (không nhóm con), đất/chậu/dụng cụ: dữ liệu demo được cộng thêm */
 const demoReplaces = (p: Product) =>
-  p.category === 'hoa-tuoi' || p.category === 'trai-cay-tuoi' || p.category === 'dinh-duong' || p.sub === 'cay-xanh'
+  p.category === 'hoa-tuoi' || p.category === 'trai-cay-tuoi' || (p.category === 'thuc-duong' && !!p.sub) || p.sub === 'cay-xanh'
 
 /**
  * Demo nội bộ (NEXT_PUBLIC_DEMO_REFERENCE_IMAGES=1): dùng dữ liệu tham khảo từ 4 file JSON (data/demoProducts.ts).
