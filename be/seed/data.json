@@ -1,0 +1,2617 @@
+{
+  "categories": [
+    {
+      "slug": "hoa-tuoi",
+      "name": "Hoa tươi",
+      "hint": "Bó hoa, hoa theo dịp, hoa cúng lễ",
+      "slogan": "yeuThuong",
+      "icon": "flowers",
+      "order": 1,
+      "image": {
+        "src": "/images/photos/flower-bouquet.webp",
+        "alt": "Ảnh nhóm Hoa tươi"
+      }
+    },
+    {
+      "slug": "trai-cay-tuoi",
+      "name": "Trái cây tươi",
+      "hint": "Trái Việt chọn lọc, hàng nhập chính ngạch",
+      "slogan": "tuoiMoi",
+      "icon": "fruit",
+      "order": 2,
+      "image": {
+        "src": "/images/photos/fruit-fresh.webp",
+        "alt": "Ảnh nhóm Trái cây tươi"
+      }
+    },
+    {
+      "slug": "thuc-duong",
+      "name": "Sản phẩm thực dưỡng",
+      "hint": "OCOP, VietGAP, trà, hạt, đồ sấy, yến",
+      "slogan": "ocop",
+      "icon": "nutrition",
+      "order": 3,
+      "image": {
+        "src": "/images/photos/nutrition.webp",
+        "alt": "Ảnh nhóm Sản phẩm thực dưỡng"
+      }
+    },
+    {
+      "slug": "qua-tang",
+      "name": "Quà tặng",
+      "hint": "Giỏ quà, mâm lễ hoa – trái cây",
+      "slogan": "leNghi",
+      "icon": "gifts",
+      "order": 4,
+      "image": {
+        "src": "/images/photos/mam-ngu-qua.webp",
+        "alt": "Ảnh nhóm Quà tặng"
+      }
+    },
+    {
+      "slug": "nha-ngoc-an",
+      "name": "Sản phẩm nhà Ngọc An",
+      "hint": "Sản phẩm đặc trưng Ngọc An chọn giới thiệu",
+      "slogan": "binhAn",
+      "icon": "homemade",
+      "note": "Bán tại quầy; nhận ship số lượng lớn, đặt trước",
+      "order": 5,
+      "image": {
+        "src": "/images/photos/banh-bo.webp",
+        "alt": "Ảnh nhóm Sản phẩm nhà Ngọc An"
+      }
+    },
+    {
+      "slug": "dung-cu-trong-cay",
+      "name": "Cây xanh – Dụng cụ – Đất trồng",
+      "hint": "Cây xanh, đất trồng, chậu, dụng cụ",
+      "slogan": "sinhKhi",
+      "icon": "plant",
+      "order": 6,
+      "image": {
+        "src": "/images/photos/plant-kim-tien.webp",
+        "alt": "Ảnh nhóm Cây xanh – Dụng cụ – Đất trồng"
+      }
+    }
+  ],
+  "subcategories": [
+    {
+      "slug": "hong-mot-bong",
+      "name": "Hồng một bông",
+      "category": "hoa-tuoi",
+      "order": 1
+    },
+    {
+      "slug": "sen-ba-bong",
+      "name": "Sen ba bông",
+      "category": "hoa-tuoi",
+      "order": 2
+    },
+    {
+      "slug": "bo-huong-duong",
+      "name": "Bó hoa hướng dương",
+      "category": "hoa-tuoi",
+      "order": 3
+    },
+    {
+      "slug": "trong-nuoc",
+      "name": "Trái cây trong nước",
+      "category": "trai-cay-tuoi",
+      "order": 1
+    },
+    {
+      "slug": "nhap-khau",
+      "name": "Trái cây nhập khẩu",
+      "category": "trai-cay-tuoi",
+      "order": 2
+    },
+    {
+      "slug": "tra-ca-phe-ca-cao-sam",
+      "name": "Trà, cà phê, ca cao, sâm",
+      "category": "thuc-duong",
+      "order": 1
+    },
+    {
+      "slug": "bot-ngu-coc-hat",
+      "name": "Bột, ngũ cốc, các loại hạt",
+      "category": "thuc-duong",
+      "order": 2
+    },
+    {
+      "slug": "say-deo-mut",
+      "name": "Trái cây sấy dẻo, mứt",
+      "category": "thuc-duong",
+      "order": 3
+    },
+    {
+      "slug": "hai-san-an-lien",
+      "name": "Hải sản ăn liền",
+      "category": "thuc-duong",
+      "order": 4
+    },
+    {
+      "slug": "bo-ga-heo",
+      "name": "Bò, gà, heo",
+      "category": "thuc-duong",
+      "order": 5
+    },
+    {
+      "slug": "dinh-duong-dac-biet",
+      "name": "Dinh dưỡng đặc biệt",
+      "category": "thuc-duong",
+      "order": 6
+    },
+    {
+      "slug": "san-pham-sinh-hoc",
+      "name": "Sản phẩm sinh học",
+      "category": "thuc-duong",
+      "order": 7
+    },
+    {
+      "slug": "cay-xanh",
+      "name": "Cây xanh",
+      "category": "dung-cu-trong-cay",
+      "order": 1
+    },
+    {
+      "slug": "dat-trong",
+      "name": "Đất trồng & giá thể",
+      "category": "dung-cu-trong-cay",
+      "order": 2
+    },
+    {
+      "slug": "chau",
+      "name": "Chậu",
+      "category": "dung-cu-trong-cay",
+      "order": 3
+    },
+    {
+      "slug": "dung-cu-trong",
+      "name": "Phân bón & dụng cụ trồng",
+      "category": "dung-cu-trong-cay",
+      "order": 4
+    },
+    {
+      "slug": "goi-tieu-chuan",
+      "name": "Gói tiêu chuẩn",
+      "category": "qua-tang",
+      "order": 1
+    },
+    {
+      "slug": "goi-pho-thong",
+      "name": "Gói phổ thông",
+      "category": "qua-tang",
+      "order": 2
+    },
+    {
+      "slug": "goi-cao-cap",
+      "name": "Gói cao cấp",
+      "category": "qua-tang",
+      "order": 3
+    },
+    {
+      "slug": "goi-vip",
+      "name": "Gói VIP",
+      "category": "qua-tang",
+      "order": 4
+    }
+  ],
+  "occasions": [
+    {
+      "slug": "sinh-nhat",
+      "label": "Sinh nhật",
+      "note": "Hoa, bánh, giỏ trái cây",
+      "solemn": false,
+      "order": 1
+    },
+    {
+      "slug": "chuc-mung",
+      "label": "Chúc mừng",
+      "note": "Khai trương, thăng chức",
+      "solemn": false,
+      "order": 2
+    },
+    {
+      "slug": "cung-le",
+      "label": "Cúng lễ",
+      "note": "Rằm, mùng một, lễ Tết",
+      "solemn": true,
+      "order": 3
+    },
+    {
+      "slug": "dam-gio",
+      "label": "Đám giỗ",
+      "note": "Mâm lễ thành kính",
+      "solemn": true,
+      "order": 4
+    },
+    {
+      "slug": "20-11",
+      "label": "20/11",
+      "note": "Tri ân thầy cô",
+      "solemn": false,
+      "order": 5
+    },
+    {
+      "slug": "8-3",
+      "label": "8/3",
+      "note": "Quốc tế Phụ nữ",
+      "solemn": false,
+      "order": 6
+    },
+    {
+      "slug": "14-2",
+      "label": "14/2",
+      "note": "Ngày lễ tình nhân",
+      "solemn": false,
+      "order": 7
+    },
+    {
+      "slug": "tot-nghiep",
+      "label": "Tốt nghiệp",
+      "note": "Mừng ngày ra trường",
+      "solemn": false,
+      "order": 8
+    },
+    {
+      "slug": "khai-giang",
+      "label": "Khai giảng",
+      "note": "Năm học mới",
+      "solemn": false,
+      "order": 9
+    }
+  ],
+  "products": [
+    {
+      "slug": "bo-hoa-niem-vui-tran-day",
+      "name": "Bó hoa Niềm Vui Tràn Đầy",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "sinh-nhat"
+      ],
+      "price": 1050000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Ping pong hồng, hồng kem và cát tường gói giấy hồng phấn.",
+      "description": "Bó hoa Niềm Vui Tràn Đầy gồm: Hoa ping pong 8 cành; Hoa hồng kem 10 cành; Hoa cát tường xoăn phớt hồng 10 cành; Hoa baby hồng 50 gram; Tú cầu xanh bơ 2 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 10
+    },
+    {
+      "slug": "bo-cam-tu-cau-trang-trong",
+      "name": "Bó cẩm tú cầu Trắng Trong",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "sinh-nhat"
+      ],
+      "price": 650000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Bảy cành cẩm tú cầu trắng gói giấy hồng, nhẹ nhàng thanh lịch.",
+      "description": "Bó cẩm tú cầu Trắng Trong gồm: Hoa cẩm tú cầu trắng 7 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 20
+    },
+    {
+      "slug": "gio-hoa-hy-vong",
+      "name": "Giỏ hoa Hy Vọng",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "sinh-nhat",
+        "chuc-mung"
+      ],
+      "price": 660000,
+      "unit": "giỏ",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Hướng dương, đồng tiền trắng và cát tường trong giỏ mây.",
+      "description": "Giỏ hoa Hy Vọng gồm: Hoa hướng dương 7 cành; Hoa đồng tiền trắng 5 cành; Hoa cát tường trắng 3-5 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 30
+    },
+    {
+      "slug": "lang-hoa-thien-loc",
+      "name": "Lẵng hoa Thiên Lộc",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 1360000,
+      "unit": "lẵng",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Hồng đỏ và hồng kem pastel, lẵng chúc mừng khai trương.",
+      "description": "Lẵng hoa Thiên Lộc gồm: Hoa hồng đỏ 25 cành; Hoa hồng kem pastel 30 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 40
+    },
+    {
+      "slug": "ke-hoa-buoc-tien-vung-chac",
+      "name": "Kệ hoa Bước Tiến Vững Chắc",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 2150000,
+      "unit": "kệ",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Kệ hoa trăm cành hồng kem và hồng Ohara mừng khai trương.",
+      "description": "Kệ hoa Bước Tiến Vững Chắc gồm: Hoa hồng kem 50 cành; Hoa hồng Ohara 50 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 50
+    },
+    {
+      "slug": "chau-lan-ho-diep-10-cay",
+      "name": "Chậu lan hồ điệp 10 cây",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 3250000,
+      "unit": "chậu",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Mười cây lan hồ điệp trắng điểm tím, chậu sứ trang nhã.",
+      "description": "Chậu lan hồ điệp 10 cây gồm: Cây lan hồ điệp 10 cây.",
+      "needsRealPhoto": true,
+      "sortOrder": 60
+    },
+    {
+      "slug": "bo-hong-do-red-wine",
+      "name": "Bó hồng đỏ Red Wine",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "8-3",
+        "14-2"
+      ],
+      "price": 590000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Mười lăm cành hồng đỏ gói giấy kraft, nồng nàn ngày 14/2.",
+      "description": "Bó hồng đỏ Red Wine gồm: Hoa hồng đỏ 15 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 70
+    },
+    {
+      "slug": "bo-hong-dreamy-love",
+      "name": "Bó hồng Dreamy Love",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "8-3",
+        "14-2"
+      ],
+      "price": 610000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Mười lăm cành hồng đỏ Pháp gói giấy trắng, nơ đỏ.",
+      "description": "Bó hồng Dreamy Love gồm: Hoa hồng đỏ pháp 15 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 80
+    },
+    {
+      "slug": "bo-hoa-ban-mai",
+      "name": "Bó hoa Ban Mai",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "20-11",
+        "8-3"
+      ],
+      "price": 720000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Hồng kem và cát tường xanh, tươi tắn cho ngày của phái đẹp.",
+      "description": "Bó hoa Ban Mai gồm: Hoa hồng kem 15 cành; Hoa cát tường xanh 5 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 90
+    },
+    {
+      "slug": "bo-hong-kem-diu-dang",
+      "name": "Bó hồng kem Dịu Dàng",
+      "category": "hoa-tuoi",
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 590000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Mười lăm cành hồng kem gói giấy trắng, dịu dàng thanh lịch.",
+      "description": "Bó hồng kem Dịu Dàng gồm: Hoa hồng kem 15 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 100
+    },
+    {
+      "slug": "bo-huong-duong-ngay-tuoi-sang",
+      "name": "Bó hướng dương Ngày Tươi Sáng",
+      "category": "hoa-tuoi",
+      "sub": "bo-huong-duong",
+      "occasions": [
+        "chuc-mung",
+        "20-11",
+        "tot-nghiep"
+      ],
+      "price": 540000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Mười cành hướng dương gói giấy kraft, tri ân thầy cô.",
+      "description": "Bó hướng dương Ngày Tươi Sáng gồm: Hoa Hướng Dương 10 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 110
+    },
+    {
+      "slug": "bo-huong-duong-tin-yeu",
+      "name": "Bó hướng dương Tin Yêu",
+      "category": "hoa-tuoi",
+      "sub": "bo-huong-duong",
+      "occasions": [
+        "chuc-mung",
+        "tot-nghiep"
+      ],
+      "price": 330000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Ba cành hướng dương cùng baby trắng, nhỏ xinh dễ trao tay.",
+      "description": "Bó hướng dương Tin Yêu gồm: Hoa hướng dương 3 cành; Hoa baby trắng 50 gram.",
+      "needsRealPhoto": true,
+      "sortOrder": 120
+    },
+    {
+      "slug": "bo-hoa-super-spirit",
+      "name": "Bó hoa Super Spirit",
+      "category": "hoa-tuoi",
+      "sub": "bo-huong-duong",
+      "occasions": [
+        "chuc-mung",
+        "tot-nghiep"
+      ],
+      "price": 1950000,
+      "unit": "bó",
+      "images": [
+        {
+          "src": "/images/photos/flower-bouquet.webp",
+          "alt": "Ảnh minh họa nhóm Hoa tươi"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Hướng dương, hồng vàng và tulip cam, bó lớn rực rỡ.",
+      "description": "Bó hoa Super Spirit gồm: Hoa hướng dương 10 cành; Hoa hồng vàng 10 cành; Hoa tulip cam nhập khẩu 10 cành.",
+      "needsRealPhoto": true,
+      "sortOrder": 130
+    },
+    {
+      "slug": "cay-phat-tai-bup-sen",
+      "name": "Cây phát tài búp sen",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 40000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-1.jpg",
+          "alt": "Cây phát tài búp sen"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Cây để bàn nhỏ, lá xếp như búp sen, ý nghĩa tài lộc.",
+      "description": "Cây thân bụi nhỏ, ưa mát, lá xanh đậm xếp quanh thân giống búp sen. Hợp đặt bàn làm việc, bàn tiếp tân hoặc cắm nước. Mang ý nghĩa tài lộc, may mắn, thường dùng làm quà tân gia, khai trương. Kích thước: Cao 20–35 cm.",
+      "needsRealPhoto": false,
+      "sortOrder": 140
+    },
+    {
+      "slug": "cay-phat-tai-bup-sen-thuy-sinh-5-ngon",
+      "name": "Cây phát tài búp sen thủy sinh 5 ngọn",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 190000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/phat-tai-bup-sen-2.jpg",
+          "alt": "Cây phát tài búp sen thủy sinh 5 ngọn"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Năm ngọn phát tài búp sen trồng thủy sinh, hợp bàn tiếp tân.",
+      "description": "Cây thân bụi nhỏ, ưa mát, lá xanh đậm xếp quanh thân giống búp sen. Hợp đặt bàn làm việc, bàn tiếp tân hoặc cắm nước. Mang ý nghĩa tài lộc, may mắn, thường dùng làm quà tân gia, khai trương. Kích thước: Cao 20–35 cm, diện tích đặt 20×20 cm.",
+      "needsRealPhoto": false,
+      "sortOrder": 150
+    },
+    {
+      "slug": "cay-hong-loc",
+      "name": "Cây hồng lộc",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 400000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/hong-loc-1.jpg",
+          "alt": "Cây hồng lộc"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Cây hồng lộc lá non đỏ hồng, trồng sân vườn, cổng nhà.",
+      "description": "Cây thân gỗ nhỏ, lộc non màu hồng đỏ/cam vàng nổi bật. Thường trồng sân vườn, cắt tỉa tạo hình, trồng viền lối đi hoặc khuôn viên nhà máy. Ý nghĩa phong thủy: thu hút tài lộc, may mắn. Kích thước: Cao 100–140 cm.",
+      "needsRealPhoto": false,
+      "sortOrder": 160
+    },
+    {
+      "slug": "cay-kim-tien",
+      "name": "Cây kim tiền",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 140000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/kim-tien-1.jpg",
+          "alt": "Cây kim tiền"
+        }
+      ],
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Kim tiền lá xanh bóng, dễ chăm, hợp bàn làm việc.",
+      "description": "Cây bụi lá xanh bóng, chịu bóng râm tốt, ít cần tưới, giúp lọc không khí. Biểu tượng giàu sang, phú quý; phổ biến trong nhà ở và văn phòng. Kích thước: Chậu để bàn 5–10 cây.",
+      "needsRealPhoto": false,
+      "sortOrder": 170
+    },
+    {
+      "slug": "cay-kim-tien-bui-lon-dat-san",
+      "name": "Cây kim tiền (bụi lớn, đặt sàn)",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 370000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/kim-tien-2.jpg",
+          "alt": "Cây kim tiền (bụi lớn, đặt sàn)"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Bụi kim tiền lớn đặt sàn, quà khai trương, tân gia.",
+      "description": "Cây bụi lá xanh bóng, chịu bóng râm tốt, ít cần tưới, giúp lọc không khí. Biểu tượng giàu sang, phú quý; phổ biến trong nhà ở và văn phòng. Kích thước: Bụi 5–20 cây chính.",
+      "needsRealPhoto": false,
+      "sortOrder": 180
+    },
+    {
+      "slug": "cay-hanh-phuc",
+      "name": "Cây hạnh phúc",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 420000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/hanh-phuc-1.jpg",
+          "alt": "Cây hạnh phúc"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Cây hạnh phúc tán xanh mát cho phòng khách, văn phòng.",
+      "description": "Cây nội thất tán lá xanh mướt, xum xuê. Tượng trưng cho hòa khí, hạnh phúc và sung túc của gia đình; thường dùng làm quà tặng người thân, bạn bè. Kích thước: Chậu 1–3 cây, cao 70–120 cm.",
+      "needsRealPhoto": false,
+      "sortOrder": 190
+    },
+    {
+      "slug": "cay-hanh-phuc-2-tang",
+      "name": "Cây hạnh phúc 2 tầng",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-pho-thong"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 940000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/hanh-phuc-2.jpg",
+          "alt": "Cây hạnh phúc 2 tầng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Hạnh phúc hai tầng dáng cao, điểm nhấn sảnh văn phòng.",
+      "description": "Cây nội thất tán lá xanh mướt, xum xuê. Tượng trưng cho hòa khí, hạnh phúc và sung túc của gia đình; thường dùng làm quà tặng người thân, bạn bè. Kích thước: 1 cây gốc 2 tầng tán, cao 1,4–2 m.",
+      "needsRealPhoto": false,
+      "sortOrder": 200
+    },
+    {
+      "slug": "cay-song-doi",
+      "name": "Cây sống đời",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 90000,
+      "unit": "cây",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/song-doi.jpg",
+          "alt": "Cây sống đời"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Sống đời nở hoa nhỏ nhiều màu, ý nghĩa trường thọ.",
+      "description": "Cây thân thảo mọng nước, hoa nhỏ nhiều màu, rất dễ trồng. Dùng trang trí bàn học, bệ cửa sổ, tiểu cảnh hoặc làm quà tặng; lá còn được dùng đắp vết bỏng. Tượng trưng cho sức sống bền bỉ, trường thọ. Kích thước: Cao 20–30 cm.",
+      "needsRealPhoto": false,
+      "sortOrder": 210
+    },
+    {
+      "slug": "chau-sen-da",
+      "name": "Chậu sen đá",
+      "category": "dung-cu-trong-cay",
+      "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "goi-tieu-chuan"
+        }
+      ],
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 179000,
+      "unit": "chậu",
+      "images": [
+        {
+          "src": "/images/cay-xanh-phong-thuy/sen-da-1.jpg",
+          "alt": "Chậu sen đá"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Chậu sen đá nhỏ xinh, ít tưới, hợp bàn học, bàn làm việc.",
+      "description": "Cây mọng nước nhỏ gọn, hình dáng như đóa sen, dễ chăm, cần ít đất. Mang ý nghĩa bình an, an yên; theo shop, hợp hầu hết các mệnh (trừ mệnh Thủy) tùy màu sen đá. Kích thước: Chậu để bàn. Gồm cây và chậu (để bàn).",
+      "needsRealPhoto": false,
+      "sortOrder": 220
+    },
+    {
+      "slug": "tra-thao-moc-hong-sam",
+      "name": "Trà thảo mộc Hồng Sâm",
+      "category": "thuc-duong",
+      "sub": "tra-ca-phe-ca-cao-sam",
+      "occasions": [],
+      "price": 90000,
+      "unit": "túi 500 g",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Trà dây, kim ngân hoa, la hán và cỏ ngọt phối sẵn.",
+      "description": "Trà thảo mộc phối từ trà dây, kim ngân hoa, la hán và cỏ ngọt, nguyên liệu trồng ở vùng núi cao phía Bắc. Pha nước sôi, uống nóng hoặc để nguội.",
+      "needsRealPhoto": true,
+      "sortOrder": 230
+    },
+    {
+      "slug": "bot-cacao-dak-lak-nguyen-chat",
+      "name": "Bột cacao Đắk Lắk nguyên chất",
+      "category": "thuc-duong",
+      "sub": "tra-ca-phe-ca-cao-sam",
+      "occasions": [],
+      "price": 247500,
+      "unit": "túi",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Cacao nguyên chất vùng đất đỏ bazan Đắk Lắk.",
+      "description": "Bột cacao nguyên chất từ vùng đất bazan Đắk Lắk, màu nâu đậm, vị đắng thơm khi pha. Dùng pha đồ uống hoặc làm bánh, hạn dùng 12 tháng.",
+      "needsRealPhoto": true,
+      "sortOrder": 240
+    },
+    {
+      "slug": "hat-dieu-rang-muoi-nguyen-hat",
+      "name": "Hạt điều rang muối nguyên hạt",
+      "category": "thuc-duong",
+      "sub": "bot-ngu-coc-hat",
+      "occasions": [],
+      "price": 134000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Hạt điều Bình Phước tách vỏ sẵn, rang muối bùi béo.",
+      "description": "Hạt điều nguyên hạt đã tách vỏ và rang muối, vị bùi béo. Ăn trực tiếp hoặc rắc lên cháo, ngũ cốc, sữa chua.",
+      "needsRealPhoto": true,
+      "sortOrder": 250
+    },
+    {
+      "slug": "banh-biscotti-mix-hat",
+      "name": "Bánh biscotti mix hạt",
+      "category": "thuc-duong",
+      "sub": "bot-ngu-coc-hat",
+      "occasions": [],
+      "price": 157000,
+      "unit": "hộp 150 g",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Biscotti giòn nhiều hạnh nhân, hạt điều, hạt bí và nho khô.",
+      "description": "Bánh biscotti giòn hai vị truyền thống và matcha, nhiều hạt dẻ cười, hạnh nhân, hạt bí, hạt điều và nho khô. Không chất bảo quản, hợp làm món ăn vặt.",
+      "needsRealPhoto": true,
+      "sortOrder": 260
+    },
+    {
+      "slug": "trai-cay-say-deo-mix-12-loai",
+      "name": "Trái cây sấy dẻo mix 12 loại",
+      "category": "thuc-duong",
+      "sub": "say-deo-mut",
+      "occasions": [],
+      "price": 155999,
+      "unit": "túi",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Mười hai loại trái cây sấy dẻo chia túi nhỏ 40 g.",
+      "description": "Hỗn hợp 12 loại trái cây sấy dẻo như dâu, việt quất, cam, xoài, ổi hồng, đóng túi nhỏ 40 g. Tiện ăn vặt hoặc làm quà.",
+      "needsRealPhoto": true,
+      "sortOrder": 270
+    },
+    {
+      "slug": "xoai-say-deo",
+      "name": "Xoài sấy dẻo",
+      "category": "thuc-duong",
+      "sub": "say-deo-mut",
+      "occasions": [],
+      "price": 125000,
+      "unit": "hũ 180 g",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Xoài sấy dẻo giữ vị ngọt thơm của trái chín.",
+      "description": "Xoài sấy dẻo giữ được hương vị của trái tươi. Ăn trực tiếp, dùng kèm sữa chua hoặc làm nhân bánh.",
+      "needsRealPhoto": true,
+      "sortOrder": 280
+    },
+    {
+      "slug": "hop-mut-tet-5-loai-vi-saffron",
+      "name": "Hộp mứt Tết 5 loại vị saffron",
+      "category": "qua-tang",
+      "sub": "goi-tieu-chuan",
+      "occasions": [],
+      "price": 390000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Mứt sen, gừng, lạc, dừa, bí phối saffron, đóng hộp quà.",
+      "description": "Bộ năm loại mứt truyền thống (sen, gừng, lạc, dừa, bí) phối cùng saffron, vị ngọt nhẹ. Đóng hộp quà, hợp biếu tặng và tiếp khách ngày Tết.",
+      "needsRealPhoto": true,
+      "sortOrder": 290
+    },
+    {
+      "slug": "kho-heo-chay-toi",
+      "name": "Khô heo cháy tỏi",
+      "category": "thuc-duong",
+      "sub": "bo-ga-heo",
+      "occasions": [],
+      "price": 89999,
+      "unit": "hũ",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Thịt heo khô xé sợi tẩm tỏi phi, ăn liền.",
+      "description": "Thịt heo khô xé sợi tẩm tỏi phi, muối, ớt, ăn liền. Bảo quản ở nhiệt độ thường.",
+      "needsRealPhoto": true,
+      "sortOrder": 300
+    },
+    {
+      "slug": "combo-rong-bien-da-heo-com-chay",
+      "name": "Combo rong biển, da heo, cơm cháy",
+      "category": "thuc-duong",
+      "sub": "bo-ga-heo",
+      "occasions": [],
+      "price": 135000,
+      "unit": "combo 3 hộp",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Cơm cháy khô gà, da heo sấy và rong biển cháy tỏi.",
+      "description": "Combo ba hộp ăn vặt: cơm cháy lắc khô gà, da heo sấy muối ớt và rong biển cháy tỏi. Vị đậm đà, giòn, tiện ăn liền.",
+      "needsRealPhoto": true,
+      "sortOrder": 310
+    },
+    {
+      "slug": "yen-chung-nhan-sam",
+      "name": "Yến chưng nhân sâm",
+      "category": "thuc-duong",
+      "sub": "dinh-duong-dac-biet",
+      "occasions": [],
+      "price": 319000,
+      "unit": "combo 6 hũ",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Yến chưng sẵn cùng nhân sâm, uống liền, hợp làm quà.",
+      "description": "Yến chưng sẵn kết hợp nhân sâm, không chất bảo quản. Uống trực tiếp, hợp làm quà biếu người thân.",
+      "needsRealPhoto": true,
+      "sortOrder": 320
+    },
+    {
+      "slug": "mat-ong-rung-tay-nguyen",
+      "name": "Mật ong rừng Tây Nguyên",
+      "category": "thuc-duong",
+      "sub": "dinh-duong-dac-biet",
+      "occasions": [],
+      "price": 348000,
+      "unit": "chai 500 ml",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Mật ong khoái rừng Tây Nguyên, màu sậm, vị ngọt chua nhẹ.",
+      "description": "Mật ong lấy từ tổ ong khoái tự nhiên ở rừng Tây Nguyên, màu sậm, vị ngọt chua nhẹ. Pha nước ấm uống hoặc dùng tẩm ướp món ăn.",
+      "needsRealPhoto": true,
+      "sortOrder": 330
+    },
+    {
+      "slug": "tinh-dau-tram-hue",
+      "name": "Tinh dầu tràm Huế",
+      "category": "thuc-duong",
+      "sub": "san-pham-sinh-hoc",
+      "occasions": [],
+      "price": 126000,
+      "unit": "chai 100 ml",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Tinh dầu tràm chưng cất từ lá tràm tươi xứ Huế.",
+      "description": "Tinh dầu tràm chưng cất từ lá tràm tươi, dùng giữ ấm, xông phòng và xua côn trùng. Đọc kỹ hướng dẫn trên chai trước khi dùng cho trẻ nhỏ.",
+      "needsRealPhoto": true,
+      "sortOrder": 340
+    },
+    {
+      "slug": "nu-tram-huong",
+      "name": "Nụ trầm hương",
+      "category": "thuc-duong",
+      "sub": "san-pham-sinh-hoc",
+      "occasions": [
+        "cung-le"
+      ],
+      "price": 121000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Nụ trầm hương xông phòng, mùi thơm dịu, ít khói.",
+      "description": "Hộp nụ trầm hương dùng xông phòng, thắp khi cúng lễ hoặc thư giãn. Mùi thơm dịu, ít khói.",
+      "needsRealPhoto": true,
+      "sortOrder": 350
+    },
+    {
+      "slug": "xoai-cat-can-gio-ngoc-an",
+      "name": "Xoài cát Cần Giờ",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 95000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "dac-san-vung-mien"
+      ],
+      "short": "Xoài cát đặc sản Cần Giờ, TP.HCM.",
+      "description": "Xoài cát Cần Giờ – xuất xứ Cần Giờ, TP.HCM. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 360
+    },
+    {
+      "slug": "chuoi-gia-huu-co-ngoc-an",
+      "name": "Chuối già hữu cơ",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 45000,
+      "unit": "nải",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Nải chuối già từ Lâm Đồng.",
+      "description": "Chuối già hữu cơ – xuất xứ Lâm Đồng. Giá theo nải, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 370
+    },
+    {
+      "slug": "mang-cut-lai-thieu-ngoc-an",
+      "name": "Măng cụt Lái Thiêu",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 85000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "dac-san-vung-mien"
+      ],
+      "short": "Măng cụt Lái Thiêu theo mùa, từ Bình Dương.",
+      "description": "Măng cụt Lái Thiêu – xuất xứ Bình Dương. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 380
+    },
+    {
+      "slug": "buoi-da-xanh-xuat-khau-ngoc-an",
+      "name": "Bưởi da xanh xuất khẩu",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 75000,
+      "unit": "trái",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "xuat-khau",
+      "ocopCertified": false,
+      "certs": [
+        "dac-san-vung-mien"
+      ],
+      "short": "Bưởi da xanh Bến Tre, hàng xuất khẩu.",
+      "description": "Bưởi da xanh xuất khẩu – xuất xứ Bến Tre. Giá theo trái, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 390
+    },
+    {
+      "slug": "cam-sanh-vietgap-ngoc-an",
+      "name": "Cam sành VietGAP",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 49000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Cam sành Vĩnh Long.",
+      "description": "Cam sành VietGAP – xuất xứ Vĩnh Long. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 400
+    },
+    {
+      "slug": "quyt-hong-lai-vung-ngoc-an",
+      "name": "Quýt hồng Lai Vung",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 69000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "dac-san-vung-mien"
+      ],
+      "short": "Quýt hồng Lai Vung, Đồng Tháp.",
+      "description": "Quýt hồng Lai Vung – xuất xứ Đồng Tháp. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 410
+    },
+    {
+      "slug": "nhan-xuong-com-vang-ngoc-an",
+      "name": "Nhãn xuồng cơm vàng",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 79000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "dac-san-vung-mien"
+      ],
+      "short": "Nhãn xuồng cơm vàng từ Bà Rịa – Vũng Tàu.",
+      "description": "Nhãn xuồng cơm vàng – xuất xứ Bà Rịa – Vũng Tàu. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 420
+    },
+    {
+      "slug": "thanh-long-ruot-do-ngoc-an",
+      "name": "Thanh long ruột đỏ",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 55000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "xuat-khau",
+      "ocopCertified": false,
+      "certs": [
+        "dac-san-vung-mien"
+      ],
+      "short": "Thanh long ruột đỏ Bình Thuận, hàng xuất khẩu.",
+      "description": "Thanh long ruột đỏ – xuất xứ Bình Thuận. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 430
+    },
+    {
+      "slug": "cha-la-tuoi-ninh-thuan-ngoc-an",
+      "name": "Chà là tươi Ninh Thuận",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 150000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Chà là tươi trồng tại Ninh Thuận.",
+      "description": "Chà là tươi Ninh Thuận – xuất xứ Ninh Thuận. Giá theo kg, tham khảo từ site Ngọc An Farmers Market.",
+      "needsRealPhoto": true,
+      "sortOrder": 440
+    },
+    {
+      "slug": "mang-cut-viet",
+      "name": "Măng cụt Việt",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 90000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Măng cụt vỏ tím, múi trắng ngà ngọt thanh.",
+      "description": "Măng cụt Việt vỏ tím sẫm, múi trắng ngà, vị ngọt thanh chua nhẹ. Hợp ăn tươi hoặc xếp giỏ biếu.",
+      "needsRealPhoto": true,
+      "sortOrder": 450
+    },
+    {
+      "slug": "bo-sap-034",
+      "name": "Bơ sáp 034",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [],
+      "price": 80000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Bơ sáp 034 cơm vàng, dẻo béo.",
+      "description": "Bơ sáp giống 034 cơm vàng dày, dẻo và béo. Ăn trực tiếp, xay sinh tố hoặc trộn salad.",
+      "needsRealPhoto": true,
+      "sortOrder": 460
+    },
+    {
+      "slug": "dua-luoi-viet",
+      "name": "Dưa lưới Việt",
+      "category": "trai-cay-tuoi",
+      "sub": "trong-nuoc",
+      "occasions": [
+        "cung-le"
+      ],
+      "price": 100000,
+      "unit": "trái",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Dưa lưới ruột cam, giòn ngọt mát.",
+      "description": "Dưa lưới trồng trong nước, ruột cam, giòn ngọt mát. Hợp ăn tráng miệng hoặc bày mâm cúng.",
+      "needsRealPhoto": true,
+      "sortOrder": 470
+    },
+    {
+      "slug": "quyt-uc",
+      "name": "Quýt Úc",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 150000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Quýt Úc vỏ mỏng, mọng nước, dễ bóc.",
+      "description": "Quýt nhập khẩu Úc vỏ mỏng, dễ bóc, múi mọng nước vị ngọt đậm.",
+      "needsRealPhoto": true,
+      "sortOrder": 480
+    },
+    {
+      "slug": "nho-mau-don-han-quoc",
+      "name": "Nho mẫu đơn Hàn Quốc",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 280000,
+      "unit": "chùm",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Nho xanh mẫu đơn trái to, thơm mùi sữa.",
+      "description": "Nho mẫu đơn (Shine Muscat) Hàn Quốc trái to, vỏ mỏng, giòn ngọt, thơm mùi sữa.",
+      "needsRealPhoto": true,
+      "sortOrder": 490
+    },
+    {
+      "slug": "nho-xanh-khong-hat-uc",
+      "name": "Nho xanh không hạt Úc",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 230000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Nho xanh không hạt giòn ngọt.",
+      "description": "Nho xanh không hạt nhập khẩu Úc, trái giòn, vị ngọt thanh. Ăn tươi hoặc phối giỏ quà.",
+      "needsRealPhoto": true,
+      "sortOrder": 500
+    },
+    {
+      "slug": "kiwi-vang-phap",
+      "name": "Kiwi vàng Pháp",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 190000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Kiwi ruột vàng ngọt đậm, ít chua.",
+      "description": "Kiwi vàng nhập khẩu Pháp, ruột vàng óng, ngọt đậm và ít chua hơn kiwi xanh.",
+      "needsRealPhoto": true,
+      "sortOrder": 510
+    },
+    {
+      "slug": "cherry-my",
+      "name": "Cherry Mỹ",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 450000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Cherry đỏ sẫm giòn ngọt.",
+      "description": "Cherry nhập khẩu Mỹ, trái đỏ sẫm, giòn và ngọt. Bảo quản ngăn mát, rửa ngay trước khi ăn.",
+      "needsRealPhoto": true,
+      "sortOrder": 520
+    },
+    {
+      "slug": "viet-quat",
+      "name": "Việt quất",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 60000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Việt quất tươi chua ngọt, ăn liền.",
+      "description": "Việt quất tươi vị chua ngọt, ăn liền hoặc dùng cùng sữa chua, ngũ cốc.",
+      "needsRealPhoto": true,
+      "sortOrder": 530
+    },
+    {
+      "slug": "tao-envy",
+      "name": "Táo Envy",
+      "category": "trai-cay-tuoi",
+      "sub": "nhap-khau",
+      "occasions": [],
+      "price": 190000,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-fresh.webp",
+          "alt": "Ảnh minh họa nhóm Trái cây tươi"
+        }
+      ],
+      "origin": "nhap-khau",
+      "ocopCertified": false,
+      "short": "Táo Envy giòn, ngọt đậm, thơm.",
+      "description": "Táo Envy nhập khẩu trái đỏ, giòn chắc, ngọt đậm và thơm.",
+      "needsRealPhoto": true,
+      "sortOrder": 540
+    },
+    {
+      "slug": "gio-trai-cay-qua-bieu",
+      "name": "Giỏ trái cây quà biếu",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "sinh-nhat",
+        "chuc-mung"
+      ],
+      "price": 850000,
+      "unit": "giỏ",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Dưa lưới, nho, táo, cam xếp giỏ thắt nơ.",
+      "description": "Giỏ trái cây phối dưa lưới, nho, táo và cam, thắt nơ, có thể gắn thiệp. Thành phần thay đổi theo mùa.",
+      "needsRealPhoto": true,
+      "sortOrder": 550
+    },
+    {
+      "slug": "bo-3-hop-go-trai-cay",
+      "name": "Bộ 3 hộp gỗ trái cây",
+      "category": "qua-tang",
+      "sub": "goi-tieu-chuan",
+      "occasions": [
+        "chuc-mung"
+      ],
+      "price": 300000,
+      "unit": "bộ",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Ba hộp gỗ nhỏ xếp trái cây, quà biếu đồng nghiệp.",
+      "description": "Ba hộp gỗ nhỏ xếp trái cây theo mùa, thắt nơ ruy băng. Hợp làm quà biếu đồng nghiệp, đối tác.",
+      "needsRealPhoto": true,
+      "sortOrder": 560
+    },
+    {
+      "slug": "hop-qua-trai-cay-no-do",
+      "name": "Hộp quà trái cây Nơ Đỏ",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "sinh-nhat",
+        "14-2"
+      ],
+      "price": 550000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Hộp quà nắp trong, thắt nơ đỏ lớn.",
+      "description": "Hộp quà nắp trong xếp nho, táo, cam theo mùa, thắt nơ đỏ lớn. Có thể kèm thiệp lời chúc.",
+      "needsRealPhoto": true,
+      "sortOrder": 570
+    },
+    {
+      "slug": "khay-qua-trai-cay-sum-vay",
+      "name": "Khay quà trái cây Sum Vầy",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "chuc-mung",
+        "cung-le"
+      ],
+      "price": 650000,
+      "unit": "khay",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Khay gỗ xếp cam, nho, kiwi ngay ngắn.",
+      "description": "Khay gỗ xếp cam, nho, kiwi và trái theo mùa, bọc màng trong. Hợp biếu tặng hoặc bày lễ.",
+      "needsRealPhoto": true,
+      "sortOrder": 580
+    },
+    {
+      "slug": "khay-qua-dau-nho-tao",
+      "name": "Khay quà dâu nho táo",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "sinh-nhat",
+        "8-3"
+      ],
+      "price": 650000,
+      "unit": "khay",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Dâu tây, nho xanh, táo thắt nơ.",
+      "description": "Khay gỗ xếp dâu tây, nho xanh và táo, thắt nơ ruy băng đỏ. Thành phần thay đổi theo mùa.",
+      "needsRealPhoto": true,
+      "sortOrder": 590
+    },
+    {
+      "slug": "khay-qua-nho-xanh-that-no",
+      "name": "Khay quà nho xanh thắt nơ",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "chuc-mung",
+        "20-11"
+      ],
+      "price": 1000000,
+      "unit": "khay",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "ocopCertified": false,
+      "short": "Khay lớn nho xanh, táo, cherry thắt nơ.",
+      "description": "Khay gỗ lớn xếp nho xanh, táo và cherry, thắt nơ ruy băng. Thành phần thay đổi theo mùa.",
+      "needsRealPhoto": true,
+      "sortOrder": 600
+    },
+    {
+      "slug": "gao-st25-gao-ngon-nhat",
+      "name": "Gạo ST25 – Gạo ngon nhất",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 162900,
+      "unit": "túi 5kg",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Gạo thơm đặc sản từ 100% giống lúa ST25 thuần chủng, cơm dẻo, thơm.",
+      "description": "Gạo thơm đặc sản làm từ 100% giống lúa ST25 thuần chủng, cơm dẻo, thơm. Quy cách: túi 5kg.",
+      "needsRealPhoto": true,
+      "sortOrder": 610
+    },
+    {
+      "slug": "toi-den-moc-dan",
+      "name": "Tỏi đen Mộc Đan",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 419000,
+      "unit": "hộp 500g",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Tỏi đen lên men, ăn trực tiếp, ngâm mật ong hoặc pha trà.",
+      "description": "Tỏi đen lên men do Học viện Quân y sản xuất, ăn trực tiếp, ngâm mật ong hoặc pha trà. Quy cách: hộp 500g. Thực phẩm, không thay thế thuốc.",
+      "needsRealPhoto": true,
+      "sortOrder": 620
+    },
+    {
+      "slug": "banh-bo-re-tre",
+      "name": "Bánh bò rễ tre",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 89000,
+      "unit": "mẹt",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Bánh bò rễ tre làm thủ công, bày trên mẹt tre lót lá chuối.",
+      "description": "Bánh bò rễ tre làm thủ công, bày trên mẹt tre lót lá chuối.",
+      "needsRealPhoto": true,
+      "sortOrder": 630
+    },
+    {
+      "slug": "banh-bo-la-dua",
+      "name": "Bánh bò lá dứa",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 49000,
+      "unit": "cốc",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Bánh bò hấp lá dứa xanh, mặt bánh nở bông.",
+      "description": "Bánh bò hấp màu xanh lá dứa, mặt bánh nở bông, đựng trong cốc giấy.",
+      "needsRealPhoto": true,
+      "sortOrder": 640
+    },
+    {
+      "slug": "rau-cau-duong-nhan-10-khay-tim",
+      "name": "Rau câu dưỡng nhan (10 khay tim)",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 500000,
+      "unit": "10 khay tim",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Rau câu hình trái tim có táo đỏ, kỷ tử, hạt chia.",
+      "description": "Rau câu dưỡng nhan đổ khuôn hình trái tim, có táo đỏ, kỷ tử và hạt chia. Quy cách: 10 khay tim.",
+      "needsRealPhoto": true,
+      "sortOrder": 650
+    },
+    {
+      "slug": "yaourt-up-nguoc",
+      "name": "Yaourt úp ngược",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 10000,
+      "unit": "hũ",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "ocopCertified": false,
+      "homemade": true,
+      "signature": true,
+      "short": "Sữa chua nhà làm mịn, dẻo, úp ngược hũ vẫn giữ hình.",
+      "description": "Sữa chua nhà làm, ủ trong hũ nhựa nhỏ, mặt sữa chua mịn, dẻo, khi úp ngược hũ vẫn giữ được hình.",
+      "needsRealPhoto": true,
+      "sortOrder": 660
+    },
+    {
+      "slug": "nuoc-ep-thuc-duong",
+      "name": "Nước ép thực dưỡng",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 31500,
+      "unit": "ly",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Nước ép cam tươi nguyên chất, phục vụ trong ly thủy tinh.",
+      "description": "Nước ép cam tươi nguyên chất, màu vàng cam, phục vụ trong ly thủy tinh.",
+      "needsRealPhoto": true,
+      "sortOrder": 670
+    },
+    {
+      "slug": "bowl-trai-cay",
+      "name": "Bowl trái cây",
+      "category": "nha-ngoc-an",
+      "occasions": [],
+      "price": 169000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/banh-bo.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm nhà Ngọc An"
+        }
+      ],
+      "ocopCertified": false,
+      "signature": true,
+      "short": "Trái cây tươi cắt sẵn: dưa hấu, cam, kiwi, dâu, việt quất, nho.",
+      "description": "Bowl trái cây tươi cắt sẵn gồm dưa hấu, cam, kiwi, dâu tây, việt quất và nho, đựng trong hộp giấy tròn.",
+      "needsRealPhoto": true,
+      "sortOrder": 680
+    },
+    {
+      "slug": "gio-trai-cay-sum-vay",
+      "name": "Giỏ trái cây Sum Vầy",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "sinh-nhat",
+        "chuc-mung",
+        "cung-le"
+      ],
+      "price": 650000,
+      "unit": "giỏ",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Giỏ mây đầy xoài, bưởi, thanh long, măng cụt, thắt nơ cam trang nhã.",
+      "description": "Giỏ mây xếp xoài, bưởi, thanh long, măng cụt và cam theo mùa, thắt nơ cam cùng thiệp lời chúc. Quà biếu lịch sự cho người lớn tuổi, đối tác hay dịp thăm hỏi.",
+      "originNote": "Ưu tiên trái cây Việt theo mùa, sắp xếp thủ công và kiểm tra từng trái trước khi giao.",
+      "needsRealPhoto": true,
+      "sortOrder": 690
+    },
+    {
+      "slug": "set-trai-cay-sinh-nhat",
+      "name": "Set trái cây sinh nhật Ngọt Ngào",
+      "category": "qua-tang",
+      "sub": "goi-tieu-chuan",
+      "occasions": [
+        "sinh-nhat"
+      ],
+      "price": 420000,
+      "unit": "set",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Ảnh minh họa nhóm Quà tặng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Set trái cây nhiệt đới nhiều màu sắc, thay bánh kem cho buổi tiệc lành.",
+      "description": "Set trái cây nhiệt đới nhiều màu: chôm chôm, măng cụt, thanh long, xoài và chuối. Lựa chọn tươi mát, lành mạnh cho tiệc sinh nhật gia đình.",
+      "originNote": "Trái cây Việt theo mùa, cắt xếp trong ngày giao.",
+      "needsRealPhoto": true,
+      "sortOrder": 700
+    },
+    {
+      "slug": "mat-ong-hoa-ca-phe",
+      "name": "Mật ong hoa cà phê",
+      "category": "thuc-duong",
+      "occasions": [
+        "chuc-mung",
+        "20-11"
+      ],
+      "price": 210000,
+      "unit": "hũ 500 ml",
+      "images": [
+        {
+          "src": "/images/photos/honey.webp",
+          "alt": "Mật ong hoa cà phê"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "ocop"
+      ],
+      "certSample": true,
+      "featured": true,
+      "short": "Mật ong nguyên chất sánh vàng, hương hoa cà phê dịu nhẹ từ Tây Nguyên.",
+      "description": "Mật ong nguyên chất sánh vàng, hương hoa cà phê dịu nhẹ. Pha nước ấm buổi sáng, dùng cùng trà hoặc làm quà biếu sức khỏe.",
+      "originNote": "Đặc sản nông sản Việt, ưu tiên sản phẩm đạt chuẩn OCOP và có nguồn gốc rõ ràng.",
+      "needsRealPhoto": false,
+      "sortOrder": 710
+    },
+    {
+      "slug": "hat-dieu-rang-muoi",
+      "name": "Hạt điều rang muối",
+      "category": "thuc-duong",
+      "occasions": [
+        "chuc-mung",
+        "sinh-nhat"
+      ],
+      "price": 230000,
+      "unit": "hũ 500 g",
+      "images": [
+        {
+          "src": "/images/photos/nutrition.webp",
+          "alt": "Ảnh minh họa nhóm Sản phẩm thực dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "ocop"
+      ],
+      "certSample": true,
+      "featured": true,
+      "short": "Hạt điều loại to, rang củi giòn bùi, vị mặn nhẹ, ăn vặt lành mạnh.",
+      "description": "Hạt điều loại to, rang củi còn nguyên vỏ lụa, giòn bùi và mặn nhẹ. Món ăn vặt lành mạnh cho cả nhà và là lựa chọn quà biếu được ưa chuộng.",
+      "originNote": "Đặc sản nông sản Việt, ưu tiên sản phẩm đạt chuẩn OCOP.",
+      "needsRealPhoto": true,
+      "sortOrder": 720
+    },
+    {
+      "slug": "thanh-long-ruot-trang-xuat-khau",
+      "name": "Thanh long ruột trắng chuẩn xuất khẩu",
+      "category": "thuc-duong",
+      "occasions": [],
+      "price": null,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-thanh-long.webp",
+          "alt": "Thanh long ruột trắng chuẩn xuất khẩu"
+        }
+      ],
+      "origin": "xuat-khau",
+      "ocopCertified": false,
+      "certs": [
+        "xuat-khau",
+        "globalgap"
+      ],
+      "certSample": true,
+      "short": "Thanh long vỏ hồng tai xanh, ruột trắng ngọt mát, tuyển theo chuẩn hàng xuất khẩu.",
+      "description": "Thanh long ruột trắng vỏ đỏ hồng, tai xanh tươi, trái đều. Tuyển theo tiêu chuẩn hàng xuất khẩu, dùng ăn tươi hoặc bày mâm lễ.",
+      "needsRealPhoto": false,
+      "sortOrder": 730
+    },
+    {
+      "slug": "nhan-xuong-vietgap",
+      "name": "Nhãn xuồng canh tác VietGAP",
+      "category": "thuc-duong",
+      "occasions": [],
+      "price": null,
+      "unit": "kg",
+      "images": [
+        {
+          "src": "/images/photos/fruit-nhan.webp",
+          "alt": "Nhãn xuồng canh tác VietGAP"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "vietgap"
+      ],
+      "certSample": true,
+      "short": "Nhãn xuồng cơm dày, ráo, ngọt thanh, từ vườn canh tác theo quy trình VietGAP.",
+      "description": "Nhãn xuồng trái to, cơm dày giòn, ngọt thanh. Thu hoạch từ vườn canh tác theo quy trình VietGAP.",
+      "needsRealPhoto": false,
+      "sortOrder": 740
+    },
+    {
+      "slug": "chuoi-gia-phat-thai-thap",
+      "name": "Chuối già vùng trồng phát thải thấp",
+      "category": "thuc-duong",
+      "occasions": [],
+      "price": null,
+      "unit": "nải",
+      "images": [
+        {
+          "src": "/images/photos/fruit-chuoi.webp",
+          "alt": "Chuối già vùng trồng phát thải thấp"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "certs": [
+        "phat-thai-thap"
+      ],
+      "certSample": true,
+      "short": "Nải chuối già chín vàng đều, từ vùng trồng theo hướng phát thải thấp.",
+      "description": "Chuối già chín vàng tự nhiên, thơm ngọt, nải đều trái. Dùng ăn hằng ngày hoặc bày mâm cúng.",
+      "needsRealPhoto": false,
+      "sortOrder": 750
+    },
+    {
+      "slug": "mam-ngu-qua-binh-an",
+      "name": "Mâm ngũ quả Bình An",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "cung-le",
+        "dam-gio"
+      ],
+      "price": 750000,
+      "unit": "mâm",
+      "images": [
+        {
+          "src": "/images/photos/mam-ngu-qua.webp",
+          "alt": "Mâm ngũ quả Bình An"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Mâm ngũ quả bưởi, xoài, thanh long, quất xếp trang nghiêm, sẵn sàng dâng lễ.",
+      "description": "Mâm ngũ quả xếp sẵn với bưởi da xanh, xoài, thanh long, chuối và quất, bày trang nghiêm theo đúng lễ nghi. Có thể đặt kèm bình hoa cúc để trọn bộ.",
+      "originNote": "Trái cây Việt chọn trái đẹp, đều màu, xếp tay trong ngày giao.",
+      "needsRealPhoto": false,
+      "sortOrder": 760
+    },
+    {
+      "slug": "hop-qua-nong-san-viet",
+      "name": "Hộp quà Nông Sản Việt",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "chuc-mung",
+        "sinh-nhat",
+        "20-11"
+      ],
+      "price": 690000,
+      "unit": "hộp",
+      "images": [
+        {
+          "src": "/images/photos/gift-box.webp",
+          "alt": "Hộp quà Nông Sản Việt"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "featured": true,
+      "short": "Hộp quà mật ong, trà, hạt điều, trái cây sấy, gói kraft thắt nơ cam.",
+      "description": "Hộp quà gồm mật ong, trà, hạt điều và trái cây sấy, lót rơm và thắt nơ cam. Món quà biếu đậm chất Việt cho đối tác, thầy cô hay ông bà.",
+      "originNote": "Tuyển chọn từ đặc sản nông sản Việt, ưu tiên sản phẩm OCOP.",
+      "needsRealPhoto": false,
+      "sortOrder": 770
+    },
+    {
+      "slug": "mam-le-hoa-trai-cay-thanh-kinh",
+      "name": "Mâm lễ hoa – trái cây Thành Kính",
+      "category": "qua-tang",
+      "sub": "goi-pho-thong",
+      "occasions": [
+        "dam-gio",
+        "cung-le"
+      ],
+      "price": 980000,
+      "unit": "bộ",
+      "images": [
+        {
+          "src": "/images/photos/mam-cung-hoa-qua.webp",
+          "alt": "Mâm lễ hoa – trái cây Thành Kính"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Trọn bộ mâm trái cây và bình cúc vàng cho ngày giỗ, chu đáo thành kính.",
+      "description": "Trọn bộ mâm trái cây và bình hoa cúc vàng cho ngày giỗ, ngày rằm. Gia đình bận rộn vẫn giữ trọn lễ nghi, chỉ cần chọn ngày giờ giao.",
+      "originNote": "Trái cây Việt và hoa tươi, chuẩn bị trong ngày giao.",
+      "needsRealPhoto": false,
+      "sortOrder": 780
+    },
+    {
+      "slug": "dat-trong-gia-the-dinh-duong",
+      "name": "Đất trồng & giá thể dinh dưỡng",
+      "category": "dung-cu-trong-cay",
+      "sub": "dat-trong",
+      "occasions": [],
+      "price": 60000,
+      "unit": "bao 10 dm³",
+      "images": [
+        {
+          "src": "/images/photos/garden-supplies.webp",
+          "alt": "Đất trồng & giá thể dinh dưỡng"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Đất sạch trộn xơ dừa, trấu hun, tơi xốp giữ ẩm tốt cho cây trồng.",
+      "description": "Đất sạch phối trộn xơ dừa và trấu hun, tơi xốp, thoát nước tốt và giữ ẩm vừa đủ. Dùng cho cây kiểng, rau sạch và cây để bàn.",
+      "originNote": "Vật tư nông nghiệp sản xuất trong nước.",
+      "needsRealPhoto": false,
+      "sortOrder": 790
+    },
+    {
+      "slug": "chau-dat-nung-thu-cong",
+      "name": "Chậu đất nung thủ công",
+      "category": "dung-cu-trong-cay",
+      "sub": "chau",
+      "occasions": [],
+      "price": 55000,
+      "unit": "chậu",
+      "images": [
+        {
+          "src": "/images/photos/garden-supplies.webp",
+          "alt": "Chậu đất nung thủ công"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Chậu đất nung mộc thoáng khí, màu cam đất ấm, hợp mọi góc nhà.",
+      "description": "Chậu đất nung mộc làm thủ công, thoáng khí giúp rễ cây khỏe. Màu cam đất ấm áp, hợp ban công, bậu cửa và bàn làm việc.",
+      "originNote": "Sản phẩm làng nghề gốm Việt.",
+      "needsRealPhoto": false,
+      "sortOrder": 800
+    },
+    {
+      "slug": "hat-giong-rau-sach",
+      "name": "Hạt giống rau sạch",
+      "category": "dung-cu-trong-cay",
+      "sub": "dung-cu-trong",
+      "occasions": [],
+      "price": 20000,
+      "unit": "gói",
+      "images": [
+        {
+          "src": "/images/photos/garden-supplies.webp",
+          "alt": "Hạt giống rau sạch"
+        }
+      ],
+      "origin": "viet",
+      "ocopCertified": false,
+      "short": "Hạt giống rau ăn lá dễ trồng, nảy mầm khỏe cho vườn rau tại nhà.",
+      "description": "Hạt giống rau ăn lá dễ trồng như cải, rau muống, xà lách. Nảy mầm khỏe, phù hợp trồng chậu ban công hay sân thượng.",
+      "originNote": "Hạt giống có nguồn gốc rõ ràng.",
+      "needsRealPhoto": false,
+      "sortOrder": 810
+    }
+  ],
+  "heroSlides": [
+    {
+      "category": "hoa-tuoi",
+      "tab": "Hoa tươi",
+      "titleLine1": "Vào Ngọc An - ",
+      "titleLine2": "chạm Bình An",
+      "subtitle": "Trao gửi yêu thương – đong đầy Bình An",
+      "description": "Hoa tuyển chọn, nhập mới mỗi ngày. Bó hoa, hoa để bàn, hoa chúc mừng và hoa cúng lễ được cắm theo từng dịp, mẫu thực tế giống 80–90% ảnh.",
+      "cta": "Xem hoa tươi",
+      "alt": "Bó hoa tươi nhiều màu được gói sẵn để làm quà tặng"
+    },
+    {
+      "category": "trai-cay-tuoi",
+      "tab": "Trái cây",
+      "titleLine1": "Trái cây tươi",
+      "titleLine2": "",
+      "subtitle": "Vị lành tự nhiên – tươi mới mỗi ngày",
+      "description": "Ưu tiên trái cây Việt chất lượng cao: hàng xuất khẩu, hữu cơ, canh tác sạch đạt VietGAP/GlobalGAP. Bổ sung một số loại nhập khẩu chính ngạch.",
+      "cta": "Xem trái cây",
+      "alt": "Trái cây Việt tươi chín mọng bày trên bàn gỗ"
+    },
+    {
+      "category": "thuc-duong",
+      "tab": "Thực dưỡng",
+      "titleLine1": "Sản phẩm",
+      "titleLine2": "thực dưỡng",
+      "subtitle": "Thực dưỡng · Eat clean · Nông sản Việt",
+      "description": "Gạo lứt đỏ, mật ong hoa cà phê, hạt điều rang muối, trà Thái Nguyên cho bữa ăn lành mỗi ngày.",
+      "cta": "Xem sản phẩm thực dưỡng",
+      "alt": "Nông sản dinh dưỡng: gạo lứt, hạt và mật ong đựng trong lọ thủy tinh"
+    },
+    {
+      "category": "qua-tang",
+      "tab": "Quà tặng",
+      "titleLine1": "Quà tặng",
+      "titleLine2": "trọn ý",
+      "subtitle": "Gửi trọn yêu thương – thay lời muốn nói",
+      "description": "Giỏ quà trái cây, hoa kết hợp trái cây, hộp quà thực dưỡng và mâm lễ hoa – trái cây, chuẩn bị theo từng dịp.",
+      "cta": "Xem quà tặng",
+      "image": {
+        "src": "/images/photos/gift-box.webp",
+        "alt": "Hộp quà giấy kraft gồm mật ong, trà, hạt điều và trái cây sấy, thắt nơ cam"
+      },
+      "alt": "Hộp quà giấy kraft gồm mật ong, trà, hạt điều và trái cây sấy, thắt nơ cam"
+    },
+    {
+      "category": "nha-ngoc-an",
+      "tab": "Nhà Ngọc An",
+      "titleLine1": "Sản phẩm",
+      "titleLine2": "nhà Ngọc An",
+      "subtitle": "Ngọc An chọn giới thiệu",
+      "description": "Những món Ngọc An chọn giới thiệu, như gạo ST25 thơm dẻo và tỏi đen lên men.",
+      "cta": "Xem sản phẩm nhà Ngọc An",
+      "alt": "Gạo trắng trong bát gỗ, muỗng gỗ rót gạo, bên cạnh bông lúa chín"
+    },
+    {
+      "category": "dung-cu-trong-cay",
+      "tab": "Cây xanh – Dụng cụ",
+      "titleLine1": "Cây xanh – dụng cụ",
+      "titleLine2": "đất trồng",
+      "subtitle": "Khơi nguồn sinh khí – đong đầy tài lộc",
+      "description": "Cây phong thủy, cây để bàn cùng phân bón, chậu, đất trồng và giá thể để tự tay chăm một góc xanh.",
+      "cta": "Xem cây xanh & dụng cụ",
+      "image": {
+        "src": "/images/hero/hero-banner-5.webp",
+        "alt": "Nhiều chậu sen đá xanh xám xếp trên các khay ươm đặt trên nền đá"
+      },
+      "alt": "Nhiều chậu sen đá xanh xám xếp trên các khay ươm đặt trên nền đá"
+    }
+  ],
+  "about": {
+    "hero": {
+      "titleLine1": "Hàng Việt chất lượng",
+      "titleLine2": "cho người Việt",
+      "businessLines": [
+        "Hoa & trái cây tươi",
+        "Dinh dưỡng, OCOP",
+        "Nông sản sạch, phát thải thấp",
+        "Cây xanh"
+      ],
+      "highlight": "quà tặng, mâm cúng lễ",
+      "image": {
+        "src": "/images/photos/about-farmer.webp",
+        "alt": "Người nông dân Ngọc An cầm giỏ nông sản Việt vừa thu hoạch"
+      }
+    },
+    "usp": {
+      "title": "Ba giá trị chúng tôi giữ gìn",
+      "lead": "Mỗi món hàng đến tay khách đều được Ngọc An chọn với cùng một tiêu chí: hàng Việt, tươi lành, trao gửi trọn vẹn.",
+      "imageLarge": {
+        "src": "/images/photos/hero.webp",
+        "alt": "Nia trái cây Việt: xoài, thanh long, măng cụt, chôm chôm, bưởi bên bình cúc vạn thọ"
+      },
+      "imageSmall": {
+        "src": "/images/photos/homemade-drinks.webp",
+        "alt": "Nước ép, sinh tố và yaourt nhà làm của Ngọc An"
+      },
+      "items": [
+        {
+          "title": "Ưu tiên hàng Việt & OCOP",
+          "text": "Tuyển chọn đặc sản OCOP, nông sản đạt chuẩn xuất khẩu, canh tác sạch – không chạy theo hàng nhập khẩu."
+        },
+        {
+          "title": "Một điểm đến đủ đầy",
+          "text": "Hoa tươi, trái cây, quà tặng, mâm lễ, cây xanh đủ đầy ở một chỗ, đặt một lần là xong."
+        },
+        {
+          "title": "Đồ nhà làm mỗi ngày",
+          "text": "Nước ép, sinh tố, bánh bò, yaourt do chính Ngọc An làm mới mỗi ngày, vị lành tự nhiên."
+        }
+      ]
+    },
+    "gallery": [
+      {
+        "src": "/images/about/cua-hang-tu-hoa-ke-trai-cay.webp",
+        "alt": "Tủ mát hoa tươi cạnh kệ gỗ bày trái cây và rau củ"
+      },
+      {
+        "src": "/images/about/cua-hang-quay-thu-ngan-tu-hoa.webp",
+        "alt": "Quầy thu ngân gỗ có logo Ngọc An, bên cạnh tủ hoa tươi"
+      },
+      {
+        "src": "/images/about/cua-hang-ke-trai-cay-tu-dong.webp",
+        "alt": "Kệ gỗ nhiều tầng bày trái cây cạnh tủ đông"
+      },
+      {
+        "src": "/images/about/cua-hang-mat-tien-quay-pha-che.webp",
+        "alt": "Mặt tiền cửa hàng với quầy pha chế và bảng hiệu Ngọc An"
+      },
+      {
+        "src": "/images/about/cua-hang-quay-thu-ngan-ke-hang.webp",
+        "alt": "Quầy thu ngân và dãy kệ hàng gỗ sáng màu"
+      },
+      {
+        "src": "/images/about/cua-hang-khu-ke-trung-bay.webp",
+        "alt": "Khu kệ trưng bày giữa cửa hàng dưới dây đèn trang trí"
+      },
+      {
+        "src": "/images/about/cua-hang-mat-tien-logo.webp",
+        "alt": "Bảng hiệu Ngọc An Farmers Market phía trên lối vào"
+      },
+      {
+        "src": "/images/about/cua-hang-loi-di-quay.webp",
+        "alt": "Lối đi dài giữa các kệ gỗ và tủ mát trong cửa hàng"
+      },
+      {
+        "src": "/images/about/cua-hang-goc-ngoi-cho.webp",
+        "alt": "Góc bàn ghế ngồi chờ cạnh tường vòm và cây xanh"
+      }
+    ],
+    "trust": [
+      {
+        "name": "Gạo Việt xanh phát thải thấp",
+        "note": "Gạo ngon nhất – phát thải thấp",
+        "logo": {
+          "src": "/images/brands/brand1.webp",
+          "alt": "Gạo Việt xanh phát thải thấp"
+        }
+      },
+      {
+        "name": "Tỏi đen Mộc Đan",
+        "note": "Tỏi đen Mộc Đan – sức khỏe là vàng",
+        "logo": {
+          "src": "/images/brands/brand2-moc-dan-logo.jpg",
+          "alt": "Tỏi đen Mộc Đan"
+        }
+      },
+      {
+        "name": "OCOP",
+        "note": "OCOP – rõ nguồn gốc, an toàn cho sức khỏe",
+        "logo": {
+          "src": "/images/brands/brand3.jpg",
+          "alt": "OCOP"
+        }
+      },
+      {
+        "name": "VietGAP",
+        "note": "Biểu tượng VietGAP, GlobalGAP – sản xuất sạch, bảo vệ môi trường sống",
+        "logo": {
+          "src": "/images/brands/brand4.webp",
+          "alt": "VietGAP"
+        }
+      },
+      {
+        "name": "GlobalG.A.P.",
+        "note": "Biểu tượng VietGAP, GlobalGAP – sản xuất sạch, bảo vệ môi trường sống",
+        "logo": {
+          "src": "/images/brands/brand5.png",
+          "alt": "GlobalG.A.P."
+        }
+      }
+    ],
+    "texts": {
+      "processEyebrow": "Quy trình đặt hàng",
+      "processTitle": "Ba bước để món quà đến tay người nhận",
+      "storeTitle": "Không gian mộc, đủ đầy ở một chỗ",
+      "storeLead": "Hoa tươi, trái cây, quà tặng và mâm lễ được bày gọn trên kệ gỗ sáng màu để bạn chọn hàng thong thả.",
+      "storeCta": "Xem đường đến cửa hàng",
+      "storeHighlights": [
+        "Tủ mát hoa tươi",
+        "Kệ trái cây gỗ mộc",
+        "Quầy quà tặng, mâm lễ",
+        "Góc ngồi chờ thoáng mát"
+      ],
+      "trustTitle": "Nhãn hàng và chứng nhận uy tín",
+      "ctaText": "Ghé 6 nhóm hàng của Ngọc An hoặc nhắn Zalo để được tư vấn quà theo dịp."
+    }
+  },
+  "policy": {
+    "title": "Chính sách bán hàng",
+    "lead": "Cam kết chất lượng, giao hàng, thanh toán, đổi trả và bảo mật thông tin khi mua sắm tại Ngọc An Farmers Market.",
+    "sections": [
+      {
+        "anchor": "chat-luong",
+        "title": "Cam kết chất lượng sản phẩm",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "label": "Hoa tươi",
+                "text": "100% hoa tuyển chọn nhập mới mỗi ngày. Các mẫu thiết kế đảm bảo tính thẩm mỹ và giống mẫu từ 80–90% (sự chênh lệch nhỏ phụ thuộc vào độ nở tự nhiên của hoa và đặc thù mùa vụ, Ngọc An Farmers Market sẽ thay thế một số sản phẩm, chi tiết nhỏ có chất lượng tương đương)."
+              },
+              {
+                "label": "Trái cây",
+                "text": "Nguồn gốc rõ ràng (trái cây nhập khẩu chính ngạch và nông sản đạt chuẩn VietGAP/GlobalGAP, OCOP, sản xuất sạch, an toàn), tuyển chọn kỹ lưỡng, tươi ngon, không dập nát."
+              },
+              {
+                "label": "Quà tặng & bao bì",
+                "text": "Đóng gói chỉn chu, sang trọng, đảm bảo đúng định lượng, chủng loại và thương hiệu như đã tư vấn."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "giao-hang",
+        "title": "Quy trình xác nhận & giao hàng",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "label": "Duyệt mẫu trước khi giao",
+                "text": "Ngọc An Farmers Market luôn chụp ảnh hoặc quay video thành phẩm thực tế gửi qua Zalo/Viber để quý khách kiểm tra trước khi xuất kho. Đối với các đơn hỏa tốc, nếu sau 15 phút gửi ảnh quý khách chưa phản hồi, shop xin phép tiến hành giao hàng để đảm bảo đúng tiến độ."
+              },
+              {
+                "label": "Thời gian giao hàng",
+                "sub": [
+                  {
+                    "label": "Giao hỏa tốc",
+                    "text": "Nội thành TP.HCM trong vòng 120–180 phút đối với các mẫu có sẵn."
+                  },
+                  {
+                    "label": "Hàng thiết kế riêng, đơn hàng lớn",
+                    "text": "Các mẫu hoa, giỏ trái cây hoặc hộp quà thiết kế theo yêu cầu vui lòng đặt trước tối thiểu 1 ngày."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blockType": "table",
+            "caption": "Chính sách vận chuyển",
+            "head1": "Hạng mục vận chuyển",
+            "head2": "Chi tiết chính sách",
+            "rows": [
+              {
+                "c1": "Miễn phí giao hàng",
+                "c2": "Áp dụng cho đơn hàng từ 600.000 ₫ trong bán kính 5 km."
+              },
+              {
+                "c1": "Khu vực ngoài bán kính",
+                "c2": "Tính phí theo biểu phí thực tế của đối tác vận chuyển (Grab, Ahamove…)."
+              },
+              {
+                "c1": "Quy định giao nhận",
+                "c2": "Đơn hàng được vận chuyển bằng quy trình chống sốc và giữ nhiệt chuyên biệt."
+              },
+              {
+                "c1": "Xác nhận giao quà",
+                "c2": "Nhân viên giao hàng chụp ảnh xác nhận tại điểm nhận gửi lại cho người đặt. Chữ ký hoặc xác nhận của người nhận hộ được tính là hoàn tất giao hàng về mặt ngoại quan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "dat-hang",
+        "title": "Quy định đặt hàng & xác nhận đơn hàng",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "text": "Khách hàng vui lòng cung cấp đầy đủ thông tin gồm: sản phẩm, số lượng, nội dung thiệp (nếu có), thời gian giao, địa chỉ và số điện thoại người nhận."
+              },
+              {
+                "text": "Đơn hàng được xem là xác nhận khi Ngọc An Farmers Market đã phản hồi xác nhận thông tin, giá trị đơn hàng và thời gian giao dự kiến. Đối với đơn hàng thuộc diện đặt cọc, Ngọc An Farmers Market chỉ tiến hành chuẩn bị sau khi nhận được tiền cọc."
+              },
+              {
+                "text": "Khách hàng vui lòng kiểm tra kỹ nội dung thiệp, thông tin người nhận và địa chỉ giao hàng trước khi xác nhận. Ngọc An Farmers Market không chịu trách nhiệm đối với sai sót phát sinh từ thông tin khách hàng đã cung cấp và xác nhận."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "gia-ban",
+        "title": "Chính sách giá bán & thay thế sản phẩm",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "text": "Giá bán được thông báo và xác nhận với khách hàng trước khi chốt đơn. Các khoản phí phát sinh (nếu có), bao gồm phí giao hàng, phụ phí giao gấp hoặc yêu cầu đặc biệt, sẽ được thông tin rõ trước khi thực hiện."
+              },
+              {
+                "text": "Do đặc thù hoa tươi và trái cây phụ thuộc mùa vụ, nguồn cung và thời điểm nhập hàng, giá bán có thể thay đổi. Ngọc An Farmers Market sẽ thông báo và chỉ áp dụng mức giá mới sau khi khách hàng đồng ý."
+              },
+              {
+                "text": "Trường hợp sản phẩm hoặc nguyên liệu đã chọn tạm hết hàng, Ngọc An Farmers Market sẽ liên hệ đề xuất sản phẩm thay thế có giá trị và chất lượng tương đương hoặc phương án điều chỉnh phù hợp. Ngọc An Farmers Market chỉ thực hiện thay thế sau khi được khách hàng xác nhận."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "giao-khong-thanh-cong",
+        "title": "Quy định giao hàng không thành công",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "text": "Khách hàng vui lòng đảm bảo người nhận có mặt hoặc có người nhận thay tại địa chỉ và khung giờ đã thống nhất; đồng thời cung cấp số điện thoại liên hệ chính xác."
+              },
+              {
+                "text": "Trường hợp giao hàng không thành công do người nhận không nghe máy, không có mặt, từ chối nhận hoặc địa chỉ/thông tin liên hệ không chính xác, Ngọc An Farmers Market sẽ liên hệ người đặt để thống nhất phương án giao lại hoặc nhận hàng tại cửa hàng."
+              },
+              {
+                "text": "Chi phí giao lại, thời gian giao lại và cách xử lý đối với sản phẩm tươi sẽ được trao đổi với khách hàng tùy tình trạng thực tế. Trường hợp phát sinh chi phí do thông tin hoặc việc tiếp nhận từ phía khách hàng, khách hàng vui lòng thanh toán khoản phí hợp lý đã được thông báo."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "thanh-toan",
+        "title": "Thanh toán & hủy / thay đổi đơn hàng",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "label": "Hình thức thanh toán",
+                "text": "Tiền mặt, chuyển khoản ngân hàng, ví điện tử (MoMo, ZaloPay) hoặc quẹt thẻ trực tiếp tại cửa hàng."
+              },
+              {
+                "label": "Quy định đặt cọc",
+                "text": "Áp dụng đặt cọc trước 30–50% giá trị đơn hàng có giá trị từ 2.000.000 ₫ trở lên, đối với lẵng hoa sự kiện lớn, giỏ quà thiết kế riêng hoặc đơn hàng doanh nghiệp số lượng nhiều."
+              },
+              {
+                "label": "Hủy hoặc thay đổi đơn hàng",
+                "sub": [
+                  {
+                    "label": "Thông báo trước giờ giao từ 6 tiếng",
+                    "text": "Hỗ trợ đổi mẫu, dời lịch giao miễn phí hoặc bảo lưu tiền cọc cho đơn hàng kế tiếp."
+                  },
+                  {
+                    "label": "Thông báo khi shop đã hoàn thiện cắm hoa / lên giỏ quà",
+                    "text": "Không áp dụng hoàn cọc do đặc thù nguyên vật liệu tươi đã cắt gọt theo yêu cầu riêng."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "doi-tra",
+        "title": "Chính sách bảo hành, đổi trả & hoàn tiền",
+        "intro": "Ngọc An Farmers Market áp dụng cơ chế xử lý khiếu nại nhanh chóng để bảo vệ tối đa quyền lợi khách hàng:",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "label": "Thời hạn tiếp nhận khiếu nại",
+                "anchor": "khieu-nai",
+                "sub": [
+                  {
+                    "label": "Đối với hoa tươi",
+                    "text": "Tiếp nhận ngay tại thời điểm nhận hàng."
+                  },
+                  {
+                    "label": "Đối với trái cây & thực phẩm",
+                    "text": "Trong vòng 24 giờ kể từ khi nhận hàng."
+                  }
+                ]
+              },
+              {
+                "label": "Điều kiện áp dụng",
+                "text": "Sản phẩm bị hư hỏng, dập nát do vận chuyển, trái cây bị lỗi chất lượng từ bên trong hoặc giao sai mẫu đã chốt. Quý khách vui lòng chụp ảnh/quay video tình trạng sản phẩm ngay khi phát hiện để shop làm cơ sở xác minh."
+              },
+              {
+                "label": "Trường hợp miễn trừ",
+                "text": "Không áp dụng đổi trả nếu sản phẩm hư hỏng do bảo quản sai hướng dẫn sau khi nhận (để hoa/trái cây trực tiếp dưới nắng gắt, trong cốp xe nóng hoặc không cấp nước/làm mát đúng cách)."
+              },
+              {
+                "label": "Phương thức xử lý",
+                "text": "Đổi mới sản phẩm tương đương trong thời gian sớm nhất hoặc hoàn tiền 100% giá trị sản phẩm lỗi qua chuyển khoản trong vòng 12 giờ."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "uu-dai",
+        "title": "Ưu đãi khách hàng thân thiết & doanh nghiệp",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "label": "Tích điểm đổi quà",
+                "text": "Tích lũy 1% giá trị trên mỗi hóa đơn (quy đổi trực tiếp cho các lần mua sắm tiếp theo)."
+              },
+              {
+                "label": "Đặc quyền thành viên",
+                "text": "Giảm ngay 5% cho đơn hàng thứ 3 trở đi với giá trị đơn hàng từ 3.000.000 ₫ trở lên; giảm 10% đơn hàng trong tháng sinh nhật của quý khách."
+              },
+              {
+                "label": "Dịch vụ cộng thêm miễn phí",
+                "text": "Tặng kèm thiệp thiết kế riêng, bảng chúc mừng và hỗ trợ biên soạn lời chúc theo từng dịp tặng."
+              },
+              {
+                "label": "Khách hàng doanh nghiệp (B2B), cơ quan, tổ chức",
+                "text": "Hỗ trợ xuất hóa đơn VAT đầy đủ, chiết khấu hấp dẫn theo số lượng và cung cấp dịch vụ giao hàng đa điểm theo danh sách yêu cầu."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "bao-quan",
+        "title": "Hướng dẫn bảo quản sản phẩm",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "label": "Hoa tươi",
+                "text": "Nên đặt hoa ở nơi thoáng mát, tránh ánh nắng trực tiếp, nguồn nhiệt và gió mạnh; bổ sung nước hoặc cấp nước cho hoa theo hướng dẫn của shop. Đối với hoa cắm bình, nên vệ sinh bình và thay nước định kỳ."
+              },
+              {
+                "label": "Trái cây",
+                "text": "Bảo quản theo hướng dẫn riêng của từng loại trái cây; phân loại trái cây cần để ở nhiệt độ phòng và loại cần bảo quản lạnh. Rửa trái cây trước khi sử dụng và hạn chế để sản phẩm ở nơi có nhiệt độ cao."
+              },
+              {
+                "label": "Quà tặng và sản phẩm đóng gói",
+                "text": "Bảo quản nơi khô ráo, sạch sẽ, tránh ánh nắng trực tiếp, độ ẩm cao và va đập. Với sản phẩm có hạn sử dụng hoặc yêu cầu bảo quản riêng, khách hàng vui lòng thực hiện theo thông tin trên nhãn hoặc hướng dẫn đi kèm."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "bao-mat",
+        "title": "Bảo mật thông tin & tiếp nhận phản hồi",
+        "blocks": [
+          {
+            "blockType": "list",
+            "items": [
+              {
+                "text": "Thông tin cá nhân và thông tin đơn hàng của khách hàng được Ngọc An Farmers Market sử dụng nhằm mục đích tư vấn, xác nhận, giao nhận và chăm sóc khách hàng; không tự ý cung cấp cho bên thứ ba, trừ trường hợp cần thiết để thực hiện giao hàng hoặc theo yêu cầu của cơ quan có thẩm quyền theo quy định pháp luật."
+              },
+              {
+                "text": "Mọi góp ý hoặc khiếu nại, khách hàng vui lòng liên hệ trực tiếp với Ngọc An Farmers Market qua kênh tư vấn đã sử dụng khi đặt hàng, cung cấp mã đơn hàng (nếu có) và hình ảnh/video liên quan để shop kiểm tra, hỗ trợ."
+              },
+              {
+                "text": "Ngọc An Farmers Market ưu tiên giải quyết phản hồi trên tinh thần thiện chí, minh bạch và bảo đảm quyền lợi hợp lý của khách hàng."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

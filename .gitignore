@@ -1,41 +1,17 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
+# Mỗi dự án con (fe/, be/) có .gitignore riêng.
 .DS_Store
-*.pem
+node_modules/
+.env
+.env*.local
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# Tài liệu gốc của khách (PDF/Word): có giấy chứng nhận hộ kinh doanh chứa thông tin cá nhân (AGENTS §4 cấm đưa lên).
+# Nội dung cần dùng đã chép vào docs/REQUIREMENTS.md; file .md trong docs/ vẫn được commit.
+docs/*.pdf
+docs/*.docx
+docs/*.doc
+# File tạm Word/Excel khi đang mở tài liệu
+~$*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Cấu hình riêng của trình soạn thảo
+.vscode/
+.idea/

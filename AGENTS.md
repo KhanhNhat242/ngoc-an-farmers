@@ -1,13 +1,3 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
 # Quy tắc dự án: Website Ngọc An Farmers Market (Phiếu DEV 91)
 
 Các quy tắc dưới đây **bắt buộc** với mọi thay đổi trong repo, dù người làm là người hay AI agent. Mâu thuẫn với yêu cầu tạm thời trong chat thì hỏi lại trước khi làm.
@@ -20,17 +10,42 @@ Các quy tắc dưới đây **bắt buộc** với mọi thay đổi trong repo
 - **Hạn demo: 09/12/2026, ưu tiên Gấp.** Làm đủ F1–F9 trước, đánh bóng sau.
 
 ## 1. Stack & kỹ thuật
+Repo gồm **2 dự án độc lập**, mỗi bên có `package.json`, `node_modules` và lockfile riêng; chạy lệnh npm trong đúng thư mục:
+- `fe/`: website bán hàng. Các quy tắc §1–§10 bên dưới áp dụng cho `fe/`.
+- `be/`: CMS **tự xây** (không dùng thư viện CMS) trên Next.js 16.4.6 App Router, React 19.3, Tailwind 4, TypeScript; CSDL **MongoDB Atlas** qua driver `mongodb` chính thức (`DATABASE_URL` dạng `mongodb+srv://…`, `be/src/lib/db.ts`); ảnh tải lên lưu trên **Cloudinary** (`be/src/lib/storage.ts`, khóa `CLOUDINARY_*`; để trống thì lưu ở `be/media/`, phục vụ qua `/media/…`); cổng dev **3001** (fe dùng 3000). Kiến trúc:
+  - `src/schemas/` (zod) → `src/services/` (mọi quy tắc nghiệp vụ + quyền + gọi revalidate fe) → Server Action trong `src/app/admin/**/actions.ts` và API `src/app/api/**`. Không viết quy tắc nghiệp vụ trong component/action; test (`be/tests/`, vitest + MongoDB trong bộ nhớ) gọi thẳng service.
+  - Đăng nhập tự viết (`src/lib/auth/`): mật khẩu `crypto.scrypt`, phiên = token ngẫu nhiên (băm SHA-256) lưu collection `sessions`, cookie httpOnly. Mọi page/action trong `/admin` gọi `requireUser()`/`requireRole()`, không dựa vào layout.
+  - Vai trò `admin` | `staff` (bảng quyền ở `src/lib/auth/permissions.ts`). fe tạo đơn bằng API key gửi qua header `x-api-key`; key đặt ở biến `CMS_API_KEY`, trùng nhau trong `be/.env` và `fe/.env.local` (không có trang tạo key trong admin).
+  - Sửa trên giao diện (Banner/Giới thiệu/Chính sách): admin mở fe `/xem-truoc/<trang>?t=<vé>` trong iframe; fe gắn `data-cms`/`data-cms-img` (qua `fe/lib/cmsEdit.ts`, chỉ khi `edit`) cho chữ/ảnh sửa được, `fe/components/cms/EditBridge.tsx` gửi thay đổi về admin bằng postMessage; admin lưu bản nháp (`content.draft`) rồi mới lưu thật. Thêm chữ sửa được trên các trang này thì gắn `cmsText(edit, '<đường dẫn trường CMS>')`.
+  - Giao diện quản trị: component dùng chung ở `src/components/ui/`, token màu chép từ `fe/app/globals.css` (sửa màu thương hiệu thì sửa cả hai). Không thêm thư viện UI.
+  - Bí mật chỉ ở `be/.env` (gitignore), mẫu ở `be/.env.example`. Quy tắc dùng chung với fe (SĐT, khung giờ, 120 phút) ở `be/src/lib/shared.ts` – sửa một bên thì sửa cả `fe/lib/format.ts`, `fe/lib/delivery.ts`.
+- Form đặt hàng fe ghi đơn vào CMS qua Server Action `fe/app/dat-hang/actions.ts` (API key = `CMS_API_KEY` trùng ở `be/.env` và `fe/.env.local`, chỉ ở server; gọi `POST /api/public/orders`). fe đọc sản phẩm/nhóm/dịp/banner/trang Giới thiệu/Chính sách qua `fe/lib/cms.ts` từ `GET /api/public/catalog`, `/api/public/content/<slug>` (`'use cache'` + `cacheTag`: `catalog`, `home-hero`, `about-page`, `policy-page` – khớp tag be gửi tới `fe/app/api/revalidate`). Server component gọi `await getCatalog()`; client component dùng `useCatalog()` (`fe/components/providers/CatalogProvider.tsx`, đặt ở layout) – không import thẳng `@/data/*` trong component. Không đặt `CMS_URL` → `fe/lib/staticContent.ts` dùng dữ liệu tĩnh `fe/data/`, `fe/config/` (cũng là nguồn seed CMS, xuất bằng `fe/scripts/export-seed.ts`).
+
+**fe/:**
 - Next.js **16.4.6** (App Router, `cacheComponents: true`), React 19.3, antd 6, Tailwind CSS 4, TypeScript.
-- Trước khi dùng một API của Next: đọc guide tương ứng trong `node_modules/next/dist/docs/` (xem block ở đầu file). Không viết theo trí nhớ Next 13/14/15.
+- Trước khi dùng một API của Next: đọc guide tương ứng trong `fe/node_modules/next/dist/docs/` (xem block trong `fe/AGENTS.md`). Không viết theo trí nhớ Next 13/14/15.
 - Mặc định dùng **Server Component**. Chỉ dùng `'use client'` ở component lá cần state hoặc event (giỏ hàng, bộ lọc, form). Không đặt `'use client'` cho cả page khi không cần.
 - Thứ tự CSS layer: `theme, base, antd, components, utilities` (đã khai báo trong `app/globals.css`), không đổi.
 - Tailwind dùng cho layout và spacing. antd dùng cho component phức tạp (Form, DatePicker, InputNumber, Drawer, Badge…). Theme antd lấy màu từ token thương hiệu, không dùng màu xanh mặc định của antd.
 - Không thêm thư viện mới khi antd/Tailwind/Next đã làm được. Thêm thì phải nêu lý do.
 - Dùng `next/image` cho mọi ảnh; `next/link` cho link nội bộ.
-- Chạy `npm run lint` và `npm run build` không lỗi trước khi báo xong.
+- Chạy `npm run lint` và `npm run build` không lỗi trong thư mục đã sửa (`fe/` và/hoặc `be/`) trước khi báo xong.
 
 ## 2. Cấu trúc thư mục
 ```
+AGENTS.md, CLAUDE.md # quy tắc chung (file này)
+docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md (dùng chung cho fe và be)
+be/                  # CMS tự xây (Next.js + MongoDB Atlas + Tailwind)
+  src/schemas/       # zod – dữ liệu hợp lệ (form admin, API, seed)
+  src/services/      # nghiệp vụ + quyền + revalidate fe (mỗi đối tượng 1 file)
+  src/lib/           # db, auth/, storage, email/, shared.ts, revalidate
+  src/app/admin/     # giao diện quản trị (slug tiếng Việt: don-hang, san-pham…)
+  src/app/api/       # public/* cho fe, admin/* (tải ảnh)
+  src/components/ui/ # UI kit quản trị
+  src/seed/          # npm run seed (đọc seed/data.json)
+  tests/             # vitest + mongodb-memory-server
+fe/                  # website bán hàng (Next.js). Mọi đường dẫn bên dưới và trong §3–§10 tính từ fe/
+  AGENTS.md          # block quy tắc Next.js do `next dev` tự ghi
 app/                 # routes (slug tiếng Việt không dấu: san-pham, gio-hang, dat-hang, gioi-thieu, lien-he)
 components/          # UI dùng lại (layout/, product/, cart/, common/)
 config/site.ts       # TẤT CẢ thông tin thương hiệu, liên hệ, link MXH, slogan
@@ -38,10 +53,10 @@ data/                # categories.ts (6 nhóm + nhóm con), occasions.ts, produc
 lib/                 # helpers (formatPrice, cart store, slugify…)
 types/               # kiểu dữ liệu dùng chung
 public/images/       # ảnh; ghi nguồn vào docs/IMAGE_CREDITS.md
-docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
+design-assets/       # bản gốc ảnh tạo sinh (không public)
 ```
 - Thông tin liên hệ, link, slogan, tên thương hiệu **chỉ** được khai báo ở `config/site.ts`. Cấm hard-code trong component.
-- Danh mục, dịp, sản phẩm **chỉ** khai báo trong `data/`. UI đọc từ đó.
+- Danh mục, dịp, sản phẩm: nguồn là CMS (`be/`); `data/` là bản tĩnh dự phòng + nguồn seed. UI đọc qua `lib/cms.ts` / `useCatalog()`, không import `data/` trực tiếp.
 
 ## 3. Dữ liệu (bất biến nghiệp vụ)
 - **Đúng 6 nhóm sản phẩm** (chốt lại 09/12/2026: Hoa tươi · Trái cây tươi · Sản phẩm thực dưỡng · Quà tặng · Sản phẩm nhà Ngọc An · Cây xanh – Dụng cụ – Đất trồng), đúng thứ tự, tên và nhóm con như REQUIREMENTS mục 5. Không thêm, bớt, gộp nhóm. Sản phẩm có nhóm con thì đặt `sub` (phải thuộc `subs` của nhóm). Sản phẩm thuộc thêm nhóm khác (vd. cây vừa ở nhóm Cây xanh vừa ở Quà tặng) thì khai báo `alsoIn: [{ category, sub }]`, không nhân bản sản phẩm.
@@ -104,7 +119,7 @@ docs/                # REQUIREMENTS.md, IMAGE_CREDITS.md
 ## 8. Definition of Done (mỗi thay đổi)
 - [ ] Khớp `docs/REQUIREMENTS.md`, không vi phạm mục "Cấm".
 - [ ] Không hard-code thông tin liên hệ, màu, slogan ngoài nơi quy định.
-- [ ] `npm run lint` và `npm run build` pass.
+- [ ] `npm run lint` và `npm run build` pass ở mỗi dự án đã sửa (`fe/`, `be/`).
 - [ ] Hiển thị đúng trên mobile và desktop.
 - [ ] Ảnh mới đã ghi credit.
 - [ ] Điểm chưa xác nhận được đánh dấu `TODO(xac-nhan)` và báo lại trong tin nhắn bàn giao.

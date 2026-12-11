@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/*
+ * Token màu thương hiệu – CHÉP TỪ fe/app/globals.css (REQUIREMENTS 9.1). Sửa màu thương hiệu thì sửa cả hai nơi.
+ * Thêm vài màu trạng thái dịu (không xanh lạnh chói) cho trang quản trị.
+ */
+@theme {
+  --color-sand: #E9C988;
+  --color-sand-soft: #FAF0DD;
+  --color-terracotta: #C8693A;
+  --color-terracotta-deep: #A9552C;
+  --color-earth: #6B4A2F;
+  --color-earth-deep: #4A3221;
+  --color-vermilion: #B8462A;
+  --color-cta: #B8462A;
+  --color-cta-hover: #973820;
+  --color-cream: #FBF6EE;
+  --color-ivory: #FFFDF9;
+  --color-line: #EFE8DC;
+  --color-line-strong: #DCCFBC;
+  --color-ink: #3A2A1E;
+  --color-muted: #75604E;
+  --color-leaf: #6E8B3D;
+
+  /* Riêng trang quản trị: trạng thái đơn, thông báo */
+  --color-leaf-soft: #EEF3E4;
+  --color-leaf-deep: #4F6A27;
+  --color-amber-soft: #FBEBD3;
+  --color-amber-deep: #8A5A12;
+  --color-rose-soft: #F8E3DC;
+  --color-rose-deep: #9B3A22;
+  --color-slate-soft: #ECE7E1;
+  --color-sidebar: #3F2A1C;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+
+  --radius-card: 16px;
+  --ease-nature: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 1px 2px rgb(74 50 33 / 0.04), 0 8px 24px -12px rgb(74 50 33 / 0.18);
+  --shadow-pop: 0 4px 8px rgb(74 50 33 / 0.06), 0 24px 48px -16px rgb(74 50 33 / 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    line-height: 1.25;
+    color: var(--color-earth-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta-deep);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-sand);
+    color: var(--color-earth-deep);
+  }
+  dialog::backdrop {
+    background: rgb(58 42 30 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  /* Ô nhập dùng chung: viền nâu đất ≥ 3:1 (REQUIREMENTS 9.1) */
+  .control {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    background: #fff;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .control:hover {
+    border-color: var(--color-earth);
+  }
+  .control:focus {
+    outline: none;
+    border-color: var(--color-earth);
+    box-shadow: 0 0 0 3px rgb(201 105 58 / 0.18);
+  }
+  .control[aria-invalid='true'] {
+    border-color: var(--color-vermilion);
+    box-shadow: 0 0 0 3px rgb(184 70 42 / 0.12);
+  }
+  .control:disabled {
+    background: var(--color-cream);
+    color: var(--color-muted);
+    cursor: not-allowed;
+  }
+  select.control {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236B4A2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+  }
+  textarea.control {
+    min-height: 5.5rem;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-toast { animation: toast-in 0.28s var(--ease-nature); }
+.animate-fade { animation: fade-in 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

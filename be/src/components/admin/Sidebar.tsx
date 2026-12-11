@@ -1,0 +1,122 @@
+'use client'
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { Icon } from '@/components/ui/Icon'
+import { ROLE_LABEL, type Actor } from '@/lib/auth/permissions'
+import type { NavGroup } from './nav'
+import { logoutAction } from '@/app/admin/(auth)/actions'
+
+/** Sidebar cố định (≥ lg) và ngăn kéo trên điện thoại/máy tính bảng */
+export function Shell({ user, nav, children }: { user: Actor; nav: NavGroup[]; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  // Đóng ngăn kéo khi chuyển trang
+  const [lastPath, setLastPath] = useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    setOpen(false)
+  }
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  return (
+    <div className="min-h-dvh lg:pl-[17rem]">
+      {/* Thanh trên cùng cho màn nhỏ */}
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-ivory/95 px-3 backdrop-blur lg:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Mở menu"
+          aria-expanded={open}
+          aria-controls="admin-nav"
+          className="grid size-11 place-items-center rounded-lg text-earth-deep hover:bg-sand-soft"
+        >
+          <Icon name="menu" size={22} />
+        </button>
+        <Link href="/admin" className="flex items-center">
+          <Image src="/brand/logo-wordmark.png" alt="Ngọc An Farmers Market" width={120} height={36} className="h-8 w-auto" preload />
+        </Link>
+        <span className="ml-1 rounded-md bg-sand-soft px-2 py-0.5 text-xs font-semibold text-earth">Quản trị</span>
+      </header>
+
+      {open && <div className="animate-fade fixed inset-0 z-40 bg-ink/45 lg:hidden" onClick={() => setOpen(false)} aria-hidden="true" />}
+
+      <aside
+        id="admin-nav"
+        className={`fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col bg-sidebar text-[#F3E8D8] transition-transform duration-300 ease-[var(--ease-nature)] lg:translate-x-0 ${
+          open ? 'translate-x-0 shadow-[var(--shadow-pop)]' : '-translate-x-full'
+        }`}
+      >
+        <div className="flex h-[4.5rem] shrink-0 items-center justify-between px-5">
+          <Link href="/admin" className="flex flex-col">
+            <Image src="/brand/logo-wordmark-light.png" alt="Ngọc An Farmers Market" width={150} height={45} className="h-9 w-auto" preload />
+          </Link>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Đóng menu" className="grid size-10 place-items-center rounded-lg hover:bg-white/10 lg:hidden">
+            <Icon name="x" />
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-3 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Menu quản trị">
+          {nav.map((g) => (
+            <div key={g.label} className="mt-4 first:mt-1">
+              <p className="px-3 pb-1.5 text-[0.6875rem] font-semibold tracking-[0.08em] text-sand/80 uppercase">{g.label}</p>
+              <ul className="flex flex-col gap-0.5">
+                {g.items.map((it) => {
+                  const active = it.href === '/admin' ? pathname === '/admin' : pathname === it.href || pathname.startsWith(`${it.href}/`)
+                  return (
+                    <li key={it.href}>
+                      <Link
+                        href={it.href}
+                        aria-current={active ? 'page' : undefined}
+                        className={`group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.9375rem] transition-colors ${
+                          active ? 'bg-[#FAF0DD] font-semibold text-earth-deep' : 'text-[#E9DCC8] hover:bg-white/[0.07] hover:text-white'
+                        }`}
+                      >
+                        {active && <span className="absolute inset-y-2 -left-3 w-1 rounded-r-full bg-terracotta" aria-hidden="true" />}
+                        <Icon name={it.icon} size={19} className={active ? 'text-terracotta-deep' : 'opacity-80 group-hover:opacity-100'} />
+                        {it.label}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="shrink-0 border-t border-white/10 p-3">
+          <Link href="/admin/ho-so" className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-white/[0.07]">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sand font-semibold text-earth-deep">
+              {user.name.trim()[0]?.toUpperCase() ?? '?'}
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold text-white">{user.name}</span>
+              <span className="block text-xs text-sand/80">{ROLE_LABEL[user.role]}</span>
+            </span>
+          </Link>
+          <form action={logoutAction}>
+            <button type="submit" className="mt-1 flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-sm text-[#E9DCC8] hover:bg-white/[0.07] hover:text-white">
+              <Icon name="logout" size={18} />
+              Đăng xuất
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <main id="main" className="mx-auto w-full max-w-[90rem] px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-10">
+        {children}
+      </main>
+    </div>
+  )
+}

@@ -1,0 +1,288 @@
+'use client'
+
+import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
+import { Notice } from '@/components/ui/Layout'
+import { Spinner } from '@/components/ui/Button'
+import { LibraryDialog } from '@/components/admin/ImagePicker'
+import type { ContentSlug } from '@/lib/types'
+import { saveContentDraftAction } from '@/app/admin/(app)/content-actions'
+
+/**
+ * Trình sửa trên giao diện (REQUIREMENTS F14d): hiện trang web thật (fe /xem-truoc/<trang>) trong khung,
+ * bấm vào chữ để gõ sửa, bấm vào ảnh để chọn ảnh khác từ thư viện.
+ * - Mỗi thay đổi được lưu thành bản nháp (không đổi web thật) để khung xem trước hiện đúng khi tải lại.
+ * - Nút "Lưu và cập nhật web" của form mới đưa nội dung lên web.
+ * - Khung ↔ admin trao đổi bằng postMessage; chỉ nhận tin từ đúng khung và đúng origin của fe.
+ */
+
+/** query: tham số thêm cho trang xem trước, vd. "i=2" (trang của mục thứ 3 trong Chính sách) */
+export type PreviewInfo = { feUrl: string; token: string; page: 'trang-chu' | 'gioi-thieu' | 'chinh-sach'; query?: string }
+
+type Props<T> = {
+  slug: ContentSlug
+  preview: PreviewInfo
+  value: T
+  onChange: Dispatch<SetStateAction<T>>
+  /** Bảng bên trái khung (vd. mục lục kéo thả của trang Chính sách) */
+  aside?: ReactNode
+  /** Đổi khi cấu trúc trang đổi (thêm/xóa/đổi thứ tự mục) → lưu nháp xong thì tải lại khung */
+  structureKey?: string
+  /** Cỡ màn hình xem trước; nút chọn nằm ở đầu trang (DeviceSwitch trong ContentShell) */
+  device: DeviceId
+  /** Tăng lên 1 → tải lại khung (nút "Tải lại khung" nằm ở đầu trang, trong ContentShell) */
+  reloadKey?: number
+  /** Bấm link nội bộ trong khung (pathname trên web) → trang tự quyết định mở trang sửa nào */
+  onNavigate?: (path: string) => void
+  /**
+   * Mẫu phần tử mới theo loại (kind) cho nút thêm trong khung (fe/components/cms/EditOps.tsx).
+   * Có templates thì khung được thêm/xóa/kéo đổi thứ tự phần tử mảng; không có thì bỏ qua lệnh.
+   */
+  templates?: Record<string, (v: T) => unknown>
+  /** Báo sau khi áp 1 lệnh mảng (vd. trang mục chính sách theo dõi vị trí mục đang sửa khi kéo đổi thứ tự) */
+  onArrayOp?: (path: string, op: ArrayOp) => void
+}
+
+export type ArrayOp = { op: 'insert' | 'remove' | 'move'; index: number; to?: number; kind?: string }
+
+/** Loại phần tử hỏi lại trước khi xóa */
+const CONFIRM_REMOVE: Record<string, string> = { block: 'Xóa cả khối này (mọi dòng bên trong)?', section: 'Xóa cả mục này?' }
+
+/** Thêm/xóa/chuyển 1 phần tử trong mảng tại `path`; sai chỉ số thì giữ nguyên */
+export function applyArrayOp<T>(v: T, path: string, o: ArrayOp, make?: () => unknown): T {
+  const arr = hasPath(v, path) ? getPath(v, path) : undefined
+  if (!Array.isArray(arr) || !Number.isInteger(o.index)) return v
+  const next = [...arr]
+  if (o.op === 'insert') {
+    if (!make || o.index < 0 || o.index > next.length) return v
+    next.splice(o.index, 0, make())
+  } else if (o.op === 'remove') {
+    if (o.index < 0 || o.index >= next.length) return v
+    next.splice(o.index, 1)
+  } else {
+    const to = o.to ?? -1
+    if (o.index < 0 || o.index >= next.length || !Number.isInteger(to) || to < 0 || to >= next.length || to === o.index) return v
+    const [x] = next.splice(o.index, 1)
+    next.splice(to, 0, x)
+  }
+  return setPath(v, path, next)
+}
+
+export const DEVICES = [
+  { id: 'mobile', label: 'Điện thoại', width: 390 },
+  { id: 'tablet', label: 'Máy tính bảng', width: 768 },
+  { id: 'desktop', label: 'Máy tính', width: 1280 },
+] as const
+
+export type DeviceId = (typeof DEVICES)[number]['id']
+
+/** Nhóm nút chọn cỡ màn hình xem trước */
+export function DeviceSwitch({ value, onChange }: { value: DeviceId; onChange: (d: DeviceId) => void }) {
+  return (
+    <div role="group" aria-label="Cỡ màn hình" className="inline-flex h-11 items-center rounded-[12px] border border-line-strong bg-white p-[3px]">
+      {DEVICES.map((d) => (
+        <button
+          key={d.id}
+          type="button"
+          aria-pressed={value === d.id}
+          onClick={() => onChange(d.id)}
+          className={`h-full rounded-lg px-3 text-sm font-semibold transition-colors ${value === d.id ? 'bg-earth text-white' : 'text-earth hover:bg-sand-soft'}`}
+        >
+          {d.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+type Obj = Record<string, unknown>
+
+/** Đường dẫn dạng "slides.0.titleLine1" có tồn tại trong dữ liệu không */
+export function hasPath(obj: unknown, path: string): boolean {
+  let cur: unknown = obj
+  for (const k of path.split('.')) {
+    if (cur === null || typeof cur !== 'object' || !(k in (cur as Obj))) return false
+    cur = (cur as Obj)[k]
+  }
+  return true
+}
+
+/** Đọc giá trị theo đường dẫn (đã kiểm tra bằng hasPath) */
+export function getPath(obj: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>((cur, k) => (cur as Obj)[k], obj)
+}
+
+/** 2 ảnh cùng nhóm khi chỉ khác số thứ tự: "gallery.0" ~ "gallery.4", "slides.1.image" ~ "slides.3.image" (khớp EditBridge của fe) */
+export const sameGroup = (a: string, b: string) => a.replace(/\d+/g, '#') === b.replace(/\d+/g, '#')
+
+/** Gán giá trị theo đường dẫn, trả bản sao mới (không sửa trực tiếp) */
+export function setPath<T>(obj: T, path: string, value: unknown): T {
+  const [k, ...rest] = path.split('.')
+  const cur = obj as unknown
+  if (Array.isArray(cur)) {
+    const i = Number(k)
+    const copy = [...cur]
+    copy[i] = rest.length ? setPath(copy[i], rest.join('.'), value) : value
+    return copy as T
+  }
+  const o = cur as Obj
+  return { ...o, [k]: rest.length ? setPath(o[k], rest.join('.'), value) : value } as T
+}
+
+export function VisualEditor<T>({ slug, preview, value, onChange, aside, structureKey = '', device, reloadKey = 0, onNavigate, templates, onArrayOp }: Props<T>) {
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [nonce, setNonce] = useState(0)
+  const nonceRef = useRef(0)
+  const [box, setBox] = useState({ w: 0, h: 0 })
+  // Khung đang tải khi bản đã tải xong khác bản đang yêu cầu (nonce: lưu nháp/đổi cấu trúc, reloadKey: nút tải lại)
+  const frameKey = `${nonce}:${reloadKey}`
+  const [loadedKey, setLoadedKey] = useState('')
+  const loading = loadedKey !== frameKey
+  const [draftError, setDraftError] = useState<string | null>(null)
+  const [pick, setPick] = useState<string | null>(null)
+  const feOrigin = new URL(preview.feUrl).origin
+  // Query của khung (vd. i=<mục chính sách>): chỉ đưa vào src khi khung tải mới; khung đã tải xong thì báo khung tự chuyển
+  // (cms:goto → router.replace trong khung) để đổi mục không phải tải lại cả trang
+  const query = preview.query ?? ''
+  const [srcQuery, setSrcQuery] = useState(query)
+  const [srcFor, setSrcFor] = useState(frameKey)
+  if (srcFor !== frameKey || (loading && srcQuery !== query)) {
+    setSrcFor(frameKey)
+    setSrcQuery(query)
+  }
+  useEffect(() => {
+    if (loading || query === srcQuery) return
+    frameRef.current?.contentWindow?.postMessage({ type: 'cms:goto', query }, feOrigin)
+  }, [query, srcQuery, loading, feOrigin])
+
+  // Lưu bản nháp: lần đầu lưu ngay rồi mới tải khung; sau đó lưu sau 0,7 giây kể từ lần gõ cuối
+  // Cấu trúc đổi (thêm/xóa/kéo mục) thì lưu ngay rồi báo khung vẽ lại để số thứ tự, mục lục, nội dung khớp
+  const json = JSON.stringify(value)
+  const loadedStructure = useRef(structureKey)
+  useEffect(() => {
+    const first = nonceRef.current === 0
+    const structural = loadedStructure.current !== structureKey
+    const t = setTimeout(
+      async () => {
+        const r = await saveContentDraftAction(slug, JSON.parse(json))
+        setDraftError(r.ok ? null : r.message)
+        if (nonceRef.current === 0) {
+          nonceRef.current = 1
+          setNonce(1)
+        } else if (structural && r.ok) {
+          // Không tải lại cả khung: báo trang xem trước vẽ lại từ bản nháp (router.refresh, giữ vị trí cuộn)
+          loadedStructure.current = structureKey
+          frameRef.current?.contentWindow?.postMessage({ type: 'cms:refresh' }, feOrigin)
+        }
+      },
+      first || structural ? 0 : 700,
+    )
+    return () => clearTimeout(t)
+  }, [json, slug, structureKey, feOrigin])
+
+  // Kích thước khung chứa → thu nhỏ trang cho vừa
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setBox({ w: e.contentRect.width, h: e.contentRect.height }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  // Tin nhắn từ khung xem trước
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.origin !== feOrigin || e.source !== frameRef.current?.contentWindow) return
+      const d = e.data as { type?: string; path?: unknown; value?: unknown }
+      if (typeof d?.path !== 'string') return
+      const path = d.path
+      if (d.type === 'cms:navigate') {
+        onNavigate?.(path)
+        return
+      }
+      if (d.type === 'cms:op') {
+        const o = d.value as ArrayOp | undefined
+        if (!templates || !o || !['insert', 'remove', 'move'].includes(o.op)) return
+        const make = o.op === 'insert' ? templates[o.kind ?? ''] : undefined
+        if (o.op === 'insert' && !make) return
+        const ask = o.op === 'remove' && CONFIRM_REMOVE[o.kind ?? '']
+        if (ask && !window.confirm(ask)) return
+        if (applyArrayOp(value, path, o, make && (() => make(value))) === value) return
+        // Cập nhật theo bản mới nhất: khung có thể gửi liền 2 thao tác (Tab = xóa dòng + thêm mục con) hoặc chữ vừa gõ chưa kịp render
+        onChange((v) => applyArrayOp(v, path, o, make && (() => make(v))))
+        onArrayOp?.(path, o)
+        return
+      }
+      if (d.type === 'cms:text' && typeof d.value === 'string') {
+        const text = d.value
+        onChange((v) => (hasPath(v, path) ? setPath(v, path, text) : v))
+      } else if (d.type === 'cms:pick-image' && hasPath(value, path)) {
+        setPick(path)
+      } else if (d.type === 'cms:swap-image' && typeof d.value === 'string') {
+        // Kéo thả đổi chỗ 2 ảnh cùng nhóm (khung đã đổi ảnh hiển thị): hoán đổi 2 giá trị trong dữ liệu
+        const other = d.value
+        if (other === path || !sameGroup(path, other)) return
+        onChange((v) => (hasPath(v, path) && hasPath(v, other) ? setPath(setPath(v, path, getPath(v, other)), other, getPath(v, path)) : v))
+      }
+    }
+    window.addEventListener('message', on)
+    return () => window.removeEventListener('message', on)
+  }, [feOrigin, onChange, value, onNavigate, templates, onArrayOp])
+
+  const width = DEVICES.find((d) => d.id === device)!.width
+  const scale = box.w ? Math.min(1, box.w / width) : 1
+  const src =
+    nonce > 0
+      ? `${preview.feUrl.replace(/\/$/, '')}/xem-truoc/${preview.page}?t=${encodeURIComponent(preview.token)}&o=${encodeURIComponent(window.location.origin)}&n=${nonce}${srcQuery ? `&${srcQuery}` : ''}`
+      : null
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      {draftError && (
+        <Notice tone="warn" title="Khung xem trước chưa cập nhật thay đổi mới nhất">
+          {draftError} Bấm “Tải lại khung” để thử lại.
+        </Notice>
+      )}
+      <div className={`flex min-h-0 flex-1 flex-col ${aside ? 'gap-4 overflow-y-auto lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-visible' : ''}`}>
+      {aside}
+      <div ref={boxRef} className="relative min-h-[20rem] flex-1 overflow-hidden rounded-2xl border border-line bg-cream">
+        {src && box.w > 0 && (
+          <iframe
+            key={frameKey}
+            ref={frameRef}
+            src={src}
+            title="Xem trước và sửa trang web"
+            onLoad={() => setLoadedKey(frameKey)}
+            className="absolute top-0 border-0 bg-white"
+            style={{
+              width,
+              height: box.h / scale,
+              left: Math.max(0, (box.w - width * scale) / 2),
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+          />
+        )}
+        {loading && (
+          <div className="absolute inset-0 grid place-items-center bg-cream/70">
+            <span className="flex items-center gap-2 text-sm text-earth"><Spinner className="size-5" /> Đang tải trang web…</span>
+          </div>
+        )}
+      </div>
+      </div>
+      {pick && (
+        <LibraryDialog
+          selected={[]}
+          onClose={() => setPick(null)}
+          onPick={(m) => {
+            const path = pick
+            onChange((v) => setPath(v, path, m.id))
+            const abs = new URL(m.url, window.location.origin).href
+            frameRef.current?.contentWindow?.postMessage({ type: 'cms:set-image', path, src: abs, alt: m.alt }, feOrigin)
+            setPick(null)
+          }}
+        />
+      )}
+    </div>
+  )
+}

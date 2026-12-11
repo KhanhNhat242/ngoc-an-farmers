@@ -1,4 +1,4 @@
-# Nguồn ảnh (bắt buộc ghi cho mọi ảnh thêm vào `public/images`)
+# Nguồn ảnh (bắt buộc ghi cho mọi ảnh thêm vào `fe/public/images`; đường dẫn trong bảng tính từ `fe/`)
 
 > Ảnh trong `public/images/photos/` là **ảnh minh họa tạo bằng AI** (Figma AI – model `gpt-image-2.5-flare`, ngày 07/12/2026) vì cửa hàng chưa có ảnh sản phẩm thật (REQUIREMENTS 9.3).
 > Bản PNG gốc độ phân giải đầy đủ lưu ở `design-assets/generated/` (không public). Thay bằng ảnh chụp thật của Ngọc An khi có.
@@ -79,3 +79,4 @@
 | images/signature/signature11.jpg (tỏi đen, thay signature1.jpg 08/12, nén ≤ 250KB), signature2.jpg (gạo) | Người dùng cung cấp 08/12/2026, kèm `public/signature.json` (sản phẩm Chiaki, Lotte Mart) | Chưa rõ | ⚠️ Chưa rõ giấy phép – chỉ demo nội bộ. TODO(xac-nhan): nguồn ảnh, quyền dùng | Khối "Sản phẩm tiêu biểu" trang chủ (`SignatureSection`) |
 | images/signature/signature9.jpg (gạo ST25, thay signature2.jpg 09/12) | Người dùng cung cấp 09/12/2026 (ảnh dán trong chat), ảnh bao bì đã chỉnh bằng AI (Gemini); đã cắt dải dưới có dấu ✦ Gemini, 864×1000 JPG | Chưa rõ | ⚠️ Chưa rõ giấy phép, bao bì in nhãn hiệu "Gạo ngon nhất ST25" – chỉ demo nội bộ. TODO(xac-nhan): nguồn ảnh, quyền dùng | Sản phẩm Gạo ST25 – Gạo ngon nhất (`data/demoProducts.ts`, `public/signature.json`) |
 | images/signature/signature3.jpg – signature8.jpg | Người dùng cung cấp 09/12/2026, kèm `public/signature.json` (6 món, `source: null`) | Chưa rõ | ⚠️ Chưa rõ giấy phép – chỉ demo nội bộ. Đã chỉnh: signature3 cắt vuông quanh mẹt bánh (bỏ phần ly in logo nhãn hàng), signature5 xóa dấu ✦ Gemini góc phải dưới, nén 3–5 xuống ≤ 250KB (≤ 1000px). Ảnh gốc chưa nén không giữ trong repo. TODO(xac-nhan): nguồn ảnh, quyền dùng | Nhóm Sản phẩm nhà Ngọc An (`data/demoProducts.ts`), khối trang chủ |
+| `be/public/brand/logo-wordmark.png`, `logo-wordmark-light.png`, `auth-cover.webp` | Chép nguyên từ `fe/public/images/brand/` và `photos/about-farmer.webp` (xem các dòng trên) | Như bản gốc | Như bản gốc | CMS: thanh bên, trang đăng nhập |

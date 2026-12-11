@@ -1,0 +1,88 @@
+/**
+ * Quy tắc dùng chung với fe – giữ khớp với:
+ * - fe/lib/format.ts (VN_PHONE_RE)
+ * - fe/lib/delivery.ts (DELIVERY_SLOTS, slotLabel)
+ * - fe/components/cart/CheckoutForm.tsx (LEAD_HOURS = 2 → khung giờ bắt đầu ≥ 120 phút sau lúc đặt, AGENTS §7)
+ */
+export const VN_PHONE_RE = /^(0|\+84)(3|5|7|8|9)\d{8}$/
+
+export const DELIVERY_SLOTS = [8, 10, 12, 14, 16, 18] as const
+export const LEAD_MINUTES = 120
+/** fe chỉ cho chọn ngày giao trong 60 ngày tới */
+export const MAX_DAYS_AHEAD = 60
+
+export const TIME_ZONE = 'Asia/Ho_Chi_Minh'
+
+/** 8 → "08:00 – 10:00" */
+export const slotLabel = (h: number) =>
+  `${String(h).padStart(2, '0')}:00 – ${String(h + 2).padStart(2, '0')}:00`
+
+/** Việt Nam không có giờ mùa hè: UTC+7 cố định */
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000
+
+/** "YYYY-MM-DD" của một thời điểm theo giờ Việt Nam */
+export const vnDateKey = (d: Date) => new Date(d.getTime() + VN_OFFSET_MS).toISOString().slice(0, 10)
+
+/** Thời điểm (UTC) của giờ `h`:00 ngày `dateKey` theo giờ Việt Nam */
+export const vnDateTime = (dateKey: string, h = 0) =>
+  new Date(Date.parse(`${dateKey}T00:00:00Z`) - VN_OFFSET_MS + h * 60 * 60 * 1000)
+
+/** dd/mm/yyyy theo giờ Việt Nam (AGENTS §6) */
+export const formatDateVN = (d: Date | string) => {
+  const [y, m, day] = vnDateKey(new Date(d)).split('-')
+  return `${day}/${m}/${y}`
+}
+
+export const formatPrice = (value: number) =>
+  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value)
+
+/** Kiểm tra ngày + khung giờ giao. Trả về chuỗi lỗi tiếng Việt, hoặc null nếu hợp lệ. */
+export const checkDeliveryTime = (dateKey: string, slot: number, now = new Date()): string | null => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return 'Ngày giao không hợp lệ'
+  if (!DELIVERY_SLOTS.includes(slot as (typeof DELIVERY_SLOTS)[number])) return 'Khung giờ giao không hợp lệ'
+  const start = vnDateTime(dateKey, slot)
+  if (start.getTime() - now.getTime() < LEAD_MINUTES * 60 * 1000)
+    return 'Khung giờ giao phải bắt đầu sau thời điểm đặt ít nhất 120 phút'
+  if (vnDateTime(dateKey).getTime() > vnDateTime(vnDateKey(now)).getTime() + MAX_DAYS_AHEAD * 86_400_000)
+    return `Chỉ nhận đơn giao trong ${MAX_DAYS_AHEAD} ngày tới`
+  return null
+}
+
+/** Bỏ dấu tiếng Việt, kebab-case (slug route – AGENTS §6) */
+export const slugify = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
+/** Id của giá trị relationship (có thể là id hoặc document đã populate) */
+export const relId = (v: unknown): string | undefined => {
+  if (!v) return undefined
+  if (typeof v === 'string' || typeof v === 'number') return String(v)
+  if (typeof v === 'object' && 'id' in v) return String((v as { id: string | number }).id)
+  return undefined
+}
+
+/**
+ * Nhóm Quà tặng chia 4 gói theo giá (REQUIREMENTS mục 5 + 14.13, chốt 11/12/2026).
+ * Giữ khớp fe/config/giftPackages.ts. Khoảng: từ `from` (gồm) đến dưới mức kế tiếp.
+ */
+export const GIFT_CATEGORY = 'qua-tang'
+export const GIFT_PACKAGE_TIERS = [
+  { slug: 'goi-tieu-chuan', name: 'Gói tiêu chuẩn', from: 0 },
+  { slug: 'goi-pho-thong', name: 'Gói phổ thông', from: 500_000 },
+  { slug: 'goi-cao-cap', name: 'Gói cao cấp', from: 1_200_000 },
+  { slug: 'goi-vip', name: 'Gói VIP', from: 2_500_000 },
+] as const
+
+/** Gói theo giá; chưa có giá → undefined (quản trị tự chọn) */
+export const giftPackageFor = (price: number | null | undefined): string | undefined => {
+  if (price == null) return undefined
+  let slug: string | undefined
+  for (const t of GIFT_PACKAGE_TIERS) if (price >= t.from) slug = t.slug
+  return slug
+}
