@@ -3,7 +3,22 @@ import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { getPolicyContent } from '@/lib/cms'
 import { policySectionHref } from '@/config/policy'
+import { metaDescription } from '@/lib/seo'
 import { PolicySectionView } from '@/components/policy/PolicyView'
+import type { PolicySection } from '@/config/policyContent'
+
+/** Mô tả meta riêng cho từng mục (cắt ≤ 160 ký tự ở metaDescription) */
+function sectionSummary(s: PolicySection) {
+  const parts: string[] = []
+  for (const b of s.blocks) {
+    if (b.kind === 'list') for (const i of b.items) parts.push(i.text ? [i.label, i.text].filter(Boolean).join(': ') : i.label ? `${i.label}.` : '')
+    else parts.push(`${b.caption}.`)
+  }
+  const rest = parts.filter(Boolean).join(' ')
+  // Đoạn dẫn đủ ý thì dùng luôn; đoạn dẫn kết thúc bằng ":" thì nối tiếp các dòng đầu
+  if (s.intro) return s.intro.trim().endsWith(':') ? `${s.intro} ${rest}` : s.intro
+  return `${s.title}: ${rest}`
+}
 
 export async function generateStaticParams() {
   const { sections } = await getPolicyContent()
@@ -14,7 +29,9 @@ export async function generateMetadata({ params }: PageProps<'/chinh-sach-ban-ha
   const { muc } = await params
   const { title, lead, sections } = await getPolicyContent()
   const s = sections.find((x) => x.id === muc)
-  return s ? { title: `${s.title} – ${title}`, description: s.intro || lead } : { title }
+  return s
+    ? { title: `${s.title} – ${title}`, description: metaDescription(sectionSummary(s)), alternates: { canonical: policySectionHref(s.id) } }
+    : { title, description: metaDescription(lead) }
 }
 
 /**

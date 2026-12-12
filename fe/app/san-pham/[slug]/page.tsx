@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { siteConfig } from '@/config/site'
 import { getCatalog } from '@/lib/cms'
+import { metaDescription } from '@/lib/seo'
 import { imageCropStyle, originLabel, sortProducts } from '@/lib/catalog'
 import { nb, priceText } from '@/lib/format'
 import { Section } from '@/components/common/Section'
@@ -24,12 +25,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<'/san-pham/[slug]'>): Promise<Metadata> {
   const { slug } = await params
-  const p = (await getCatalog()).getProductBySlug(slug)
-  if (!p) return { title: 'Không tìm thấy sản phẩm' }
+  const catalog = await getCatalog()
+  const p = catalog.getProductBySlug(slug)
+  if (!p) return { title: 'Không tìm thấy sản phẩm', robots: { index: false } }
+  const cat = catalog.categoryById[p.category]?.name
+  const description =
+    metaDescription([p.short, p.description].filter((t, i, a) => t && !(i > 0 && a[0] && t.startsWith(a[0]))).join(' ')) ??
+    metaDescription(`${p.name}${cat ? ` – ${cat}` : ''} tại ${siteConfig.name}. Đặt online, Ngọc An xác nhận đơn qua điện thoại hoặc Zalo trước khi giao.`)
   return {
-    title: p.name,
-    description: p.short,
-    openGraph: { images: [p.images[0]] },
+    title: cat ? `${p.name} – ${cat}` : p.name,
+    description,
+    alternates: { canonical: `/san-pham/${p.slug}` },
+    openGraph: { title: p.name, description, images: p.images.slice(0, 1) },
   }
 }
 

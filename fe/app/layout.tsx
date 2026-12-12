@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/seo'
 import type { Metadata, Viewport } from 'next'
 import { Be_Vietnam_Pro, Lora } from 'next/font/google'
 import { Suspense } from 'react'
@@ -28,8 +29,8 @@ const heading = Lora({
 })
 
 export const metadata: Metadata = {
-  // TODO(xac-nhan): đặt NEXT_PUBLIC_SITE_URL = tên miền thật khi go-live
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  // TODO(xac-nhan): đặt NEXT_PUBLIC_SITE_URL = tên miền thật khi go-live (lib/seo.ts)
+  metadataBase: new URL(siteUrl()),
   title: {
     default: `${siteConfig.name} – ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,

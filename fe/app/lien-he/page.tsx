@@ -22,6 +22,7 @@ import {
 export const metadata: Metadata = {
   title: 'Liên hệ',
   description: 'Liên hệ Ngọc An Farmers Market qua Zalo, điện thoại, Facebook, TikTok hoặc xem đường đi trên Google Maps.',
+  alternates: { canonical: '/lien-he' },
 }
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties

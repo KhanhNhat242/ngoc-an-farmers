@@ -8,7 +8,8 @@ import { EMPTY_FILTERS } from '@/lib/productFilters'
 export const metadata: Metadata = {
   title: 'Sản phẩm',
   description:
-    'Hoa tươi, trái cây Việt, Nutrition – đặc sản OCOP, quà tặng & mâm lễ, cây xanh phong thủy và sản phẩm nhà Ngọc An. Lọc theo nhóm, theo dịp và khoảng giá.',
+    'Hoa tươi, trái cây Việt, sản phẩm thực dưỡng – đặc sản OCOP, giỏ quà tặng, mâm lễ, cây xanh và sản phẩm nhà Ngọc An. Lọc theo nhóm, dịp tặng và khoảng giá.',
+  alternates: { canonical: '/san-pham' },
 }
 
 export default function ProductsPage() {

@@ -4,6 +4,7 @@ import CheckoutForm from '@/components/cart/CheckoutForm'
 
 export const metadata: Metadata = {
   title: 'Đặt hàng',
+  description: 'Điền thông tin người nhận, chọn ngày và khung giờ giao. Ngọc An xác nhận đơn qua điện thoại hoặc Zalo trước khi giao.',
   robots: { index: false },
 }
 

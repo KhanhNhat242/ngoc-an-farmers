@@ -5,6 +5,7 @@ import CartView from '@/components/cart/CartView'
 
 export const metadata: Metadata = {
   title: 'Giỏ hàng',
+  description: 'Kiểm tra sản phẩm, số lượng trong giỏ hàng Ngọc An Farmers Market trước khi chọn ngày giờ giao.',
   robots: { index: false },
 }
 
