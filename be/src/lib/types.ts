@@ -1,4 +1,5 @@
 import type { ObjectId } from 'mongodb'
+import type { PricedGiftAddon } from './shared'
 
 /**
  * Kiểu document trong MongoDB. Nhóm, nhóm con, dịp tham chiếu nhau theo slug (slug khóa sau khi tạo);
@@ -97,7 +98,19 @@ export type ProductDoc = {
 export type OrderStatus = 'moi' | 'da-xac-nhan' | 'dang-giao' | 'hoan-tat' | 'huy'
 export type OrderChannel = 'web' | 'phone' | 'zalo' | 'store'
 
-export type OrderItem = { productId: string; slug: string; name: string; unit: string; unitPrice: number; quantity: number; lineTotal: number }
+export type OrderItem = {
+  productId: string
+  slug: string
+  name: string
+  unit: string
+  /** Giá sản phẩm (chưa gồm nâng cấp) */
+  unitPrice: number
+  quantity: number
+  /** Nâng cấp quà tặng đã chọn cho 1 sản phẩm (REQUIREMENTS 14.14); total đã nhân số lượng hạng mục */
+  addons?: PricedGiftAddon[]
+  /** = (unitPrice + tổng phụ thu 1 sản phẩm) × quantity */
+  lineTotal: number
+}
 
 export type OrderDoc = {
   _id: ObjectId

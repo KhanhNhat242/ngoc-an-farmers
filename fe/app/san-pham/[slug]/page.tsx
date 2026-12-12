@@ -13,6 +13,9 @@ import ProductCarousel from '@/components/product/ProductCarousel'
 import CertBadges, { CERT_LABELS, CERT_NOTES, hasCertLogo, showCerts } from '@/components/product/CertBadges'
 import ProductCard from '@/components/product/ProductCard'
 import BuyBox from '@/components/product/BuyBox'
+import { GiftAddonSlot, GiftAddonsProvider } from '@/components/product/GiftAddonsState'
+import { isGiftProduct } from '@/config/giftAddons'
+import GiftPerks from '@/components/product/GiftPerks'
 
 export async function generateStaticParams() {
   const { products } = await getCatalog()
@@ -100,6 +103,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
             </ol>
           </nav>
 
+          <GiftAddonsProvider>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16">
             {/* Ảnh: ảnh chính lớn; có thêm ảnh thì xếp cột ảnh phụ bên cạnh (bố cục theo mẫu khách gửi) */}
             <div className="hero-in">
@@ -213,23 +217,41 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                   TODO(xac-nhan): logo chứng nhận certSample đang hiện như thật – thay bằng chứng nhận đã xác nhận trước go-live */}
 
               {p.price !== null ? (
-                <BuyBox slug={p.slug} name={p.name} />
+                <>
+                  {/* Ưu đãi quà tặng ngay dưới giá, trước khung nâng cấp/nút mua */}
+                  {isGiftProduct(p) && <GiftPerks />}
+                  <BuyBox
+                    slug={p.slug}
+                    name={p.name}
+                    price={p.price}
+                    unit={p.unit}
+                    gift={isGiftProduct(p)}
+                    side={
+                      <ZaloButton className="px-3! sm:px-6!">
+                        <span className="sm:hidden">Zalo</span>
+                        <span className="max-sm:hidden">Đặt nhanh qua Zalo</span>
+                      </ZaloButton>
+                    }
+                  />
+                </>
               ) : (
-                <p className="mt-4 max-w-[34rem] text-[0.9375rem] text-muted">
-                  {nb('Giá thay đổi theo mùa và cách phối giỏ. Nhắn Zalo để Ngọc An báo giá và gửi ảnh mẫu.')}
-                </p>
+                <>
+                  <p className="mt-4 max-w-[34rem] text-[0.9375rem] text-muted">
+                    {nb('Giá thay đổi theo mùa và cách phối giỏ. Nhắn Zalo để Ngọc An báo giá và gửi ảnh mẫu.')}
+                  </p>
+                  <ZaloButton className="mt-3 w-full sm:w-auto">Hỏi giá qua Zalo</ZaloButton>
+                </>
               )}
-
-              <a
-                href={siteConfig.links.zalo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn mt-3 w-full border-[1.5px] border-[#0068FF] text-[#0057D6] hover:bg-[#0068FF] hover:text-white hover:[--zalo-text:#0068FF] sm:w-auto"
-              >
-                <IconZalo className="h-6 w-6" /> {p.price === null ? 'Hỏi giá qua Zalo' : 'Đặt nhanh qua Zalo'}
-              </a>
             </div>
           </div>
+          {/* Quà tặng: khung chọn nâng cấp trải hết chiều ngang dưới ảnh + thông tin (màn lớn; không phụ thuộc số ảnh).
+              Màn nhỏ BuyBox tự hiện khung ngay trên nút mua */}
+          {p.price !== null && isGiftProduct(p) && (
+            <div className="mt-4 hidden lg:block">
+              <GiftAddonSlot wide />
+            </div>
+          )}
+          </GiftAddonsProvider>
         </div>
       </section>
 
@@ -245,6 +267,20 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
         </Section>
       )}
     </>
+  )
+}
+
+/** Nút Zalo viền xanh (màu nhận diện Zalo) */
+function ZaloButton({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <a
+      href={siteConfig.links.zalo}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`btn border-[1.5px] border-[#0068FF] text-[#0057D6] hover:bg-[#0068FF] hover:text-white hover:[--zalo-text:#0068FF] ${className ?? ''}`}
+    >
+      <IconZalo className="h-6 w-6" /> {children}
+    </a>
   )
 }
 

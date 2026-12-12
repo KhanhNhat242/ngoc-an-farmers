@@ -3,6 +3,7 @@
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { clearSessionCookie, setSessionCookie } from '@/lib/auth/current'
+import { devQuickLogin } from '@/lib/auth/devLogin'
 import { AppError } from '@/lib/errors'
 import { cmsPublicUrl } from '@/lib/revalidate'
 import { login, logout, requestPasswordReset, resetPassword, SESSION_COOKIE, setupFirstAdmin } from '@/services/auth'
@@ -21,10 +22,23 @@ const safeNext = (v: FormDataEntryValue | null) => (typeof v === 'string' && /^\
 export async function loginAction(_prev: AuthState, form: FormData): Promise<AuthState> {
   const email = String(form.get('email') ?? '')
   try {
-    const { token } = await login({ email, password: form.get('password') })
-    await setSessionCookie(token)
+    const s = await login({ email, password: form.get('password'), remember: form.get('remember') === 'on' })
+    await setSessionCookie(s.token, s.remember ? s.expiresAt : undefined)
   } catch (err) {
     return fail(err, email)
+  }
+  redirect(safeNext(form.get('next')))
+}
+
+/** Đăng nhập nhanh (chỉ khi chạy dev): lấy tài khoản từ be/.env, vẫn kiểm tra mật khẩu như thường */
+export async function quickLoginAction(_prev: AuthState, form: FormData): Promise<AuthState> {
+  const dev = devQuickLogin()
+  if (!dev) return { error: 'Đăng nhập nhanh chỉ dùng khi chạy dev và đã đặt DEV_LOGIN_EMAIL, DEV_LOGIN_PASSWORD trong be/.env.' }
+  try {
+    const s = await login({ ...dev, remember: form.get('remember') === 'on' })
+    await setSessionCookie(s.token, s.remember ? s.expiresAt : undefined)
+  } catch (err) {
+    return fail(err)
   }
   redirect(safeNext(form.get('next')))
 }

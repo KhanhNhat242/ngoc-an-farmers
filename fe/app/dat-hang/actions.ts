@@ -2,7 +2,7 @@
 
 /**
  * Gửi đơn từ form đặt hàng lên CMS (REQUIREMENTS F14c).
- * POST /api/public/orders với header x-api-key (key tạo ở CMS → Cài đặt, chỉ được tạo đơn) – CMS_API_KEY chỉ có ở server, không lộ ra trình duyệt.
+ * POST /api/public/orders với header x-api-key (CMS_API_KEY, trùng be/.env, chỉ được tạo đơn) – CMS_API_KEY chỉ có ở server, không lộ ra trình duyệt.
  * CMS tự tính lại giá, kiểm tra khung giờ ≥ 120 phút; web không thu thông tin thanh toán (AGENTS §4, §7).
  */
 
@@ -15,7 +15,8 @@ export type OrderInput = {
   slot: number
   message?: string
   note?: string
-  items: { slug: string; qty: number }[]
+  /** addons: nâng cấp quà tặng (REQUIREMENTS 14.14) – CMS tự tính lại phụ thu */
+  items: { slug: string; qty: number; addons?: { id: string; qty: number }[] }[]
 }
 
 /** offline = CMS không phản hồi → vẫn cho khách gửi đơn qua Zalo; ngược lại là lỗi dữ liệu, khách sửa form */
@@ -42,7 +43,7 @@ export async function submitOrder(input: OrderInput): Promise<OrderResult> {
         slot: input.slot,
         message: input.message || undefined,
         note: input.note || undefined,
-        items: input.items.map((i) => ({ slug: i.slug, qty: i.qty })),
+        items: input.items.map((i) => ({ slug: i.slug, qty: i.qty, ...(i.addons?.length ? { addons: i.addons.map((a) => ({ id: a.id, qty: a.qty })) } : {}) })),
       }),
     })
     const body = (await res.json().catch(() => null)) as { code?: string; error?: string } | null

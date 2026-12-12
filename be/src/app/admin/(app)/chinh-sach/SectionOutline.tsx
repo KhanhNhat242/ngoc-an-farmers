@@ -1,9 +1,11 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useConfirm } from '@/components/ui/Confirm'
 import { Button, IconButton, buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { slugify } from '@/lib/shared'
-import type { PolicyValue } from './PolicyForm'
+import { LEAVE_DIRTY, type PolicyValue } from './PolicyForm'
 
 /**
  * Mục lục trang Chính sách (trang tổng /admin/chinh-sach): kéo thả (hoặc nút lên/xuống) để đổi thứ tự, thêm/xóa mục.
@@ -24,6 +26,8 @@ export function SectionOutline({
   dirty: boolean
   errors: Record<string, string>
 }) {
+  const confirm = useConfirm()
+  const router = useRouter()
   const [drag, setDrag] = useState<number | null>(null)
   const [over, setOver] = useState<number | null>(null)
 
@@ -44,8 +48,14 @@ export function SectionOutline({
       const blank = { label: '', text: 'Nhập nội dung', anchor: '', sub: [] }
       return { ...s, sections: [...s.sections, { title: 'Mục mới', anchor, intro: '', blocks: [{ blockType: 'list' as const, items: [blank] }] }] }
     })
-  const remove = (i: number) => {
-    if (!window.confirm(`Xóa mục “${v.sections[i].title || `Mục ${i + 1}`}” và toàn bộ nội dung trong mục?`)) return
+  const remove = async (i: number) => {
+    const ok = await confirm({
+      title: `Xóa mục “${v.sections[i].title || `Mục ${i + 1}`}”?`,
+      message: 'Toàn bộ nội dung trong mục sẽ bị xóa. Có thể bấm Ctrl+Z để lấy lại trước khi lưu.',
+      confirmLabel: 'Xóa mục',
+      danger: true,
+    })
+    if (!ok) return
     setV((s) => ({ ...s, sections: s.sections.filter((_, j) => j !== i) }))
   }
 
@@ -96,8 +106,10 @@ export function SectionOutline({
             {saved.includes(s.anchor) ? (
               <Link
                 href={`/admin/chinh-sach/${s.anchor}`}
-                onClick={(e) => {
-                  if (dirty && !window.confirm('Trang này còn thay đổi chưa lưu (thứ tự, thêm/xóa mục…). Mở trang sửa mục sẽ bỏ các thay đổi đó. Tiếp tục?')) e.preventDefault()
+                onClick={async (e) => {
+                  if (!dirty) return
+                  e.preventDefault()
+                  if (await confirm(LEAVE_DIRTY)) router.push(`/admin/chinh-sach/${s.anchor}`)
                 }}
                 className={buttonClass('secondary', 'sm', '!min-h-8 shrink-0')}
               >

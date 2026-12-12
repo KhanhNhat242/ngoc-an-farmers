@@ -1,4 +1,4 @@
-import { formatDateVN, formatPrice, slotLabel } from '@/lib/shared'
+import { formatDateVN, formatPrice, giftAddonLabel, slotLabel } from '@/lib/shared'
 import { cmsPublicUrl } from '@/lib/revalidate'
 import type { OrderDoc } from '@/lib/types'
 import { escapeHtml as h } from './html'
@@ -13,7 +13,7 @@ export async function notifyNewOrder(order: OrderDoc) {
   const rows = order.items
     .map(
       (i) =>
-        `<tr><td style="padding:6px 8px;border-bottom:1px solid #EFE8DC">${h(i.name)}</td><td style="padding:6px 8px;border-bottom:1px solid #EFE8DC;text-align:center">${i.quantity} ${h(i.unit)}</td><td style="padding:6px 8px;border-bottom:1px solid #EFE8DC;text-align:right">${formatPrice(i.lineTotal)}</td></tr>`,
+        `<tr><td style="padding:6px 8px;border-bottom:1px solid #EFE8DC">${h(i.name)}${i.addons?.length ? `<br><small style="color:#75604E">Nâng cấp: ${h(i.addons.map(giftAddonLabel).join(' · '))}</small>` : ''}</td><td style="padding:6px 8px;border-bottom:1px solid #EFE8DC;text-align:center">${i.quantity} ${h(i.unit)}</td><td style="padding:6px 8px;border-bottom:1px solid #EFE8DC;text-align:right">${formatPrice(i.lineTotal)}</td></tr>`,
     )
     .join('')
   const recipient = order.recipient?.name || order.recipient?.phone ? `${order.recipient?.name ?? ''} ${order.recipient?.phone ?? ''}`.trim() : ''
@@ -27,7 +27,9 @@ export async function notifyNewOrder(order: OrderDoc) {
       recipient ? `Người nhận: ${recipient}` : '',
       `Giao: ${when}`,
       `Địa chỉ: ${order.address}`,
-      ...order.items.map((i) => `- ${i.name} × ${i.quantity} ${i.unit}: ${formatPrice(i.lineTotal)}`),
+      ...order.items.map(
+        (i) => `- ${i.name} × ${i.quantity} ${i.unit}: ${formatPrice(i.lineTotal)}${i.addons?.length ? `\n  Nâng cấp: ${i.addons.map(giftAddonLabel).join(' · ')}` : ''}`,
+      ),
       `Tạm tính: ${formatPrice(order.subtotal)} (chưa gồm phí giao)`,
       order.message ? `Lời nhắn/thiệp: ${order.message}` : '',
       order.note ? `Ghi chú: ${order.note}` : '',

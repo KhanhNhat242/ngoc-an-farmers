@@ -27,6 +27,19 @@ describe('Đăng nhập', () => {
     expect(await userFromSession('token-gia')).toBeNull()
   })
 
+  it('ghi nhớ đăng nhập → phiên 30 ngày; không ghi nhớ → tối đa 1 ngày', async () => {
+    const now = new Date()
+    const day = 86_400_000
+    const short = await login({ email: 'admin@ngocan.vn', password: PW }, now)
+    expect(short.remember).toBe(false)
+    expect(await userFromSession(short.token, new Date(now.getTime() + day - 60_000))).toMatchObject({ id: admin.id })
+    expect(await userFromSession(short.token, new Date(now.getTime() + day + 60_000))).toBeNull()
+    const long = await login({ email: 'admin@ngocan.vn', password: PW, remember: true }, now)
+    expect(long.remember).toBe(true)
+    expect(await userFromSession(long.token, new Date(now.getTime() + 29 * day))).toMatchObject({ id: admin.id })
+    expect(await userFromSession(long.token, new Date(now.getTime() + 31 * day))).toBeNull()
+  })
+
   it('sai 5 lần → khóa 10 phút, kể cả khi nhập đúng; hết hạn khóa thì đăng nhập lại được', async () => {
     const now = new Date()
     for (let i = 0; i < 4; i++)

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DELIVERY_SLOTS, VN_PHONE_RE } from '@/lib/shared'
+import { DELIVERY_SLOTS, GIFT_ADDONS, VN_PHONE_RE } from '@/lib/shared'
 import { ORDER_CHANNELS, ORDER_STATUSES, values } from '@/lib/options'
 import { optionalText, requiredText } from './common'
 
@@ -19,6 +19,16 @@ const items = z
     z.object({
       slug: z.string().min(1).max(120),
       qty: z.coerce.number().int('Số lượng phải là số nguyên').min(1, 'Số lượng từ 1 đến 999').max(999, 'Số lượng từ 1 đến 999'),
+      // Nâng cấp quà tặng khách chọn (REQUIREMENTS 14.14) – chỉ hợp lệ với sản phẩm Quà tặng, kiểm tra ở service
+      addons: z
+        .array(
+          z.object({
+            id: z.enum(GIFT_ADDONS.map((a) => a.id) as [string, ...string[]], { error: 'Hạng mục nâng cấp không hợp lệ' }),
+            qty: z.coerce.number().int().min(1).max(5).default(1),
+          }),
+        )
+        .max(GIFT_ADDONS.length)
+        .optional(),
     }),
   )
   .min(1, 'Đơn hàng chưa có sản phẩm.')

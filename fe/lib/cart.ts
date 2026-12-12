@@ -3,13 +3,19 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 import { useCatalog } from '@/components/providers/CatalogProvider'
 import type { Product } from '@/types'
+import { giftAddonsTotal, isGiftProduct, normalizeGiftAddons, type GiftAddonPick } from '@/config/giftAddons'
 
 /**
  * Giỏ hàng lưu localStorage, an toàn SSR: server snapshot luôn là giỏ rỗng,
  * client đọc localStorage sau hydrate (useSyncExternalStore) → không lệch hydrate.
  */
 
-export type CartLine = { slug: string; qty: number }
+/** addons: nâng cấp quà tặng (REQUIREMENTS 14.14). Cùng sản phẩm, khác lựa chọn → 2 dòng riêng */
+export type CartLine = { slug: string; qty: number; addons?: GiftAddonPick[] }
+
+/** Khóa 1 dòng giỏ: slug + lựa chọn nâng cấp */
+export const lineKey = (slug: string, addons?: readonly GiftAddonPick[]) =>
+  addons?.length ? `${slug}|${addons.map((a) => `${a.id}:${a.qty}`).join(',')}` : slug
 
 const KEY = 'ngocan-cart-v1'
 const EMPTY: CartLine[] = []
@@ -55,6 +61,8 @@ function subscribe(listener: () => void) {
   }
 }
 
+const keyOf = (l: CartLine) => lineKey(l.slug, normalizeGiftAddons(l.addons))
+
 const noopSubscribe = () => () => {}
 
 /** true sau khi client đã hydrate – dùng để tránh nháy "giỏ trống" */
@@ -66,7 +74,14 @@ export function useHydrated() {
   )
 }
 
-export type CartItem = CartLine & { product: Product; lineTotal: number }
+export type CartItem = CartLine & {
+  key: string
+  product: Product
+  addons: GiftAddonPick[]
+  /** Giá 1 sản phẩm gồm phụ thu nâng cấp */
+  unitPrice: number
+  lineTotal: number
+}
 
 export function useCart() {
   const lines = useSyncExternalStore(subscribe, read, () => EMPTY)
@@ -76,7 +91,11 @@ export function useCart() {
     () =>
       lines.flatMap((l) => {
         const product = getProductBySlug(l.slug)
-        return product ? [{ ...l, product, lineTotal: (product.price ?? 0) * l.qty }] : []
+        if (!product) return []
+        // Sản phẩm không còn thuộc Quà tặng → bỏ lựa chọn nâng cấp
+        const addons = isGiftProduct(product) ? normalizeGiftAddons(l.addons) : []
+        const unitPrice = (product.price ?? 0) + giftAddonsTotal(addons)
+        return [{ ...l, key: lineKey(l.slug, addons), product, addons, unitPrice, lineTotal: unitPrice * l.qty }]
       }),
     [lines, getProductBySlug],
   )
@@ -84,30 +103,27 @@ export function useCart() {
   const count = items.reduce((s, i) => s + i.qty, 0)
   const total = items.reduce((s, i) => s + i.lineTotal, 0)
 
-  const add = useCallback((slug: string, qty = 1) => {
+  const add = useCallback((slug: string, qty = 1, addons?: readonly GiftAddonPick[]) => {
+    const picks = normalizeGiftAddons(addons)
+    const key = lineKey(slug, picks)
     const cur = read()
-    const found = cur.find((l) => l.slug === slug)
+    const found = cur.find((l) => keyOf(l) === key)
     write(
       found
-        ? cur.map((l) =>
-            l.slug === slug ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l,
-          )
-        : [...cur, { slug, qty: Math.min(MAX_QTY, qty) }],
+        ? cur.map((l) => (keyOf(l) === key ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l))
+        : [...cur, { slug, qty: Math.min(MAX_QTY, qty), ...(picks.length ? { addons: picks } : {}) }],
     )
   }, [])
 
-  const setQty = useCallback((slug: string, qty: number) => {
+  /** key: CartItem.key (slug + lựa chọn nâng cấp) */
+  const setQty = useCallback((key: string, qty: number) => {
     const q = Math.max(0, Math.min(MAX_QTY, Math.round(qty)))
     const cur = read()
-    write(
-      q === 0
-        ? cur.filter((l) => l.slug !== slug)
-        : cur.map((l) => (l.slug === slug ? { ...l, qty: q } : l)),
-    )
+    write(q === 0 ? cur.filter((l) => keyOf(l) !== key) : cur.map((l) => (keyOf(l) === key ? { ...l, qty: q } : l)))
   }, [])
 
-  const remove = useCallback((slug: string) => {
-    write(read().filter((l) => l.slug !== slug))
+  const remove = useCallback((key: string) => {
+    write(read().filter((l) => keyOf(l) !== key))
   }, [])
 
   const clear = useCallback(() => write([]), [])

@@ -10,14 +10,27 @@ export type CmsOp = { op: 'insert' | 'remove'; path: string; index: number; kind
 
 /**
  * Thanh nút của 1 vùng sửa (vd. Mục lục, Nội dung): đặt làm con đầu của phần tử có class `cms-zone`;
- * chỉ hiện ở góc trên bên trái khi rê chuột vào vùng đó (CSS trong EditBridge). `hint`: ghi chú phím tắt.
+ * chỉ hiện ở góc trên bên trái khi rê chuột vào vùng đó và bám theo khi cuộn xuống (ngay dưới header) (CSS trong EditBridge). `hint`: ghi chú phím tắt.
+ * `toggle`: nút bật/tắt chế độ sửa chữ của vùng – chữ trong vùng gắn data-cms-lazy="<đường dẫn>" chỉ sửa được sau khi bấm
+ * (EditBridge đổi data-cms-lazy → data-cms, thêm class cms-editing cho vùng); bấm lần nữa ("Xong") thì khóa lại.
  */
-export function EditToolbar({ label, ops, hint }: { label: string; ops: CmsOp[]; hint?: string }) {
+export function EditToolbar({ label, ops, hint, toggle }: { label: string; ops: CmsOp[]; hint?: string; toggle?: string }) {
   return (
-    <div className="cms-zone-bar" contentEditable={false} suppressContentEditableWarning>
+    // cms-zone-pin: dải cao 0 dính khi cuộn (sticky) → thanh nút đi theo màn hình suốt chiều cao vùng
+    <div className="cms-zone-pin" contentEditable={false} suppressContentEditableWarning>
+    <div className="cms-zone-bar">
       <span className="cms-zone-label">{label}</span>
+      {toggle && (
+        <span className="cms-ops">
+          <button type="button" className="cms-op cms-toggle" data-cms-toggle="">
+            <span className="cms-toggle-off">{toggle}</span>
+            <span className="cms-toggle-on">✓ Xong</span>
+          </button>
+        </span>
+      )}
       <EditOps ops={ops} />
       {hint && <span className="cms-zone-hint">{hint}</span>}
+    </div>
     </div>
   )
 }

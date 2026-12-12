@@ -10,6 +10,14 @@ import { ContentShell, useContentForm, type ContentHeader } from '@/components/a
 import type { ArrayOp, PreviewInfo } from '@/components/admin/VisualEditor'
 import { saveContentAction } from '../content-actions'
 import { SectionOutline } from './SectionOutline'
+import { useConfirm } from '@/components/ui/Confirm'
+
+/** Hỏi trước khi rời trang còn thay đổi chưa lưu (dùng chung với SectionOutline) */
+export const LEAVE_DIRTY = {
+  title: 'Rời trang khi chưa lưu?',
+  message: 'Các thay đổi chưa lưu ở trang này sẽ bị bỏ. Muốn giữ thì bấm “Không, quay lại” rồi “Lưu và cập nhật web”.',
+  confirmLabel: 'Rời trang, bỏ thay đổi',
+}
 
 type Line = { label: string; text: string; anchor: string }
 type Item = Line & { sub: Line[] }
@@ -59,8 +67,18 @@ const RULE_NOTICE = (
   </Notice>
 )
 
+/** Tiêu đề chung + mô tả của cả trang Chính sách */
+function PageFields({ v, setV, errors }: { v: PolicyValue; setV: (f: (s: PolicyValue) => PolicyValue) => void; errors: Record<string, string> }) {
+  return (
+    <div className="grid gap-4">
+      <TextField label="Tiêu đề chung" hint="Hiện ở đường dẫn trên banner mỗi mục và tiêu đề tab trình duyệt." required value={v.title} onValue={(x) => setV((s) => ({ ...s, title: x }))} maxLength={120} error={errors.title} />
+      <TextAreaField label="Mô tả" hint="Không hiện trên trang; dùng làm mô tả cho Google khi mục không có đoạn mở đầu." required rows={3} maxLength={600} value={v.lead} onValue={(x) => setV((s) => ({ ...s, lead: x }))} error={errors.lead} />
+    </div>
+  )
+}
+
 /**
- * /admin/chinh-sach: tiêu đề chung, mô tả và mục lục (thêm, kéo đổi thứ tự, xóa). Web không có trang tổng
+ * /admin/chinh-sach (chỉ khi chưa có mục nào; có mục thì chuyển thẳng tới mục 1): tiêu đề chung, mô tả và mục lục (thêm, kéo đổi thứ tự, xóa). Web không có trang tổng
  * (/chinh-sach-ban-hang chuyển tới mục đầu) nên khung xem trước hiện mục đầu tiên.
  * Nội dung từng mục sửa ở trang riêng /admin/chinh-sach/<mã mục> (PolicySectionForm).
  */
@@ -83,10 +101,7 @@ export function PolicyOverviewForm({ initial, preview, previewOff, header }: { h
       <div className="flex flex-col gap-6">
         {RULE_NOTICE}
         <Card>
-          <div className="grid gap-4">
-            <TextField label="Tiêu đề chung" hint="Hiện ở đường dẫn trên banner mỗi mục và tiêu đề tab trình duyệt." required value={v.title} onValue={(x) => setV((s) => ({ ...s, title: x }))} maxLength={120} error={errors.title} />
-            <TextAreaField label="Mô tả" hint="Không hiện trên trang; dùng làm mô tả cho Google khi mục không có đoạn mở đầu." required rows={3} maxLength={600} value={v.lead} onValue={(x) => setV((s) => ({ ...s, lead: x }))} error={errors.lead} />
-          </div>
+          <PageFields v={v} setV={setV} errors={errors} />
         </Card>
         <div className="max-w-xl">{outline}</div>
       </div>
@@ -100,16 +115,17 @@ export function PolicyOverviewForm({ initial, preview, previewOff, header }: { h
  */
 function usePolicyNavigate(dirty: boolean, current?: string) {
   const router = useRouter()
+  const confirm = useConfirm()
   return useCallback(
-    (path: string) => {
+    async (path: string) => {
       const m = /^\/chinh-sach-ban-hang\/([^/]+)\/?$/.exec(path)
       if (!m) return
       const anchor = decodeURIComponent(m[1])
       if (anchor === current) return
-      if (dirty && !window.confirm('Có thay đổi chưa lưu. Rời trang này và bỏ các thay đổi đó?')) return
+      if (dirty && !(await confirm(LEAVE_DIRTY))) return
       router.push(`/admin/chinh-sach/${encodeURIComponent(anchor)}`)
     },
-    [dirty, current, router],
+    [dirty, current, router, confirm],
   )
 }
 
@@ -185,6 +201,9 @@ export function PolicySectionForm({ initial, index, preview, previewOff, header 
         {RULE_NOTICE}
         <Card>
           <SectionFields sec={sec} si={cur} upSec={upSec} errors={errors} />
+        </Card>
+        <Card title="Thông tin chung của trang" description="Dùng cho mọi mục.">
+          <PageFields v={v} setV={setV} errors={errors} />
         </Card>
       </div>
     </ContentShell>

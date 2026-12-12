@@ -57,6 +57,38 @@ describe('Đơn hàng từ website', () => {
   })
 })
 
+describe('Nâng cấp quà tặng (14.14)', () => {
+  it('phụ thu tính lại ở server theo 1 sản phẩm × số lượng; giỏ mây tăng giá khi chọn size lớn; "theo thời giá" không cộng', async () => {
+    const c = await collections()
+    await c.subcategories.insertOne({ _id: new ObjectId(), slug: 'goi-pho-thong', name: 'Gói phổ thông', category: 'qua-tang', order: 2, updatedAt: new Date() })
+    await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ trái cây Sum Vầy', category: 'qua-tang', price: 800000 }))
+    const addons = [
+      { id: 'gio-lon', qty: 1 },
+      { id: 'gio-may', qty: 1 },
+      { id: 'thu-tot-nghiep', qty: 2 },
+      { id: 'phu-kien-khac', qty: 1 },
+    ]
+    const o = await createWebOrder(order({ items: [{ slug: 'gio-trai-cay-sum-vay', qty: 2, addons }, { slug: 'bo-hong-do', qty: 1 }] }), NOW)
+    // 1 giỏ: 800.000 + 35.000 + 60.000 + 2 × 120.000 = 1.135.000
+    expect(o.items[0]).toMatchObject({ unitPrice: 800000, quantity: 2, lineTotal: 2270000 })
+    expect(o.items[0].addons?.map((a) => [a.id, a.total])).toEqual([
+      ['gio-lon', 35000],
+      ['gio-may', 60000],
+      ['thu-tot-nghiep', 240000],
+      ['phu-kien-khac', 0],
+    ])
+    expect(o.items[1].addons).toBeUndefined()
+    expect(o.subtotal).toBe(2270000 + 350000)
+  })
+
+  it('sản phẩm không thuộc Quà tặng hoặc hạng mục lạ → từ chối', async () => {
+    await expect(createWebOrder(order({ items: [{ slug: 'bo-hong-do', qty: 1, addons: [{ id: 'den-led', qty: 1 }] }] }), NOW)).rejects.toMatchObject({
+      message: expect.stringContaining('không có tùy chọn nâng cấp'),
+    })
+    await expect(createWebOrder(order({ items: [{ slug: 'bo-hong-do', qty: 1, addons: [{ id: 'kim-cuong', qty: 1 }] }] }), NOW)).rejects.toMatchObject({ status: 400 })
+  })
+})
+
 describe('Xử lý đơn trong trang quản trị', () => {
   it('đổi trạng thái ghi lịch sử kèm người đổi; nhân viên không xóa được đơn', async () => {
     const o = await createWebOrder(order(), NOW)

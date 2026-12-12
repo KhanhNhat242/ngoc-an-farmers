@@ -8,6 +8,7 @@ import { requireUser } from '@/lib/auth/current'
 import { can } from '@/lib/auth/permissions'
 import { AppError } from '@/lib/errors'
 import { dateKeyVN, dateTimeVN, formatPrice, slotLabel } from '@/lib/format'
+import { giftAddonLabel } from '@/lib/shared'
 import { labelOf, ORDER_CHANNELS, ORDER_STATUSES } from '@/lib/options'
 import { getOrder } from '@/services/orders'
 import { OrderPanel } from './OrderPanel'
@@ -65,12 +66,19 @@ export default async function OrderDetail({ params }: PageProps<'/admin/don-hang
           </Card>
           <Card title="Sản phẩm" description="Giá chốt tại thời điểm đặt. Tạm tính chưa gồm phí giao, chưa trừ ưu đãi." bodyClass="">
             <ul className="divide-y divide-line">
-              {o.items.map((i) => (
-                <li key={i.slug} className="flex items-center gap-4 px-5 py-3 sm:px-6">
+              {o.items.map((i, idx) => (
+                <li key={`${i.slug}-${idx}`} className="flex items-center gap-4 px-5 py-3 sm:px-6">
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">{i.name}</span>
+                    {/* Nâng cấp quà tặng khách chọn (REQUIREMENTS 14.14), phụ thu tính cho 1 sản phẩm */}
+                    {i.addons?.length ? (
+                      <span className="mt-0.5 block text-sm text-earth-deep">
+                        Nâng cấp: {i.addons.map(giftAddonLabel).join(' · ')}
+                      </span>
+                    ) : null}
                     <span className="text-sm text-muted tabular-nums">
-                      {formatPrice(i.unitPrice)} × {i.quantity} {i.unit}
+                      {formatPrice(i.unitPrice)}
+                      {i.addons?.length ? ` + ${formatPrice(i.addons.reduce((s, a) => s + a.total, 0))} nâng cấp` : ''} × {i.quantity} {i.unit}
                     </span>
                   </span>
                   <span className="font-semibold tabular-nums">{formatPrice(i.lineTotal)}</span>

@@ -3,7 +3,7 @@ import { collections } from '@/lib/db'
 import { AppError, notFound } from '@/lib/errors'
 import { assertCan, can, type Actor } from '@/lib/auth/permissions'
 import { isFinalStatus, ORDER_NEXT } from '@/lib/options'
-import { checkDeliveryTime, vnDateKey } from '@/lib/shared'
+import { checkDeliveryTime, GIFT_CATEGORY, priceGiftAddons, vnDateKey, type GiftAddonPick, type PricedGiftAddon } from '@/lib/shared'
 import type { OrderChannel, OrderDoc, OrderItem, OrderStatus } from '@/lib/types'
 import { deliverySchema, manualOrderSchema, statusSchema, webOrderSchema } from '@/schemas/order'
 import { optionalText } from '@/schemas/common'
@@ -17,7 +17,7 @@ import { escapeRegex, toObjectId } from './media'
  */
 
 /** Lấy tên + giá hiện tại từ DB; sản phẩm ẩn/không còn/“liên hệ báo giá” → lỗi */
-async function priceItems(lines: { slug: string; qty: number }[]) {
+async function priceItems(lines: { slug: string; qty: number; addons?: { id: string; qty: number }[] }[]) {
   const { products } = await collections()
   const slugs = [...new Set(lines.map((l) => l.slug))]
   const docs = await products.find({ slug: { $in: slugs } }).toArray()
@@ -27,9 +27,26 @@ async function priceItems(lines: { slug: string; qty: number }[]) {
     const p = bySlug.get(l.slug)
     if (!p || !p.active) throw new AppError('Có sản phẩm không còn bán, vui lòng tải lại giỏ hàng.', 400)
     if (p.price === null) throw new AppError(`"${p.name}" cần liên hệ báo giá, không đặt trực tiếp được.`, 400)
-    const lineTotal = p.price * l.qty
+    // Nâng cấp quà tặng (14.14): chỉ cho sản phẩm thuộc Quà tặng; phụ thu tính lại từ bảng ở server
+    let addons: PricedGiftAddon[] | undefined
+    if (l.addons?.length) {
+      const isGift = p.category === GIFT_CATEGORY || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
+      if (!isGift) throw new AppError(`"${p.name}" không có tùy chọn nâng cấp quà tặng.`, 400)
+      addons = priceGiftAddons(l.addons as GiftAddonPick[])
+    }
+    const perUnit = p.price + (addons ?? []).reduce((s, a) => s + a.total, 0)
+    const lineTotal = perUnit * l.qty
     subtotal += lineTotal
-    return { productId: p._id.toHexString(), slug: p.slug, name: p.name, unit: p.unit, unitPrice: p.price, quantity: l.qty, lineTotal }
+    return {
+      productId: p._id.toHexString(),
+      slug: p.slug,
+      name: p.name,
+      unit: p.unit,
+      unitPrice: p.price,
+      quantity: l.qty,
+      ...(addons?.length ? { addons } : {}),
+      lineTotal,
+    }
   })
   return { items, subtotal }
 }

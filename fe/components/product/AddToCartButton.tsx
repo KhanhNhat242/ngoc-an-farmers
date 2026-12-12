@@ -6,6 +6,7 @@ import { useCart } from '@/lib/cart'
 import { cx } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import { IconCart, IconCheck } from '@/components/common/Icons'
+import type { GiftAddonPick } from '@/config/giftAddons'
 
 export default function AddToCartButton({
   slug,
@@ -15,6 +16,7 @@ export default function AddToCartButton({
   label = 'Thêm vào giỏ',
   compact,
   iconOnly,
+  addons,
 }: {
   slug: string
   name: string
@@ -24,6 +26,8 @@ export default function AddToCartButton({
   compact?: boolean
   /** Chỉ hiện icon (vẫn có aria-label), vùng chạm 44×44 */
   iconOnly?: boolean
+  /** Nâng cấp quà tặng đã chọn (REQUIREMENTS 14.14) */
+  addons?: GiftAddonPick[]
 }) {
   const { add } = useCart()
   const [done, setDone] = useState(false)
@@ -40,7 +44,7 @@ export default function AddToCartButton({
       )}
       aria-label={iconOnly ? `${label} ${name} vào giỏ` : undefined}
       onClick={() => {
-        add(slug, qty)
+        add(slug, qty, addons)
         setDone(true)
         window.setTimeout(() => setDone(false), 1400)
         toast(

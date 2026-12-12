@@ -101,7 +101,8 @@ export function PolicySectionView({ content, index, edit }: { content: PolicyCon
               <EditToolbar
                 label="Mục lục"
                 ops={[{ op: 'insert', path: 'sections', index: sections.length, kind: 'section', label: '+ Thêm mục' }]}
-                hint="Kéo để đổi thứ tự · bấm tên mục đang mở để sửa"
+                hint="Kéo để đổi thứ tự · bấm Sửa tên mục để đổi tên"
+                toggle="Sửa tên mục"
               />
             )}
             <PolicyNav items={sections.map((x) => ({ id: x.id, title: x.title }))} current={index} edit={edit} />

@@ -10,6 +10,7 @@ import { dateKeyVN, dateTimeVN, formatPrice, slotLabel, str, withParams } from '
 import { labelOf, ORDER_CHANNELS, ORDER_STATUSES } from '@/lib/options'
 import type { OrderStatus } from '@/lib/types'
 import { listOrders, ORDER_SORTS, type OrderSort } from '@/services/orders'
+import { QuickStatus } from './QuickStatus'
 
 export const metadata: Metadata = { title: 'Đơn hàng' }
 
@@ -23,13 +24,16 @@ export default async function OrdersPage({ searchParams }: PageProps<'/admin/don
   const sort = ORDER_SORTS.find((s) => s.value === sp.sort && s.value !== 'moi-nhat')?.value as OrderSort | undefined
   const page = Number(str(sp.page)) || 1
   const { items, total, pages, perPage } = await listOrders(user, { q, status, date, sort, page })
+  // Đổi trạng thái nhanh trên dòng (quy tắc giống trang chi tiết đơn)
+  const canWrite = can(user, 'order.write')
+  const canAnyStatus = can(user, 'order.status.any')
   const href = (p: Record<string, string | number | undefined>) => withParams('/admin/don-hang', { q, status, date, sort, ...p })
 
   return (
     <>
       <PageHeader
         title="Đơn hàng"
-        description="Tổng trên đơn là tạm tính, chưa gồm phí giao. Gọi hoặc nhắn Zalo cho khách để xác nhận rồi đổi trạng thái."
+        description="Tổng trên đơn là tạm tính, chưa gồm phí giao. Gọi hoặc nhắn Zalo cho khách để xác nhận rồi đổi trạng thái (bấm nhãn trạng thái để đổi nhanh)."
         actions={<ButtonLink href="/admin/don-hang/moi" variant="primary" icon="plus">Tạo đơn</ButtonLink>}
       />
 
@@ -121,7 +125,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/admin/don
                     </td>
                     <td className="col-start-2 row-start-2 self-center text-right font-semibold tabular-nums md:px-3 md:py-3.5">{formatPrice(o.subtotal)}</td>
                     <td className="col-start-2 row-start-1 justify-self-end md:px-5 md:py-3.5">
-                      <OrderStatusBadge status={o.status} />
+                      {canWrite ? <QuickStatus id={o._id.toHexString()} code={o.code} status={o.status} canAnyStatus={canAnyStatus} /> : <OrderStatusBadge status={o.status} />}
                     </td>
                   </tr>
                 )

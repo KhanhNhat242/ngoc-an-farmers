@@ -6,16 +6,18 @@ import dayjs from 'dayjs'
 import Image from 'next/image'
 import { imageCropStyle } from '@/lib/catalog'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { siteConfig } from '@/config/site'
 import { useCart, useHydrated, type CartItem } from '@/lib/cart'
 import { DELIVERY_SLOTS, slotLabel } from '@/lib/delivery'
 import { formatPrice, nb, VN_PHONE_RE } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import AntdProvider from '@/components/providers/AntdProvider'
+import { Section } from '@/components/common/Section'
 import { submitOrder } from '@/app/dat-hang/actions'
 import { IconCheck, IconPhone, IconShield, IconZalo } from '@/components/common/Icons'
 import { CartSkeleton, EmptyCart } from './CartView'
+import GiftAddonNote, { giftAddonText } from './GiftAddonNote'
 
 const SLOTS = DELIVERY_SLOTS
 /** Cần tối thiểu 2 giờ chuẩn bị trước khung giờ giao */
@@ -44,18 +46,34 @@ const isSlotPast = (date: Dayjs | undefined, h: number) =>
 
 const todayHasSlot = () => SLOTS.some((h) => !isSlotPast(dayjs(), h))
 
-export default function CheckoutForm() {
+/** banner: đầu trang (breadcrumb + tiêu đề) – ẩn khi đã đặt thành công, chỉ còn thẻ xác nhận */
+export default function CheckoutForm({ banner }: { banner?: ReactNode }) {
   const hydrated = useHydrated()
   const { items } = useCart()
   const [order, setOrder] = useState<PlacedOrder | null>(null)
 
-  if (order) return <OrderConfirmation order={order} />
-  if (!hydrated) return <CartSkeleton />
-  if (items.length === 0) return <EmptyCart />
+  let body: ReactNode
+  if (order) body = <OrderConfirmation order={order} />
+  else if (!hydrated) body = <CartSkeleton />
+  else if (items.length === 0) body = <EmptyCart />
+  else
+    body = (
+      <AntdProvider>
+        <CheckoutFormInner onPlaced={setOrder} />
+      </AntdProvider>
+    )
+
   return (
-    <AntdProvider>
-      <CheckoutFormInner onPlaced={setOrder} />
-    </AntdProvider>
+    <>
+      {!order && banner}
+      <Section
+        tone="ivory"
+        fadeFrom={order ? undefined : 'cream'}
+        padding={order ? 'py-8 lg:py-12' : 'pt-8 pb-16 lg:pt-12 lg:pb-26'}
+      >
+        <div className="container-x">{body}</div>
+      </Section>
+    </>
   )
 }
 
@@ -76,7 +94,7 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
       slot: values.slot,
       message: values.message,
       note: values.note,
-      items: items.map((i) => ({ slug: i.slug, qty: i.qty })),
+      items: items.map((i) => ({ slug: i.slug, qty: i.qty, ...(i.addons.length ? { addons: i.addons } : {}) })),
     })
     if (!res.ok && !res.offline) {
       // Lỗi dữ liệu (giờ giao, SĐT…): giữ form để khách sửa
@@ -232,15 +250,18 @@ function OrderSummary({ items, count, total }: { items: CartItem[]; count: numbe
         </Link>
       </div>
       <ul className="mt-4 max-h-[22rem] space-y-3 overflow-y-auto pr-1">
-        {items.map(({ product: p, qty, lineTotal, slug }) => (
-          <li key={slug} className="flex items-center gap-3">
+        {items.map(({ product: p, qty, lineTotal, key, addons }) => (
+          <li key={key} className="flex items-center gap-3">
             <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-cream">
               <Image src={p.images[0]} alt="" fill sizes="56px" className="object-cover" style={imageCropStyle(p)} />
               <span className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-earth px-1 text-[0.8125rem] font-bold text-ivory">
                 {qty}
               </span>
             </span>
-            <span className="min-w-0 flex-1 text-[0.9375rem] font-medium leading-snug text-earth-deep">{p.name}</span>
+            <span className="min-w-0 flex-1 text-[0.9375rem] font-medium leading-snug text-earth-deep">
+              {p.name}
+              <GiftAddonNote addons={addons} className="font-normal" />
+            </span>
             <span className="text-[0.9375rem] font-semibold text-earth-deep">{formatPrice(lineTotal)}</span>
           </li>
         ))}
@@ -258,7 +279,7 @@ function buildSummary(o: PlacedOrder) {
   const v = o.values
   const lines = [
     `ĐƠN HÀNG ${o.code} – ${siteConfig.name}`,
-    ...o.items.map((i) => `• ${i.product.name} x${i.qty} = ${formatPrice(i.lineTotal)}`),
+    ...o.items.map((i) => `• ${i.product.name}${giftAddonText(i.addons)} x${i.qty} = ${formatPrice(i.lineTotal)}`),
     `Tổng tham khảo: ${formatPrice(o.total)}`,
     `Người đặt: ${v.name} – ${v.phone}`,
     `Giao đến: ${v.address}`,
@@ -275,7 +296,7 @@ function OrderConfirmation({ order }: { order: PlacedOrder }) {
   const count = order.items.reduce((n, i) => n + i.qty, 0)
   const ref = useRef<HTMLDivElement>(null)
 
-  // Đưa cả thẻ xác nhận vào khung nhìn (bỏ qua banner trang), không cần cuộn thêm
+  // Banner đã ẩn → đưa thẻ xác nhận lên đầu khung nhìn, không cần cuộn thêm
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ref.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
@@ -312,9 +333,15 @@ function OrderConfirmation({ order }: { order: PlacedOrder }) {
               <IconPhone className="h-5 w-5" /> Gọi {siteConfig.contact.phoneDisplay}
             </a>
           </div>
-          <Link href="/san-pham" className="mt-3 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-terracotta-deep hover:underline">
-            Tiếp tục mua sắm
-          </Link>
+          <p className="mt-3 text-[0.8125rem] text-muted">{nb('Ngọc An xác nhận đơn qua điện thoại hoặc Zalo trước khi giao.')}</p>
+          <div className="mt-3 grid w-full grid-cols-2 gap-2.5">
+            <Link href="/san-pham" className="btn btn-ghost px-3 text-[0.9375rem]">
+              Tiếp tục mua sắm
+            </Link>
+            <Link href="/" className="btn btn-ghost px-3 text-[0.9375rem]">
+              Về trang chủ
+            </Link>
+          </div>
         </div>
 
         <div className="flex min-w-0 flex-col gap-4 px-6 py-6 sm:px-8">
@@ -323,9 +350,10 @@ function OrderConfirmation({ order }: { order: PlacedOrder }) {
             {/* Nhiều món thì cuộn trong khung, thẻ vẫn vừa 1 màn hình */}
             <ul className="mt-1 max-h-[13.5rem] divide-y divide-line overflow-y-auto pr-1">
               {order.items.map((i) => (
-                <li key={i.slug} className="flex justify-between gap-4 py-2">
+                <li key={i.key} className="flex justify-between gap-4 py-2">
                   <span className="min-w-0 text-earth-deep">
                     {i.product.name} <span className="text-muted">× {i.qty}</span>
+                    <GiftAddonNote addons={i.addons} />
                   </span>
                   <span className="shrink-0 font-semibold text-earth-deep tabular-nums">{formatPrice(i.lineTotal)}</span>
                 </li>

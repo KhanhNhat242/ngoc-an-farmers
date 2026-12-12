@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { Button, IconButton } from '@/components/ui/Button'
-import { Card, Notice } from '@/components/ui/Layout'
+import { Card } from '@/components/ui/Layout'
 import { ChipGroup, SelectField, Switch, TextAreaField, TextField } from '@/components/ui/Field'
 import { useConfirm } from '@/components/ui/Confirm'
 import { useSave, useUnsavedWarning } from '@/components/ui/useSave'
@@ -86,6 +86,9 @@ export function ProductForm({
   const [v, setV] = useState(initial)
   const [saved, setSaved] = useState(initial)
   const { pending, errors, save } = useSave()
+  // "Giá liên hệ": không ghi giá, web hiện "Liên hệ báo giá" (giá để trống). Sản phẩm mới phải nhập giá hoặc chọn ô này
+  const [contactPrice, setContactPrice] = useState(!!id && !initial.price)
+  const [priceErr, setPriceErr] = useState<string>()
   const del = useSave()
   const confirm = useConfirm()
   const dirty = useMemo(() => JSON.stringify(v) !== JSON.stringify(saved), [v, saved])
@@ -99,8 +102,13 @@ export function ProductForm({
   const PKG_HINT = 'Tự xếp gói theo giá. Để trống giá thì tự chọn gói.'
   const certOptions = v.category === 'thuc-duong' ? CERTS.filter((c) => c.value !== 'dac-san-vung-mien') : v.category === 'trai-cay-tuoi' ? CERTS.filter((c) => c.value === 'dac-san-vung-mien') : []
 
+  // Chỉ hiện ô liên quan tới nhóm đang chọn: OCOP cho Thực dưỡng / Nhà Ngọc An, "Nhà Ngọc An làm" cho nhóm Nhà Ngọc An
+  const showOcop = v.category === 'thuc-duong' || v.category === 'nha-ngoc-an'
+  const showHomemade = v.category === 'nha-ngoc-an'
   const payload = () => ({
     ...v,
+    ocopCertified: showOcop && v.ocopCertified,
+    homemade: showHomemade && v.homemade,
     price: v.price.replace(/\D/g, ''),
     certs: v.certs.filter((c) => certOptions.some((o) => o.value === c)),
     certSample: certOptions.length && v.category === 'thuc-duong' ? v.certSample : false,
@@ -108,6 +116,10 @@ export function ProductForm({
 
   const submit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!contactPrice && !v.price.replace(/\D/g, '')) {
+      setPriceErr('Nhập giá, hoặc chọn “Giá liên hệ”.')
+      return
+    }
     if (id) save(() => updateProductAction(id, payload()), { onOk: () => setSaved(v) })
     else {
       setSaved(v) // tránh cảnh báo rời trang khi chuyển sang trang sửa
@@ -149,14 +161,35 @@ export function ProductForm({
               hint={v.category === GIFT_CATEGORY ? PKG_HINT : undefined}
               error={errors.sub}
             />
-            <TextField
-              label="Giá (VND)"
-              inputMode="numeric"
-              value={v.price}
-              onValue={(x) => set('price', x.replace(/[^\d.]/g, ''))}
-              hint="Giá tham khảo. Để trống = hiện “Liên hệ báo giá”, không đặt hàng online được."
-              error={errors.price}
-            />
+            <div className="flex flex-col gap-2">
+              <TextField
+                label="Giá (VND)"
+                required={!contactPrice}
+                inputMode="numeric"
+                value={contactPrice ? '' : v.price}
+                disabled={contactPrice}
+                placeholder={contactPrice ? 'Liên hệ báo giá' : 'vd. 350000'}
+                onValue={(x) => {
+                  setPriceErr(undefined)
+                  set('price', x.replace(/[^\d.]/g, ''))
+                }}
+                hint={contactPrice ? 'Web hiện “Liên hệ báo giá”; khách không đặt online được, chỉ nhắn Zalo / gọi.' : 'Giá tham khảo.'}
+                error={priceErr ?? errors.price}
+              />
+              <label className="flex min-h-11 w-fit cursor-pointer select-none items-center gap-2.5 text-[0.9375rem] text-ink">
+                <input
+                  type="checkbox"
+                  className="size-5 accent-[var(--color-earth)]"
+                  checked={contactPrice}
+                  onChange={(e) => {
+                    setContactPrice(e.target.checked)
+                    setPriceErr(undefined)
+                    if (e.target.checked) set('price', '')
+                  }}
+                />
+                Giá liên hệ (không ghi giá)
+              </label>
+            </div>
             <TextField label="Đơn vị" required value={v.unit} onValue={(x) => set('unit', x)} placeholder="bó, giỏ, hộp, kg…" error={errors.unit} maxLength={30} />
             <TextAreaField className="sm:col-span-2" label="Mô tả ngắn" required rows={2} maxLength={160} value={v.short} onValue={(x) => set('short', x)} hint="Hiện trên thẻ sản phẩm." error={errors.short} />
             <TextAreaField className="sm:col-span-2" label="Mô tả chi tiết" required rows={6} maxLength={4000} value={v.description} onValue={(x) => set('description', x)} error={errors.description} />
@@ -205,13 +238,14 @@ export function ProductForm({
           </div>
         </Card>
 
-        <Card title="Nguồn gốc & chứng nhận">
+        <Card title={certOptions.length || showOcop || showHomemade ? 'Nguồn gốc & chứng nhận' : 'Nguồn gốc'}>
           <div className="grid gap-5 sm:grid-cols-2">
             <SelectField label="Nguồn gốc" value={v.origin} placeholder="Không ghi" options={ORIGINS} onValue={(x) => set('origin', x)} error={errors.origin} />
             <TextAreaField className="sm:col-span-2" label="Ghi chú nguồn gốc" rows={2} maxLength={1000} value={v.originNote} onValue={(x) => set('originNote', x)} error={errors.originNote} />
           </div>
+          {(certOptions.length > 0 || showOcop || showHomemade) && (
           <div className="mt-6 flex flex-col gap-4">
-            {certOptions.length ? (
+            {certOptions.length > 0 && (
               <ChipGroup
                 label={v.category === 'trai-cay-tuoi' ? 'Nhãn' : 'Chứng nhận'}
                 options={certOptions}
@@ -220,15 +254,14 @@ export function ProductForm({
                 error={errors.certs}
                 hint="Chỉ gắn khi đã xác nhận thật. Chứng nhận minh họa thì bật “Chứng nhận mẫu”."
               />
-            ) : (
-              <Notice>Chứng nhận chỉ gắn cho nhóm Sản phẩm thực dưỡng; nhóm Trái cây tươi chỉ được nhãn “Đặc sản vùng miền”.</Notice>
             )}
             {v.category === 'thuc-duong' && v.certs.length > 0 && (
               <Switch checked={v.certSample} onChange={(x) => set('certSample', x)} label="Chứng nhận mẫu (minh họa)" description="Bật khi logo chứng nhận chỉ để minh họa, chưa có giấy tờ thật." />
             )}
-            <Switch checked={v.ocopCertified} onChange={(x) => set('ocopCertified', x)} label="Đạt OCOP thật" description="Chỉ bật khi sản phẩm đã được công nhận OCOP." />
-            <Switch checked={v.homemade} onChange={(x) => set('homemade', x)} label="Nhà Ngọc An làm" />
+            {showOcop && <Switch checked={v.ocopCertified} onChange={(x) => set('ocopCertified', x)} label="Đạt OCOP thật" description="Chỉ bật khi sản phẩm đã được công nhận OCOP." />}
+            {showHomemade && <Switch checked={v.homemade} onChange={(x) => set('homemade', x)} label="Nhà Ngọc An làm" />}
           </div>
+          )}
         </Card>
       </div>
 
@@ -239,7 +272,6 @@ export function ProductForm({
             <Switch checked={v.featured} onChange={(x) => set('featured', x)} label="Nổi bật ở trang chủ" />
             <Switch checked={v.signature} onChange={(x) => set('signature', x)} label="Sản phẩm đặc trưng" />
             <Switch checked={v.needsRealPhoto} onChange={(x) => set('needsRealPhoto', x)} label="Cần ảnh thật" description="Đánh dấu để nhớ thay ảnh minh họa." />
-            <TextField label="Thứ tự" inputMode="numeric" value={v.sortOrder} onValue={(x) => set('sortOrder', x.replace(/\D/g, ''))} hint="Số nhỏ đứng trước." error={errors.sortOrder} />
             <TextField label="Slug (đường dẫn)" value={v.slug} onValue={(x) => set('slug', x)} placeholder="tự tạo từ tên" hint="Đổi slug làm link cũ hết hiệu lực." error={errors.slug} />
           </div>
         </Card>

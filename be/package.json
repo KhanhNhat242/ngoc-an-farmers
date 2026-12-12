@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "seed": "tsx --env-file-if-exists=.env src/seed/index.ts",
-    "migrate:goi-qua": "tsx --env-file-if-exists=.env src/seed/migrate-gift-packages.ts"
+    "migrate:goi-qua": "tsx --env-file-if-exists=.env src/seed/migrate-gift-packages.ts",
+    "import:qua-tang": "tsx --env-file-if-exists=.env src/seed/import-gift-products.ts"
   },
   "dependencies": {
     "cloudinary": "2.11.0",

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 /**
  * Cầu nối giữa trang xem trước (/xem-truoc) và trình sửa trên giao diện của CMS (trang cha, iframe).
@@ -22,7 +22,9 @@ import { useRouter } from 'next/navigation'
  *   không tải lại cả trang (không trắng khung, giữ vị trí cuộn).
  * - Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y trong khung → gửi { type: 'cms:undo' | 'cms:redo' } (CMS giữ lịch sử).
  * - Nhận { type: 'cms:sync', texts: { <đường dẫn>: <chữ> } } (sau hoàn tác / Hủy) → đặt lại chữ các ô data-cms.
- * - Nhận { type: 'cms:goto', query } → router.replace sang cùng trang với query mới (vd. i=<mục chính sách>), không tải lại cả trang.
+ * - Sau mỗi lần chuyển trang gửi { type: 'cms:at', value: <location.search> } để CMS kiểm tra khung đã hiện đúng mục chưa.
+ * - Nhận { type: 'cms:goto', query }: trang có sẵn các khối data-cms-page (xem trước Chính sách vẽ mọi mục) và query có i
+ *   → chỉ đổi khối đang hiện (tức thì); không có thì → router.replace sang cùng trang với query mới (vd. i=<mục chính sách>), không tải lại cả trang.
  * - Chặn chuyển trang khi bấm link (giữ khung đứng yên trên trang đang sửa); link nội bộ thì gửi
  *   { type: 'cms:navigate', path: <pathname> } để CMS tự mở trang sửa tương ứng (vd. mục chính sách khác).
  * Chỉ gửi/nhận tin với đúng trang cha và đúng origin của CMS. Không lưu gì ở đây – CMS lưu.
@@ -65,10 +67,17 @@ li:hover:not(:has(li:hover))>.cms-grip,tr:hover .cms-grip{opacity:1}
 li:hover:not(:has(li:hover))>.cms-trash,tr:hover .cms-trash,.cms-trash:focus-visible{opacity:1}
 .cms-trash--row{left:auto;right:8px;top:8px}
 .cms-zone{position:relative}
+.cms-toggle-on,.cms-editing .cms-toggle-off{display:none}
+.cms-editing .cms-toggle-on{display:inline}
+.cms-editing .cms-toggle{border-style:solid;border-color:var(--color-cta);background:var(--color-cta);color:#fff}
+.cms-editing::after{border-color:var(--color-cta)!important}
+.cms-editing [data-cms]{cursor:text}
+.cms-editing>.cms-zone-pin>.cms-zone-bar{opacity:1;transform:none;pointer-events:auto}
 .cms-zone::after{content:'';position:absolute;inset:-12px;border:1.5px dashed transparent;border-radius:16px;pointer-events:none;transition:border-color .15s}
 .cms-zone:hover::after{border-color:color-mix(in srgb,var(--color-earth) 30%,transparent)}
-.cms-zone-bar{position:absolute;left:-12px;bottom:calc(100% + 14px);z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% + 24px);padding:6px 8px 6px 12px;border-radius:14px;background:#fff;box-shadow:0 8px 24px -10px rgb(58 42 30/.45);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none;user-select:none}
-.cms-zone:hover>.cms-zone-bar,.cms-zone-bar:focus-within{opacity:1;transform:none;pointer-events:auto}
+.cms-zone-pin{position:sticky;top:calc(84px + var(--cms-bar-h,72px) + 14px);z-index:60;height:0}
+.cms-zone-bar{position:absolute;left:-12px;bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% + 24px);padding:6px 8px 6px 12px;border-radius:14px;background:#fff;box-shadow:0 8px 24px -10px rgb(58 42 30/.45);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none;user-select:none}
+.cms-zone:hover>.cms-zone-pin>.cms-zone-bar,.cms-zone-bar:focus-within{opacity:1;transform:none;pointer-events:auto}
 .cms-zone-bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px}
 .cms-zone-label{font:700 13px/1 var(--font-body,inherit);color:var(--color-earth-deep)}
 .cms-zone-hint{font-size:12px;color:var(--color-muted)}
@@ -84,6 +93,11 @@ const text = (el: Element) => (el.textContent ?? '').replace(/ /g, ' ')
 
 export function EditBridge({ origin }: { origin: string }) {
   const router = useRouter()
+  // Báo CMS trang đang hiện sau mỗi lần chuyển (cms:at) để CMS gửi lại cms:goto nếu lệnh trước bị lạc
+  const search = useSearchParams().toString()
+  useEffect(() => {
+    if (window.parent !== window) window.parent.postMessage({ type: 'cms:at', value: `?${search}` }, origin)
+  }, [search, origin])
   useEffect(() => {
     if (window.parent === window) return
     const post = (msg: Record<string, unknown>) => window.parent.postMessage(msg, origin)
@@ -98,7 +112,26 @@ export function EditBridge({ origin }: { origin: string }) {
       probe.contentEditable = 'plaintext-only'
       return probe.contentEditable === 'plaintext-only' ? 'plaintext-only' : 'true'
     })()
+    // Mục đang hiện khi trang vẽ sẵn nhiều mục (data-cms-page); giữ đúng mục sau khi CMS vẽ lại
+    let page: string | null = null
+    const showPage = () => {
+      if (page === null) return
+      document.querySelectorAll<HTMLElement>('[data-cms-page]').forEach((el) => {
+        const hide = el.dataset.cmsPage !== page
+        if (el.hidden !== hide) el.hidden = hide
+      })
+    }
     const enable = () => {
+      showPage()
+      // Chiều cao thanh nút từng vùng → khoảng dính khi cuộn: thanh nằm ngay dưới header (72px + 12px), không bị header che
+      document.querySelectorAll<HTMLElement>('.cms-zone-bar').forEach((bar) => {
+        const h = `${bar.offsetHeight}px`
+        const zone = bar.closest<HTMLElement>('.cms-zone')
+        if (zone && zone.style.getPropertyValue('--cms-bar-h') !== h) zone.style.setProperty('--cms-bar-h', h)
+      })
+      // Phần tử mới vẽ lại (sau khi CMS lưu nháp) trong vùng đang bật sửa: bật sửa luôn
+      document.querySelectorAll<HTMLElement>('.cms-editing [data-cms-lazy]:not([data-cms])').forEach((el) => el.setAttribute('data-cms', el.dataset.cmsLazy ?? ''))
+      document.querySelectorAll<HTMLElement>('.cms-editing [data-cms-move][draggable=true], .cms-editing a').forEach((el) => (el.draggable = false))
       document.querySelectorAll('[data-cms]:not([contenteditable])').forEach((el) => {
         el.setAttribute('contenteditable', mode)
         el.setAttribute('spellcheck', 'false')
@@ -107,8 +140,9 @@ export function EditBridge({ origin }: { origin: string }) {
       const count = new Map<string, number>()
       boxes.forEach((b) => count.set(group(b.dataset.cmsImg ?? null), (count.get(group(b.dataset.cmsImg ?? null)) ?? 0) + 1))
       boxes.forEach((box) => {
-        // Kéo thả đổi chỗ: chỉ khi nhóm có từ 2 ảnh; ảnh bên trong không tự kéo riêng
-        if ((count.get(group(box.dataset.cmsImg ?? null)) ?? 0) > 1 && !box.draggable) {
+        // Kéo thả đổi chỗ: chỉ khi nhóm có từ 2 ảnh; ảnh bên trong không tự kéo riêng.
+        // data-cms-noswap: ảnh gắn với chữ riêng (vd. logo + tên nhãn hàng) → không đổi chỗ riêng ảnh
+        if ((count.get(group(box.dataset.cmsImg ?? null)) ?? 0) > 1 && !box.draggable && !box.hasAttribute('data-cms-noswap')) {
           box.draggable = true
           box.querySelectorAll('img').forEach((img) => (img.draggable = false))
         }
@@ -222,6 +256,35 @@ export function EditBridge({ origin }: { origin: string }) {
         }
         return
       }
+      // Bật/tắt sửa chữ của 1 vùng (vd. tên các mục trong Mục lục)
+      const toggle = t.closest('[data-cms-toggle]')
+      if (toggle) {
+        e.preventDefault()
+        e.stopPropagation()
+        const zone = toggle.closest('.cms-zone')
+        if (!zone) return
+        const on = zone.classList.toggle('cms-editing')
+        zone.querySelectorAll<HTMLElement>('[data-cms-lazy]').forEach((el) => {
+          if (on) el.setAttribute('data-cms', el.dataset.cmsLazy ?? '')
+          else {
+            el.removeAttribute('data-cms')
+            el.removeAttribute('contenteditable')
+          }
+        })
+        // Đang sửa chữ thì tạm tắt kéo thả (cả kéo link mặc định của trình duyệt) để đặt con trỏ, bôi chọn chữ được
+        zone.querySelectorAll<HTMLElement>('[data-cms-move], a').forEach((el) => (el.draggable = !on))
+        // Đổi thuộc tính không kích hoạt MutationObserver (chỉ theo dõi thêm/bớt nút) → tự bật contenteditable ngay
+        enable()
+        if (on) zone.querySelector<HTMLElement>('[data-cms]')?.focus()
+        else (document.activeElement as HTMLElement | null)?.blur()
+        return
+      }
+      if (t.closest('.cms-editing a')) {
+        // Đang sửa tên mục: bấm vào mục không chuyển trang
+        e.preventDefault()
+        e.stopPropagation()
+        return
+      }
       const btn = t.closest('.cms-img-btn')
       if (btn) {
         e.preventDefault()
@@ -272,8 +335,18 @@ export function EditBridge({ origin }: { origin: string }) {
       }
       if (d?.type === 'cms:goto' && typeof (d as { query?: unknown }).query === 'string') {
         // Đổi trang trong khung (vd. mục chính sách khác) không tải lại cả trang
+        const q = new URLSearchParams((d as { query: string }).query)
         const u = new URL(location.href)
-        new URLSearchParams((d as { query: string }).query).forEach((v, k) => u.searchParams.set(k, v))
+        q.forEach((v, k) => u.searchParams.set(k, v))
+        // Trang vẽ sẵn mọi mục (data-cms-page): chỉ đổi mục đang hiện, tức thì, không gọi máy chủ
+        const i = q.get('i')
+        if (i !== null && document.querySelector(`[data-cms-page="${CSS.escape(i)}"]`)) {
+          page = i
+          showPage()
+          window.history.replaceState(null, '', u.pathname + u.search)
+          window.scrollTo(0, 0)
+          return
+        }
         router.replace(u.pathname + u.search)
         return
       }

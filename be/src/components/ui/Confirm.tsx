@@ -65,6 +65,11 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   )
 }
 
+/** Như useConfirm nhưng trả null khi nằm ngoài <ConfirmProvider> (hook dùng chung cho cả trang đăng nhập) */
+export function useConfirmOptional() {
+  return useContext(ConfirmCtx)
+}
+
 export function useConfirm() {
   const ctx = useContext(ConfirmCtx)
   if (!ctx) throw new Error('useConfirm phải nằm trong <ConfirmProvider>')

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/Button'
 import { useSave, useUnsavedWarning } from '@/components/ui/useSave'
+import { useConfirm } from '@/components/ui/Confirm'
 import { Notice, PageHeader } from '@/components/ui/Layout'
 import type { ActionResult } from '@/lib/action'
 import type { ContentSlug } from '@/lib/types'
@@ -24,6 +25,7 @@ export function useContentForm<T>(initial: T, action: (data: T) => Promise<Actio
   const [v, setV] = useState(initial)
   const [saved, setSaved] = useState(initial)
   const s = useSave()
+  const confirm = useConfirm()
   const dirty = JSON.stringify(v) !== JSON.stringify(saved)
   useUnsavedWarning(dirty)
   const hist = useRef({ past: [] as T[], future: [] as T[], prev: initial, at: 0, skip: false })
@@ -61,8 +63,14 @@ export function useContentForm<T>(initial: T, action: (data: T) => Promise<Actio
   const step = useCallback(() => {
     hist.current.at = 0
   }, [])
-  const discard = () => {
-    if (!window.confirm('Bỏ mọi thay đổi chưa lưu và quay về bản đang hiện trên web?')) return
+  const discard = async () => {
+    const ok = await confirm({
+      title: 'Hủy các thay đổi chưa lưu?',
+      message: 'Nội dung quay về đúng bản đang hiện trên web. Lỡ tay thì bấm Ctrl+Z để lấy lại.',
+      confirmLabel: 'Hủy thay đổi',
+      danger: true,
+    })
+    if (!ok) return
     hist.current.at = 0
     setV(saved)
   }

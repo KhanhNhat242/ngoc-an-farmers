@@ -67,7 +67,12 @@ async function Preview({ params, searchParams }: Pick<PageProps<'/xem-truoc/[tra
     const i = Number(one(sp.i))
     const index = Number.isInteger(i) && r.data.sections[i] ? i : 0
     if (!r.data.sections[index]) return <Message text="Trang Chính sách chưa có mục nào. Thêm mục ở bảng Mục lục bên trái." />
-    view = <PolicySectionView content={r.data} index={index} edit />
+    // Vẽ sẵn mọi mục (ẩn các mục khác): đổi mục trong CMS chỉ bật/tắt ngay trong khung, không phải gọi lại máy chủ
+    view = r.data.sections.map((_, k) => (
+      <div key={k} data-cms-page={k} hidden={k !== index}>
+        <PolicySectionView content={r.data} index={k} edit />
+      </div>
+    ))
   }
   return (
     <>

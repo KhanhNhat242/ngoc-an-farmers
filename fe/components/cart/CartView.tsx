@@ -8,6 +8,7 @@ import { formatPrice, nb, priceText } from '@/lib/format'
 import { useCatalog } from '@/components/providers/CatalogProvider'
 import { IconArrowRight, IconCart, IconTrash } from '@/components/common/Icons'
 import QtyStepper from './QtyStepper'
+import GiftAddonNote from './GiftAddonNote'
 
 export default function CartView() {
   const hydrated = useHydrated()
@@ -21,8 +22,8 @@ export default function CartView() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_24rem] lg:gap-10 xl:grid-cols-[1fr_26rem]">
       <ul className="card divide-y divide-line" aria-label="Sản phẩm trong giỏ">
-        {items.map(({ product: p, qty, lineTotal, slug }) => (
-          <li key={slug} className="flex gap-4 p-4 sm:gap-5 sm:p-5">
+        {items.map(({ product: p, qty, lineTotal, key, addons, unitPrice }) => (
+          <li key={key} className="flex gap-4 p-4 sm:gap-5 sm:p-5">
             <Link
               href={`/san-pham/${p.slug}`}
               className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-cream sm:h-28 sm:w-28"
@@ -43,11 +44,13 @@ export default function CartView() {
                   </Link>
                   <p className="mt-1 text-[0.9375rem] text-muted">
                     {priceText(p.price)} / {p.unit}
+                    {addons.length > 0 && <> · gồm nâng cấp: {formatPrice(unitPrice)} / {p.unit}</>}
                   </p>
+                  <GiftAddonNote addons={addons} className="mt-0.5" />
                 </div>
                 <button
                   type="button"
-                  onClick={() => remove(slug)}
+                  onClick={() => remove(key)}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-cream hover:text-cta"
                   aria-label={`Xóa ${p.name} khỏi giỏ`}
                 >
@@ -55,7 +58,7 @@ export default function CartView() {
                 </button>
               </div>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
-                <QtyStepper value={qty} onChange={(v) => setQty(slug, v)} label={`Số lượng ${p.name}`} />
+                <QtyStepper value={qty} onChange={(v) => setQty(key, v)} label={`Số lượng ${p.name}`} />
                 <p className="text-[1.05rem] font-bold text-earth-deep">{formatPrice(lineTotal)}</p>
               </div>
             </div>

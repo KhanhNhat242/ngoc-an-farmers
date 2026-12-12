@@ -86,3 +86,39 @@ export const giftPackageFor = (price: number | null | undefined): string | undef
   for (const t of GIFT_PACKAGE_TIERS) if (price >= t.from) slug = t.slug
   return slug
 }
+
+/**
+ * Nâng cấp quà tặng khách chọn thêm (REQUIREMENTS 14.14, khách gửi 12/12/2026). Giữ khớp fe/config/giftAddons.ts.
+ * Phụ thu tính theo 1 sản phẩm (1 giỏ/hộp). price null = theo thời giá, Ngọc An báo giá sau (không cộng tạm tính).
+ * priceLarge: giá khi đã chọn "Giỏ/hộp size lớn" (giỏ mây/cói size từ 35 cm). maxQty > 1: chọn số lượng (thú bông).
+ */
+export const GIFT_ADDONS = [
+  { id: 'gio-lon', name: 'Giỏ/hộp size lớn', price: 35_000 },
+  { id: 'no-nghe-thuat', name: 'Nơ nghệ thuật cỡ lớn', price: 55_000 },
+  { id: 'trang-tri-them', name: 'Phụ kiện trang trí khác', price: 35_000 },
+  { id: 'den-led', name: 'Dây đèn LED trang trí', price: 60_000 },
+  { id: 'gio-may', name: 'Giỏ mây, cói', price: 40_000, priceLarge: 60_000 },
+  { id: 'thu-tot-nghiep', name: 'Gấu/thỏ/chó tốt nghiệp', price: 120_000, maxQty: 5 },
+  { id: 'trang-tri-tet', name: 'Trang trí Tết', price: 20_000 },
+  { id: 'phu-kien-khac', name: 'Phụ kiện khác (theo thời giá)', price: null },
+] as const satisfies readonly { id: string; name: string; price: number | null; priceLarge?: number; maxQty?: number }[]
+
+export type GiftAddonId = (typeof GIFT_ADDONS)[number]['id']
+export type GiftAddonPick = { id: GiftAddonId; qty: number }
+export type PricedGiftAddon = { id: GiftAddonId; name: string; qty: number; unitPrice: number | null; total: number }
+
+/** Phụ thu từng hạng mục cho 1 sản phẩm (giá null = báo giá sau → total 0) */
+export function priceGiftAddons(picks: readonly GiftAddonPick[]): PricedGiftAddon[] {
+  const large = picks.some((p) => p.id === 'gio-lon')
+  return GIFT_ADDONS.flatMap((a) => {
+    const pick = picks.find((p) => p.id === a.id)
+    if (!pick) return []
+    const qty = 'maxQty' in a ? Math.min(a.maxQty, Math.max(1, pick.qty)) : 1
+    const unitPrice = a.price === null ? null : large && 'priceLarge' in a ? a.priceLarge : a.price
+    return [{ id: a.id, name: a.name, qty, unitPrice, total: (unitPrice ?? 0) * qty }]
+  })
+}
+
+/** "Nơ nghệ thuật cỡ lớn +55.000 ₫" · "Gấu/thỏ/chó tốt nghiệp ×2 +240.000 ₫" · "… – báo giá sau" (1 sản phẩm) */
+export const giftAddonLabel = (a: PricedGiftAddon) =>
+  `${a.name}${a.qty > 1 ? ` ×${a.qty}` : ''} ${a.unitPrice === null ? '– báo giá sau' : `+${formatPrice(a.total)}`}`

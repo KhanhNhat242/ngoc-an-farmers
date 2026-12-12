@@ -209,7 +209,7 @@ export function AboutView({ content: { hero, usp, gallery, trust, texts }, edit 
             className="mb-0!"
           />
         </div>
-        <TrustMarquee marks={trust} />
+        <TrustMarquee marks={trust} edit={edit} />
       </Section>
 
       {/* CTA */}

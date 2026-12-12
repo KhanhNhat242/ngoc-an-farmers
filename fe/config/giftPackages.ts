@@ -1,3 +1,4 @@
+import { formatPrice } from '@/lib/format'
 import type { Product } from '@/types'
 
 /**
@@ -103,3 +104,22 @@ export function withGiftPackage(p: Product): Product {
     alsoIn: p.alsoIn?.map((m) => (m.category === GIFT_CATEGORY ? { ...m, sub: pkg } : m)),
   }
 }
+
+/**
+ * Ưu đãi quà tặng (REQUIREMENTS 14.15, khách gửi 12/12/2026) – hiện ở trang chi tiết sản phẩm Quà tặng.
+ * CHỈ hiển thị chữ: web không tự trừ 90.000 ₫ hay chiết khấu vào tạm tính (AGENTS §7).
+ */
+export const GIFT_FREE_PACKAGE_MIN_ORDER = 1_500_000
+export const GIFT_FREE_PACKAGE_VALUE = 90_000
+export const GIFT_BULK_MIN_BASKETS = 10
+
+export const GIFT_PERKS = [
+  {
+    title: 'Ưu đãi miễn phí gói quà',
+    text: `Tặng miễn phí Gói 01 (trị giá ${formatPrice(GIFT_FREE_PACKAGE_VALUE)}) hoặc giảm trực tiếp ${formatPrice(GIFT_FREE_PACKAGE_VALUE)} khi nâng cấp lên Gói 02–04 cho đơn hàng trái cây, hoa tươi có giá trị từ ${formatPrice(GIFT_FREE_PACKAGE_MIN_ORDER)} trở lên.`,
+  },
+  {
+    title: 'Chiết khấu khách hàng',
+    text: `Chiết khấu ưu đãi theo số lượng từ ${GIFT_BULK_MIN_BASKETS} giỏ trở lên; hỗ trợ thiết kế banner/thiệp in logo riêng, xuất hóa đơn VAT đầy đủ và giao hàng theo danh sách.`,
+  },
+]

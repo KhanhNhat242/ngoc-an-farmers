@@ -12,7 +12,10 @@ import { sendMail } from '@/lib/email'
 import { escapeHtml } from '@/lib/email/html'
 
 export const SESSION_COOKIE = 'na_session'
-export const SESSION_DAYS = 7
+/** Tích "Ghi nhớ đăng nhập": phiên 30 ngày, cookie giữ qua khi đóng trình duyệt */
+export const REMEMBER_DAYS = 30
+/** Không tích: cookie hết khi đóng trình duyệt, phiên trong DB tối đa 1 ngày */
+export const SESSION_HOURS = 24
 export const MAX_LOGIN_ATTEMPTS = 5
 export const LOCK_MINUTES = 10
 const RESET_MINUTES = 60
@@ -21,10 +24,10 @@ export const toActor = (u: UserDoc): Actor => ({ id: u._id.toHexString(), name: 
 
 const LOGIN_FAILED = 'Email hoặc mật khẩu không đúng.'
 
-/** Đăng nhập: sai 5 lần liên tiếp → khóa 10 phút. Trả token phiên (đặt vào cookie). */
+/** Đăng nhập: sai 5 lần liên tiếp → khóa 10 phút. Trả token phiên (đặt vào cookie) và hạn phiên. */
 export async function login(input: unknown, now = new Date()) {
-  const { email: mail, password: pw } = parse(
-    z.object({ email, password: z.string().min(1, 'Vui lòng nhập mật khẩu').max(128) }),
+  const { email: mail, password: pw, remember } = parse(
+    z.object({ email, password: z.string().min(1, 'Vui lòng nhập mật khẩu').max(128), remember: z.boolean().optional() }),
     input,
   )
   const { users, sessions } = await collections()
@@ -53,14 +56,15 @@ export async function login(input: unknown, now = new Date()) {
   if (user.disabled) throw new AppError('Tài khoản đã bị khóa. Liên hệ quản trị viên.', 403)
   await users.updateOne({ _id: user._id }, { $set: { loginAttempts: 0, lockUntil: null, lastLoginAt: now } })
   const token = randomToken()
+  const expiresAt = new Date(now.getTime() + (remember ? REMEMBER_DAYS * 86_400_000 : SESSION_HOURS * 3_600_000))
   await sessions.insertOne({
     _id: new ObjectId(),
     tokenHash: sha256(token),
     userId: user._id,
     createdAt: now,
-    expiresAt: new Date(now.getTime() + SESSION_DAYS * 86_400_000),
+    expiresAt,
   })
-  return { token, user: toActor(user) }
+  return { token, user: toActor(user), remember: !!remember, expiresAt }
 }
 
 export async function logout(token: string) {

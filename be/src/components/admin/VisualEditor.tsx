@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { Notice } from '@/components/ui/Layout'
+import { useConfirm } from '@/components/ui/Confirm'
 import { Spinner } from '@/components/ui/Button'
 import { LibraryDialog } from '@/components/admin/ImagePicker'
 import type { ContentSlug } from '@/lib/types'
@@ -50,7 +51,10 @@ type Props<T> = {
 export type ArrayOp = { op: 'insert' | 'remove' | 'move'; index: number; to?: number; kind?: string }
 
 /** Loại phần tử hỏi lại trước khi xóa */
-const CONFIRM_REMOVE: Record<string, string> = { block: 'Xóa cả khối này (mọi dòng bên trong)?', section: 'Xóa cả mục này?' }
+const CONFIRM_REMOVE: Record<string, { title: string; message: string; confirmLabel: string }> = {
+  block: { title: 'Xóa bảng này?', message: 'Mọi hàng trong bảng sẽ bị xóa. Có thể bấm Ctrl+Z để lấy lại trước khi lưu.', confirmLabel: 'Xóa bảng' },
+  section: { title: 'Xóa mục này?', message: 'Toàn bộ nội dung trong mục sẽ bị xóa. Có thể bấm Ctrl+Z để lấy lại trước khi lưu.', confirmLabel: 'Xóa mục' },
+}
 
 /** Thêm/xóa/chuyển 1 phần tử trong mảng tại `path`; sai chỉ số thì giữ nguyên */
 export function applyArrayOp<T>(v: T, path: string, o: ArrayOp, make?: () => unknown): T {
@@ -133,6 +137,12 @@ export function setPath<T>(obj: T, path: string, value: unknown): T {
   return { ...o, [k]: rest.length ? setPath(o[k], rest.join('.'), value) : value } as T
 }
 
+/** Trang khung đang hiện (search "?t=…&i=2") đã khớp query cần (vd. "i=2") chưa */
+function queryMatches(search: string, want: string) {
+  const sp = new URLSearchParams(search)
+  return [...new URLSearchParams(want)].every(([k, v]) => sp.get(k) === v)
+}
+
 /** Mọi chữ trong dữ liệu theo đường dẫn ("sections.0.title" → "…") để khung đặt lại chữ sau khi hoàn tác / hủy */
 function textLeaves(v: unknown, prefix = '', out: Record<string, string> = {}) {
   if (typeof v === 'string') out[prefix] = v
@@ -142,6 +152,7 @@ function textLeaves(v: unknown, prefix = '', out: Record<string, string> = {}) {
 
 export function VisualEditor<T>({ slug, preview, value, onChange, aside, structureKey = '', device, reloadKey = 0, onNavigate, templates, onArrayOp, onUndo, onRedo, onStep }: Props<T>) {
   const frameRef = useRef<HTMLIFrameElement>(null)
+  const confirm = useConfirm()
   const boxRef = useRef<HTMLDivElement>(null)
   const [nonce, setNonce] = useState(0)
   const nonceRef = useRef(0)
@@ -162,9 +173,25 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
     setSrcFor(frameKey)
     setSrcQuery(query)
   }
+  // Khung báo lại trang đang hiện sau mỗi lần chuyển (cms:at). Lệnh chuyển có thể lạc khi khung đang dở chuyển trang
+  // (bấm mục liên tiếp) → còn lệch thì gửi lại, đến khi khung hiện đúng mục đang sửa
+  const frameAt = useRef<string | null>(null)
+  const wantQuery = useRef(query)
   useEffect(() => {
-    if (loading || query === srcQuery) return
-    frameRef.current?.contentWindow?.postMessage({ type: 'cms:goto', query }, feOrigin)
+    wantQuery.current = query
+    if (loading) return
+    const go = () => {
+      if (frameAt.current !== null && queryMatches(frameAt.current, query)) return
+      frameRef.current?.contentWindow?.postMessage({ type: 'cms:goto', query }, feOrigin)
+    }
+    if (query === srcQuery && (frameAt.current === null || queryMatches(frameAt.current, query))) return
+    go()
+    const t1 = setTimeout(go, 1200)
+    const t2 = setTimeout(go, 3000)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+    }
   }, [query, srcQuery, loading, feOrigin])
 
   // Lưu bản nháp: lần đầu lưu ngay rồi mới tải khung; sau đó lưu sau 0,7 giây kể từ lần gõ cuối
@@ -215,6 +242,13 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
     const on = (e: MessageEvent) => {
       if (e.origin !== feOrigin || e.source !== frameRef.current?.contentWindow) return
       const d = e.data as { type?: string; path?: unknown; value?: unknown }
+      if (d?.type === 'cms:at' && typeof d.value === 'string') {
+        // Khung đã chạy xong phần sửa (sau hydrate) → bỏ lớp "Đang tải" luôn, không chờ tải hết ảnh (sự kiện load)
+        setLoadedKey(frameKey)
+        frameAt.current = d.value
+        if (!queryMatches(d.value, wantQuery.current)) frameRef.current?.contentWindow?.postMessage({ type: 'cms:goto', query: wantQuery.current }, feOrigin)
+        return
+      }
       if (d?.type === 'cms:undo') return onUndo?.()
       if (d?.type === 'cms:redo') return onRedo?.()
       if (typeof d?.path !== 'string') return
@@ -229,8 +263,21 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
         if (!templates || !o || !['insert', 'remove', 'move'].includes(o.op)) return
         const make = o.op === 'insert' ? templates[o.kind ?? ''] : undefined
         if (o.op === 'insert' && !make) return
-        const ask = o.op === 'remove' && CONFIRM_REMOVE[o.kind ?? '']
-        if (ask && !window.confirm(ask)) return
+        const ask = o.op === 'remove' ? CONFIRM_REMOVE[o.kind ?? ''] : undefined
+        if (ask) {
+          // Hỏi bằng hộp xác nhận của CMS (không dùng hộp "localhost says" của trình duyệt)
+          const name = hasPath(value, `${path}.${o.index}.title`) ? getPath(value, `${path}.${o.index}.title`) : ''
+          const title = typeof name === 'string' && name ? `${ask.title.replace(/\?$/, '')} “${name}”?` : ask.title
+          void confirm({ ...ask, title, danger: true }).then((ok) => {
+            if (!ok) return
+            fromFrame.current = true
+            onStep?.()
+            onChange((v) => applyArrayOp(v, path, o))
+            setOpTick((n) => n + 1)
+            onArrayOp?.(path, o)
+          })
+          return
+        }
         if (applyArrayOp(value, path, o, make && (() => make(value))) === value) return
         // Cập nhật theo bản mới nhất: khung có thể gửi liền 2 thao tác (Tab = xóa dòng + thêm mục con) hoặc chữ vừa gõ chưa kịp render
         onStep?.()
@@ -253,7 +300,7 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
     }
     window.addEventListener('message', on)
     return () => window.removeEventListener('message', on)
-  }, [feOrigin, onChange, value, onNavigate, templates, onArrayOp, onUndo, onRedo, onStep])
+  }, [feOrigin, onChange, value, onNavigate, templates, onArrayOp, onUndo, onRedo, onStep, confirm, frameKey])
 
   const width = DEVICES.find((d) => d.id === device)!.width
   const scale = box.w ? Math.min(1, box.w / width) : 1

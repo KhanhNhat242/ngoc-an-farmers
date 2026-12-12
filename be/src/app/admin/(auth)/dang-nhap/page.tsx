@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { connection } from 'next/server'
 import { AuthCard } from '@/components/admin/AuthForm'
 import { getCurrentUser } from '@/lib/auth/current'
+import { devQuickLogin } from '@/lib/auth/devLogin'
 import { needsSetup } from '@/services/auth'
 import { LoginForm } from './LoginForm'
 
@@ -15,7 +16,8 @@ export default async function LoginPage({ searchParams }: PageProps<'/admin/dang
   const { next } = await searchParams
   return (
     <AuthCard title="Đăng nhập" lead="Dành cho quản trị viên và nhân viên Ngọc An.">
-      <LoginForm next={typeof next === 'string' ? next : undefined} />
+      {/* Chỉ gửi email (không gửi mật khẩu) xuống trình duyệt để ghi trên nút đăng nhập nhanh */}
+      <LoginForm next={typeof next === 'string' ? next : undefined} quickEmail={devQuickLogin()?.email} />
     </AuthCard>
   )
 }

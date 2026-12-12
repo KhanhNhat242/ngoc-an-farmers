@@ -27,7 +27,6 @@ export default async function PolicySectionPage({ params }: PageProps<'/admin/ch
         // Tiêu đề + "Trang trên web" do form ghép theo mục đang mở (đổi mục tại chỗ không tải lại trang)
         title: '',
         description: meta ? `Sửa lần cuối ${dateTimeVN(meta.updatedAt)}${meta.updatedBy ? ` bởi ${meta.updatedBy}` : ''}.` : undefined,
-        back: { href: '/admin/chinh-sach', label: 'Chính sách bán hàng' },
       }}
       {...contentPreview('policy-page', !!meta, `i=${index}`)}
       initial={initial}

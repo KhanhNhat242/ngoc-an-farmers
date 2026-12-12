@@ -1,0 +1,2666 @@
+[
+  {
+    "name": "Giỏ trái cây sinh nhật tone trắng",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ mây quấn lưới trắng, nơ hồng, có lê, dưa lưới, nho xanh và hoa trang trí.",
+    "description": "Giỏ trái cây sinh nhật quấn lưới trắng, thắt nơ hồng, gồm lê vàng, dưa lưới, nho xanh, táo và hoa trang trí.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-005_gio-trai-cay-sinh-nhat-tone-trang.jpg",
+      "alt": "Giỏ trái cây quấn lưới trắng, nơ hồng, có lê vàng, dưa lưới và nho xanh trên kệ gỗ"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-tone-trang"
+  },
+  {
+    "name": "Giỏ quà trái cây sinh nhật",
+    "unit": "giỏ",
+    "price": 850000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ cói lót vải gồm lê, nho xanh, dâu tây, táo, quýt và hoa cúc trắng.",
+    "description": "Giỏ cói chữ nhật lót vải, xếp lê, nho xanh, dâu tây, táo và quýt, điểm hoa trắng cùng que cắm Happy Birthday.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-006_khay-qua-trai-cay-sinh-nhat-850k.jpg",
+      "alt": "Giỏ cói lót vải đựng lê, nho xanh, dâu tây, táo, quýt, cắm que chữ Happy Birthday màu hồng"
+    },
+    "slug": "gio-qua-trai-cay-sinh-nhat"
+  },
+  {
+    "name": "Giỏ quà trái cây sinh nhật đặc biệt",
+    "unit": "giỏ",
+    "price": 1200000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ mây có quai gồm nho xanh, nho đỏ, lựu, táo, lê, cam và lá xanh.",
+    "description": "Giỏ mây có quai gồm nho xanh, hộp nho đỏ, lựu, táo, lê, cam, điểm lá xanh trang trí.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-007_gio-qua-sinh-nhat-trai-cay-mon-qua-sinh-nhat-dac-biet.jpg",
+      "alt": "Giỏ mây có quai đầy nho xanh, lựu, táo đỏ, lê, cam và hộp nho đỏ"
+    },
+    "slug": "gio-qua-trai-cay-sinh-nhat-dac-biet"
+  },
+  {
+    "name": "Hộp cherry trái tim",
+    "unit": "hộp",
+    "price": 700000,
+    "occasions": [
+      "14-2",
+      "sinh-nhat"
+    ],
+    "short": "Hộp hình trái tim xếp kín cherry đỏ, điểm hoa baby trắng.",
+    "description": "Hộp quà hình trái tim xếp kín cherry đỏ sẫm, điểm hoa baby trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-008_hop-hoa-qua-trai-tim-hop-qua-cherry.jpg",
+      "alt": "Ba hộp hình trái tim xếp đầy cherry đỏ điểm hoa baby trắng"
+    },
+    "slug": "hop-cherry-trai-tim"
+  },
+  {
+    "name": "Hộp trái cây tròn mừng 8/3",
+    "unit": "hộp",
+    "price": 800000,
+    "occasions": [
+      "8-3"
+    ],
+    "short": "Hộp tròn nắp trong, viền hoa hồng sáp đỏ, giữa là cherry và dâu tây.",
+    "description": "Hộp tròn màu hồng nắp trong, viền hoa hồng sáp đỏ, bên trong là cherry và dâu tây kèm dây đèn nhỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-009_hop-trai-cay-tron-mung-ngay-quoc-te-phu-nu.jpg",
+      "alt": "Hộp tròn mở nắp, viền hoa hồng đỏ, giữa xếp cherry và dâu tây"
+    },
+    "slug": "hop-trai-cay-tron-mung-8-3"
+  },
+  {
+    "name": "Hộp trái cây tươi quà tặng 8/3",
+    "unit": "hộp",
+    "price": 349000,
+    "occasions": [
+      "8-3"
+    ],
+    "short": "Hộp giấy kraft gồm quýt, dâu tây, việt quất, thắt nơ xanh lá.",
+    "description": "Hộp giấy kraft bọc màng, gồm quýt, dâu tây và việt quất, điểm hoa cúc nhỏ, thắt nơ xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-013_hop-trai-cay-tuoi-qua-tang-8-3-ngot-ngao-tinh-te.jpg",
+      "alt": "Hộp giấy kraft đựng quýt, dâu tây, việt quất, thắt nơ ruy băng xanh lá"
+    },
+    "slug": "hop-trai-cay-tuoi-qua-tang-8-3"
+  },
+  {
+    "name": "Khay quà dâu tây và cherry mừng 8/3",
+    "unit": "khay",
+    "price": 1200000,
+    "occasions": [
+      "8-3"
+    ],
+    "short": "Khay vuông viền lưới hồng cam, nửa dâu tây nửa cherry, thắt nơ hồng.",
+    "description": "Khay vuông quấn lưới hồng cam, xếp dâu tây và cherry, thắt nơ ruy băng hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-016_khay-qua-trai-cay-mung-ngay-quoc-te-phu-nu.jpg",
+      "alt": "Khay vuông quấn lưới hồng cam xếp dâu tây và cherry, có nơ hồng"
+    },
+    "slug": "khay-qua-dau-tay-va-cherry-mung-8-3"
+  },
+  {
+    "name": "Giỏ trái cây mừng ngày Phụ nữ Việt Nam 20/10",
+    "unit": "giỏ",
+    "price": 900000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ cói gồm dưa lưới, nho xanh, lê, đào, lựu, cam và táo.",
+    "description": "Giỏ cói có quai gồm dưa lưới, nho xanh, lê, đào vàng, lựu, cam và táo, điểm lá xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-018_gio-trai-cay-mung-ngay-phu-nu-viet-nam-20-10.jpg",
+      "alt": "Giỏ cói có quai gồm dưa lưới, nho xanh, lê, đào, lựu, cam và táo"
+    },
+    "slug": "gio-trai-cay-mung-ngay-phu-nu-viet-nam-20-10"
+  },
+  {
+    "name": "Hộp trái cây kèm hoa tươi 20/11",
+    "unit": "hộp",
+    "price": 600000,
+    "occasions": [
+      "20-11"
+    ],
+    "short": "Hộp nắp trong gồm nho xanh, táo và hoa hồng đỏ cam, thắt nơ nâu.",
+    "description": "Hộp quà nắp trong suốt gồm nho xanh, táo, hoa hồng đỏ và cam, thắt nơ ruy băng nâu.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-019_hop-trai-cay-hoa-tuoi-20-11.jpg",
+      "alt": "Hộp quà nắp trong đựng nho xanh, táo và hoa hồng đỏ, thắt nơ nâu"
+    },
+    "slug": "hop-trai-cay-kem-hoa-tuoi-20-11"
+  },
+  {
+    "name": "Túi quà nho xanh mừng 20/11",
+    "unit": "hộp",
+    "price": 600000,
+    "occasions": [
+      "20-11"
+    ],
+    "short": "Túi giấy trắng và hồng có ô cửa sổ, đựng nho xanh, hoa baby, nơ hồng.",
+    "description": "Túi quà giấy có ô cửa sổ, đựng nho xanh, điểm hoa baby và hoa hồng, thắt nơ voan hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-020_hop-qua-trai-cay-mung-ngay-20-11.jpg",
+      "alt": "Các túi quà giấy trắng và hồng đựng nho xanh, thắt nơ voan hồng trên bàn gỗ"
+    },
+    "slug": "tui-qua-nho-xanh-mung-20-11"
+  },
+  {
+    "name": "Hộp quà trái cây đơn giản 20/11",
+    "unit": "hộp",
+    "price": 500000,
+    "occasions": [
+      "20-11"
+    ],
+    "short": "Hộp đỏ nắp vàng gồm lê, kiwi vàng và nho xanh.",
+    "description": "Hộp quà đỏ nắp vàng trong suốt, gồm lê, kiwi vàng và nho xanh, điểm lá và hoa cúc nhỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-022_hop-qua-trai-cay-don-gian-tien-loi-20-11.jpg",
+      "alt": "Hai hộp quà đỏ nắp vàng đựng lê, kiwi vàng và nho xanh"
+    },
+    "slug": "hop-qua-trai-cay-don-gian-20-11"
+  },
+  {
+    "name": "Hộp quà kiwi vàng 20/11",
+    "unit": "hộp",
+    "price": 500000,
+    "occasions": [
+      "20-11"
+    ],
+    "short": "Hộp giấy có quai gồm 6 quả kiwi vàng và hoa cẩm tú cầu xanh.",
+    "description": "Hộp giấy có quai xách, gồm 6 quả kiwi vàng lót giấy xanh, điểm hoa cẩm tú cầu.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-023_hop-qua-trai-cay-kiwi-20-11.jpg",
+      "alt": "Hộp giấy có quai đựng sáu quả kiwi vàng và hoa cẩm tú cầu xanh"
+    },
+    "slug": "hop-qua-kiwi-vang-20-11"
+  },
+  {
+    "name": "Hộp trái cây mini",
+    "unit": "hộp",
+    "price": 300000,
+    "occasions": [],
+    "short": "Hộp kraft nhỏ gồm 1 táo, 2 quýt và nho xanh, điểm lá xanh.",
+    "description": "Hộp giấy kraft nhỏ gồm một quả táo, hai quả quýt và nho xanh, điểm lá trang trí.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-147_gio-trai-cay-300k.jpg",
+      "alt": "Hộp giấy kraft nhỏ đựng táo đỏ, hai quả quýt và nho xanh"
+    },
+    "slug": "hop-trai-cay-mini"
+  },
+  {
+    "name": "Giỏ quà táo xanh và nho",
+    "unit": "giỏ",
+    "price": 750000,
+    "occasions": [],
+    "short": "Giỏ bọc vải bố gồm táo xanh và nho xanh, thắt nơ xanh rêu.",
+    "description": "Giỏ bọc vải bố gồm táo xanh và nho xanh, thắt nơ ruy băng xanh rêu.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-153_gio-qua-trai-cay-750k.jpg",
+      "alt": "Giỏ bọc vải bố đựng táo xanh và nho xanh, thắt nơ xanh rêu"
+    },
+    "slug": "gio-qua-tao-xanh-va-nho"
+  },
+  {
+    "name": "Giỏ quà trái cây",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [],
+    "short": "Giỏ mây gồm nho xanh, lê Hàn Quốc, hồng giòn và táo đỏ.",
+    "description": "Giỏ mây có quai gồm nho xanh, lê Hàn Quốc, hồng giòn và táo đỏ, bọc màng trong.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-154_gio-qua-trai-cay-1-000-000k.jpg",
+      "alt": "Giỏ mây có quai đựng nho xanh, lê, hồng giòn và táo đỏ"
+    },
+    "slug": "gio-qua-trai-cay"
+  },
+  {
+    "name": "Giỏ quà trái cây nơ xanh dương",
+    "unit": "giỏ",
+    "price": 1200000,
+    "occasions": [],
+    "short": "Giỏ cói gồm táo, nho xanh, nho đỏ, cam và lê, thắt nơ xanh dương.",
+    "description": "Giỏ cói chữ nhật gồm táo đỏ, nho xanh, nho đỏ, cam và lê, thắt nơ xanh dương.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-155_gio-qua-trai-cay-1-200k.jpg",
+      "alt": "Giỏ cói xếp táo đỏ, nho xanh, nho đỏ, cam, lê, thắt nơ xanh dương"
+    },
+    "slug": "gio-qua-trai-cay-no-xanh-duong"
+  },
+  {
+    "name": "Giỏ trái cây nơ vàng đồng",
+    "unit": "giỏ",
+    "price": 1200000,
+    "occasions": [],
+    "short": "Giỏ quấn lưới vàng gồm táo, cam, kiwi, nho xanh và hộp nho đỏ.",
+    "description": "Giỏ quấn lưới vàng, gồm táo, cam, kiwi vàng, nho xanh và hộp nho đỏ, thắt nơ vàng đồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-156_gio-trai-cay-1200k.jpg",
+      "alt": "Giỏ quấn lưới vàng đựng táo, cam, kiwi, nho xanh, thắt nơ vàng đồng"
+    },
+    "slug": "gio-trai-cay-no-vang-dong"
+  },
+  {
+    "name": "Giỏ quà trái cây cao cấp",
+    "unit": "giỏ",
+    "price": 900000,
+    "occasions": [],
+    "short": "Giỏ quấn lưới trắng gồm dưa lưới, nho xanh, kiwi, cam, lê, nơ hồng.",
+    "description": "Giỏ quấn lưới trắng, gồm dưa lưới, nho xanh, kiwi vàng, cam, lê và việt quất, thắt nơ hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-160_gio-qua-trai-cay-cao-cap.jpg",
+      "alt": "Giỏ quấn lưới trắng đựng dưa lưới, nho xanh, kiwi, cam và lê, có nơ hồng"
+    },
+    "slug": "gio-qua-trai-cay-cao-cap"
+  },
+  {
+    "name": "Khay nho xanh lục giác",
+    "unit": "khay",
+    "price": 800000,
+    "occasions": [],
+    "short": "Khay gỗ lục giác xếp đầy nho xanh, thắt nơ đỏ đô.",
+    "description": "Khay gỗ hình lục giác xếp đầy nho xanh, thắt nơ ruy băng đỏ đô chữ Happy everyday.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-162_gio-qua-don-gian.png",
+      "alt": "Khay gỗ lục giác đầy nho xanh, thắt nơ ruy băng đỏ đô"
+    },
+    "slug": "khay-nho-xanh-luc-giac"
+  },
+  {
+    "name": "Giỏ quà tặng dịp lễ",
+    "unit": "giỏ",
+    "price": 1300000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ cói có quai gồm đào, nho đỏ, táo, xoài, lê và lá xanh.",
+    "description": "Giỏ cói có quai gồm đào, nho đỏ, táo, xoài và lê, điểm lá xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-163_gio-qua-tang-dip-le.jpg",
+      "alt": "Giỏ cói có quai đựng đào, nho đỏ, táo và lê, điểm lá xanh"
+    },
+    "slug": "gio-qua-tang-dip-le"
+  },
+  {
+    "name": "Giỏ trái cây tặng lễ",
+    "unit": "giỏ",
+    "price": 1500000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ bọc vải xanh gồm lê, táo, nho đen, nho xanh, mận vàng, nơ xanh nhạt.",
+    "description": "Giỏ bọc vải xanh, viền lưới kem, gồm lê, táo, nho đen, nho xanh và mận vàng, điểm hoa trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-165_gio-trai-cay-tang-le-1500k.jpg",
+      "alt": "Giỏ bọc vải xanh viền lưới kem đựng lê, táo, nho đen, nho xanh, nơ xanh nhạt"
+    },
+    "slug": "gio-trai-cay-tang-le"
+  },
+  {
+    "name": "Giỏ quà trái cây tặng đối tác",
+    "unit": "giỏ",
+    "price": 1200000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ quấn lưới hồng gồm kiwi, cam, nho xanh, nho đen và táo, nơ hồng.",
+    "description": "Giỏ quấn lưới hồng, gồm kiwi vàng, cam, nho xanh, nho đen và táo, thắt nơ hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-169_gio-qua-trai-cay-tang-doi-tac-kinh-doanh.jpg",
+      "alt": "Giỏ quấn lưới hồng đựng kiwi, cam, nho xanh, nho đen và táo, thắt nơ hồng"
+    },
+    "slug": "gio-qua-trai-cay-tang-doi-tac"
+  },
+  {
+    "name": "Giỏ trái cây tặng đối tác tone xanh",
+    "unit": "giỏ",
+    "price": 1200000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ quấn lưới xanh ngọc gồm nho xanh, kiwi, cam, táo và hộp nho, nơ xanh.",
+    "description": "Giỏ quấn lưới xanh ngọc, gồm nho xanh, kiwi, cam, táo và hộp nho, thắt nơ xanh dương đậm.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-170_gio-trai-cay-tang-doi-tac-tone-xanh-sang-trong.jpg",
+      "alt": "Giỏ quấn lưới xanh ngọc đựng nho xanh, kiwi, cam, táo, thắt nơ xanh dương"
+    },
+    "slug": "gio-trai-cay-tang-doi-tac-tone-xanh"
+  },
+  {
+    "name": "Giỏ trái cây tròn tone trắng",
+    "unit": "giỏ",
+    "price": 600000,
+    "occasions": [],
+    "short": "Giỏ tròn bọc voan trắng gồm nho xanh, việt quất, cherry, táo và kiwi.",
+    "description": "Giỏ tròn bọc voan trắng, thắt nơ xanh nhạt, gồm nho xanh, việt quất, cherry, táo và kiwi.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-171_gio-trai-cay-tron-tone-trang-gio-qua-tang.jpg",
+      "alt": "Giỏ tròn bọc voan trắng đựng nho xanh, việt quất, cherry, táo, kiwi, nơ xanh nhạt"
+    },
+    "slug": "gio-trai-cay-tron-tone-trang"
+  },
+  {
+    "name": "Giỏ trái cây tone vàng mừng lễ",
+    "unit": "giỏ",
+    "price": 700000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ quấn lưới vàng gồm nho xanh, lê, cam và táo, nơ trắng viền vàng.",
+    "description": "Giỏ quấn lưới vàng nhạt, gồm nho xanh, lê, cam và táo, thắt nơ trắng viền vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-173_gio-trai-cay-tone-cam-mung-le.jpg",
+      "alt": "Giỏ quấn lưới vàng đựng nho xanh, lê, cam và táo, thắt nơ trắng"
+    },
+    "slug": "gio-trai-cay-tone-vang-mung-le"
+  },
+  {
+    "name": "Giỏ trái cây tone nâu",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [],
+    "short": "Giỏ bọc vải bố, lưới kem, gồm táo, cam, kiwi và nho xanh, nơ nâu.",
+    "description": "Giỏ bọc vải bố viền lưới kem, gồm táo, cam, kiwi và nho xanh, thắt nơ ruy băng nâu.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-174_gio-trai-cay-tone-nau.jpg",
+      "alt": "Giỏ bọc vải bố viền lưới kem đựng táo, cam, kiwi, nho xanh, thắt nơ nâu"
+    },
+    "slug": "gio-trai-cay-tone-nau"
+  },
+  {
+    "name": "Giỏ trái cây quà tặng tone đỏ",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [],
+    "short": "Giỏ bọc lưới đỏ, voan trắng, gồm nho xanh, kiwi, táo và cam.",
+    "description": "Giỏ bọc lưới đỏ viền voan trắng, gồm nho xanh, kiwi, táo, cam và lê, điểm hoa xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-175_gio-trai-cay-qua-tang-tone-do.jpg",
+      "alt": "Giỏ bọc lưới đỏ viền voan trắng đựng nho xanh, kiwi, táo và cam"
+    },
+    "slug": "gio-trai-cay-qua-tang-tone-do"
+  },
+  {
+    "name": "Giỏ trái cây tone tím",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [],
+    "short": "Giỏ quấn lưới tím gồm nho đỏ, cam, táo xanh và táo đỏ, nơ tím.",
+    "description": "Giỏ quấn lưới tím, gồm nho đỏ, cam, táo xanh và táo đỏ, thắt nơ tím trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-176_gio-trai-cay-tone-tim.jpg",
+      "alt": "Giỏ quấn lưới tím xếp nho đỏ, cam, táo xanh và táo đỏ, thắt nơ tím"
+    },
+    "slug": "gio-trai-cay-tone-tim"
+  },
+  {
+    "name": "Giỏ quà Tết trái cây",
+    "unit": "giỏ",
+    "price": 900000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ quấn lưới xanh cốm gồm nho xanh, lê, táo xanh, cam và táo đỏ.",
+    "description": "Giỏ quấn lưới xanh cốm, gồm nho xanh, lê, táo xanh, cam và táo đỏ, điểm hoa cúc trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-180_gio-qua-tet-trai-cay-cao-cap.jpg",
+      "alt": "Giỏ quấn lưới xanh cốm đựng nho xanh, lê, táo xanh, cam và táo đỏ"
+    },
+    "slug": "gio-qua-tet-trai-cay"
+  },
+  {
+    "name": "Giỏ tre trái cây Tết",
+    "unit": "giỏ",
+    "price": 900000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ tre đan gồm nho xanh, táo, cam, thắt nơ xanh cổ vịt.",
+    "description": "Giỏ tre đan có quai, gồm nho xanh, táo, cam và trái cây khác, thắt nơ ruy băng xanh cổ vịt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-181_gio-trai-cay-tet-900k.jpg",
+      "alt": "Giỏ tre đan đựng nho xanh, táo, cam, thắt nơ ruy băng xanh cổ vịt"
+    },
+    "slug": "gio-tre-trai-cay-tet"
+  },
+  {
+    "name": "Giỏ tre táo đỏ",
+    "unit": "giỏ",
+    "price": 500000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ tre đan đựng táo đỏ, điểm lá xanh, thắt nơ vải bố.",
+    "description": "Giỏ tre đan có quai, đựng táo đỏ điểm lá xanh, thắt nơ vải bố.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-182_gio-trai-cay-tet-giap-thin-500k.jpg",
+      "alt": "Giỏ tre đan đựng táo đỏ và lá xanh, thắt nơ vải bố trên quai"
+    },
+    "slug": "gio-tre-tao-do"
+  },
+  {
+    "name": "Giỏ tre trái cây Tết cao cấp",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ tre đan gồm hộp dâu tây, túi nho xanh, cam và táo, nơ xanh lá.",
+    "description": "Giỏ tre đan có quai mây, gồm hộp dâu tây, túi nho xanh, cam và táo, thắt nơ xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-183_gio-trai-cay-tet-giap-thin-2000k.jpg",
+      "alt": "Giỏ tre đan đựng hộp dâu tây, túi nho xanh, cam và táo, thắt nơ xanh lá"
+    },
+    "slug": "gio-tre-trai-cay-tet-cao-cap"
+  },
+  {
+    "name": "Giỏ cam quýt Úc",
+    "unit": "giỏ",
+    "price": 400000,
+    "occasions": [],
+    "short": "Giỏ quấn lưới cam đựng cam quýt, bọc màng trong, nơ trắng.",
+    "description": "Giỏ có quai quấn lưới cam, đựng cam quýt bọc màng trong, thắt nơ voan trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-191_gio-trai-cay-cam-quyt-uc.jpg",
+      "alt": "Giỏ quấn lưới cam đựng đầy cam quýt bọc màng trong, thắt nơ trắng"
+    },
+    "slug": "gio-cam-quyt-uc"
+  },
+  {
+    "name": "Hộp trái cây vuông mini",
+    "unit": "hộp",
+    "price": 300000,
+    "occasions": [],
+    "short": "Hộp giấy kraft có ô cửa sổ, đựng nho xanh, dâu tây, cherry, nơ đỏ.",
+    "description": "Hộp giấy kraft vuông có ô cửa sổ, đựng nho xanh, dâu tây và cherry, điểm hoa cúc nhỏ, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-193_hop-trai-cay-vuong-mini.jpg",
+      "alt": "Hộp giấy kraft vuông có ô cửa sổ thấy nho xanh, dâu tây, thắt nơ đỏ"
+    },
+    "slug": "hop-trai-cay-vuong-mini"
+  },
+  {
+    "name": "Hộp trái cây nhập khẩu quà tặng dịp lễ",
+    "unit": "hộp",
+    "price": 400000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp cam gồm đào, nho xanh, cherry và táo, điểm hoa trắng nhỏ.",
+    "description": "Hộp giấy màu cam gồm đào, nho xanh, cherry và táo, điểm hoa trắng nhỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-194_hop-trai-cay-nhap-khau-qua-tang-dip-le.jpg",
+      "alt": "Hộp giấy màu cam xếp đào, nho xanh, cherry và táo đỏ"
+    },
+    "slug": "hop-trai-cay-nhap-khau-qua-tang-dip-le"
+  },
+  {
+    "name": "Hộp trái cây tròn kèm hoa",
+    "unit": "hộp",
+    "price": 700000,
+    "occasions": [],
+    "short": "Hộp tròn kraft gồm táo xanh, dâu tây, hoa hồng và cẩm tú cầu.",
+    "description": "Hộp tròn giấy kraft gồm táo xanh, dâu tây, hoa hồng và cẩm tú cầu, điểm lá xanh.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-196_hop-trai-cay-tron.jpg",
+      "alt": "Hộp tròn giấy kraft đựng táo xanh, dâu tây, hoa hồng và cẩm tú cầu"
+    },
+    "slug": "hop-trai-cay-tron-kem-hoa"
+  },
+  {
+    "name": "Hộp trái cây nho, cherry và quýt",
+    "unit": "hộp",
+    "price": 750000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Hộp gỗ trắng xếp nho xanh, cherry đỏ và quýt, điểm hoa cúc trắng nhỏ.",
+    "description": "Hộp gỗ trắng chia ngăn gồm nho xanh, cherry và 8 quả quýt, trang trí hoa cúc trắng và lá xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-198_hop-trai-cay-nho-quyt-cherry.jpg",
+      "alt": "Hộp gỗ trắng đựng nho xanh, cherry đỏ và quýt cam, điểm hoa cúc trắng"
+    },
+    "slug": "hop-trai-cay-nho-cherry-va-quyt"
+  },
+  {
+    "name": "Hộp quà trái cây tặng bạn bè, người thân",
+    "unit": "hộp",
+    "price": 800000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Hộp giấy kraft gồm táo đỏ, lê Hàn Quốc và nho xanh, điểm hoa baby trắng.",
+    "description": "Hộp quà gồm táo đỏ, 2 quả lê Hàn Quốc và nho xanh, trang trí hoa baby trắng và lá xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-199_hop-qua-tang-ban-be-nguoi-than.jpg",
+      "alt": "Hộp giấy kraft đựng táo đỏ, lê Hàn Quốc và nho xanh, điểm hoa baby trắng"
+    },
+    "slug": "hop-qua-trai-cay-tang-ban-be-nguoi-than"
+  },
+  {
+    "name": "Hộp quà cherry và dâu tây",
+    "unit": "hộp",
+    "price": 1200000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Hộp giấy kraft vuông nửa cherry đỏ sẫm, nửa dâu tây, điểm hoa cúc trắng.",
+    "description": "Hộp giấy kraft vuông xếp cherry và dâu tây tươi, trang trí hoa cúc trắng và nhánh lá xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-200_hop-qua-trai-cay-cao-cap.jpg",
+      "alt": "Hộp giấy kraft vuông đựng cherry đỏ sẫm và dâu tây, điểm hoa cúc trắng"
+    },
+    "slug": "hop-qua-cherry-va-dau-tay"
+  },
+  {
+    "name": "Hộp quà nho xanh và cherry",
+    "unit": "hộp",
+    "price": 1500000,
+    "occasions": [
+      "14-2",
+      "chuc-mung"
+    ],
+    "short": "Hộp viền đỏ nắp trong gồm nho xanh và cherry, thắt nơ đỏ đô.",
+    "description": "Hộp quà viền đỏ, nắp trong suốt, gồm nho xanh và cherry, trang trí lá xanh và nơ ruy băng đỏ đô.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-201_hop-trai-cay-qua-tang-vip.jpg",
+      "alt": "Hộp quà viền đỏ nắp trong đựng nho xanh và cherry, thắt nơ ruy băng đỏ đô"
+    },
+    "slug": "hop-qua-nho-xanh-va-cherry"
+  },
+  {
+    "name": "Giỏ mây trái cây kèm hoa hồng",
+    "unit": "giỏ",
+    "price": 600000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ mây quai xách gồm dâu tây, việt quất, nho xanh và hoa hồng hồng.",
+    "description": "Giỏ mây tròn có quai gồm dâu tây, việt quất, nho xanh, kèm hoa hồng hồng, hoa baby và lá măng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-229_gio-trai-cay-tron-hoa-tuoi.jpg",
+      "alt": "Tay cầm giỏ mây đựng dâu tây, việt quất, nho xanh và hoa hồng hồng"
+    },
+    "slug": "gio-may-trai-cay-kem-hoa-hong"
+  },
+  {
+    "name": "Giỏ cherry kèm hoa cẩm tú cầu",
+    "unit": "giỏ",
+    "price": 850000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ mây lót vải đầy cherry, phủ hoa cẩm tú cầu trắng và hoa cúc nhỏ.",
+    "description": "Giỏ mây tròn lót vải kem gồm cherry đỏ sẫm, trang trí hoa cẩm tú cầu trắng, hoa cúc nhỏ và que chữ Happy Birthday.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-230_gio-trai-cay-tron-mix-hoa-tuoi.jpg",
+      "alt": "Giỏ mây lót vải đầy cherry đỏ sẫm, phủ hoa cẩm tú cầu trắng, que chữ Happy Birthday"
+    },
+    "slug": "gio-cherry-kem-hoa-cam-tu-cau"
+  },
+  {
+    "name": "Giỏ trái cây kèm hoa hồng cam vàng",
+    "unit": "giỏ",
+    "price": 950000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Giỏ quai xách gồm cam, táo, nho xanh, lê và hoa hồng cam, vàng.",
+    "description": "Giỏ quà quai xách gồm cam, táo, nho xanh và lê, một bên cắm hoa hồng màu cam và vàng, thắt nơ vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-231_gio-trai-cay-hoa-tuoi-tone-trang.jpg",
+      "alt": "Giỏ quai xách đựng cam, táo, nho xanh, lê bọc màng, cắm hoa hồng cam và vàng"
+    },
+    "slug": "gio-trai-cay-kem-hoa-hong-cam-vang"
+  },
+  {
+    "name": "Khay trái cây lục giác kèm hoa cẩm tú cầu",
+    "unit": "khay",
+    "price": 500000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay lục giác đỏ gồm táo vàng, lê, quýt, cherry, điểm cẩm tú cầu xanh nhạt.",
+    "description": "Khay lục giác màu đỏ gồm táo, lê, quýt và cherry, trang trí hoa cẩm tú cầu trắng xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-233_khay-trai-cay-luc-giac-mix-hoa-tuoi.jpg",
+      "alt": "Khay lục giác đỏ đựng táo vàng, lê, quýt và cherry, viền hoa cẩm tú cầu xanh nhạt"
+    },
+    "slug": "khay-trai-cay-luc-giac-kem-hoa-cam-tu-cau"
+  },
+  {
+    "name": "Hộp quà trái cây kèm hoa tươi",
+    "unit": "hộp",
+    "price": 500000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Hộp kraft gồm nho xanh, dâu tây, cherry, điểm cẩm tú cầu và hoa cúc nhỏ.",
+    "description": "Hộp giấy kraft gồm nho xanh, dâu tây và cherry, trang trí hoa cẩm tú cầu, hoa cúc nhỏ và hoa baby.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-234_hop-qua-trai-cay-mix-hoa-tuoi-500k.jpg",
+      "alt": "Hộp giấy kraft đựng nho xanh, dâu tây, cherry và hoa cẩm tú cầu trắng xanh"
+    },
+    "slug": "hop-qua-trai-cay-kem-hoa-tuoi"
+  },
+  {
+    "name": "Hộp quà trái cây kèm hoa tươi mẫu 1",
+    "unit": "hộp",
+    "price": 750000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Hộp kraft gồm kiwi vàng, táo, cam, cherry, điểm cẩm tú cầu và hoa cúc.",
+    "description": "Hộp giấy kraft gồm kiwi vàng, táo, cam và cherry, trang trí hoa cẩm tú cầu trắng xanh và hoa cúc nhỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-237_hop-qua-trai-cay-kem-hoa-tuoi-01.jpg",
+      "alt": "Hộp giấy kraft đựng kiwi vàng, táo đỏ, cam, cherry và hoa cẩm tú cầu"
+    },
+    "slug": "hop-qua-trai-cay-kem-hoa-tuoi-mau-1"
+  },
+  {
+    "name": "Hộp quà trái cây kèm hoa tươi mẫu 2",
+    "unit": "hộp",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Hộp đỏ gồm lựu, dâu tây, cherry, điểm cẩm tú cầu xanh và hoa cúc nhỏ.",
+    "description": "Hộp quà màu đỏ gồm lựu, dâu tây và cherry, trang trí hoa cẩm tú cầu, hoa cúc nhỏ và que chữ Happy Birthday.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-238_hop-qua-trai-cay-kem-hoa-tuoi-02.jpg",
+      "alt": "Hộp đỏ đựng lựu, dâu tây, cherry, hoa cẩm tú cầu xanh và que chữ Happy Birthday"
+    },
+    "slug": "hop-qua-trai-cay-kem-hoa-tuoi-mau-2"
+  },
+  {
+    "name": "Hộp quà socola kèm hoa hồng đỏ",
+    "unit": "hộp",
+    "price": 500000,
+    "occasions": [
+      "14-2",
+      "sinh-nhat"
+    ],
+    "short": "Hộp hình trái tim nửa socola viên bọc giấy vàng, nửa hoa hồng đỏ.",
+    "description": "Hộp hình trái tim gồm socola viên bọc giấy vàng và hoa hồng đỏ, thắt nơ ruy băng đỏ đô.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-240_hop-qua-socola-mix-hoa-tuoi.jpg",
+      "alt": "Hộp trái tim đựng socola viên bọc giấy vàng và hoa hồng đỏ, thắt nơ đỏ đô"
+    },
+    "slug": "hop-qua-socola-kem-hoa-hong-do"
+  },
+  {
+    "name": "Bó trái cây dâu tây, nho và cherry",
+    "unit": "set",
+    "price": 1200000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Bó trái cây gồm dâu tây, nho xanh, cherry, hoa baby, gói giấy xanh đen.",
+    "description": "Bó trái cây gồm dâu tây, nho và cherry xếp như bó hoa, điểm hoa baby trắng, gói giấy xanh nhạt và đen.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-300_hoa-mau-2.webp",
+      "alt": "Bó trái cây dâu tây, nho xanh, cherry điểm hoa baby, gói giấy xanh nhạt và đen"
+    },
+    "slug": "bo-trai-cay-dau-tay-nho-va-cherry"
+  },
+  {
+    "name": "Bó trái cây dâu tây, nho và việt quất",
+    "unit": "set",
+    "price": 1200000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Bó trái cây gồm việt quất, dâu tây, nho xanh, hoa baby, gói giấy cam hồng.",
+    "description": "Bó trái cây gồm dâu tây, nho xanh và việt quất xếp vòng tròn, viền hoa baby trắng, gói giấy cam hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-301_hoa-mau-3.webp",
+      "alt": "Người cầm bó trái cây việt quất, dâu tây, nho xanh viền hoa baby, gói giấy cam hồng"
+    },
+    "slug": "bo-trai-cay-dau-tay-nho-va-viet-quat"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật tặng người yêu",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "sinh-nhat",
+      "14-2"
+    ],
+    "short": "Giỏ vải xanh dương gồm nho xanh, cherry, táo, lê, cam, thắt nơ xanh đậm.",
+    "description": "Giỏ quà gồm cherry, táo, nho không hạt, lê Hàn Quốc và cam, bọc vải xanh dương, thắt nơ xanh đậm.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-302_gio-trai-cay-sinh-nhat-tang-nguoi-yeu.jpg",
+      "alt": "Giỏ vải xanh dương đựng nho xanh, cherry, táo, lê và cam, thắt nơ xanh đậm"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-tang-nguoi-yeu"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật tặng vợ",
+    "unit": "giỏ",
+    "price": 700000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ bọc lưới đỏ đô gồm táo, lê, cam, kiwi trong màng trong, nơ đỏ.",
+    "description": "Giỏ quà gồm táo, lê Hàn Quốc, cam và kiwi, bọc lưới đỏ đô, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-303_gio-trai-cay-sinh-nhat-tang-vo.jpg",
+      "alt": "Giỏ bọc lưới đỏ đô đựng táo, lê, cam, kiwi, thắt nơ đỏ"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-tang-vo"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật tặng bố",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ bọc lưới xanh lá gồm táo, lê, cam, quýt trong màng, nơ xanh lá.",
+    "description": "Giỏ quà gồm táo, lê Hàn Quốc, cam và quýt, bọc lưới xanh lá, thắt nơ xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-304_gio-trai-cay-sinh-nhat-tang-bo.jpg",
+      "alt": "Giỏ bọc lưới xanh lá đựng táo, lê, cam và quýt, thắt nơ xanh lá"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-tang-bo"
+  },
+  {
+    "name": "Khay trái cây chúc mừng sinh nhật mẹ",
+    "unit": "khay",
+    "price": 950000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Khay gỗ viền vải cam nhạt gồm táo đỏ, cam, nho xanh, điểm hoa baby.",
+    "description": "Khay gỗ gồm táo, cam và nho xanh, viền vải bố cam nhạt, trang trí hoa baby, bướm giấy và nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-305_gio-trai-cay-chuc-mung-sinh-nhat-me-eus710.jpg",
+      "alt": "Khay gỗ viền vải cam nhạt đựng táo đỏ, cam và nho xanh, thắt nơ đỏ"
+    },
+    "slug": "khay-trai-cay-chuc-mung-sinh-nhat-me"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật tặng đối tác",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải xanh dương gồm dưa lưới, táo, lê, cam, kiwi, thắt nơ xanh đậm.",
+    "description": "Giỏ quà gồm dưa lưới, táo, lê Hàn Quốc, cam và kiwi, bọc màng trong, viền vải xanh dương.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-307_gio-trai-cay-sinh-nhat-tang-doi-tac.jpg",
+      "alt": "Giỏ vải xanh dương đựng dưa lưới, táo, lê, cam và kiwi, thắt nơ xanh đậm"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-tang-doi-tac"
+  },
+  {
+    "name": "Giỏ trái cây kèm hoa tặng khách hàng",
+    "unit": "giỏ",
+    "price": 2500000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ bọc lưới đỏ gồm nho, kiwi, táo, lê, cam, kèm hoa hồng đỏ và vàng.",
+    "description": "Giỏ quà gồm cherry, kiwi vàng, táo, lê Hàn Quốc, nho và cam, một bên cắm hoa hồng đỏ, vàng và cúc đồng tiền.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-308_gio-trai-cay-sinh-nhat-tang-khach-hang.jpg",
+      "alt": "Giỏ bọc lưới đỏ đựng nho, kiwi, táo, lê, cam, cắm hoa hồng đỏ và vàng"
+    },
+    "slug": "gio-trai-cay-kem-hoa-tang-khach-hang"
+  },
+  {
+    "name": "Hộp quà trái cây sinh nhật",
+    "unit": "hộp",
+    "price": 800000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Hộp trắng chia ô gồm cam, kiwi vàng, cherry, điểm hoa cẩm tú cầu xanh.",
+    "description": "Hộp quà gồm cam, kiwi vàng và cherry xếp từng ô, trang trí hoa cẩm tú cầu xanh nhạt và bướm giấy.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-310_hop-qua-trai-cay-sinh-nhat-cao-cap.jpg",
+      "alt": "Hộp trắng chia ô đựng cam, kiwi vàng và cherry, điểm hoa cẩm tú cầu xanh nhạt"
+    },
+    "slug": "hop-qua-trai-cay-sinh-nhat"
+  },
+  {
+    "name": "Khay trái cây sinh nhật táo, kiwi, cherry, nho",
+    "unit": "khay",
+    "price": 1500000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay gỗ gồm táo, kiwi, cherry và nho xanh, thắt ruy băng đỏ.",
+    "description": "Khay gỗ gồm táo, kiwi, cherry và nho xanh không hạt, điểm hoa baby, thắt ruy băng đỏ Just for you.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-311_gio-trai-cay-sinh-nhat-cao-cap-eus701.jpg",
+      "alt": "Khay gỗ đựng táo đỏ, kiwi, cherry và nho xanh, thắt ruy băng đỏ"
+    },
+    "slug": "khay-trai-cay-sinh-nhat-tao-kiwi-cherry-nho"
+  },
+  {
+    "name": "Khay trái cây sinh nhật kèm hoa hồng",
+    "unit": "khay",
+    "price": 900000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay viền lưới đỏ gồm táo, nho xanh, dâu tây, việt quất, kèm hoa hồng.",
+    "description": "Khay quà gồm táo, nho xanh, dâu tây và việt quất, góc cắm hoa hồng đỏ, hồng và cúc đồng tiền, viền lưới đỏ đô.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-314_gio-trai-cay-sinh-nhat-sang-trong-eus107.jpg",
+      "alt": "Khay viền lưới đỏ đô đựng táo, nho xanh, dâu tây, việt quất và hoa hồng"
+    },
+    "slug": "khay-trai-cay-sinh-nhat-kem-hoa-hong"
+  },
+  {
+    "name": "Khay trái cây sinh nhật cam, táo, nho",
+    "unit": "khay",
+    "price": 900000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Khay viền lưới đỏ gồm cam, táo, nho xanh, kèm hoa hồng đỏ và hồng.",
+    "description": "Khay quà gồm cam, táo và nho xanh, góc cắm hoa hồng đỏ và hồng phấn, viền lưới đỏ đô, nơ trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-315_gio-trai-cay-sinh-nhat-tphcm-eus110.jpg",
+      "alt": "Khay viền lưới đỏ đựng cam, táo, nho xanh, kèm hoa hồng đỏ và hồng phấn"
+    },
+    "slug": "khay-trai-cay-sinh-nhat-cam-tao-nho"
+  },
+  {
+    "name": "Hộp trái cây sinh nhật cam, táo, lê",
+    "unit": "hộp",
+    "price": 600000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Hộp hồng gồm táo, cam, lê Hàn Quốc, điểm lá măng và hoa trắng nhỏ.",
+    "description": "Hộp quà màu hồng gồm táo, cam và lê Hàn Quốc, trang trí lá măng xanh và hoa trắng nhỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-316_gio-trai-cay-sinh-nhat-dep-eus105.jpg",
+      "alt": "Hộp hồng đựng táo đỏ, cam, lê Hàn Quốc trên nền lá măng xanh"
+    },
+    "slug": "hop-trai-cay-sinh-nhat-cam-tao-le"
+  },
+  {
+    "name": "Giỏ trái cây chúc mừng sinh nhật",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ bọc voan hồng gồm lê, cam, táo trong màng trong, nơ đỏ.",
+    "description": "Giỏ quà gồm lê Hàn Quốc, cam và táo, bọc màng trong, viền voan hồng, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-317_gio-trai-cay-chuc-mung-sinh-nhat-eus103.jpg",
+      "alt": "Giỏ bọc voan hồng đựng lê, cam và táo, thắt nơ đỏ"
+    },
+    "slug": "gio-trai-cay-chuc-mung-sinh-nhat"
+  },
+  {
+    "name": "Khay cam quà tặng sinh nhật",
+    "unit": "khay",
+    "price": 500000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay lục giác viền vải xanh nhạt gồm cam xếp đều, thắt ruy băng kem.",
+    "description": "Khay lục giác gồm cam xếp trên nền lá măng, viền vải bố xanh nhạt, thắt ruy băng màu kem.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-318_gio-trai-cay-qua-tang-sinh-nhat-eus401.jpg",
+      "alt": "Khay lục giác viền vải xanh nhạt đựng cam, thắt ruy băng màu kem"
+    },
+    "slug": "khay-cam-qua-tang-sinh-nhat"
+  },
+  {
+    "name": "Hộp trái cây tặng sinh nhật kèm hoa hồng",
+    "unit": "hộp",
+    "price": 500000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Hộp đỏ gồm lê, táo, cam, kiwi, nho xanh, kèm hoa hồng kem.",
+    "description": "Hộp quà màu đỏ gồm lê, táo, cam, quýt, kiwi và nho xanh, trang trí hoa hồng kem và hoa baby.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-319_gio-trai-cay-tang-sinh-nhat-eus-500.jpg",
+      "alt": "Hộp đỏ đựng lê, táo, cam, kiwi, nho xanh và hai bông hồng kem"
+    },
+    "slug": "hop-trai-cay-tang-sinh-nhat-kem-hoa-hong"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật nơ đỏ",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ bọc lưới đỏ hồng gồm dưa lưới, táo, lê, cam, thắt nơ đỏ.",
+    "description": "Giỏ quà gồm dưa lưới, táo, lê Hàn Quốc và cam, bọc màng trong, viền lưới đỏ hồng, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-320_gio-trai-cay-sinh-nhat-quan-1.jpg",
+      "alt": "Giỏ bọc lưới đỏ hồng đựng dưa lưới, táo, lê và cam, thắt nơ đỏ"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-no-do"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật nơ vàng kem",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ viền voan vàng kem gồm dưa lưới, nho, kiwi, táo, cam, lê.",
+    "description": "Giỏ quà gồm dưa lưới, nho xanh, nho đen, kiwi, táo, cam và lê, viền voan vàng kem, thắt nơ vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-321_gio-trai-cay-sinh-nhat-quan-2.jpg",
+      "alt": "Giỏ viền voan vàng kem đựng dưa lưới, nho, kiwi, táo, cam và lê"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-no-vang-kem"
+  },
+  {
+    "name": "Khay gỗ trái cây sinh nhật nơ ren hồng",
+    "unit": "khay",
+    "price": 1200000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Khay gỗ gồm cam, lê, nho xanh, táo đỏ, thắt nơ ren hồng.",
+    "description": "Khay gỗ gồm cam, lê, nho xanh và táo, trang trí lá măng, bướm giấy, thắt nơ ren hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-322_gio-trai-cay-sinh-nhat-quan-3-eus1300.jpg",
+      "alt": "Khay gỗ đựng cam, lê, nho xanh và táo đỏ, thắt nơ ren hồng"
+    },
+    "slug": "khay-go-trai-cay-sinh-nhat-no-ren-hong"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật nơ tím",
+    "unit": "giỏ",
+    "price": 800000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ viền lưới tím gồm dưa lưới, lê, táo, cam, thắt nơ tím.",
+    "description": "Giỏ quà gồm dưa lưới, lê, táo và cam, bọc màng trong, viền lưới tím, thắt nơ tím.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-323_gio-trai-cay-sinh-nhat-quan-4-eus505.jpg",
+      "alt": "Giỏ viền lưới tím đựng dưa lưới, lê, táo và cam, thắt nơ tím"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-no-tim"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật nơ xanh lá",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ vải bố xanh lá gồm dưa lưới, nho xanh, táo, kiwi, cam, lê.",
+    "description": "Giỏ quà gồm dưa lưới, nho xanh, táo, kiwi, cam và lê, bọc màng trong, viền vải bố xanh lá, thắt nơ xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-325_gio-trai-cay-sinh-nhat-quan-7.jpg",
+      "alt": "Giỏ vải bố xanh lá đựng dưa lưới, nho xanh, táo, kiwi, cam và lê"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-no-xanh-la"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật nơ xanh dương",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ vải xanh nhạt gồm táo, lê, cam, quýt trong màng trong, nơ xanh dương.",
+    "description": "Giỏ quà gồm táo, lê Hàn Quốc, cam và quýt, bọc màng trong, viền vải bố xanh nhạt, thắt nơ xanh dương.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-326_gio-trai-cay-sinh-nhat-quan-8.jpg",
+      "alt": "Giỏ vải xanh nhạt đựng táo, lê, cam và quýt, thắt nơ xanh dương"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-no-xanh-duong"
+  },
+  {
+    "name": "Giỏ trái cây sinh nhật nơ cam",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ vải bố cam gồm táo, lê, cam, quýt trong màng trong, thắt nơ cam.",
+    "description": "Giỏ quà gồm táo, lê Hàn Quốc, cam và quýt, bọc màng trong, viền vải bố màu cam, thắt nơ cam.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-327_gio-trai-cay-sinh-nhat-quan-11.jpg",
+      "alt": "Giỏ vải bố màu cam đựng táo, lê, cam và quýt, thắt nơ cam"
+    },
+    "slug": "gio-trai-cay-sinh-nhat-no-cam"
+  },
+  {
+    "name": "Khay trái cây sinh nhật viền bố cam",
+    "unit": "khay",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Khay gỗ có táo đỏ, cam, nho xanh, viền vải bố cam và nơ đỏ.",
+    "description": "Khay gỗ xếp táo đỏ, cam và nho xanh, điểm hoa baby trắng, viền vải bố màu cam đất và nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-329_gio-trai-cay-sinh-nhat-quan-phu-nhuan.jpg",
+      "alt": "Khay gỗ trái cây gồm táo đỏ, cam, nho xanh, viền vải bố cam và nơ đỏ"
+    },
+    "slug": "khay-trai-cay-sinh-nhat-vien-bo-cam"
+  },
+  {
+    "name": "Hộp gỗ trái cây sinh nhật",
+    "unit": "hộp",
+    "price": 650000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Hộp gỗ có nho xanh, lê, kiwi vàng, cam, xoài và hoa baby trắng.",
+    "description": "Hộp gỗ mộc gồm: nho xanh, lê, kiwi vàng, cam, xoài và lê vàng, điểm hoa baby trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-330_gio-trai-cay-sinh-nhat-quan-tan-binh.jpg",
+      "alt": "Hộp gỗ mộc đựng nho xanh, lê vàng, kiwi, cam và xoài đỏ, điểm hoa baby"
+    },
+    "slug": "hop-go-trai-cay-sinh-nhat"
+  },
+  {
+    "name": "Giỏ hoa trái cây tặng vợ nơ đỏ",
+    "unit": "giỏ",
+    "price": 1500000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ đỏ có dưa lưới, nho xanh, táo, lê, kèm hoa hồng đỏ và hồng phấn.",
+    "description": "Giỏ quà nền đỏ gồm dưa lưới, nho xanh, táo, lê và kiwi, cắm kèm hoa hồng đỏ, hồng phấn và cẩm chướng trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-331_gio-trai-cay-tang-vo-2010.jpg",
+      "alt": "Giỏ quà đỏ có dưa lưới, nho xanh, táo cùng hoa hồng đỏ và hồng phấn, nơ đỏ lớn"
+    },
+    "slug": "gio-hoa-trai-cay-tang-vo-no-do"
+  },
+  {
+    "name": "Khay trái cây ngày Phụ nữ Việt Nam",
+    "unit": "khay",
+    "price": 900000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Khay trái cây có nho xanh, táo, cam, điểm hoa đồng tiền và hoa hồng.",
+    "description": "Khay gỗ gồm nho xanh, táo đỏ và cam, điểm hoa đồng tiền hồng, hoa hồng kem, viền lưới hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-333_gio-trai-cay-ngay-phu-nu-viet-nam-eus534.jpg",
+      "alt": "Khay trái cây nho xanh, táo, cam điểm hoa đồng tiền hồng, viền lưới hồng"
+    },
+    "slug": "khay-trai-cay-ngay-phu-nu-viet-nam"
+  },
+  {
+    "name": "Giỏ trái cây 20/10 nơ cam",
+    "unit": "giỏ",
+    "price": 850000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ cam đất có dưa lưới, táo đỏ, táo xanh, lê vàng, nơ màu đào.",
+    "description": "Giỏ quà bọc vải cam đất gồm dưa lưới, táo đỏ, táo xanh, lê và lê vàng, thắt nơ màu đào.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-334_qua-tang-trai-cay-2010-eus536.jpg",
+      "alt": "Giỏ trái cây bọc vải cam có dưa lưới, táo đỏ, táo xanh và lê vàng, nơ màu đào"
+    },
+    "slug": "gio-trai-cay-20-10-no-cam"
+  },
+  {
+    "name": "Giỏ trái cây tặng cô giáo",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "chuc-mung",
+      "20-11"
+    ],
+    "short": "Giỏ lưới xanh cốm có táo đỏ, táo xanh, cam, lê vàng và nơ xanh.",
+    "description": "Giỏ quà bọc lưới xanh cốm gồm táo đỏ, táo xanh, cam và lê vàng, thắt nơ xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-335_gio-trai-cay-tang-co-giao-2010-eus533.jpg",
+      "alt": "Giỏ trái cây bọc lưới xanh cốm có táo đỏ, táo xanh, cam và lê vàng"
+    },
+    "slug": "gio-trai-cay-tang-co-giao"
+  },
+  {
+    "name": "Giỏ trái cây 20/10 tông hồng",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ hồng có lê vàng, táo đỏ, táo xanh, cam, viền lưới và nơ hồng.",
+    "description": "Giỏ quà tông hồng gồm lê vàng, táo đỏ, táo xanh và cam, viền lưới hồng và nơ ruy băng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-336_gio-trai-cay-2010-eus532.jpg",
+      "alt": "Giỏ trái cây tông hồng có lê vàng, táo đỏ, táo xanh và cam, nơ hồng"
+    },
+    "slug": "gio-trai-cay-20-10-tong-hong"
+  },
+  {
+    "name": "Hộp trái cây nắp trong nơ đào",
+    "unit": "hộp",
+    "price": 300000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp giấy cam nắp trong có lê vàng, táo xanh, táo đỏ, cam, nơ màu đào.",
+    "description": "Hộp giấy cam nắp trong suốt gồm lê vàng, táo xanh, táo đỏ và cam, điểm hoa baby, thắt nơ màu đào.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-385_gio-trai-cay-300k-tphcm.jpg",
+      "alt": "Ba hộp trái cây giấy cam nắp trong có lê vàng, táo xanh, cam, thắt nơ màu đào"
+    },
+    "slug": "hop-trai-cay-nap-trong-no-dao"
+  },
+  {
+    "name": "Giỏ trái cây lưới xanh biển",
+    "unit": "giỏ",
+    "price": 500000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ lưới xanh biển có lê vàng, táo xanh, táo đỏ, cam, nơ sọc xanh.",
+    "description": "Giỏ quà bọc lưới xanh biển gồm lê vàng, táo xanh, táo đỏ và cam, thắt nơ sọc xanh đậm.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-386_gio-trai-cay-500k-gan-day.jpg",
+      "alt": "Giỏ trái cây bọc lưới xanh biển có lê vàng, táo, cam và nơ sọc xanh"
+    },
+    "slug": "gio-trai-cay-luoi-xanh-bien"
+  },
+  {
+    "name": "Giỏ trái cây vải bố xanh rêu",
+    "unit": "giỏ",
+    "price": 950000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải bố xanh rêu có dưa lưới, nho xanh, táo, cam, lê vàng.",
+    "description": "Giỏ quà bọc vải bố xanh rêu gồm dưa lưới, nho xanh, táo đỏ, cam và lê vàng, thắt nơ xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-387_gio-qua-duoi-1-trieu1.jpg",
+      "alt": "Giỏ trái cây bọc vải bố xanh rêu có dưa lưới, nho xanh, táo đỏ và cam"
+    },
+    "slug": "gio-trai-cay-vai-bo-xanh-reu"
+  },
+  {
+    "name": "Giỏ trái cây không hoa lưới vàng cốm",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ lưới vàng cốm có dưa lưới, nho xanh, táo đỏ, táo xanh, lê, cam.",
+    "description": "Giỏ quà không kèm hoa, bọc lưới vàng cốm, gồm dưa lưới, nho xanh, táo đỏ, táo xanh, lê và cam.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-388_gio-trai-cay-khong-hoa-duoi-1tr.jpg",
+      "alt": "Giỏ trái cây bọc lưới vàng cốm có dưa lưới, nho xanh, táo và lê vàng"
+    },
+    "slug": "gio-trai-cay-khong-hoa-luoi-vang-com"
+  },
+  {
+    "name": "Giỏ trái cây vải bố xanh dương",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải bố xanh dương có dưa lưới, nho xanh, cherry, táo, nơ xanh nhạt.",
+    "description": "Giỏ quà bọc vải bố xanh dương gồm dưa lưới, nho xanh, cherry, táo đỏ và kiwi, thắt nơ voan xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-389_gio-qua.webp",
+      "alt": "Giỏ trái cây bọc vải bố xanh dương có dưa lưới, nho xanh, cherry và táo"
+    },
+    "slug": "gio-trai-cay-vai-bo-xanh-duong"
+  },
+  {
+    "name": "Khay gỗ trái cây nho xanh và hoa hồng kem",
+    "unit": "khay",
+    "price": 1200000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Khay gỗ có nho xanh, táo đỏ, kiwi, cam, điểm hoa hồng kem.",
+    "description": "Khay gỗ mộc gồm nho xanh, táo đỏ, kiwi và cam, điểm hoa hồng kem và hoa baby trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-390_gio-qua-tu-1tr-den-2tr.jpg",
+      "alt": "Khay gỗ mộc xếp nho xanh, táo đỏ, kiwi, cam bọc lưới, điểm hoa hồng kem"
+    },
+    "slug": "khay-go-trai-cay-nho-xanh-va-hoa-hong-kem"
+  },
+  {
+    "name": "Giỏ trái cây lưới vàng nơ vàng",
+    "unit": "giỏ",
+    "price": 1500000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vàng có dưa lưới, nho xanh, cherry, kiwi, táo, lê vàng, nơ vàng.",
+    "description": "Giỏ quà tông vàng gồm dưa lưới, nho xanh, cherry, kiwi, táo đỏ và lê vàng, thắt nơ vàng ánh kim.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-391_gio-trai-cay-16tr.jpg",
+      "alt": "Giỏ trái cây tông vàng có dưa lưới, nho xanh, cherry, kiwi, lê vàng và nơ vàng"
+    },
+    "slug": "gio-trai-cay-luoi-vang-no-vang"
+  },
+  {
+    "name": "Giỏ trái cây không hoa lưới hồng",
+    "unit": "giỏ",
+    "price": 1500000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ lưới hồng có dưa lưới, nho xanh, táo, cam, kiwi, lê vàng.",
+    "description": "Giỏ quà không kèm hoa, viền lưới hồng, gồm dưa lưới, nho xanh, táo đỏ, cam, kiwi và lê vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-392_gio-trai-cay-khong-hoa-cao-cap.jpg",
+      "alt": "Giỏ trái cây viền lưới hồng có dưa lưới, nho xanh, táo đỏ, cam và lê vàng"
+    },
+    "slug": "gio-trai-cay-khong-hoa-luoi-hong"
+  },
+  {
+    "name": "Giỏ hoa trái cây hồng đỏ lưới đỏ",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Giỏ đỏ có dưa lưới, táo, cam, kiwi, lê vàng, kèm hoa hồng đỏ và kem.",
+    "description": "Giỏ quà viền lưới đỏ gồm dưa lưới, nho xanh, táo, cam, kiwi và lê vàng, cắm kèm hoa hồng đỏ, hồng kem và hồng phấn.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-394_gio-trai-cay-cao-cap-eus2000.jpg",
+      "alt": "Giỏ trái cây viền lưới đỏ có dưa lưới, táo, cam, lê vàng cùng bó hoa hồng đỏ và kem"
+    },
+    "slug": "gio-hoa-trai-cay-hong-do-luoi-do"
+  },
+  {
+    "name": "Giỏ trái cây quà tặng sức khỏe",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [],
+    "short": "Giỏ viền vải kem có dưa lưới, nho xanh, cam, kiwi, lê vàng, chai nước ép.",
+    "description": "Giỏ quà viền vải kem gồm dưa lưới, nho xanh, cam, kiwi, táo, lê vàng và một chai nước ép.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-404_gio-trai-cay-tang-suc-khoe.jpg",
+      "alt": "Giỏ trái cây viền vải kem có dưa lưới, nho xanh, cam, kiwi, lê vàng và chai nước ép"
+    },
+    "slug": "gio-trai-cay-qua-tang-suc-khoe"
+  },
+  {
+    "name": "Hộp trái cây Tinh Hoa",
+    "unit": "hộp",
+    "price": 600000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp giấy cam có lê vàng, nho xanh, nho đỏ, kiwi vàng và cam.",
+    "description": "Hộp giấy cam gồm lê vàng, nho xanh, nho đỏ, kiwi vàng và cam, điểm hoa baby trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-405_gio-trai-cay-tinh-hoa.jpg",
+      "alt": "Hộp giấy cam đựng lê vàng, nho xanh, nho đỏ, kiwi vàng và hai quả cam"
+    },
+    "slug": "hop-trai-cay-tinh-hoa"
+  },
+  {
+    "name": "Giỏ trái cây Lộc Phát",
+    "unit": "giỏ",
+    "price": 750000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ tông be có lê vàng, táo xanh, táo đỏ, cam, nơ vàng đồng.",
+    "description": "Giỏ quà tông be gồm lê vàng, táo xanh, táo đỏ và cam, viền lưới be, thắt nơ vàng đồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-406_gio-trai-cay-loc-phat.jpg",
+      "alt": "Giỏ trái cây tông be có lê vàng, táo xanh, táo đỏ, cam và nơ vàng đồng"
+    },
+    "slug": "gio-trai-cay-loc-phat"
+  },
+  {
+    "name": "Giỏ trái cây Hương Sắc",
+    "unit": "giỏ",
+    "price": 850000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ lưới cam đào có dưa lưới, kiwi, cam, táo, lê vàng, nơ vàng đồng.",
+    "description": "Giỏ quà viền lưới cam đào gồm dưa lưới, kiwi, cam, táo đỏ và lê vàng, thắt nơ vàng đồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-408_gio-trai-cay-huong-sac.jpg",
+      "alt": "Giỏ trái cây viền lưới cam đào có dưa lưới, kiwi, cam, táo và lê vàng"
+    },
+    "slug": "gio-trai-cay-huong-sac"
+  },
+  {
+    "name": "Giỏ hoa trái cây Hạnh Phúc",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Giỏ lưới xanh cốm có lê vàng, cam, táo, kiwi, kèm hoa hồng và cẩm tú cầu.",
+    "description": "Giỏ quà viền lưới xanh cốm gồm lê vàng, cam, táo đỏ và kiwi, cắm kèm hoa hồng kem, hồng phấn và cẩm tú cầu xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-409_gio-trai-cay-hanh-phuc.jpg",
+      "alt": "Giỏ trái cây viền lưới xanh cốm có lê vàng, cam, kiwi cùng hoa hồng phấn và kem"
+    },
+    "slug": "gio-hoa-trai-cay-hanh-phuc"
+  },
+  {
+    "name": "Giỏ trái cây Cát Tường",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải bố xanh dương có dưa lưới, nho xanh, táo xanh, táo đỏ, cam.",
+    "description": "Giỏ quà bọc vải bố xanh dương gồm dưa lưới, nho xanh, táo xanh, táo đỏ và cam, thắt nơ xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-410_gio-trai-cay-cat-tuong.jpg",
+      "alt": "Giỏ trái cây bọc vải bố xanh dương có dưa lưới, nho xanh, táo và cam"
+    },
+    "slug": "gio-trai-cay-cat-tuong"
+  },
+  {
+    "name": "Giỏ hoa trái cây Ngọt Ngào",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung",
+      "sinh-nhat"
+    ],
+    "short": "Giỏ lưới hồng có nho xanh, kiwi, cam, lê vàng, kèm hoa hồng đỏ và kem.",
+    "description": "Giỏ quà viền lưới hồng gồm nho xanh, táo, kiwi, cam và lê vàng, cắm kèm hoa hồng đỏ, hồng kem và hồng phấn.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-412_gio-trai-cay-ngot-ngao-eus658.jpg",
+      "alt": "Giỏ trái cây viền lưới hồng có nho xanh, kiwi, cam, lê vàng và hoa hồng đỏ"
+    },
+    "slug": "gio-hoa-trai-cay-ngot-ngao"
+  },
+  {
+    "name": "Giỏ trái cây Vững Bước",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ lưới xanh ngọc có dưa lưới, táo đỏ, táo xanh, cam, lê vàng.",
+    "description": "Giỏ quà quai gỗ, viền lưới xanh ngọc, gồm dưa lưới, táo đỏ, táo xanh, cam và lê vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-413_gio-trai-cay-vung-buoc.jpg",
+      "alt": "Giỏ trái cây quai gỗ viền lưới xanh ngọc có dưa lưới, táo, cam và lê vàng"
+    },
+    "slug": "gio-trai-cay-vung-buoc"
+  },
+  {
+    "name": "Giỏ trái cây Thanh Tao",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ tông hồng kẻ caro có lê vàng, táo đỏ, táo xanh, cam, lê.",
+    "description": "Giỏ quà tông hồng trang trí ruy băng kẻ caro, gồm lê vàng, táo đỏ, táo xanh, cam và lê.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-414_gio-trai-cay-thanh-tao.jpg",
+      "alt": "Giỏ trái cây tông hồng kẻ caro có lê vàng, táo đỏ, táo xanh và cam"
+    },
+    "slug": "gio-trai-cay-thanh-tao"
+  },
+  {
+    "name": "Giỏ trái cây Hài Hòa",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ xanh dương và kem có dưa lưới, cam, lê, kiwi, lê vàng.",
+    "description": "Giỏ quà phối nơ xanh dương và kem, gồm dưa lưới, cam, lê, kiwi, táo và lê vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-415_gio-trai-cay-hai-hoa.jpg",
+      "alt": "Giỏ trái cây phối nơ xanh dương và kem có dưa lưới, cam, lê và kiwi"
+    },
+    "slug": "gio-trai-cay-hai-hoa"
+  },
+  {
+    "name": "Giỏ trái cây Thuận Buồm",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải bố xanh dương đậm có dưa lưới, táo, cam, lê vàng, nơ xanh.",
+    "description": "Giỏ quà bọc vải bố xanh dương đậm gồm dưa lưới, táo đỏ, cam, lê và lê vàng, thắt nơ xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-417_gio-trai-cay-quan-2-dich-vu-giao-hang-nhanh-trong-1-gio.jpg",
+      "alt": "Giỏ trái cây bọc vải bố xanh dương đậm có dưa lưới, táo, cam và lê vàng"
+    },
+    "slug": "gio-trai-cay-thuan-buom"
+  },
+  {
+    "name": "Giỏ trái cây mừng tân gia",
+    "unit": "giỏ",
+    "price": 800000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải bố cam có lê vàng, táo đỏ, táo xanh, cam, lê, nơ màu đào.",
+    "description": "Giỏ quà bọc vải bố cam gồm lê vàng, táo đỏ, táo xanh, cam và lê, thắt nơ màu đào.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-419_gio-trai-cay-tang-tan-gia.jpg",
+      "alt": "Giỏ trái cây bọc vải bố cam có lê vàng, táo đỏ, táo xanh và cam, nơ màu đào"
+    },
+    "slug": "gio-trai-cay-mung-tan-gia"
+  },
+  {
+    "name": "Giỏ hoa trái cây khai trương nơ đỏ 1",
+    "unit": "giỏ",
+    "price": 900000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ kem đỏ có nho xanh, lê vàng, táo, cam, kèm hoa hồng kem và phấn.",
+    "description": "Giỏ quà phối kem và đỏ gồm nho xanh, lê vàng, táo đỏ và cam, cắm kèm hoa hồng kem, hồng phấn.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-422_gio-trai-cay-khai-truong-eus201.jpg",
+      "alt": "Giỏ trái cây phối kem đỏ có nho xanh, lê vàng, táo, cam và hoa hồng kem"
+    },
+    "slug": "gio-hoa-trai-cay-khai-truong-no-do-1"
+  },
+  {
+    "name": "Giỏ trái cây khai trương cửa hàng",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ vải bố xanh nhạt có lê vàng, táo đỏ, táo xanh, cam, nơ xanh.",
+    "description": "Giỏ quà bọc vải bố xanh nhạt gồm lê vàng, táo đỏ, táo xanh và cam, thắt nơ xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-423_gio-trai-cay-khai-truong-cua-hang-eus205.jpg",
+      "alt": "Giỏ trái cây bọc vải bố xanh nhạt có lê vàng, táo đỏ, táo xanh và cam"
+    },
+    "slug": "gio-trai-cay-khai-truong-cua-hang"
+  },
+  {
+    "name": "Giỏ hoa trái cây khai trương tông đỏ",
+    "unit": "giỏ",
+    "price": 1800000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ đỏ có dưa lưới, nho xanh, táo, lê vàng, cam, kèm hoa hồng đỏ.",
+    "description": "Giỏ quà quai đỏ, viền lưới đỏ, gồm dưa lưới, nho xanh, táo, lê vàng và cam, cắm kèm hoa hồng đỏ, hồng phấn và cúc.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-424_gio-trai-cay-khai-truong-sang-trong-eus204.jpg",
+      "alt": "Giỏ trái cây viền lưới đỏ có dưa lưới, nho xanh, táo, lê vàng cùng hoa hồng đỏ"
+    },
+    "slug": "gio-hoa-trai-cay-khai-truong-tong-do"
+  },
+  {
+    "name": "Giỏ hoa trái cây khai trương Hồng Phát",
+    "unit": "giỏ",
+    "price": 1800000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ đỏ có dưa lưới, việt quất, nho xanh, táo, cam, kèm hoa hồng và cẩm chướng.",
+    "description": "Giỏ quà nền đỏ gồm dưa lưới, việt quất, nho xanh, táo và cam, cắm kèm hoa hồng đỏ, hồng cam và cẩm chướng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-425_gio-trai-cay-khai-truong-hong-phat.jpg",
+      "alt": "Giỏ trái cây nền đỏ có dưa lưới, việt quất, nho xanh, cam cùng hoa hồng và cẩm chướng"
+    },
+    "slug": "gio-hoa-trai-cay-khai-truong-hong-phat"
+  },
+  {
+    "name": "Giỏ hoa trái cây khai trương nơ vàng",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ hoa hồng trắng kem kết cùng nho xanh, táo, lê, cam; viền lưới vàng và nơ nâu.",
+    "description": "Giỏ quà khai trương kết hoa hồng trắng kem cùng nho xanh, táo đỏ, lê, cam và việt quất. Viền lưới vàng, thắt nơ nâu ánh kim.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-427_gio-trai-cay-khai-truong-quan-1.jpg",
+      "alt": "Giỏ hoa hồng trắng kem và trái cây gồm nho xanh, táo đỏ, lê, cam, viền lưới vàng thắt nơ nâu"
+    },
+    "slug": "gio-hoa-trai-cay-khai-truong-no-vang"
+  },
+  {
+    "name": "Giỏ trái cây khai trương nơ bạc",
+    "unit": "giỏ",
+    "price": 3000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ trái cây có dưa lưới, nho xanh, lê, táo, cam; viền voan trắng kem, nơ bạc.",
+    "description": "Giỏ trái cây khai trương gồm dưa lưới, nho xanh, lê, táo, cam, kiwi và việt quất. Viền voan trắng kem, thắt nơ bạc.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-428_gio-trai-cay-khai-truong-quan-2-eus502.jpg",
+      "alt": "Giỏ trái cây gồm dưa lưới, nho xanh, lê, táo, cam, viền voan trắng kem thắt nơ bạc"
+    },
+    "slug": "gio-trai-cay-khai-truong-no-bac"
+  },
+  {
+    "name": "Giỏ trái cây khai trương nơ đỏ",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ chữ nhật có dưa lưới, nho xanh, lê, táo, cam, việt quất; viền lưới vàng nhạt, nơ đỏ.",
+    "description": "Giỏ trái cây khai trương gồm dưa lưới, nho xanh, lê, táo đỏ, táo xanh, cam và việt quất. Viền lưới vàng nhạt, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-429_gio-trai-cay-khai-truong-quan-4-sang-trong-giao-nhanh.jpg",
+      "alt": "Giỏ trái cây chữ nhật gồm dưa lưới, nho xanh, lê, táo, cam, việt quất, viền lưới vàng nhạt, nơ đỏ"
+    },
+    "slug": "gio-trai-cay-khai-truong-no-do"
+  },
+  {
+    "name": "Giỏ trái cây khai trương nơ xanh lá",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ tròn có táo đỏ, táo xanh, cam, lê; viền lưới vàng chanh, nơ xanh lá.",
+    "description": "Giỏ trái cây gồm táo đỏ, táo xanh, cam và lê, điểm lá thông xanh. Giỏ quấn lưới vàng chanh, thắt nơ xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-431_gio-trai-cay-khai-truong-quan-7-eus513.jpg",
+      "alt": "Giỏ tròn đựng táo đỏ, táo xanh, cam, lê, viền lưới vàng chanh và nơ xanh lá"
+    },
+    "slug": "gio-trai-cay-khai-truong-no-xanh-la"
+  },
+  {
+    "name": "Giỏ hoa trái cây khai trương sắc hồng đỏ",
+    "unit": "giỏ",
+    "price": 3000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ hoa hồng nhiều màu kết cùng nho xanh, nho đen, lê, cam; viền lưới đỏ đô.",
+    "description": "Giỏ quà kết hoa hồng đỏ, hồng phấn, cam cùng nho xanh, nho đen, lê, cam và táo. Viền lưới đỏ đô sọc trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-432_gio-trai-cay-khai-truong-quan-11.jpg",
+      "alt": "Giỏ hoa hồng đỏ, hồng, cam và trái cây gồm nho xanh, nho đen, lê, cam, viền lưới đỏ đô"
+    },
+    "slug": "gio-hoa-trai-cay-khai-truong-sac-hong-do"
+  },
+  {
+    "name": "Giỏ hoa trái cây khai trương nơ đỏ 2",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ hoa hồng phấn, vàng kết cùng nho xanh, táo, lê, kiwi; viền lưới đỏ đô, nơ đỏ.",
+    "description": "Giỏ quà kết hoa hồng phấn, hồng vàng, hồng đỏ cùng nho xanh, táo đỏ, lê, kiwi và nho đen. Viền lưới đỏ đô, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-433_gio-trai-cay-khai-truong-quan-phu-nhuan.jpg",
+      "alt": "Giỏ hoa hồng phấn, vàng, đỏ và trái cây gồm nho xanh, táo đỏ, lê, kiwi, viền lưới đỏ đô"
+    },
+    "slug": "gio-hoa-trai-cay-khai-truong-no-do-2"
+  },
+  {
+    "name": "Giỏ hoa hồng trái cây khai trương",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ hoa hồng đỏ, trắng, vàng kết cùng nho xanh, táo, xoài, cam; viền lưới đỏ đô.",
+    "description": "Giỏ quà kết hoa hồng đỏ, trắng, vàng cùng nho xanh, táo đỏ, xoài, cam, lê và kiwi. Viền lưới đỏ đô, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-434_gio-trai-cay-khai-truong-quan-tan-binh.jpg",
+      "alt": "Giỏ hoa hồng đỏ trắng vàng và trái cây gồm nho xanh, táo, cam, lê, viền lưới đỏ đô thắt nơ đỏ"
+    },
+    "slug": "gio-hoa-hong-trai-cay-khai-truong"
+  },
+  {
+    "name": "Giỏ trái cây thăm bệnh nơ xanh lá",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [],
+    "short": "Giỏ có dưa lưới, lê, cam, táo, lựu; viền lưới xanh cốm, nơ xanh lá.",
+    "description": "Giỏ trái cây thăm hỏi gồm dưa lưới, lê, cam, táo, lựu và lê vàng. Giỏ quấn lưới xanh cốm, thắt nơ xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-435_gio-trai-cay-tham-benh-quan-1.jpg",
+      "alt": "Giỏ trái cây gồm dưa lưới, lê, cam, táo, lựu, viền lưới xanh cốm thắt nơ xanh lá"
+    },
+    "slug": "gio-trai-cay-tham-benh-no-xanh-la"
+  },
+  {
+    "name": "Khay gỗ nho xanh và cam thăm bệnh",
+    "unit": "khay",
+    "price": 800000,
+    "occasions": [],
+    "short": "Khay gỗ xếp nho xanh và bốn trái cam, điểm hoa baby trắng và lá thông.",
+    "description": "Khay gỗ xếp một chùm nho xanh lớn và bốn trái cam, điểm hoa baby trắng và lá thông xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-436_gio-trai-cay-tham-benh-quan-7.jpg",
+      "alt": "Khay gỗ xếp nho xanh và bốn trái cam, điểm hoa baby trắng và lá thông"
+    },
+    "slug": "khay-go-nho-xanh-va-cam-tham-benh"
+  },
+  {
+    "name": "Khay gỗ trái cây thăm bệnh nơ đỏ",
+    "unit": "khay",
+    "price": 1500000,
+    "occasions": [],
+    "short": "Khay gỗ có kiwi vàng, cam, cherry, táo; thắt ruy băng và nơ đỏ.",
+    "description": "Khay gỗ xếp kiwi vàng, cam, cherry đỏ và táo, điểm lá thông xanh, thắt ruy băng nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-437_gio-trai-cay-tham-benh-quan-11.jpg",
+      "alt": "Khay gỗ xếp kiwi vàng, cam, cherry và táo, thắt nơ ruy băng đỏ"
+    },
+    "slug": "khay-go-trai-cay-tham-benh-no-do"
+  },
+  {
+    "name": "Giỏ trái cây cao cấp nơ vàng",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ có dưa lưới, nho xanh, dâu tây, táo, lê, cam; viền voan kem, nơ vàng.",
+    "description": "Giỏ trái cây gồm dưa lưới, nho xanh, dâu tây, táo đỏ, lê, cam và kiwi. Viền voan trắng kem, thắt nơ vàng ánh kim.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-440_gio-trai-cay-cao-cap-quan-1.jpg",
+      "alt": "Giỏ trái cây gồm dưa lưới, nho xanh, dâu tây, táo, lê, cam, viền voan kem thắt nơ vàng"
+    },
+    "slug": "gio-trai-cay-cao-cap-no-vang"
+  },
+  {
+    "name": "Giỏ hoa trái cây nhập khẩu viền xanh dương",
+    "unit": "giỏ",
+    "price": 1700000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ hoa hồng, cúc mẫu đơn kết cùng dưa lưới, táo, cam, lê; viền vải xanh dương.",
+    "description": "Giỏ quà kết hoa hồng, cúc mẫu đơn hồng, cẩm chướng cùng dưa lưới, táo, cam, lê nhập khẩu. Viền vải xanh dương, nơ xanh đậm.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-441_gio-trai-cay-nhap-khau-quan-1-cao-cap-giao-nhanh.jpg",
+      "alt": "Giỏ hoa hồng, cúc mẫu đơn hồng và trái cây gồm dưa lưới, táo, cam, viền vải xanh dương"
+    },
+    "slug": "gio-hoa-trai-cay-nhap-khau-vien-xanh-duong"
+  },
+  {
+    "name": "Giỏ trái cây cao cấp nơ xanh đậm",
+    "unit": "giỏ",
+    "price": 750000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ tròn có lê, táo đỏ, táo xanh, cam; viền lưới xanh ngọc, nơ xanh đậm.",
+    "description": "Giỏ trái cây gồm lê, táo đỏ, táo xanh và cam, điểm hoa baby trắng. Giỏ quấn lưới xanh ngọc, thắt nơ xanh đậm.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-444_gio-trai-cay-quan-3-cao-cap.jpg",
+      "alt": "Giỏ tròn đựng lê, táo đỏ, táo xanh, cam, viền lưới xanh ngọc thắt nơ xanh đậm"
+    },
+    "slug": "gio-trai-cay-cao-cap-no-xanh-dam"
+  },
+  {
+    "name": "Giỏ trái cây sắc tím",
+    "unit": "giỏ",
+    "price": 600000,
+    "occasions": [
+      "sinh-nhat",
+      "8-3"
+    ],
+    "short": "Giỏ tròn có táo đỏ, táo xanh, lê, cam; bọc vải tím, nơ voan tím nhạt.",
+    "description": "Giỏ trái cây gồm táo đỏ, táo xanh, lê và cam, điểm hoa baby trắng. Giỏ bọc vải tím, thắt nơ voan tím nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-445_gio-trai-cay-quan-4-eus504.jpg",
+      "alt": "Giỏ tròn bọc vải tím đựng táo đỏ, táo xanh, lê và cam, thắt nơ voan tím nhạt"
+    },
+    "slug": "gio-trai-cay-sac-tim"
+  },
+  {
+    "name": "Giỏ trái cây viền xanh da trời",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ có dưa lưới, lê, táo, lựu, cam; viền lưới xanh da trời, nơ xanh nhạt.",
+    "description": "Giỏ trái cây gồm dưa lưới, lê, táo, lựu và cam, điểm hoa baby trắng. Viền lưới xanh da trời, thắt nơ xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-446_gio-trai-cay-quan-5-eus507.jpg",
+      "alt": "Giỏ trái cây gồm dưa lưới, lê, táo, lựu, cam, viền lưới xanh da trời thắt nơ xanh nhạt"
+    },
+    "slug": "gio-trai-cay-vien-xanh-da-troi"
+  },
+  {
+    "name": "Giỏ trái cây nhập khẩu viền đỏ đô",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ tròn có lê, táo đỏ, táo xanh, cam, lựu; viền lưới đỏ đô, nơ đỏ.",
+    "description": "Giỏ trái cây nhập khẩu gồm lê, táo đỏ, táo xanh, cam và lựu. Giỏ quấn lưới đỏ đô sọc trắng, thắt nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-447_gio-trai-cay-nhap-khau-quan-6.jpg",
+      "alt": "Giỏ tròn đựng lê, táo, cam, lựu, viền lưới đỏ đô sọc trắng thắt nơ đỏ"
+    },
+    "slug": "gio-trai-cay-nhap-khau-vien-do-do"
+  },
+  {
+    "name": "Giỏ trái cây cao cấp viền xanh rêu",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ tròn có lê, táo đỏ, táo xanh, cam; viền lưới xanh rêu, nơ xanh đậm.",
+    "description": "Giỏ trái cây gồm lê, táo đỏ, táo xanh và cam, điểm hoa baby trắng. Giỏ quấn lưới xanh rêu, thắt nơ xanh đậm.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-448_gio-trai-cay-quan-6-cao-cap.jpg",
+      "alt": "Giỏ tròn đựng lê, táo, cam, viền lưới xanh rêu thắt nơ xanh đậm"
+    },
+    "slug": "gio-trai-cay-cao-cap-vien-xanh-reu"
+  },
+  {
+    "name": "Giỏ trái cây quà tặng sắc đỏ",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ có lê, táo đỏ, táo xanh, cam, lựu; bọc vải đỏ đô, nơ lưới đỏ.",
+    "description": "Giỏ trái cây gồm lê, táo đỏ, táo xanh, cam và lựu. Giỏ bọc vải đỏ đô, viền lưới và nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-449_gio-trai-cay-qua-tang-quan-7.jpg",
+      "alt": "Giỏ bọc vải đỏ đô đựng lê, táo, cam, lựu, thắt nơ lưới đỏ"
+    },
+    "slug": "gio-trai-cay-qua-tang-sac-do"
+  },
+  {
+    "name": "Giỏ trái cây cao cấp viền vàng",
+    "unit": "giỏ",
+    "price": 1500000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Giỏ chữ nhật có dưa lưới, nho xanh, nho đen, lê, cam; viền lưới vàng, nơ nâu.",
+    "description": "Giỏ trái cây gồm dưa lưới, nho xanh, nho đen, lê, cam, táo và kiwi. Viền lưới vàng, thắt nơ nâu ánh kim.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-451_gio-trai-cay-cao-cap-quan-7.jpg",
+      "alt": "Giỏ trái cây chữ nhật gồm dưa lưới, nho xanh, nho đen, lê, cam, viền lưới vàng thắt nơ nâu"
+    },
+    "slug": "gio-trai-cay-cao-cap-vien-vang"
+  },
+  {
+    "name": "Khay gỗ trái cây táo, kiwi, cam, nho",
+    "unit": "khay",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay gỗ xếp táo đỏ, kiwi vàng, cam và nho xanh, điểm hoa baby trắng.",
+    "description": "Khay gỗ xếp táo đỏ, kiwi vàng, cam và nho xanh, điểm hoa baby trắng, thắt ruy băng kem.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-456_gio-trai-cay-cao-cap-quan-tan-binh.jpg",
+      "alt": "Khay gỗ xếp táo đỏ, kiwi vàng, cam và nho xanh, điểm hoa baby trắng, ruy băng kem"
+    },
+    "slug": "khay-go-trai-cay-tao-kiwi-cam-nho"
+  },
+  {
+    "name": "Hộp quà nho xanh và cherry nơ đỏ",
+    "unit": "hộp",
+    "price": 800000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Hộp quà đỏ nắp trong đựng nho xanh và cherry đỏ, thắt nơ đỏ kèm thiệp cảm ơn.",
+    "description": "Hộp quà nho xanh và cherry đỏ nhập khẩu, nắp trong suốt, thắt ruy băng nơ đỏ kèm thiệp \"Thank you\".",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-457_hop-qua-mau-1.webp",
+      "alt": "Hộp quà đỏ nắp trong đựng nho xanh và cherry, thắt nơ đỏ kèm thiệp Thank you"
+    },
+    "slug": "hop-qua-nho-xanh-va-cherry-no-do"
+  },
+  {
+    "name": "Khay quà lê Hàn, kiwi và nho xanh",
+    "unit": "khay",
+    "price": 600000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay gỗ có hai trái lê Hàn, kiwi vàng, cam và nho xanh, điểm hoa baby.",
+    "description": "Khay gỗ xếp hai trái lê Hàn Quốc, kiwi vàng, cam và nho xanh, điểm hoa baby trắng và lá thông.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-459_khay-qua-mau-1.webp",
+      "alt": "Khay gỗ xếp hai trái lê Hàn, kiwi vàng, cam và nho xanh, bọc màng trong"
+    },
+    "slug": "khay-qua-le-han-kiwi-va-nho-xanh"
+  },
+  {
+    "name": "Khay quà dâu tây, nho xanh và táo",
+    "unit": "khay",
+    "price": 800000,
+    "occasions": [
+      "sinh-nhat",
+      "14-2"
+    ],
+    "short": "Khay gỗ xếp dâu tây, nho xanh và táo đỏ, thắt ruy băng nơ đỏ.",
+    "description": "Khay gỗ xếp dâu tây, nho xanh và táo đỏ, thắt ruy băng nơ đỏ trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-462_khay-qua-trai-cay.webp",
+      "alt": "Khay gỗ xếp dâu tây, nho xanh và táo đỏ, thắt nơ ruy băng đỏ"
+    },
+    "slug": "khay-qua-dau-tay-nho-xanh-va-tao"
+  },
+  {
+    "name": "Khay quà nho xanh, cherry và táo",
+    "unit": "khay",
+    "price": 1000000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Khay gỗ có nho xanh, cherry, táo đỏ, lê; điểm hoa baby, thắt nơ đỏ.",
+    "description": "Khay gỗ xếp nho xanh, cherry, táo đỏ và lê, điểm hoa baby trắng, thắt ruy băng nơ đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/qua-tang/dong-463_khay-qua-1000k.webp",
+      "alt": "Khay gỗ xếp nho xanh, cherry, táo đỏ và lê, điểm hoa baby, thắt nơ ruy băng đỏ"
+    },
+    "slug": "khay-qua-nho-xanh-cherry-va-tao"
+  },
+  {
+    "name": "Mâm ngũ quả kết hoa",
+    "unit": "mâm",
+    "price": 950000,
+    "occasions": [
+      "cung-le"
+    ],
+    "short": "Mâm lê, táo, cam, nho xanh xếp tầng, kết hoa hồng cam, đồng tiền đỏ.",
+    "description": "Mâm ngũ quả gồm lê, táo đỏ, cam và nho xanh xếp tầng, kết hoa hồng cam, đồng tiền đỏ và cúc.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-141_mam-ngu-qua-tet.jpg",
+      "alt": "Mâm ngũ quả xếp tầng gồm lê, táo, cam, nho xanh, kết hoa hồng cam và đồng tiền đỏ"
+    },
+    "slug": "mam-ngu-qua-ket-hoa"
+  },
+  {
+    "name": "Giỏ trái cây cúng giỗ",
+    "unit": "giỏ",
+    "price": 950000,
+    "occasions": [
+      "cung-le",
+      "dam-gio"
+    ],
+    "short": "Giỏ cói xếp tầng nho xanh, lê, cam, táo, điểm hoa cẩm tú cầu xanh nhạt.",
+    "description": "Giỏ cói xếp tầng gồm nho xanh, lê Hàn, lê vàng, cam và táo đỏ, điểm hoa cẩm tú cầu xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-142_gio-trai-cay-cung-gio.jpg",
+      "alt": "Giỏ cói xếp tầng nho xanh, lê, cam và táo đỏ, điểm hoa cẩm tú cầu xanh nhạt"
+    },
+    "slug": "gio-trai-cay-cung-gio"
+  },
+  {
+    "name": "Giỏ trái cây đám giỗ viền tím",
+    "unit": "giỏ",
+    "price": 3000000,
+    "occasions": [
+      "dam-gio",
+      "cung-le"
+    ],
+    "short": "Giỏ cao có nho xanh, kiwi, cam, táo, xoài; viền lưới tím, nơ tím nhạt.",
+    "description": "Giỏ trái cây xếp cao gồm nho xanh, kiwi, cam, táo xanh, táo đỏ và xoài. Viền lưới tím, thắt nơ tím nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-143_gio-trai-cay-dam-gio.jpg",
+      "alt": "Giỏ trái cây xếp cao gồm nho xanh, kiwi, cam, táo, viền lưới tím và nơ tím nhạt"
+    },
+    "slug": "gio-trai-cay-dam-gio-vien-tim"
+  },
+  {
+    "name": "Giỏ trái cây kính lễ",
+    "unit": "giỏ",
+    "price": 2000000,
+    "occasions": [
+      "cung-le"
+    ],
+    "short": "Giỏ có dưa lưới, lê, táo, nho; bọc màng trong, viền lưới hồng, nơ voan hồng.",
+    "description": "Giỏ trái cây kính lễ gồm dưa lưới, lê, táo và nho, bọc màng trong, viền lưới hồng và nơ voan hồng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-144_gio-trai-cay-kinh-le.jpg",
+      "alt": "Giỏ trái cây gồm dưa lưới, lê, táo, nho, bọc màng trong, viền lưới hồng thắt nơ voan hồng"
+    },
+    "slug": "gio-trai-cay-kinh-le"
+  },
+  {
+    "name": "Giỏ trái cây cúng viếng nơ đen",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ có lê, táo, cam; viền lưới trắng, nơ đen, kèm bảng Thành kính phân ưu.",
+    "description": "Giỏ trái cây viếng gồm lê, táo đỏ, táo xanh và cam. Viền lưới trắng, thắt nơ đen, cài bảng \"Thành kính phân ưu\".",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-337_gio-trai-cay-cung-vieng-eus627.jpg",
+      "alt": "Giỏ trái cây viếng gồm lê, táo, cam, viền lưới trắng thắt nơ đen, cài bảng Thành kính phân ưu"
+    },
+    "slug": "gio-trai-cay-cung-vieng-no-den"
+  },
+  {
+    "name": "Giỏ trái cây viếng viền trắng",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ tròn có lê, cam, táo đỏ, táo xanh; viền lưới trắng, nơ trắng.",
+    "description": "Giỏ trái cây viếng gồm lê, cam, táo đỏ và táo xanh. Giỏ quấn lưới trắng, thắt nơ trắng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-338_gio-trai-cay-dam-tang-eus304.jpg",
+      "alt": "Giỏ tròn đựng lê, cam, táo đỏ, táo xanh, viền lưới trắng thắt nơ trắng"
+    },
+    "slug": "gio-trai-cay-vieng-vien-trang"
+  },
+  {
+    "name": "Giỏ trái cây thăm viếng tông xanh rêu",
+    "unit": "giỏ",
+    "price": 850000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ bọc vải bố xanh rêu với dưa lưới, nho xanh, lê, táo và kiwi, nơ xanh.",
+    "description": "Giỏ trái cây thăm viếng gồm dưa lưới, nho xanh, lê, táo và kiwi, bọc vải bố xanh rêu, thắt nơ xanh.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-342_gio-trai-cay-tham-vieng-2.jpg",
+      "alt": "Giỏ trái cây thăm viếng bọc vải xanh rêu gồm dưa lưới, nho xanh, lê và táo"
+    },
+    "slug": "gio-trai-cay-tham-vieng-tong-xanh-reu"
+  },
+  {
+    "name": "Giỏ trái cây viếng tông xanh lam",
+    "unit": "giỏ",
+    "price": 700000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ bọc vải xanh lam với táo đỏ, táo xanh, cam và lê, nơ xanh nhạt.",
+    "description": "Giỏ trái cây viếng gồm táo đỏ, táo xanh, cam và lê, bọc vải bố xanh lam, thắt nơ xanh nhạt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-343_gio-trai-cay-vieng-dam-tang-01.jpg",
+      "alt": "Giỏ trái cây viếng bọc vải xanh lam gồm táo đỏ, táo xanh, cam và lê"
+    },
+    "slug": "gio-trai-cay-vieng-tong-xanh-lam"
+  },
+  {
+    "name": "Giỏ trái cây cúng chùa",
+    "unit": "giỏ",
+    "price": 600000,
+    "occasions": [
+      "cung-le"
+    ],
+    "short": "Giỏ lưới vàng với lê, cam, táo xanh, táo đỏ và hoa baby trắng.",
+    "description": "Giỏ trái cây cúng chùa gồm lê, cam, táo xanh và táo đỏ, điểm hoa baby trắng, bọc lưới vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-364_gio-trai-cay-cung-chua-eus628.jpg",
+      "alt": "Giỏ trái cây cúng chùa bọc lưới vàng gồm lê, cam và táo điểm hoa baby trắng"
+    },
+    "slug": "gio-trai-cay-cung-chua"
+  },
+  {
+    "name": "Giỏ trái cây đám giỗ nhập khẩu",
+    "unit": "giỏ",
+    "price": 1000000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ lưới vàng xếp tầng với lê, cam, kiwi, nho xanh và mận.",
+    "description": "Giỏ trái cây đám giỗ xếp tầng gồm lê, cam, kiwi, nho xanh và mận, bọc lưới vàng, nơ vàng viền đen.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-367_gio-trai-cay-dam-gio-nhap-khau-eus607.jpg",
+      "alt": "Giỏ trái cây đám giỗ xếp tầng bọc lưới vàng gồm lê, cam, kiwi và nho xanh"
+    },
+    "slug": "gio-trai-cay-dam-gio-nhap-khau"
+  },
+  {
+    "name": "Giỏ trái cây đám giỗ truyền thống",
+    "unit": "giỏ",
+    "price": 1500000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ lưới vàng với dưa lưới, nho xanh, nho đỏ, lê, táo, cam và kiwi.",
+    "description": "Giỏ trái cây đám giỗ gồm dưa lưới, nho xanh, nho đỏ, lê, táo, cam và kiwi, bọc lưới vàng, nơ vàng ánh kim.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-368_gio-trai-cay-dam-gio-truyen-thong-eus606.jpg",
+      "alt": "Giỏ trái cây đám giỗ bọc lưới vàng gồm dưa lưới, nho xanh, nho đỏ, lê và táo"
+    },
+    "slug": "gio-trai-cay-dam-gio-truyen-thong"
+  },
+  {
+    "name": "Giỏ trái cây đám giỗ ông bà",
+    "unit": "giỏ",
+    "price": 650000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ bọc vải bố nâu với lê, táo, cam và hoa baby trắng.",
+    "description": "Giỏ trái cây đám giỗ gồm lê, táo đỏ, táo xanh và cam, điểm hoa baby trắng, bọc vải bố nâu.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-370_gio-trai-cay-dam-gio-ong-ba-eus604.jpg",
+      "alt": "Giỏ trái cây đám giỗ bọc vải bố nâu gồm lê, táo và cam"
+    },
+    "slug": "gio-trai-cay-dam-gio-ong-ba"
+  },
+  {
+    "name": "Giỏ trái cây cúng giỗ gia tiên",
+    "unit": "giỏ",
+    "price": 600000,
+    "occasions": [
+      "dam-gio",
+      "cung-le"
+    ],
+    "short": "Giỏ lưới vàng với lê, cam, táo xanh, táo đỏ và hoa baby trắng, nơ kem.",
+    "description": "Giỏ trái cây cúng giỗ gia tiên gồm lê, cam, táo xanh và táo đỏ, điểm hoa baby trắng, bọc lưới vàng, nơ kem.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-371_gio-trai-cay-cung-gio-gia-tien-eus603.jpg",
+      "alt": "Giỏ trái cây cúng giỗ bọc lưới vàng gồm lê, cam và táo, nơ màu kem"
+    },
+    "slug": "gio-trai-cay-cung-gio-gia-tien"
+  },
+  {
+    "name": "Giỏ trái cây đám giỗ sang trọng",
+    "unit": "giỏ",
+    "price": 550000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ lưới xanh lá với lê, táo đỏ, cam và táo xanh, nơ xanh.",
+    "description": "Giỏ trái cây đám giỗ gồm lê, táo đỏ, cam và táo xanh, điểm hoa baby trắng, bọc lưới xanh lá.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-373_gio-trai-cay-dam-gio-sang-trong-dang-le-trang-nha.jpg",
+      "alt": "Giỏ trái cây đám giỗ bọc lưới xanh lá gồm lê, táo đỏ và cam"
+    },
+    "slug": "gio-trai-cay-dam-gio-sang-trong"
+  },
+  {
+    "name": "Giỏ trái cây và hoa đám giỗ",
+    "unit": "giỏ",
+    "price": 1100000,
+    "occasions": [
+      "dam-gio"
+    ],
+    "short": "Giỏ trắng kem với cam, táo đỏ và bó hồng vàng, cẩm chướng xanh, nơ đen.",
+    "description": "Giỏ trái cây đám giỗ gồm cam và táo đỏ, kèm hoa hồng vàng, hồng trắng và cẩm chướng xanh, bọc lưới trắng kem, thắt nơ đen.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/mam-cung-le/dong-379_gio-trai-cay-dam-gio-quan-1.jpg",
+      "alt": "Giỏ trái cây đám giỗ gồm cam, táo đỏ kèm hoa hồng vàng và cẩm chướng xanh, nơ đen"
+    },
+    "slug": "gio-trai-cay-va-hoa-dam-gio"
+  },
+  {
+    "name": "Hộp quà lê Hàn Quốc",
+    "unit": "hộp",
+    "price": 700000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp 4 trái lê vàng lót rơm, thắt nơ vàng chữ Best Wishes For You.",
+    "description": "Hộp quà gồm 4 trái lê Hàn Quốc lót rơm giấy, thắt nơ ruy băng vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/nhap-khau/dong-202_hop-qua-trai-cay-le-han-quoc.jpg",
+      "alt": "Hộp quà 4 trái lê Hàn Quốc lót rơm, thắt nơ ruy băng vàng"
+    },
+    "slug": "hop-qua-le-han-quoc"
+  },
+  {
+    "name": "Hộp quà nho sữa",
+    "unit": "hộp",
+    "price": 590000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp đỏ đựng 3 chùm nho sữa xanh lót rơm giấy vàng, điểm hoa cúc nhỏ.",
+    "description": "Hộp quà gồm 3 chùm nho sữa xanh bọc lưới xốp, lót rơm giấy vàng trong hộp đỏ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/nhap-khau/dong-203_hop-qua-tet-nho-sua-cao-cap.jpg",
+      "alt": "Hộp quà màu đỏ đựng 3 chùm nho sữa xanh lót rơm giấy vàng"
+    },
+    "slug": "hop-qua-nho-sua"
+  },
+  {
+    "name": "Hộp quà táo Envy New Zealand 8 trái",
+    "unit": "hộp",
+    "price": 379000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp đỏ 8 ngăn đựng táo Envy bọc lưới, kèm túi xách đỏ.",
+    "description": "Hộp quà gồm 8 trái táo Envy New Zealand bọc lưới xốp trong hộp đỏ có ngăn, kèm túi xách cùng màu.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/nhap-khau/dong-206_hop-qua-tet-tao-envy-nzl-8-trai-cao-cap.jpg",
+      "alt": "Hộp quà màu đỏ 8 ngăn đựng táo Envy kèm túi xách đỏ"
+    },
+    "slug": "hop-qua-tao-envy-new-zealand-8-trai"
+  },
+  {
+    "name": "Hộp quà lê nâu 4 trái",
+    "unit": "hộp",
+    "price": 149000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp giấy viền xanh đựng 4 trái lê nâu bọc lưới xốp trắng.",
+    "description": "Hộp quà gồm 4 trái lê nâu bọc lưới xốp trắng trong hộp giấy có cửa sổ.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/nhap-khau/dong-208_hop-qua-le-nau-4-trai-qua-tet.jpg",
+      "alt": "Hộp quà mở nắp đựng 4 trái lê nâu bọc lưới xốp trắng"
+    },
+    "slug": "hop-qua-le-nau-4-trai"
+  },
+  {
+    "name": "Hộp quà lê nâu 6 trái",
+    "unit": "hộp",
+    "price": 219000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp đỏ nắp trong đựng 6 trái lê nâu bọc lưới xốp trắng.",
+    "description": "Hộp quà gồm 6 trái lê nâu bọc lưới xốp trắng trong hộp đỏ có nắp trong suốt.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/nhap-khau/dong-209_hop-qua-le-nau-6-trai-qua-tet.jpg",
+      "alt": "Hộp quà màu đỏ nắp trong suốt đựng 6 trái lê nâu"
+    },
+    "slug": "hop-qua-le-nau-6-trai"
+  },
+  {
+    "name": "Set quà táo Envy New Zealand",
+    "unit": "set",
+    "price": 150000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hộp đỏ họa tiết vàng đựng 3 trái táo Envy bọc lưới.",
+    "description": "Set quà gồm 3 trái táo Envy New Zealand bọc lưới trong hộp đỏ họa tiết vàng.",
+    "origin": "nhap-khau",
+    "image": {
+      "src": "/images/trai-cay-tuoi/nhap-khau/dong-213_set-qua-tang-tet-tao-envy-new-zealand.jpg",
+      "alt": "Hộp quà đỏ họa tiết vàng đựng 3 trái táo Envy, bên cạnh đĩa táo cắt lát"
+    },
+    "slug": "set-qua-tao-envy-new-zealand"
+  },
+  {
+    "name": "Giỏ hoa cẩm chướng hồng Dễ Thương",
+    "unit": "giỏ",
+    "price": 880000,
+    "occasions": [
+      "sinh-nhat"
+    ],
+    "short": "Giỏ cói đựng cẩm chướng hồng phối lá bạch đàn.",
+    "description": "Giỏ hoa gồm 30 cành cẩm chướng đơn hồng phối lá bạch đàn, cắm trong giỏ cói.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/hoa-20-10/4252_gio-hoa-de-thuong.webp",
+      "alt": "Giỏ cói cắm hoa cẩm chướng hồng phối lá bạch đàn"
+    },
+    "slug": "gio-hoa-cam-chuong-hong-de-thuong"
+  },
+  {
+    "name": "Hộp hoa Baby Rose",
+    "unit": "hộp",
+    "price": 1050000,
+    "occasions": [
+      "8-3",
+      "sinh-nhat"
+    ],
+    "short": "Hộp tròn hồng phấn cắm hồng đỏ, hoa baby trắng và lá bạch đàn.",
+    "description": "Hộp hoa gồm 30 cành hồng đỏ và 100 gram hoa baby trắng, phối lá bạch đàn trong hộp tròn hồng phấn.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/hoa-20-10/7364_baby-rose.webp",
+      "alt": "Hộp hoa tròn màu hồng phấn cắm hồng đỏ, hoa baby trắng và lá bạch đàn"
+    },
+    "slug": "hop-hoa-baby-rose"
+  },
+  {
+    "name": "Giỏ hoa hướng dương và đồng tiền trắng",
+    "unit": "giỏ",
+    "price": 660000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Giỏ mây nâu cắm hướng dương, đồng tiền trắng, cát tường trắng và lá bạch đàn.",
+    "description": "Giỏ hoa gồm 7 cành hướng dương, 5 cành đồng tiền trắng và 3–5 cành cát tường trắng, cắm trong giỏ mây nâu.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/hoa-20-10/8067_lang-hoa-20-10-02.webp",
+      "alt": "Giỏ mây nâu cắm hoa hướng dương, đồng tiền trắng và cát tường trắng"
+    },
+    "slug": "gio-hoa-huong-duong-va-dong-tien-trang"
+  },
+  {
+    "name": "Giỏ hoa Sum Họp",
+    "unit": "giỏ",
+    "price": 860000,
+    "occasions": [
+      "20-11"
+    ],
+    "short": "Giỏ mây cắm hướng dương, cát tường hồng phớt và cúc tím, nơ kem.",
+    "description": "Giỏ hoa gồm 10 cành hướng dương và 10 cành cát tường hồng phớt, điểm cúc tím, cắm trong giỏ mây thắt nơ kem.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/hoa-20-11/7163_sum-hop.webp",
+      "alt": "Giỏ mây cắm hoa hướng dương, cát tường hồng phớt và cúc tím, thắt nơ màu kem"
+    },
+    "slug": "gio-hoa-sum-hop"
+  },
+  {
+    "name": "Lẵng hoa Niềm Vui Buổi Sớm",
+    "unit": "lẵng",
+    "price": 1320000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Hướng dương, đồng tiền cam, hồng Juliet và baby trắng cắm trong giỏ tròn vàng.",
+    "description": "Lẵng hoa gồm: hoa hướng dương 12 cành, hoa hồng Juliet 10 cành, hoa đồng tiền cam 10 cành, hoa baby trắng 50 gram.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/hoa-huong-duong/6435_niem-vui-buoi-som.webp",
+      "alt": "Lẵng hoa hướng dương, đồng tiền cam và hồng cam cắm trong giỏ tròn màu vàng đặt trên bàn đá"
+    },
+    "slug": "lang-hoa-niem-vui-buoi-som"
+  },
+  {
+    "name": "Giỏ hoa Hy Vọng",
+    "unit": "giỏ",
+    "price": 660000,
+    "occasions": [
+      "sinh-nhat",
+      "chuc-mung"
+    ],
+    "short": "Hướng dương, đồng tiền trắng và cát tường trắng cắm trong giỏ mây nâu.",
+    "description": "Giỏ hoa gồm: hoa hướng dương 7 cành, hoa đồng tiền trắng 5 cành, hoa cát tường trắng 3–5 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/hoa-khai-truong/4289_hy-vong.webp",
+      "alt": "Giỏ mây nâu cắm hoa hướng dương, đồng tiền trắng và cát tường trắng, nền gỗ tối"
+    },
+    "slug": "gio-hoa-hy-vong-2"
+  },
+  {
+    "name": "Chậu lan hồ điệp tím trắng 10 cành",
+    "unit": "chậu",
+    "price": 3200000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Lan hồ điệp tím và trắng xen kẽ, điểm sen đá, trong chậu gốm vàng đồng.",
+    "description": "Chậu lan gồm: lan hồ điệp tím 5 cành, lan hồ điệp trắng 5 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/5621_chau-lan-ho-diep-027.webp",
+      "alt": "Chậu lan hồ điệp tím và trắng xen kẽ trồng trong chậu gốm vàng đồng hoa văn tổ ong"
+    },
+    "slug": "chau-lan-ho-diep-tim-trang-10-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp tím hồng và sen đá",
+    "unit": "chậu",
+    "price": 3400000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Lan hồ điệp tím hồng 10 cành, lũa gỗ và sen đá trong chậu sứ trắng cao.",
+    "description": "Chậu lan gồm: lan hồ điệp tím 5 cành, lan hồ điệp hồng 5 cành, sen đá 4 cây.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/5631_chau-lan-ho-diep-012.webp",
+      "alt": "Chậu lan hồ điệp tím hồng kèm lũa gỗ, sen đá và nơ lưới vàng nhạt trong chậu sứ trắng"
+    },
+    "slug": "chau-lan-ho-diep-tim-hong-va-sen-da"
+  },
+  {
+    "name": "Chậu lan hồ điệp trắng 2 cành",
+    "unit": "chậu",
+    "price": 740000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Hai cành lan hồ điệp trắng uốn vòm, điểm nơ đỏ, trong chậu sứ trắng nhỏ.",
+    "description": "Chậu lan gồm: lan hồ điệp trắng 2 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/5632_chau-lan-ho-diep-026.webp",
+      "alt": "Chậu lan hồ điệp trắng hai cành uốn hình vòm, trang trí nơ đỏ và lá kim loại vàng"
+    },
+    "slug": "chau-lan-ho-diep-trang-2-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp trắng 10 cành",
+    "unit": "chậu",
+    "price": 3140000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Mười cành lan hồ điệp trắng tỏa tròn trong chậu sứ trắng vân tổ ong.",
+    "description": "Chậu lan gồm: lan hồ điệp trắng 10 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/5642_chau-lan-ho-diep-008.webp",
+      "alt": "Chậu lan hồ điệp trắng mười cành xòe tròn trong chậu sứ trắng vân tổ ong"
+    },
+    "slug": "chau-lan-ho-diep-trang-10-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp tím nhạt 8 cành",
+    "unit": "chậu",
+    "price": 2570000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Lan hồ điệp tím nhạt 8 cành, nơ đỏ, trong chậu sứ trắng dáng tròn.",
+    "description": "Chậu lan gồm: lan hồ điệp tím nhạt 8 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/5645_chau-lan-ho-diep-040.webp",
+      "alt": "Chậu lan hồ điệp tím nhạt tám cành, thắt nơ đỏ, bảng chữ Happy Anniversary, chậu sứ trắng tròn"
+    },
+    "slug": "chau-lan-ho-diep-tim-nhat-8-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp trắng 5 cành",
+    "unit": "chậu",
+    "price": 1630000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Năm cành lan hồ điệp trắng trong chậu sứ trắng dáng tròn.",
+    "description": "Chậu lan gồm: lan hồ điệp trắng 5 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/5652_chau-lan-ho-diep-041.webp",
+      "alt": "Chậu lan hồ điệp trắng năm cành trong chậu sứ trắng tròn, có bảng chúc mừng văn phòng mới"
+    },
+    "slug": "chau-lan-ho-diep-trang-5-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp tím 10 cành",
+    "unit": "chậu",
+    "price": 3140000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Mười cành lan hồ điệp tím đậm, nơ vàng, trong chậu sứ trắng.",
+    "description": "Chậu lan gồm: lan hồ điệp tím 10 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/7311_chau-lan-ho-diep-057.webp",
+      "alt": "Chậu lan hồ điệp tím đậm mười cành thắt nơ vàng trong chậu sứ trắng đặt trên đôn gỗ"
+    },
+    "slug": "chau-lan-ho-diep-tim-10-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp trắng 1 cây",
+    "unit": "chậu",
+    "price": 460000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Một cây lan hồ điệp trắng, quạt giấy đỏ trang trí, chậu gốm cam đất.",
+    "description": "Chậu lan gồm: cây lan hồ điệp trắng 1 cây, trang trí quạt giấy đỏ.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/7516_chau-lan-ho-diep-130.webp",
+      "alt": "Chậu lan hồ điệp trắng một cành, trang trí quạt giấy đỏ và thẻ chữ Phúc, chậu gốm màu cam đất"
+    },
+    "slug": "chau-lan-ho-diep-trang-1-cay"
+  },
+  {
+    "name": "Chậu lan hồ điệp Phát Tài",
+    "unit": "chậu",
+    "price": 1690000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Lan hồ điệp trắng, lá kim loại vàng và dây treo đỏ trong chậu gốm sọc kem.",
+    "description": "Chậu lan gồm: cây lan hồ điệp trắng 5 cây, trang trí phụ kiện Tết.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/7525_chau-lan-ho-diep-tet-phat-tai.webp",
+      "alt": "Chậu lan hồ điệp trắng trang trí lá vàng, đèn lồng nhỏ đỏ, chậu gốm sọc kem trên nền tường đá"
+    },
+    "slug": "chau-lan-ho-diep-phat-tai"
+  },
+  {
+    "name": "Chậu lan hồ điệp trắng hồng 10 cây",
+    "unit": "chậu",
+    "price": 3250000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Lan hồ điệp trắng viền hồng tím, dây thường xuân rủ, trong chậu sứ trắng cao.",
+    "description": "Chậu lan gồm: cây lan hồ điệp 10 cây.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/7530_chau-lan-ho-diep-110.webp",
+      "alt": "Chậu lan hồ điệp trắng pha hồng tím, cây thường xuân rủ xuống chậu sứ trắng cao"
+    },
+    "slug": "chau-lan-ho-diep-trang-hong-10-cay"
+  },
+  {
+    "name": "Chậu lan hồ điệp tím 8 cành",
+    "unit": "chậu",
+    "price": 2950000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Tám cành lan hồ điệp tím, lũa gỗ, trong chậu gốm vân nổi.",
+    "description": "Chậu lan gồm: lan hồ điệp tím 8 cành.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/7620_chau-lan-ho-diep-065.webp",
+      "alt": "Chậu lan hồ điệp tím tám cành kèm lũa gỗ và thẻ chữ Phúc đỏ, chậu gốm vân nổi màu xám"
+    },
+    "slug": "chau-lan-ho-diep-tim-8-canh"
+  },
+  {
+    "name": "Chậu lan hồ điệp mini và sen đá",
+    "unit": "chậu",
+    "price": 1470000,
+    "occasions": [
+      "chuc-mung"
+    ],
+    "short": "Lan hồ điệp mini hồng tím 4 cành và sen đá trong chậu sứ trắng.",
+    "description": "Chậu lan gồm: lan hồ điệp mini 4 cành (2 vòi/cành), sen đá 1 cây.",
+    "origin": "viet",
+    "image": {
+      "src": "/images/hoa-tuoi/lan-ho-diep/7922_chau-lan-ho-diep-102.webp",
+      "alt": "Chậu lan hồ điệp mini hồng tím kèm sen đá trong chậu sứ trắng vân vòm đặt trên bàn đá"
+    },
+    "slug": "chau-lan-ho-diep-mini-va-sen-da"
+  }
+]

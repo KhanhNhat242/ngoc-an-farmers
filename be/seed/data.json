@@ -554,12 +554,6 @@
       "name": "Cây phát tài búp sen",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -582,12 +576,6 @@
       "name": "Cây phát tài búp sen thủy sinh 5 ngọn",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -610,12 +598,6 @@
       "name": "Cây hồng lộc",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -638,12 +620,6 @@
       "name": "Cây kim tiền",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -667,12 +643,6 @@
       "name": "Cây kim tiền (bụi lớn, đặt sàn)",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -695,12 +665,6 @@
       "name": "Cây hạnh phúc",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -723,12 +687,6 @@
       "name": "Cây hạnh phúc 2 tầng",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-pho-thong"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -751,12 +709,6 @@
       "name": "Cây sống đời",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -779,12 +731,6 @@
       "name": "Chậu sen đá",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
-      "alsoIn": [
-        {
-          "category": "qua-tang",
-          "sub": "goi-tieu-chuan"
-        }
-      ],
       "occasions": [
         "chuc-mung"
       ],

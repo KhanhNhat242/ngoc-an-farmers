@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
-import { SESSION_COOKIE, SESSION_DAYS, userFromSession } from '@/services/auth'
+import { SESSION_COOKIE, userFromSession } from '@/services/auth'
 import { can, type Actor, type Permission } from './permissions'
 import { forbidden } from '@/lib/errors'
 
@@ -29,14 +29,15 @@ export async function requireActor(perm?: Permission): Promise<Actor> {
   return user
 }
 
-export async function setSessionCookie(token: string) {
+/** expiresAt: có → cookie lưu tới hạn đó (ghi nhớ đăng nhập); không → cookie hết khi đóng trình duyệt */
+export async function setSessionCookie(token: string, expiresAt?: Date) {
   ;(await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     // Cookie Secure khi CMS chạy https (chạy thử bằng http trên máy vẫn đăng nhập được)
     secure: (process.env.CMS_PUBLIC_URL ?? '').startsWith('https:'),
     path: '/',
-    maxAge: SESSION_DAYS * 24 * 60 * 60,
+    ...(expiresAt ? { expires: expiresAt } : {}),
   })
 }
 
