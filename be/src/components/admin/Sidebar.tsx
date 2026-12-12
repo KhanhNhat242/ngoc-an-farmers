@@ -45,7 +45,7 @@ export function Shell({ user, nav, children }: { user: Actor; nav: NavGroup[]; c
           <Icon name="menu" size={22} />
         </button>
         <Link href="/admin" className="flex items-center">
-          <Image src="/brand/logo-wordmark.png" alt="Ngọc An Farmers Market" width={120} height={36} className="h-8 w-auto" preload />
+          <Image src="/cms-static/brand/logo-wordmark.png" alt="Ngọc An Farmers Market" width={120} height={36} className="h-8 w-auto" preload />
         </Link>
         <span className="ml-1 rounded-md bg-sand-soft px-2 py-0.5 text-xs font-semibold text-earth">Quản trị</span>
       </header>
@@ -60,7 +60,7 @@ export function Shell({ user, nav, children }: { user: Actor; nav: NavGroup[]; c
       >
         <div className="flex h-[4.5rem] shrink-0 items-center justify-between px-5">
           <Link href="/admin" className="flex flex-col">
-            <Image src="/brand/logo-wordmark-light.png" alt="Ngọc An Farmers Market" width={150} height={45} className="h-9 w-auto" preload />
+            <Image src="/cms-static/brand/logo-wordmark-light.png" alt="Ngọc An Farmers Market" width={150} height={45} className="h-9 w-auto" preload />
           </Link>
           <button type="button" onClick={() => setOpen(false)} aria-label="Đóng menu" className="grid size-10 place-items-center rounded-lg hover:bg-white/10 lg:hidden">
             <Icon name="x" />

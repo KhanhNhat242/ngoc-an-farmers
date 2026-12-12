@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/Button'
 import { Card, Notice } from '@/components/ui/Layout'
@@ -141,17 +141,29 @@ export function PolicySectionForm({ initial, index, preview, previewOff, header 
       const to = m ? sections.findIndex((s) => s.anchor === decodeURIComponent(m[1])) : -1
       if (to < 0) return fallbackNavigate(path)
       setCur(to)
-      window.history.replaceState(null, '', `/admin/chinh-sach/${encodeURIComponent(sections[to].anchor)}`)
     },
     [sections, fallbackNavigate],
   )
+  // Kéo đổi thứ tự / xóa mục trong mục lục của khung: giữ đúng mục đang mở (xóa chính mục đang mở → mở mục ngay trên)
   const onArrayOp = useCallback((path: string, o: ArrayOp) => {
-    if (path !== 'sections' || o.op !== 'move' || o.to === undefined) return
-    const { index: from, to } = o
-    setCur((c) => (c === from ? to : from < c && to >= c ? c - 1 : from > c && to <= c ? c + 1 : c))
+    if (path !== 'sections') return
+    const at = o.index
+    if (o.op === 'remove') setCur((c) => (at < c ? c - 1 : at === c ? Math.max(0, c - 1) : c))
+    else if (o.op === 'move' && o.to !== undefined) {
+      const to = o.to
+      setCur((c) => (c === at ? to : at < c && to >= c ? c - 1 : at > c && to <= c ? c + 1 : c))
+    }
   }, [])
   const { v, setV, errors } = form
-  const sec = v.sections[cur]
+  const sec = v.sections[cur] ?? v.sections[0]
+  // Đổi mục đang mở (bấm mục khác, xóa mục) → đổi đường dẫn trên thanh địa chỉ, không tải lại trang
+  const curAnchor = sec?.anchor
+  const lastCur = useRef(cur)
+  useEffect(() => {
+    if (lastCur.current === cur) return
+    lastCur.current = cur
+    if (curAnchor) window.history.replaceState(null, '', `/admin/chinh-sach/${encodeURIComponent(curAnchor)}`)
+  }, [cur, curAnchor])
   const upSec = (p: Partial<PolicySectionValue>) => setV((s) => ({ ...s, sections: s.sections.map((x, i) => (i === cur ? { ...x, ...p } : x)) }))
   return (
     <ContentShell

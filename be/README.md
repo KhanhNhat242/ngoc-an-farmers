@@ -62,6 +62,7 @@ Mục không được chọn: ẩn khỏi menu, trang hiện "Không có quyền
 - URL ảnh lưu cục bộ ghép từ `CMS_PUBLIC_URL`, nên host của `CMS_PUBLIC_URL` phải trùng host của `CMS_URL` bên fe (next/image chỉ cho phép host đó).
 - Có `CMS_URL` thì CMS phải đang chạy khi `npm run build` ở fe. Ảnh lưu cục bộ trên CMS chạy ở localhost chỉ hiện ở `npm run dev` của fe; bản production cần Cloudinary.
 - Atlas: vào Network Access cho phép IP của máy dev/server.
+- **Vào admin bằng tên miền web** (`<web>/admin`, Next.js Multi-Zones): fe chuyển tiếp `/admin`, `/api/admin`, `/cms-static`, `/media` sang `CMS_URL`. CMS đặt mọi file riêng dưới `/cms-static` (`assetPrefix`, `images.path`, `public/cms-static/`) – ảnh tĩnh mới của admin để trong `public/cms-static/`. `FE_URL` phải là tên miền thật của web (CMS chỉ nhận Server Action từ host của `FE_URL` và `CMS_PUBLIC_URL`, đọc lúc build → đổi thì redeploy CMS). Dùng cách này thì đặt `CMS_PUBLIC_URL` = tên miền web.
 
 ## Nhập liệu ban đầu
 

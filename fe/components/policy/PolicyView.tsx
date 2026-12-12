@@ -9,7 +9,7 @@ import { siteConfig } from '@/config/site'
 import { cx, nb } from '@/lib/format'
 import { Section } from '@/components/common/Section'
 import { PolicyNav } from '@/components/policy/PolicyNav'
-import { EditOps, type CmsOp } from '@/components/cms/EditOps'
+import { EditGrip, EditOps, EditToolbar, EditTrash, type CmsOp } from '@/components/cms/EditOps'
 import { IconChevronLeft, IconChevronRight, IconPhone, IconZalo } from '@/components/common/Icons'
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
@@ -96,10 +96,24 @@ export function PolicySectionView({ content, index, edit }: { content: PolicyCon
       />
       <Section tone="ivory" padding="py-12 lg:py-20">
         <div className="container-x grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[19rem_minmax(0,1fr)]">
-          <aside>
+          <aside className={cx(edit && 'cms-zone')}>
+            {edit && (
+              <EditToolbar
+                label="Mục lục"
+                ops={[{ op: 'insert', path: 'sections', index: sections.length, kind: 'section', label: '+ Thêm mục' }]}
+                hint="Kéo để đổi thứ tự · bấm tên mục đang mở để sửa"
+              />
+            )}
             <PolicyNav items={sections.map((x) => ({ id: x.id, title: x.title }))} current={index} edit={edit} />
           </aside>
-          <article className="max-w-[48rem]" aria-labelledby="policy-title">
+          <article className={cx('max-w-[48rem]', edit && 'cms-zone')} aria-labelledby="policy-title">
+            {edit && (
+              <EditToolbar
+                label="Nội dung"
+                ops={blockOps(`sections.${index}.blocks`, s.blocks.length)}
+                hint="Enter: thêm dòng · Backspace ở dòng trống: xóa · Tab: mục con"
+              />
+            )}
             <p className="text-[0.9375rem] font-semibold text-terracotta-deep">
               Mục {index + 1}/{sections.length}
             </p>
@@ -108,29 +122,14 @@ export function PolicySectionView({ content, index, edit }: { content: PolicyCon
                 {nb(s.intro ?? '')}
               </p>
             )}
-            {edit && (
-              <p className="cms-hint mt-4">
-                Enter: thêm dòng · Xóa hết chữ rồi Backspace: xóa dòng · Tab ở dòng trống: thành mục con (Shift+Tab: trả lại)
-              </p>
-            )}
-            {edit && s.blocks.length === 0 && <EditOps ops={blockOps(`sections.${index}.blocks`, 0)} className="mt-5" />}
             {s.blocks.map((b, j) =>
               edit ? (
                 <div key={j} className="cms-block">
                   <Block block={b} path={`sections.${index}.blocks.${j}`} at={{ path: `sections.${index}.blocks`, index: j }} />
-                  {/* Rê chuột vào khối mới hiện: danh sách chỉ cần "+ Bảng" (thêm dòng bằng Enter), bảng thêm "+ Dòng" và "Xóa bảng" */}
-                  <EditOps
-                    hover
-                    className="mt-3"
-                    ops={
-                      b.kind === 'table'
-                        ? [
-                            ...blockOps(`sections.${index}.blocks`, j + 1),
-                            { op: 'remove', path: `sections.${index}.blocks`, index: j, kind: 'block', label: 'Xóa bảng' },
-                          ]
-                        : [{ op: 'insert', path: `sections.${index}.blocks`, index: j + 1, kind: 'table', label: '+ Bảng' }]
-                    }
-                  />
+                  {/* Thêm dòng/bảng ở thanh nút vùng Nội dung; bảng chỉ còn nút "Xóa bảng" khi rê chuột */}
+                  {b.kind === 'table' && (
+                    <EditOps hover className="mt-3" ops={[{ op: 'remove', path: `sections.${index}.blocks`, index: j, kind: 'block', label: 'Xóa bảng' }]} />
+                  )}
                 </div>
               ) : (
                 <Block key={j} block={b} />
@@ -176,12 +175,24 @@ function Block({ block, path, at }: { block: PolicyBlock; path?: string; at?: Bl
               <tr
                 key={r}
                 className="border-t border-line align-top"
-                {...(edit && { 'data-cms-arr': `${path}.rows`, 'data-cms-i': r, 'data-cms-kind': 'row', 'data-cms-keep': block.rows.length === 1 || undefined })}
+                {...(edit && {
+                  'data-cms-arr': `${path}.rows`,
+                  'data-cms-i': r,
+                  'data-cms-kind': 'row',
+                  'data-cms-keep': block.rows.length === 1 || undefined,
+                  'data-cms-move': `${path}.rows`,
+                  'data-cms-index': r,
+                })}
               >
                 <th scope="row" className="w-[34%] px-4 py-3 font-semibold text-earth-deep" {...cmsText(edit, `${path}.rows.${r}.c1`)}>
                   {k}
                 </th>
-                <td className="px-4 py-3 leading-relaxed" {...cmsText(edit, `${path}.rows.${r}.c2`)}>{nb(v)}</td>
+                <td className={cx('px-4 py-3 leading-relaxed', edit && 'relative pr-20')}>
+                  <span {...cmsText(edit, `${path}.rows.${r}.c2`)}>{nb(v)}</span>
+                  {/* Bảng giữ tối thiểu 1 hàng */}
+                  {edit && block.rows.length > 1 && <EditGrip className="cms-grip--row" />}
+                  {edit && block.rows.length > 1 && <EditTrash path={`${path}.rows`} index={r} kind="row" label="Xóa hàng này" className="cms-trash--row" />}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -218,6 +229,8 @@ function Items({ items, className, nested, path, at }: { items: PolicyItem[]; cl
                 'data-cms-arr': path,
                 'data-cms-i': i,
                 'data-cms-kind': kind,
+                'data-cms-move': path,
+                'data-cms-index': i,
                 ...(at && list.length === 1 && { 'data-cms-block-arr': at.path, 'data-cms-block-i': at.index }),
               })}
               className={
@@ -238,6 +251,14 @@ function Items({ items, className, nested, path, at }: { items: PolicyItem[]; cl
                 <span data-ph="Nội dung" {...cmsText(edit, `${path}.${i}.text`)}>
                   {nb(it.text ?? '')}
                 </span>
+              )}
+              {edit && list.length > 1 && <EditGrip />}
+              {edit && (
+                // Dòng duy nhất của danh sách: xóa cả khối danh sách (không để lại danh sách rỗng)
+                <EditTrash
+                  {...(at && list.length === 1 ? { path: at.path, index: at.index, kind: 'list' } : { path: path!, index: i, kind })}
+                  label={it.sub?.length ? 'Xóa dòng này (cả mục con)' : 'Xóa dòng này'}
+                />
               )}
               {!!it.sub?.length && <Items items={it.sub} nested className="mt-2 space-y-2" path={path && `${path}.${i}.sub`} />}
             </li>

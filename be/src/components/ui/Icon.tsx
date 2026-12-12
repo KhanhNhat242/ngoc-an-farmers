@@ -46,6 +46,8 @@ const PATHS = {
   leaf: 'M5 19C5 10 10 5 20 4c0 10-5 15-14 15m0 0 7-7',
   spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6',
   refresh: 'M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7',
+  undo: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+  redo: 'm15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13',
 } as const
 
 export type IconName = keyof typeof PATHS

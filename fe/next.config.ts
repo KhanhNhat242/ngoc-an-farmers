@@ -30,6 +30,18 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
     agentUpgrade: "security",
   },
+  /**
+   * Multi-Zones: vào admin bằng chính tên miền web (`<web>/admin`). Các đường dẫn của CMS chuyển tiếp sang CMS_URL;
+   * CMS để mọi file riêng dưới /cms-static (be/next.config.ts) nên không đụng file của web. Không đặt CMS_URL → không chuyển tiếp.
+   */
+  async rewrites() {
+    if (!cmsUrl) return [];
+    const cms = cmsUrl.origin;
+    return ["/admin", "/admin/:path+", "/api/admin/:path+", "/cms-static/:path+", "/media/:path+"].map((source) => ({
+      source,
+      destination: `${cms}${source}`,
+    }));
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

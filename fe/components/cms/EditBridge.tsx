@@ -16,10 +16,12 @@ import { useRouter } from 'next/navigation'
  *   Enter → thêm dòng ngay dưới; xóa hết chữ rồi Backspace → xóa dòng (dòng duy nhất: xóa cả khối nếu có data-cms-block-*,
  *   giữ lại nếu có data-cms-keep); Tab ở dòng trống → thành mục con của dòng trên, Shift+Tab → trả về cấp trên.
  *   Sau khi CMS vẽ lại, con trỏ tự đặt vào dòng mới / dòng trên.
- * - Phần tử có data-cms-move="<mảng>" + data-cms-index: kéo thả lên phần tử khác cùng mảng → gửi
+ * - Phần tử có data-cms-move="<mảng>" + data-cms-index (kéo cả phần tử nếu draggable, hoặc kéo từ tay nắm data-cms-grip bên trong): kéo thả lên phần tử khác cùng mảng → gửi
  *   { type: 'cms:op', path, value: { op: 'move', index, to } } (vd. đổi thứ tự mục lục chính sách).
  * - Nhận { type: 'cms:refresh' } (CMS vừa lưu nháp sau khi thêm/xóa/đổi thứ tự) → router.refresh(): vẽ lại từ bản nháp,
  *   không tải lại cả trang (không trắng khung, giữ vị trí cuộn).
+ * - Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y trong khung → gửi { type: 'cms:undo' | 'cms:redo' } (CMS giữ lịch sử).
+ * - Nhận { type: 'cms:sync', texts: { <đường dẫn>: <chữ> } } (sau hoàn tác / Hủy) → đặt lại chữ các ô data-cms.
  * - Nhận { type: 'cms:goto', query } → router.replace sang cùng trang với query mới (vd. i=<mục chính sách>), không tải lại cả trang.
  * - Chặn chuyển trang khi bấm link (giữ khung đứng yên trên trang đang sửa); link nội bộ thì gửi
  *   { type: 'cms:navigate', path: <pathname> } để CMS tự mở trang sửa tương ứng (vd. mục chính sách khác).
@@ -50,7 +52,26 @@ li:hover:not(:has(li:hover))>.cms-ops--hover,.cms-block:hover>.cms-ops--hover,.c
 .cms-ops--ghost .cms-op{border:0;background:none;padding:0;min-height:28px;font:italic 400 16px/1.5 var(--font-body,inherit);color:var(--color-muted);opacity:.7}
 .cms-ops--ghost .cms-op:hover{color:var(--color-cta);opacity:1}
 li:not(:hover):not(:focus-within)>.cms-label-empty{display:none}
-.cms-hint{font-size:13px;color:var(--color-muted);user-select:none}
+.cms-trash.cms-trash--nav{left:auto;right:6px;top:50%;margin-top:-16px}
+.cms-grip{position:absolute;left:-40px;top:2px;display:grid;place-items:center;width:28px;height:30px;border-radius:8px;color:var(--color-muted);cursor:grab;opacity:0;transition:opacity .15s,background .15s;user-select:none}
+.cms-grip svg{width:18px;height:18px}
+.cms-grip:hover{background:var(--color-cream);color:var(--color-earth-deep)}
+.cms-grip:active{cursor:grabbing}
+li:hover:not(:has(li:hover))>.cms-grip,tr:hover .cms-grip{opacity:1}
+.cms-grip--row{left:auto;right:44px;top:8px}
+.cms-trash{position:absolute;left:-76px;top:0;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:#fff;color:var(--color-muted);box-shadow:0 2px 8px -2px rgb(58 42 30/.3);cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background .15s;user-select:none}
+.cms-trash svg{width:17px;height:17px}
+.cms-trash:hover{background:#fbeae5;color:var(--color-cta)}
+li:hover:not(:has(li:hover))>.cms-trash,tr:hover .cms-trash,.cms-trash:focus-visible{opacity:1}
+.cms-trash--row{left:auto;right:8px;top:8px}
+.cms-zone{position:relative}
+.cms-zone::after{content:'';position:absolute;inset:-12px;border:1.5px dashed transparent;border-radius:16px;pointer-events:none;transition:border-color .15s}
+.cms-zone:hover::after{border-color:color-mix(in srgb,var(--color-earth) 30%,transparent)}
+.cms-zone-bar{position:absolute;left:-12px;bottom:calc(100% + 14px);z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% + 24px);padding:6px 8px 6px 12px;border-radius:14px;background:#fff;box-shadow:0 8px 24px -10px rgb(58 42 30/.45);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none;user-select:none}
+.cms-zone:hover>.cms-zone-bar,.cms-zone-bar:focus-within{opacity:1;transform:none;pointer-events:auto}
+.cms-zone-bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px}
+.cms-zone-label{font:700 13px/1 var(--font-body,inherit);color:var(--color-earth-deep)}
+.cms-zone-hint{font-size:12px;color:var(--color-muted)}
 `
 
 /** 2 ảnh đổi chỗ được khi đường dẫn chỉ khác số thứ tự (khớp sameGroup ở be/src/components/admin/VisualEditor.tsx) */
@@ -126,6 +147,14 @@ export function EditBridge({ origin }: { origin: string }) {
       if (el) post({ type: 'cms:text', path: el.getAttribute('data-cms'), value: text(el) })
     }
     const onKeyDown = (e: KeyboardEvent) => {
+      // Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y: hoàn tác / làm lại theo lịch sử của CMS (không dùng hoàn tác riêng của ô chữ)
+      const k = e.key.toLowerCase()
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (k === 'z' || k === 'y')) {
+        e.preventDefault()
+        e.stopPropagation()
+        post({ type: k === 'y' || e.shiftKey ? 'cms:redo' : 'cms:undo' })
+        return
+      }
       const el = (e.target as Element | null)?.closest?.('[data-cms]')
       if (!el) return
       // Không cho xuống dòng; không để phím (←/→ của slider…) chạy tiếp tới trang
@@ -228,6 +257,19 @@ export function EditBridge({ origin }: { origin: string }) {
         router.refresh()
         return
       }
+      if (d?.type === 'cms:sync') {
+        // Hoàn tác / Hủy trong CMS: đặt lại chữ đang hiện cho khớp dữ liệu (sửa thẳng nút chữ để React vẫn giữ được nút đó)
+        const texts = (d as { texts?: unknown }).texts
+        if (!texts || typeof texts !== 'object') return
+        document.querySelectorAll<HTMLElement>('[data-cms]').forEach((el) => {
+          const want = (texts as Record<string, unknown>)[el.dataset.cms ?? '']
+          if (typeof want !== 'string' || text(el) === want.replace(/\u00a0/g, ' ')) return
+          const only = el.childNodes.length === 1 ? el.firstChild : null
+          if (only?.nodeType === Node.TEXT_NODE) only.nodeValue = want
+          else el.textContent = want
+        })
+        return
+      }
       if (d?.type === 'cms:goto' && typeof (d as { query?: unknown }).query === 'string') {
         // Đổi trang trong khung (vd. mục chính sách khác) không tải lại cả trang
         const u = new URL(location.href)
@@ -246,8 +288,11 @@ export function EditBridge({ origin }: { origin: string }) {
     // Kéo thả đổi chỗ ảnh cùng nhóm
     // + kéo thả đổi thứ tự phần tử cùng mảng (data-cms-move)
     let dragged: HTMLElement | null = null
+    // Đang kéo dòng: tìm phần tử gần nhất CÙNG mảng (bỏ qua mục con lồng bên trong mang mảng khác)
     const boxOf = (t: EventTarget | null) =>
-      ((t as Element | null)?.closest?.(dragged?.dataset.cmsMove ? '[data-cms-move]' : '[data-cms-move], [data-cms-img]') as HTMLElement | null) ?? null
+      ((t as Element | null)?.closest?.(
+        dragged?.dataset.cmsMove ? `[data-cms-move="${CSS.escape(dragged.dataset.cmsMove)}"]` : '[data-cms-move], [data-cms-img]',
+      ) as HTMLElement | null) ?? null
     const canDrop = (box: HTMLElement | null): box is HTMLElement =>
       !!box &&
       !!dragged &&
@@ -257,8 +302,11 @@ export function EditBridge({ origin }: { origin: string }) {
         : group(box.dataset.cmsImg ?? null) === group(dragged.dataset.cmsImg ?? null))
     const clearDrop = () => document.querySelectorAll('.cms-drop-ok').forEach((el) => el.classList.remove('cms-drop-ok'))
     const onDragStart = (e: DragEvent) => {
-      const box = boxOf(e.target)
-      if (!box?.draggable) return
+      // Dòng/hàng có chữ sửa được: chỉ kéo từ tay nắm (data-cms-grip), kéo ở chữ là bôi chọn chữ
+      const grip = (e.target as Element | null)?.closest?.('[data-cms-grip]')
+      const box = grip ? grip.closest<HTMLElement>('[data-cms-move]') : boxOf(e.target)
+      if (!box || !(grip || box.draggable)) return
+      if (grip) e.dataTransfer?.setDragImage(box, 16, 16)
       if (box.dataset.cmsMove) e.stopPropagation()
       dragged = box
       box.classList.add('cms-dragging')

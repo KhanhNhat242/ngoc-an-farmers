@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/Button'
 import { useSave, useUnsavedWarning } from '@/components/ui/useSave'
 import { Notice, PageHeader } from '@/components/ui/Layout'
@@ -11,13 +11,63 @@ import { DeviceSwitch, VisualEditor, type ArrayOp, type DeviceId, type PreviewIn
 /** Tiêu đề trang nội dung; ContentShell vẽ cùng hàng với nút chọn cỡ màn hình */
 export type ContentHeader = { title: string; description?: string; back?: { href: string; label: string } }
 
-/** Khung form nội dung trang: giữ state, cảnh báo chưa lưu, thanh lưu dính đáy màn hình */
+/** Gõ liền nhau trong khoảng này gộp thành 1 bước hoàn tác */
+const UNDO_GROUP_MS = 800
+const UNDO_MAX = 100
+
+/**
+ * Khung form nội dung trang: giữ state, cảnh báo chưa lưu, thanh lưu dính đáy màn hình.
+ * Có lịch sử hoàn tác (Ctrl+Z / Ctrl+Shift+Z, Ctrl+Y): mỗi lần đổi giá trị ghi 1 bước, gõ liền nhau gộp lại;
+ * `step()` cắt bước (gọi trước thao tác thêm/xóa/kéo để nó thành bước riêng). `discard()` bỏ mọi thay đổi chưa lưu.
+ */
 export function useContentForm<T>(initial: T, action: (data: T) => Promise<ActionResult<unknown>>, onSaved?: (data: T) => void) {
   const [v, setV] = useState(initial)
   const [saved, setSaved] = useState(initial)
   const s = useSave()
   const dirty = JSON.stringify(v) !== JSON.stringify(saved)
   useUnsavedWarning(dirty)
+  const hist = useRef({ past: [] as T[], future: [] as T[], prev: initial, at: 0, skip: false })
+  // Số bước hoàn tác / làm lại (để bật tắt nút); cập nhật sau mỗi lần giá trị đổi
+  const [lens, setLens] = useState({ undo: 0, redo: 0 })
+  useEffect(() => {
+    const h = hist.current
+    if (h.prev === v) return
+    if (h.skip) h.skip = false
+    else {
+      const now = Date.now()
+      if (now - h.at > UNDO_GROUP_MS || !h.past.length) {
+        h.past.push(h.prev)
+        if (h.past.length > UNDO_MAX) h.past.shift()
+      }
+      h.at = now
+      h.future = []
+    }
+    h.prev = v
+    setLens({ undo: h.past.length, redo: h.future.length })
+  }, [v])
+  const jump = useCallback((dir: 'undo' | 'redo') => {
+    const h = hist.current
+    const from = dir === 'undo' ? h.past : h.future
+    const to = dir === 'undo' ? h.future : h.past
+    const target = from.pop()
+    if (target === undefined) return
+    to.push(h.prev)
+    h.skip = true
+    h.at = 0
+    setV(target)
+  }, [])
+  const undo = useCallback(() => jump('undo'), [jump])
+  const redo = useCallback(() => jump('redo'), [jump])
+  const step = useCallback(() => {
+    hist.current.at = 0
+  }, [])
+  const discard = () => {
+    if (!window.confirm('Bỏ mọi thay đổi chưa lưu và quay về bản đang hiện trên web?')) return
+    hist.current.at = 0
+    setV(saved)
+  }
+  const canUndo = lens.undo > 0
+  const canRedo = lens.redo > 0
   const submit = (e: React.SyntheticEvent) => {
     e.preventDefault()
     const snap = v
@@ -28,15 +78,48 @@ export function useContentForm<T>(initial: T, action: (data: T) => Promise<Actio
       },
     })
   }
-  return { v, setV, dirty, submit, ...s }
+  return { v, setV, dirty, submit, undo, redo, step, discard, canUndo, canRedo, ...s }
 }
 
-export function SaveBar({ pending, dirty, fit, children }: { pending: boolean; dirty: boolean; fit?: boolean; children?: ReactNode }) {
+/** Ô đang gõ trong trang quản trị (ô nhập, vùng soạn): để Ctrl+Z gốc của trình duyệt lo */
+const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
+
+/** Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y ở trang quản trị (ngoài ô nhập) → hoàn tác / làm lại của form nội dung */
+function useUndoKeys(undo: () => void, redo: () => void) {
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || isTyping(e.target)) return
+      const k = e.key.toLowerCase()
+      if (k === 'z' || k === 'y') {
+        e.preventDefault()
+        if (k === 'y' || e.shiftKey) redo()
+        else undo()
+      }
+    }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [undo, redo])
+}
+
+type History = { undo: () => void; redo: () => void; canUndo: boolean; canRedo: boolean; discard: () => void }
+
+export function SaveBar({ pending, dirty, fit, history, children }: { pending: boolean; dirty: boolean; fit?: boolean; history?: History; children?: ReactNode }) {
   return (
     <div className={`sticky bottom-0 z-10 -mx-4 ${fit ? 'mt-0 shrink-0' : 'mt-2'} flex flex-wrap items-center gap-3 border-t border-line bg-ivory/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10`}>
       <Button type="submit" variant="primary" icon="check" loading={pending} disabled={!dirty}>
         Lưu và cập nhật web
       </Button>
+      {history && (
+        <>
+          <Button variant="secondary" icon="x" disabled={!dirty || pending} onClick={history.discard}>
+            Hủy
+          </Button>
+          <span className="flex items-center gap-1">
+            <Button size="sm" variant="ghost" icon="undo" className="!min-h-11 !px-3" disabled={!history.canUndo} onClick={history.undo} aria-label="Hoàn tác (Ctrl+Z)" title="Hoàn tác (Ctrl+Z)" />
+            <Button size="sm" variant="ghost" icon="redo" className="!min-h-11 !px-3" disabled={!history.canRedo} onClick={history.redo} aria-label="Làm lại (Ctrl+Shift+Z)" title="Làm lại (Ctrl+Shift+Z)" />
+          </span>
+        </>
+      )}
       <span className="text-[0.8125rem] text-muted">{dirty ? <span className="text-amber-deep">Có thay đổi chưa lưu</span> : 'Chưa có thay đổi'}</span>
       {children}
     </div>
@@ -93,6 +176,7 @@ export function ContentShell<T>({
   const [reloadKey, setReloadKey] = useState(0)
   const visual = !!preview
   const errorList = Object.values(form.errors)
+  useUndoKeys(form.undo, form.redo)
   return (
     <form noValidate onSubmit={form.submit} className={`flex flex-col ${visual ? VISUAL_FIT : 'gap-5'}`}>
       <PageHeader
@@ -119,9 +203,9 @@ export function ContentShell<T>({
           {[...new Set(errorList)].join(' ')}
         </Notice>
       )}
-      {preview ? <VisualEditor slug={slug} preview={preview} value={form.v} onChange={form.setV} aside={aside} structureKey={structureKey} device={device} reloadKey={reloadKey} onNavigate={onNavigate} templates={templates} onArrayOp={onArrayOp} /> : children}
-      <SaveBar fit={visual} pending={form.pending} dirty={form.dirty}>
-        {visual && <span className="hidden text-[0.8125rem] text-muted md:inline lg:ml-auto">Bấm vào chữ để sửa, bấm vào ảnh để đổi ảnh, kéo ảnh thả lên ảnh khác để đổi chỗ.</span>}
+      {preview ? <VisualEditor slug={slug} preview={preview} value={form.v} onChange={form.setV} aside={aside} structureKey={structureKey} device={device} reloadKey={reloadKey} onNavigate={onNavigate} templates={templates} onArrayOp={onArrayOp} onUndo={form.undo} onRedo={form.redo} onStep={form.step} /> : children}
+      <SaveBar fit={visual} pending={form.pending} dirty={form.dirty} history={form}>
+        {visual && <span className="hidden text-[0.8125rem] text-muted md:inline lg:ml-auto">Bấm vào chữ để sửa, bấm vào ảnh để đổi ảnh. Ctrl+Z: hoàn tác.</span>}
       </SaveBar>
     </form>
   )

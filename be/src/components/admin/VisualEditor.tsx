@@ -19,6 +19,11 @@ import { saveContentDraftAction } from '@/app/admin/(app)/content-actions'
 export type PreviewInfo = { feUrl: string; token: string; page: 'trang-chu' | 'gioi-thieu' | 'chinh-sach'; query?: string }
 
 type Props<T> = {
+  /** Ctrl+Z / Ctrl+Shift+Z gõ trong khung (EditBridge gửi cms:undo / cms:redo) */
+  onUndo?: () => void
+  onRedo?: () => void
+  /** Gọi trước mỗi thao tác thêm/xóa/kéo để nó thành 1 bước hoàn tác riêng */
+  onStep?: () => void
   slug: ContentSlug
   preview: PreviewInfo
   value: T
@@ -128,7 +133,14 @@ export function setPath<T>(obj: T, path: string, value: unknown): T {
   return { ...o, [k]: rest.length ? setPath(o[k], rest.join('.'), value) : value } as T
 }
 
-export function VisualEditor<T>({ slug, preview, value, onChange, aside, structureKey = '', device, reloadKey = 0, onNavigate, templates, onArrayOp }: Props<T>) {
+/** Mọi chữ trong dữ liệu theo đường dẫn ("sections.0.title" → "…") để khung đặt lại chữ sau khi hoàn tác / hủy */
+function textLeaves(v: unknown, prefix = '', out: Record<string, string> = {}) {
+  if (typeof v === 'string') out[prefix] = v
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) textLeaves(x, prefix ? `${prefix}.${k}` : k, out)
+  return out
+}
+
+export function VisualEditor<T>({ slug, preview, value, onChange, aside, structureKey = '', device, reloadKey = 0, onNavigate, templates, onArrayOp, onUndo, onRedo, onStep }: Props<T>) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const [nonce, setNonce] = useState(0)
@@ -158,10 +170,19 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
   // Lưu bản nháp: lần đầu lưu ngay rồi mới tải khung; sau đó lưu sau 0,7 giây kể từ lần gõ cuối
   // Cấu trúc đổi (thêm/xóa/kéo mục) thì lưu ngay rồi báo khung vẽ lại để số thứ tự, mục lục, nội dung khớp
   const json = JSON.stringify(value)
-  const loadedStructure = useRef(structureKey)
+  // Mỗi thao tác thêm/xóa/kéo trong khung cũng tính là đổi cấu trúc (kéo đổi chỗ 2 dòng không làm đổi structureKey)
+  const [opTick, setOpTick] = useState(0)
+  const structure = `${structureKey}#${opTick}`
+  const loadedStructure = useRef(structure)
+  // Thay đổi đến từ khung (gõ, thêm/xóa/kéo, đổi ảnh) thì khung đã tự hiện; thay đổi từ ngoài khung (hoàn tác, Hủy)
+  // thì phải báo khung đặt lại chữ (cms:sync) rồi vẽ lại từ bản nháp
+  const fromFrame = useRef(false)
   useEffect(() => {
     const first = nonceRef.current === 0
-    const structural = loadedStructure.current !== structureKey
+    const external = !first && !fromFrame.current
+    fromFrame.current = false
+    if (external) frameRef.current?.contentWindow?.postMessage({ type: 'cms:sync', texts: textLeaves(JSON.parse(json)) }, feOrigin)
+    const structural = external || loadedStructure.current !== structure
     const t = setTimeout(
       async () => {
         const r = await saveContentDraftAction(slug, JSON.parse(json))
@@ -171,14 +192,14 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
           setNonce(1)
         } else if (structural && r.ok) {
           // Không tải lại cả khung: báo trang xem trước vẽ lại từ bản nháp (router.refresh, giữ vị trí cuộn)
-          loadedStructure.current = structureKey
+          loadedStructure.current = structure
           frameRef.current?.contentWindow?.postMessage({ type: 'cms:refresh' }, feOrigin)
         }
       },
       first || structural ? 0 : 700,
     )
     return () => clearTimeout(t)
-  }, [json, slug, structureKey, feOrigin])
+  }, [json, slug, structure, feOrigin])
 
   // Kích thước khung chứa → thu nhỏ trang cho vừa
   useEffect(() => {
@@ -194,7 +215,10 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
     const on = (e: MessageEvent) => {
       if (e.origin !== feOrigin || e.source !== frameRef.current?.contentWindow) return
       const d = e.data as { type?: string; path?: unknown; value?: unknown }
+      if (d?.type === 'cms:undo') return onUndo?.()
+      if (d?.type === 'cms:redo') return onRedo?.()
       if (typeof d?.path !== 'string') return
+      fromFrame.current = true
       const path = d.path
       if (d.type === 'cms:navigate') {
         onNavigate?.(path)
@@ -209,7 +233,9 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
         if (ask && !window.confirm(ask)) return
         if (applyArrayOp(value, path, o, make && (() => make(value))) === value) return
         // Cập nhật theo bản mới nhất: khung có thể gửi liền 2 thao tác (Tab = xóa dòng + thêm mục con) hoặc chữ vừa gõ chưa kịp render
+        onStep?.()
         onChange((v) => applyArrayOp(v, path, o, make && (() => make(v))))
+        setOpTick((n) => n + 1)
         onArrayOp?.(path, o)
         return
       }
@@ -227,7 +253,7 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
     }
     window.addEventListener('message', on)
     return () => window.removeEventListener('message', on)
-  }, [feOrigin, onChange, value, onNavigate, templates, onArrayOp])
+  }, [feOrigin, onChange, value, onNavigate, templates, onArrayOp, onUndo, onRedo, onStep])
 
   const width = DEVICES.find((d) => d.id === device)!.width
   const scale = box.w ? Math.min(1, box.w / width) : 1
@@ -276,6 +302,7 @@ export function VisualEditor<T>({ slug, preview, value, onChange, aside, structu
           onClose={() => setPick(null)}
           onPick={(m) => {
             const path = pick
+            fromFrame.current = true
             onChange((v) => setPath(v, path, m.id))
             const abs = new URL(m.url, window.location.origin).href
             frameRef.current?.contentWindow?.postMessage({ type: 'cms:set-image', path, src: abs, alt: m.alt }, feOrigin)
