@@ -8,11 +8,34 @@ import { Icon } from '@/components/ui/Icon'
 import { ROLE_LABEL, type Actor } from '@/lib/auth/permissions'
 import type { NavGroup } from './nav'
 import { logoutAction } from '@/app/admin/(auth)/actions'
+import { newOrderCountAction } from '@/app/admin/(app)/nav-actions'
+
+const ORDERS_HREF = '/admin/don-hang'
+
+/**
+ * Số đơn Mới cạnh mục Đơn hàng: giá trị đầu từ layout, cập nhật lại mỗi lần chuyển trang và mỗi 60 giây
+ * (layout không chạy lại khi chuyển trang nên không tự có số mới).
+ */
+function useNewOrders(initial: number, pathname: string) {
+  const [n, setN] = useState(initial)
+  useEffect(() => {
+    let alive = true
+    const load = () => newOrderCountAction().then((v) => alive && v !== null && setN(v), () => {})
+    load()
+    const t = window.setInterval(() => document.visibilityState === 'visible' && load(), 60_000)
+    return () => {
+      alive = false
+      window.clearInterval(t)
+    }
+  }, [pathname])
+  return n
+}
 
 /** Sidebar cố định (≥ lg) và ngăn kéo trên điện thoại/máy tính bảng */
-export function Shell({ user, nav, children }: { user: Actor; nav: NavGroup[]; children: React.ReactNode }) {
+export function Shell({ user, nav, newOrders: initialNew, children }: { user: Actor; nav: NavGroup[]; newOrders: number; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const newOrders = useNewOrders(initialNew, pathname)
   // Đóng ngăn kéo khi chuyển trang
   const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
@@ -86,6 +109,14 @@ export function Shell({ user, nav, children }: { user: Actor; nav: NavGroup[]; c
                         {active && <span className="absolute inset-y-2 -left-3 w-1 rounded-r-full bg-terracotta" aria-hidden="true" />}
                         <Icon name={it.icon} size={19} className={active ? 'text-terracotta-deep' : 'opacity-80 group-hover:opacity-100'} />
                         {it.label}
+                        {it.href === ORDERS_HREF && newOrders > 0 && (
+                          <span
+                            className="ml-auto inline-flex min-w-6 items-center justify-center rounded-full bg-cta px-1.5 py-0.5 text-xs font-bold text-white tabular-nums"
+                            aria-label={`${newOrders} đơn mới`}
+                          >
+                            {newOrders > 99 ? '99+' : newOrders}
+                          </span>
+                        )}
                       </Link>
                     </li>
                   )

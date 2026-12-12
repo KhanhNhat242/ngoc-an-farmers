@@ -252,6 +252,13 @@ export async function deleteOrder(actor: Actor, id: string) {
   if (!r.deletedCount) throw notFound('Đơn hàng')
 }
 
+/** Số đơn đang ở trạng thái Mới (số đếm cạnh mục Đơn hàng trên menu quản trị) */
+export async function countNewOrders(actor: Actor) {
+  assertCan(actor, 'order.read')
+  const { orders } = await collections()
+  return orders.countDocuments({ status: 'moi' })
+}
+
 export async function orderStats(actor: Actor, now = new Date()) {
   assertCan(actor, 'order.read')
   const { orders } = await collections()
