@@ -9,6 +9,7 @@ import { deliverySchema, manualOrderSchema, statusSchema, webOrderSchema } from 
 import { optionalText } from '@/schemas/common'
 import { parse } from '@/schemas/parse'
 import { notifyNewOrder } from '@/lib/email/orderNotification'
+import { after } from 'next/server'
 import { escapeRegex, toObjectId } from './media'
 
 /**
@@ -79,8 +80,15 @@ async function insertOrder(
   // Bỏ trường undefined (MongoDB lưu thành null)
   for (const k of Object.keys(doc) as (keyof OrderDoc)[]) if (doc[k] === undefined) delete doc[k]
   await orders.insertOne(doc)
-  // Gửi mail không chặn phản hồi cho khách; lỗi chỉ ghi log
-  void notifyNewOrder(doc).catch((err) => console.error(`[email] báo đơn ${doc.code} lỗi: ${(err as Error).message}`))
+  // Gửi mail không chặn phản hồi cho khách; lỗi chỉ ghi log.
+  // Phải dùng after(): trên Vercel (serverless) hàm bị dừng ngay khi trả phản hồi, promise "void" chạy dở sẽ mất → không có mail.
+  // after() giữ hàm sống tới khi gửi xong. Ngoài request (test gọi thẳng service) after() báo lỗi → gửi kiểu cũ.
+  const send = () => notifyNewOrder(doc).catch((err) => console.error(`[email] báo đơn ${doc.code} lỗi: ${(err as Error).message}`))
+  try {
+    after(send)
+  } catch {
+    void send()
+  }
   return doc
 }
 

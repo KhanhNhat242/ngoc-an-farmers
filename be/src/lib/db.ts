@@ -37,7 +37,10 @@ export async function getDb(): Promise<Db> {
     cache.indexes = undefined
     throw err
   })
-  await cache.indexes
+  // Bản chạy thật (Vercel): index đã có sẵn từ lần chạy đầu / npm run seed → không bắt request đầu tiên của mỗi lần
+  // khởi động lạnh chờ ~17 lệnh createIndex (mở thêm nhiều kết nối tới Atlas). Dev/test vẫn chờ để chắc có index.
+  if (process.env.NODE_ENV === 'production') cache.indexes.catch((err) => console.error(`[db] tạo index lỗi: ${(err as Error).message}`))
+  else await cache.indexes
   return db
 }
 

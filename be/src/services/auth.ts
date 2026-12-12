@@ -74,10 +74,18 @@ export async function logout(token: string) {
 
 /** Người dùng của phiên; phiên hết hạn hoặc tài khoản bị khóa → null */
 export async function userFromSession(token: string, now = new Date()): Promise<Actor | null> {
-  const { sessions, users } = await collections()
-  const session = await sessions.findOne({ tokenHash: sha256(token) })
-  if (!session || session.expiresAt <= now) return null
-  const user = await users.findOne({ _id: session.userId })
+  const { sessions } = await collections()
+  // 1 lượt gọi DB thay vì 2 (phiên rồi người dùng): mỗi trang quản trị đều chạy hàm này
+  const [row] = await sessions
+    .aggregate<{ expiresAt: Date; user: UserDoc[] }>([
+      { $match: { tokenHash: sha256(token) } },
+      { $limit: 1 },
+      { $lookup: { from: 'users', localField: 'userId', foreignField: '_id', as: 'user' } },
+      { $project: { expiresAt: 1, user: 1 } },
+    ])
+    .toArray()
+  if (!row || row.expiresAt <= now) return null
+  const user = row.user[0]
   if (!user || user.disabled) return null
   return toActor(user)
 }
