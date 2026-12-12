@@ -5,7 +5,7 @@ import { useActionState } from 'react'
 import { AuthInput, FormError, SubmitButton } from '@/components/admin/AuthForm'
 import { loginAction, quickLoginAction } from '../actions'
 
-/** quickEmail: chỉ có khi chạy dev và đã đặt DEV_LOGIN_* trong be/.env → hiện nút đăng nhập nhanh */
+/** quickEmail: có khi đã đặt DEV_LOGIN_* (dev, hoặc bản build có QUICK_LOGIN_IN_PRODUCTION=1) → hiện nút đăng nhập nhanh */
 export function LoginForm({ next, quickEmail }: { next?: string; quickEmail?: string }) {
   const [state, action, pending] = useActionState(loginAction, undefined)
   const [quickState, quickAction, quickPending] = useActionState(quickLoginAction, undefined)
@@ -37,7 +37,7 @@ export function LoginForm({ next, quickEmail }: { next?: string; quickEmail?: st
           >
             {quickPending ? 'Đang đăng nhập…' : 'Đăng nhập nhanh'}
           </button>
-          <p className="text-center text-xs text-muted">Chỉ hiện khi chạy dev · {quickEmail}</p>
+          <p className="text-center text-xs text-muted">Tài khoản: {quickEmail}</p>
         </div>
       )}
     </form>

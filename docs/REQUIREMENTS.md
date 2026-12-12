@@ -369,6 +369,7 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 12/12/2026 | Dev | Khách yêu cầu: thẻ 4 gói quà tặng (14.13, trang `/san-pham?nhom=qua-tang`) bỏ đoạn dẫn "Sản phẩm được xếp vào gói theo giá… Ngọc An báo khi xác nhận đơn"; làm lại thẻ nổi bật hơn: đầu thẻ nền đậm dần theo hạng (VIP nền nâu đất), khoảng giá đơn dạng nhãn, phí gói chữ lớn, quy cách gộp size, vật tư dạng dấu ✓, ô "Phù hợp" riêng |
 | 12/12/2026 | Dev | Thêm 14.15 Ưu đãi quà tặng (miễn phí Gói 01 / giảm 90.000 ₫ cho đơn trái cây, hoa tươi từ 1.500.000 ₫; chiết khấu từ 10 giỏ, banner/thiệp logo riêng, VAT, giao theo danh sách) – hiện ở trang chi tiết sản phẩm Quà tặng, chỉ hiển thị chữ, không tự giảm vào tạm tính |
 | 12/12/2026 | Dev | Khách yêu cầu: trang `/san-pham?nhom=qua-tang` khi chọn 1 gói (lọc `loai`) hiện thêm cạnh thẻ gói 2 thẻ gọn cùng kiểu: bảng giá "Nâng cấp quà tặng" (14.14, chỉ xem – chọn ở trang chi tiết) và "Ưu đãi quà tặng" (14.15) |
+| 12/12/2026 | Dev | Khách yêu cầu: nút "Đăng nhập nhanh" (F14a) hiện được cả trên bản build (Vercel) khi đặt thêm `QUICK_LOGIN_IN_PRODUCTION=1` cùng `DEV_LOGIN_EMAIL`/`DEV_LOGIN_PASSWORD` (mặc định vẫn chỉ khi chạy dev). Ai mở trang đăng nhập cũng bấm được → chỉ dùng khi demo, TODO(xac-nhan): xóa biến trước khi chạy thật |
 
 ---
 
