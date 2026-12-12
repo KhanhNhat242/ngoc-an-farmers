@@ -13,6 +13,8 @@ import { uniqueSlug } from './taxonomy'
 export type ProductFilters = {
   q?: string
   category?: string
+  /** Nhóm con (nhóm chính hoặc nhóm phụ alsoIn) */
+  sub?: string
   occasion?: string
   status?: 'active' | 'hidden'
   needsPhoto?: boolean
@@ -27,7 +29,10 @@ export async function listProducts(f: ProductFilters = {}) {
     const re = { $regex: escapeRegex(f.q), $options: 'i' }
     filter.$or = [{ name: re }, { slug: re }, { short: re }]
   }
-  if (f.category) filter.$and = [{ $or: [{ category: f.category }, { 'alsoIn.category': f.category }] }]
+  const and: Filter<ProductDoc>[] = []
+  if (f.category) and.push({ $or: [{ category: f.category }, { 'alsoIn.category': f.category }] })
+  if (f.sub) and.push({ $or: [{ sub: f.sub }, { 'alsoIn.sub': f.sub }] })
+  if (and.length) filter.$and = and
   if (f.occasion) filter.occasions = f.occasion
   if (f.status === 'active') filter.active = true
   if (f.status === 'hidden') filter.active = false

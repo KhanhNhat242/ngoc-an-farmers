@@ -6,6 +6,7 @@ import { requireActor } from '@/lib/auth/current'
 import { run } from '@/lib/action'
 import { createManualOrder, deleteOrder, setInternalNote, setOrderStatus, updateDelivery } from '@/services/orders'
 import { listProducts } from '@/services/products'
+import { getMediaMap } from '@/services/media'
 
 export async function setStatusAction(id: string, status: string) {
   return run(async () => {
@@ -37,9 +38,22 @@ export async function createOrderAction(data: unknown) {
   return r
 }
 
-/** Tìm sản phẩm để thêm vào đơn tạo tay */
-export async function searchProductsAction(q: string) {
+/** Duyệt sản phẩm (theo nhóm, nhóm con, từ khóa) để thêm vào đơn tạo tay */
+export async function browseProductsAction(f: { category?: string; sub?: string; q?: string; page?: number }) {
   await requireActor('order.write')
-  const { items } = await listProducts({ q, status: 'active', perPage: 8 })
-  return items.map((p) => ({ slug: p.slug, name: p.name, unit: p.unit, price: p.price }))
+  const { items, total, page, pages } = await listProducts({
+    q: f.q?.trim() || undefined,
+    category: f.category || undefined,
+    sub: f.sub || undefined,
+    status: 'active',
+    page: f.page,
+    perPage: 24,
+  })
+  const media = await getMediaMap(items.map((p) => p.images[0]))
+  return {
+    total,
+    page,
+    pages,
+    items: items.map((p) => ({ slug: p.slug, name: p.name, unit: p.unit, price: p.price, image: media.get(p.images[0])?.url ?? null })),
+  }
 }
