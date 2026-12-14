@@ -294,6 +294,14 @@ export async function countNewOrders(actor: Actor) {
   return orders.countDocuments({ status: 'moi' })
 }
 
+/** Mã đơn website mới nhất – admin so với lần hỏi trước để biết có đơn khách vừa đặt (thông báo + làm mới danh sách) */
+export async function latestWebOrderCode(actor: Actor) {
+  assertCan(actor, 'order.read')
+  const { orders } = await collections()
+  const o = await orders.findOne({ channel: 'web' }, { sort: { createdAt: -1 }, projection: { code: 1 } })
+  return o?.code ?? null
+}
+
 export async function orderStats(actor: Actor, now = new Date()) {
   assertCan(actor, 'order.read')
   const { orders } = await collections()

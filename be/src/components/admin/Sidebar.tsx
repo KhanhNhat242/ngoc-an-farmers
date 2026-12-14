@@ -2,36 +2,60 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
+import { useToast } from '@/components/ui/Toast'
 import { ROLE_LABEL, type Actor } from '@/lib/auth/permissions'
 import type { NavGroup } from './nav'
 import { logoutAction } from '@/app/admin/(auth)/actions'
 
 const ORDERS_HREF = '/admin/don-hang'
 
+/** Hỏi đơn mới mỗi 15 giây khi tab đang mở (truy vấn nhẹ: đếm theo index + 1 đơn mới nhất) */
+const POLL_MS = 15_000
+
+/** Trang hiển thị danh sách đơn → tự làm mới khi có đơn mới (không làm mới trang đang nhập liệu như Tạo đơn, chi tiết đơn) */
+const refreshOnNewOrder = (path: string) => path === '/admin' || path === ORDERS_HREF
+
 /**
- * Số đơn Mới cạnh mục Đơn hàng: giá trị đầu từ layout, cập nhật lại mỗi lần chuyển trang và mỗi 60 giây
- * (layout không chạy lại khi chuyển trang nên không tự có số mới).
+ * Số đơn Mới cạnh mục Đơn hàng: giá trị đầu từ layout, cập nhật mỗi lần chuyển trang, mỗi 15 giây và khi quay lại tab
+ * (layout không chạy lại khi chuyển trang nên không tự có số mới). Có đơn website mới (mã mới nhất đổi) → thông báo
+ * và làm mới trang Tổng quan / danh sách Đơn hàng, không cần F5.
  */
 function useNewOrders(initial: number, pathname: string) {
   const [n, setN] = useState(initial)
+  const router = useRouter()
+  const toast = useToast()
+  // Mã đơn website mới nhất đã biết; undefined = chưa hỏi lần nào (lần đầu chỉ ghi nhận, không báo)
+  const latest = useRef<string | null | undefined>(undefined)
   useEffect(() => {
     let alive = true
     // Route Handler (không dùng Server Action: action chạy lần lượt, sẽ chặn lượt chuyển trang sau)
     const load = () =>
       fetch('/api/admin/new-orders', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
-        .then((v: { count: number | null } | null) => alive && typeof v?.count === 'number' && setN(v.count))
+        .then((v: { count: number | null; latest?: string | null } | null) => {
+          if (!alive || typeof v?.count !== 'number') return
+          setN(v.count)
+          const prev = latest.current
+          latest.current = v.latest ?? null
+          if (prev !== undefined && v.latest && v.latest !== prev) {
+            toast.success(`Có đơn mới ${v.latest}`)
+            if (refreshOnNewOrder(pathname)) router.refresh()
+          }
+        })
         .catch(() => {})
     load()
-    const t = window.setInterval(() => document.visibilityState === 'visible' && load(), 60_000)
+    const t = window.setInterval(() => document.visibilityState === 'visible' && load(), POLL_MS)
+    const onVisible = () => document.visibilityState === 'visible' && load()
+    document.addEventListener('visibilitychange', onVisible)
     return () => {
       alive = false
       window.clearInterval(t)
+      document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [pathname])
+  }, [pathname, router, toast])
   return n
 }
 

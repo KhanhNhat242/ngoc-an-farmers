@@ -402,6 +402,7 @@ Slug tiếng Việt **không dấu**, nối bằng `-`.
 | 14/12/2026 | Dev | Tốc độ CMS/web trên Vercel: CSDL MongoDB Atlas đặt ở Singapore (AWS ap-southeast-1) nhưng hàm Vercel mặc định chạy ở Mỹ (iad1) → mỗi truy vấn đi vòng nửa vòng Trái Đất (~200 ms/lượt, một trang quản trị cần vài lượt). Thêm `be/vercel.json` và `fe/vercel.json` đặt vùng chạy `sin1` (Singapore) cạnh CSDL. |
 | 14/12/2026 | Dev | Khách yêu cầu: form Báo giá doanh nghiệp (F13) và form Đặt hàng (F4) thêm ô *Tôi đồng ý với điều khoản và chính sách của Ngọc An* ngay trên nút gửi, link tới `/chinh-sach-ban-hang` (tab mới để không mất dữ liệu đang nhập). Bắt buộc tích: chưa tích mà bấm gửi thì báo lỗi dưới ô, không soạn yêu cầu / không gửi đơn. Không lưu ô này vào đơn. |
 | 14/12/2026 | Dev | Thêm `docs/ENV_SETUP.md`: hướng dẫn điền `be/.env` và `fe/.env.local` (biến bắt buộc/tùy chọn, biến phải trùng giữa 2 bên, Gmail App Password, Cloudinary, deploy Vercel, lỗi thường gặp). README bỏ nhắc `PAYLOAD_SECRET` (đã không dùng từ khi tự xây CMS). |
+| 14/12/2026 | Dev | CMS tự cập nhật khi có đơn mới (trước phải F5): menu hỏi số đơn Mới + mã đơn website mới nhất mỗi 15 giây khi tab đang mở (và ngay khi quay lại tab). Có đơn website mới → thông báo "Có đơn mới …" và tự làm mới trang Tổng quan / danh sách Đơn hàng (không làm mới trang đang nhập liệu). Đơn nhân viên tự tạo (điện thoại, Zalo, cửa hàng) không báo. |
 
 ---
 
