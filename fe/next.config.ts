@@ -10,6 +10,10 @@ const cmsUrl = process.env.CMS_URL ? new URL(process.env.CMS_URL) : null;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : null;
 const isLocalCms = !!cmsUrl && ["localhost", "127.0.0.1"].includes(cmsUrl.hostname);
 
+/** Build ngay trên hosting chia sẻ (gói giới hạn ~100 tiến trình + luồng): deploy/server-deploy.sh đặt NEXT_LOW_RESOURCES=1
+ *  → 1 worker dựng trang tĩnh, plugin Turbopack (Tailwind) chạy bằng luồng thay vì mở thêm tiến trình Node. */
+const lowResources = process.env.NEXT_LOW_RESOURCES === "1";
+
 const nextConfig: NextConfig = {
   // Hosting cPanel (Passenger): gói chạy độc lập, không cần node_modules trên hosting – deploy/pack-cpanel.mjs đặt NEXT_OUTPUT=standalone. Vercel không đổi.
   ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
@@ -34,6 +38,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: isLocalCms && process.env.NODE_ENV !== "production",
   },
   experimental: {
+    ...(lowResources ? { cpus: 1, turbopackPluginRuntimeStrategy: "workerThreads" as const } : {}),
     agentFeedback: true,
     agentUpgrade: "security",
   },

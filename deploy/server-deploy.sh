@@ -80,7 +80,10 @@ deploy_app() {
     printf 'CMS_URL=%s\nNEXT_PUBLIC_SITE_URL=%s\n' "$CMS_URL" "$SITE_URL" > "$SRC/fe/.env.production.local"
   fi
   log "▶ $app: build (vài phút)"
-  (cd "$SRC" && NODE_OPTIONS="--max-old-space-size=2048" PACK_SKIP_ARCHIVE=1 node deploy/pack-cpanel.mjs "$app")
+  # Gói hosting giới hạn ~100 tiến trình + luồng (lỗi "Resource temporarily unavailable (os error 11)") trong khi máy chủ có
+  # rất nhiều nhân → giới hạn số luồng của Turbopack (tokio/rayon), libuv và số worker build (next.config: NEXT_LOW_RESOURCES).
+  (cd "$SRC" && NEXT_LOW_RESOURCES=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2 UV_THREADPOOL_SIZE=2 \
+    NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="--max-old-space-size=2048" PACK_SKIP_ARCHIVE=1 node deploy/pack-cpanel.mjs "$app")
 
   stamp=$(date +%Y%m%d-%H%M%S)
   rel="$dir/releases/$stamp"
