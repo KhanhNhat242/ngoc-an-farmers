@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Deploy NGAY TRÊN hosting cPanel (CloudLinux "Setup Node.js App"): kéo code từ GitHub, build, chạy. Hướng dẫn: docs/DEPLOY_CPANEL.md mục 8.
+# Chạy TRÊN hosting cPanel (CloudLinux "Setup Node.js App"). Hướng dẫn: docs/DEPLOY_CPANEL.md mục 8.
+# Hosting KHÔNG build (gói giới hạn ~100 tiến trình/luồng, Turbopack bị chặn): GitHub Actions build rồi đăng bản build lên
+# GitHub Releases (tag cpanel-be, cpanel-fe – .github/workflows/build-cpanel.yml); script này tải bản build về và chạy.
 #
 #   bash ~/ngoc-an-src/deploy/server-deploy.sh setup        tạo 2 app Node (CMS, web) + file biến môi trường mẫu (làm 1 lần)
-#   bash ~/ngoc-an-src/deploy/server-deploy.sh deploy [be|fe|all]   kéo code mới + build + chuyển sang bản mới (mặc định all)
-#   bash ~/ngoc-an-src/deploy/server-deploy.sh auto         cron: chỉ deploy khi GitHub có commit mới, chỉ phần có đổi
+#   bash ~/ngoc-an-src/deploy/server-deploy.sh deploy [be|fe|all]   tải bản build mới nhất + chuyển sang bản đó (mặc định all)
+#   bash ~/ngoc-an-src/deploy/server-deploy.sh auto         cron: chỉ cài khi GitHub có bản build mới
 #
 # Bố cục trên hosting:
-#   ~/ngoc-an-src/                mã nguồn (git clone; KHÔNG sửa tay – mỗi lần deploy bị đặt lại theo GitHub)
+#   ~/ngoc-an-src/                mã nguồn (git clone; KHÔNG sửa tay): script này + ảnh giao diện fe/public/images
 #   ~/apps/cms, ~/apps/web        thư mục ứng dụng: app.cjs → current/ (liên kết tới releases/<giờ build>/, giữ 3 bản gần nhất)
 #   ~/.ngocan/cms.env, web.env    biến môi trường chạy thật (bí mật; chỉ nằm trên hosting)
 # Dữ liệu vẫn ở MongoDB Atlas, ảnh vẫn ở Cloudinary (khách chốt 14/12) – hosting chỉ chạy code.
@@ -19,6 +21,8 @@ CMS_DOMAIN="${CMS_DOMAIN:-cms.$DOMAIN}"
 SITE_URL="https://$DOMAIN"
 CMS_URL="https://$CMS_DOMAIN"
 NODE_MAJOR="${NODE_MAJOR:-22}"
+REPO="${REPO:-ducnm2412/ngoc-an-farmers1}"
+RELEASES="${RELEASES:-https://github.com/$REPO/releases/download}"
 ENV_DIR="$HOME/.ngocan"
 LOG="$HOME/logs/ngocan-deploy.log"
 
@@ -53,7 +57,7 @@ pull() {
   [ -d "$SRC/.git" ] || die "Chưa clone mã nguồn vào $SRC"
   git -C "$SRC" fetch --quiet origin "$BRANCH"
   git -C "$SRC" reset --quiet --hard "origin/$BRANCH"
-  git -C "$SRC" clean -fdq -e node_modules -e .next
+  git -C "$SRC" clean -fdxq  # hosting không build: dọn node_modules/.next còn sót
 }
 
 write_wrapper() {
@@ -68,33 +72,29 @@ require('./current/app.cjs')
 EOF
 }
 
+# version.txt của bản build mới nhất trên GitHub: "<commit> <sha256 gói> <giờ build>"
+remote_version() { curl -fsSL -m 30 "$RELEASES/cpanel-$1/version.txt"; }
+
 deploy_app() {
-  local app=$1 dir env_file rel stamp
+  local app=$1 dir env_file rel stamp ver commit sum tmp
   dir=$(app_dir "$app"); env_file=$(app_env "$app")
   [ -f "$env_file" ] || die "Chưa có $env_file (chạy: setup, rồi điền giá trị)"
-  log "▶ $app: cài thư viện"
-  (cd "$SRC/$app" && npm ci --no-audit --no-fund --loglevel=error)
-  if [ "$app" = be ]; then
-    printf 'FE_URL=%s\nCMS_PUBLIC_URL=%s\n' "$SITE_URL" "$SITE_URL" > "$SRC/be/.env.production.local"
-  else
-    printf 'CMS_URL=%s\nNEXT_PUBLIC_SITE_URL=%s\n' "$CMS_URL" "$SITE_URL" > "$SRC/fe/.env.production.local"
-  fi
-  log "▶ $app: build (vài phút)"
-  # Gói hosting giới hạn ~100 tiến trình + luồng (lỗi "Resource temporarily unavailable (os error 11)") trong khi máy chủ có
-  # rất nhiều nhân → giới hạn số luồng của Turbopack (tokio/rayon), libuv và số worker build (next.config: NEXT_LOW_RESOURCES).
-  (cd "$SRC" && NEXT_LOW_RESOURCES=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2 UV_THREADPOOL_SIZE=2 \
-    NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="--max-old-space-size=2048" PACK_SKIP_ARCHIVE=1 node deploy/pack-cpanel.mjs "$app")
+  ver=$(remote_version "$app") || die "Chưa có bản build $app trên GitHub (xem tab Actions của repo $REPO)"
+  commit=${ver%% *}; sum=$(echo "$ver" | cut -d' ' -f2)
+  log "▶ $app: tải bản build ${commit:0:7}"
+  tmp=$(mktemp "$HOME/.ngocan/$app.XXXXXX")
+  curl -fsSL -m 600 --retry 3 -o "$tmp" "$RELEASES/cpanel-$app/$app.tar.gz" || { rm -f "$tmp"; die "Tải $app.tar.gz lỗi"; }
+  echo "$sum  $tmp" | sha256sum -c --quiet - || { rm -f "$tmp"; die "Gói $app tải về bị lỗi (sai sha256) – chạy lại"; }
 
   stamp=$(date +%Y%m%d-%H%M%S)
   rel="$dir/releases/$stamp"
-  mkdir -p "$dir/releases" "$dir/tmp"
-  mv "$SRC/$app/.next/standalone" "$rel"
+  mkdir -p "$rel" "$dir/tmp"
+  tar -xzf "$tmp" -C "$rel"; rm -f "$tmp"
   if [ "$app" = fe ]; then
-    # Ảnh giao diện (~200 MB) chép 1 bản dùng chung cho mọi bản build; rsync/cp chỉ thêm file mới
+    # Ảnh giao diện (~200 MB) lấy từ mã nguồn, chép 1 bản dùng chung cho mọi bản build (chỉ thêm/ghi file mới hơn)
     mkdir -p "$dir/shared/images"
     cp -ru "$SRC/fe/public/images/." "$dir/shared/images/"
-    rm -rf "$rel/public/images"
-    mkdir -p "$rel/public"
+    rm -rf "$rel/public/images"; mkdir -p "$rel/public"
     ln -s "$dir/shared/images" "$rel/public/images"
   fi
   # Thư mục ứng dụng không được có node_modules thật ở gốc (CloudLinux dành tên này cho môi trường ảo) → bản build nằm trong current/
@@ -102,24 +102,24 @@ deploy_app() {
   ln -sfn "releases/$stamp" "$dir/current.tmp"
   mv -T "$dir/current.tmp" "$dir/current"
   touch "$dir/tmp/restart.txt"
-  git -C "$SRC" rev-parse HEAD > "$dir/.deployed-sha"
+  echo "$commit" > "$dir/.deployed-sha"
   # Giữ 3 bản gần nhất (quay lại bản cũ: ln -sfn releases/<bản> current && touch tmp/restart.txt)
   ls -1d "$dir"/releases/*/ | sort | head -n -3 | xargs -r rm -rf
-  log "✔ $app: đã chạy bản $stamp ($(git -C "$SRC" log -1 --format='%h %s'))"
+  log "✔ $app: đang chạy bản ${commit:0:7} ($stamp)"
 
-  local url; url="https://$(app_domain "$app")/"; [ "$app" = be ] && url="${url}admin/dang-nhap"
+  local url code; url="https://$(app_domain "$app")/"; [ "$app" = be ] && url="${url}admin/dang-nhap"
   sleep 3
-  local code; code=$(curl -s -o /dev/null -w '%{http_code}' -m 60 "$url" || true)
-  [ "$code" = 200 ] && log "✔ $url → 200" || log "⚠ $url → $code (xem $dir/stderr.log)"
+  code=$(curl -s -o /dev/null -w '%{http_code}' -m 60 "$url" || true)
+  if [ "$code" = 200 ]; then log "✔ $url → 200"; else log "⚠ $url → $code (xem $dir/stderr.log)"; fi
 }
 
 cmd_deploy() {
   local target=${1:-all}
-  use_node; lock; pull
+  lock; pull
   case "$target" in
     be) deploy_app be ;;
     fe) deploy_app fe ;;
-    all) deploy_app be; deploy_app fe ;;  # CMS trước: web build cần đọc dữ liệu từ CMS
+    all) deploy_app be; deploy_app fe ;;
     *) die "deploy be|fe|all" ;;
   esac
 }
@@ -128,21 +128,13 @@ cmd_auto() {
   mkdir -p "$(dirname "$LOG")"
   exec >> "$LOG" 2>&1
   [ -d "$LOCK" ] && [ -z "$(find "$LOCK" -maxdepth 0 -mmin +120 2>/dev/null)" ] && exit 0
-  git -C "$SRC" fetch --quiet origin "$BRANCH" || { log "⚠ git fetch lỗi"; exit 1; }
-  local remote be_sha fe_sha be=false fe=false
-  remote=$(git -C "$SRC" rev-parse "origin/$BRANCH")
-  be_sha=$(cat "$(app_dir be)/.deployed-sha" 2>/dev/null || true)
-  fe_sha=$(cat "$(app_dir fe)/.deployed-sha" 2>/dev/null || true)
-  changed() { [ -z "$1" ] || ! git -C "$SRC" cat-file -e "$1^{commit}" 2>/dev/null || [ -n "$(git -C "$SRC" diff --name-only "$1" "$remote" -- "$2" deploy)" ]; }
-  [ "$be_sha" != "$remote" ] && changed "$be_sha" be && be=true
-  [ "$fe_sha" != "$remote" ] && changed "$fe_sha" fe && fe=true
-  # Commit mới không đụng phần đó → chỉ ghi nhận sha, không build lại
-  [ "$be" = false ] && [ -n "$be_sha" ] && echo "$remote" > "$(app_dir be)/.deployed-sha"
-  [ "$fe" = false ] && [ -n "$fe_sha" ] && echo "$remote" > "$(app_dir fe)/.deployed-sha"
-  if [ "$be" = true ] && [ "$fe" = true ]; then cmd_deploy all
-  elif [ "$be" = true ]; then cmd_deploy be
-  elif [ "$fe" = true ]; then cmd_deploy fe
-  fi
+  local app ver todo=()
+  for app in be fe; do
+    ver=$(remote_version "$app" 2>/dev/null) || continue
+    [ "${ver%% *}" != "$(cat "$(app_dir "$app")/.deployed-sha" 2>/dev/null)" ] && todo+=("$app")
+  done
+  [ ${#todo[@]} -eq 0 ] && exit 0
+  if [ ${#todo[@]} -eq 2 ]; then cmd_deploy all; else cmd_deploy "${todo[0]}"; fi
 }
 
 cmd_setup() {

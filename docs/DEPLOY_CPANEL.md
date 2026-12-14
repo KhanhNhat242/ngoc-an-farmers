@@ -122,61 +122,52 @@ Nếu sau khi lưu web báo lỗi 500 (hosting không cho dùng lệnh này) →
 | Tải ảnh lên trong admin báo lỗi | Thư mục `MEDIA_DIR` chưa có hoặc không ghi được; ổ đĩa hosting đầy (cPanel → Disk Usage) |
 | Sửa trong admin mà web không đổi | `REVALIDATE_SECRET` không trùng; `FE_URL` sai; xem mục 5.2 |
 
-## 8. Cách chính: SSH + git – hosting tự build, tự deploy
+## 8. Cách chính: GitHub build, hosting tự kéo bản build về
 
-Hosting kéo code từ GitHub (`ducnm2412/ngoc-an-farmers1`, nhánh `main`), tự build rồi chạy bằng `deploy/server-deploy.sh`. Cập nhật sau này: chỉ cần `git push fork main` – cron trên hosting thấy commit mới sẽ tự build lại phần có đổi (CMS và/hoặc web). Làm xong mục 1 (tên miền con, DNS, SSL) trước.
+Gói hosting giới hạn ~100 tiến trình/luồng nên **không build Next.js trên hosting được** (lỗi `Resource temporarily unavailable (os error 11)`). Cách chạy:
 
-Bố cục trên hosting (`<user>` = tên tài khoản cPanel):
+1. Push nhánh `main` lên repo `ducnm2412/ngoc-an-farmers1` → workflow **Build cPanel** (`.github/workflows/build-cpanel.yml`) build CMS/web (chỉ phần có đổi) và đăng bản build lên **GitHub Releases** (tag `cpanel-be`, `cpanel-fe`). Web build sau CMS và chờ CMS chạy được.
+2. Cron trên hosting chạy `deploy/server-deploy.sh auto` mỗi 5 phút: thấy bản build mới thì tải về, kiểm tra sha256, chuyển sang bản mới, restart.
 
-| Đường dẫn | Là gì |
+Repo công khai → hosting tải bản build không cần khóa/mật khẩu. Không có bí mật nào trong bản build (biến chạy thật ở `~/.ngocan/*.env` trên hosting).
+
+| Đường dẫn trên hosting | Là gì |
 |---|---|
-| `~/ngoc-an-src` | mã nguồn clone từ GitHub – **không sửa tay** (mỗi lần deploy bị đặt lại theo GitHub) |
-| `~/apps/cms`, `~/apps/web` | thư mục 2 app Node; `current` trỏ tới bản build đang chạy trong `releases/` (giữ 3 bản) |
-| `~/.ngocan/cms.env`, `~/.ngocan/web.env` | biến chạy thật (mật khẩu DB, khóa…) – chỉ nằm trên hosting |
-| `~/logs/ngocan-deploy.log` | nhật ký các lần tự deploy |
+| `~/ngoc-an-src` | clone repo – chỉ dùng script deploy + ảnh giao diện `fe/public/images`; **không sửa tay** |
+| `~/apps/cms`, `~/apps/web` | 2 app Node; `current` trỏ tới bản đang chạy trong `releases/` (giữ 3 bản) |
+| `~/.ngocan/cms.env`, `~/.ngocan/web.env` | biến chạy thật (mật khẩu DB, khóa…) |
+| `~/logs/ngocan-deploy.log` | nhật ký tự deploy |
 
-### 8.1 Mở Terminal
-cPanel → **Terminal** (mục Advanced), hoặc từ máy: `ssh <user>@host36.vpshosting.vn` (cổng 22; cần bật SSH Access).
-
-### 8.2 Clone + tạo app (1 lần)
+### 8.1 Làm 1 lần
+Trong cPanel → **Terminal**:
 ```bash
 git clone https://github.com/ducnm2412/ngoc-an-farmers1.git ~/ngoc-an-src
 bash ~/ngoc-an-src/deploy/server-deploy.sh setup
+nano ~/.ngocan/cms.env     # DATABASE_URL, CLOUDINARY_*, CMS_API_KEY, REVALIDATE_SECRET, email…
+nano ~/.ngocan/web.env     # CMS_API_KEY, REVALIDATE_SECRET trùng cms.env
 ```
-`setup` tạo 2 app trong **Setup Node.js App** (CMS: root `apps/cms`, URL `cms.tenmien.vn`; web: root `apps/web`, URL `tenmien.vn`; Node 22, Production, startup `app.cjs`) và 2 file biến mẫu. Nếu báo không tạo được bằng lệnh → tạo tay đúng các thông số đó trong cPanel, **không** bấm "Run NPM Install".
+`setup` tạo 2 app trong **Setup Node.js App** (CMS: root `apps/cms`, URL `cms.tenmien.vn`; web: root `apps/web`, URL `tenmien.vn`; Node 22, Production, startup `app.cjs`). Báo không tạo được → tạo tay đúng thông số đó, **không** bấm "Run NPM Install".
 
-### 8.3 Điền biến chạy thật (1 lần)
+### 8.2 Lần đầu
+1. GitHub → repo → **Actions** → **Build cPanel** → chờ job `cms` xanh (lần push đầu tự chạy; hoặc **Run workflow** → `both`).
+2. Hosting: `bash ~/ngoc-an-src/deploy/server-deploy.sh deploy be` → thấy `✔ https://cms… → 200`.
+3. Job `web` trên GitHub tự chạy tiếp khi CMS đã lên (chờ tối đa 20 phút) → xanh thì: `bash ~/ngoc-an-src/deploy/server-deploy.sh deploy fe`.
+4. cPanel → **Cron Jobs** → mỗi 5 phút (`*/5 * * * *`): `bash $HOME/ngoc-an-src/deploy/server-deploy.sh auto`
+
+Từ đó: `git push fork main` → ~5–10 phút sau hosting tự chạy bản mới. Xem: `tail -50 ~/logs/ngocan-deploy.log`. Đổi biến: sửa `~/.ngocan/*.env` rồi `touch ~/apps/cms/tmp/restart.txt` (hoặc `apps/web`).
+
+### 8.3 Quay lại bản trước
 ```bash
-nano ~/.ngocan/cms.env
-```
-Điền giá trị như trong `be/.env` trên máy dev (`DATABASE_URL`, `CLOUDINARY_*`, `CMS_API_KEY`, `REVALIDATE_SECRET`, email…). Lưu: `Ctrl+O`, `Enter`, thoát: `Ctrl+X`. Rồi `nano ~/.ngocan/web.env`: `CMS_API_KEY`, `REVALIDATE_SECRET` trùng với CMS. Không điền `DEV_LOGIN_*`. Đổi biến sau này: sửa file rồi `touch ~/apps/cms/tmp/restart.txt` (hoặc `apps/web`).
-
-### 8.4 Deploy lần đầu
-```bash
-bash ~/ngoc-an-src/deploy/server-deploy.sh deploy
-```
-Build CMS rồi web (~10–20 phút lần đầu). Cuối mỗi phần in `✔ https://… → 200` là chạy được.
-
-### 8.5 Tự deploy khi có commit mới
-cPanel → **Cron Jobs** → thêm, mỗi 5 phút (`*/5 * * * *`):
-```
-bash $HOME/ngoc-an-src/deploy/server-deploy.sh auto
-```
-Mỗi 5 phút hosting hỏi GitHub; có commit mới thì build lại phần có đổi (`be/`, `fe/`, `deploy/`). Xem kết quả: `tail -50 ~/logs/ngocan-deploy.log`. Deploy tay bất cứ lúc nào: `… server-deploy.sh deploy be` (hoặc `fe`, `all`) – vd. sau khi sửa nhiều sản phẩm muốn build lại trang web.
-
-### 8.6 Quay lại bản trước
-```bash
-cd ~/apps/web && ls releases            # xem các bản
+cd ~/apps/web && ls releases
 ln -sfn releases/<bản cũ> current && touch tmp/restart.txt
 ```
 
 | Lỗi | Cách xử lý |
 |---|---|
-| `Không thấy Node 22` | Hosting chỉ có bản khác: chạy với `NODE_MAJOR=20 bash …` (cần ≥ 20.9) |
-| Build bị dừng giữa chừng / `Killed` | Hết RAM của gói lúc build: chạy lại `deploy fe` vào giờ vắng; vẫn lỗi → báo dev |
-| `⚠ … → 502/503` | Xem `~/apps/cms/stderr.log` hoặc `~/apps/web/stderr.log`; thường do thiếu biến trong `~/.ngocan/*.env` |
-| Web build lỗi `fetch failed` | CMS chưa chạy hoặc `cms.tenmien.vn` chưa có SSL – chạy `deploy be` trước |
-| `Đang có lần deploy khác chạy` | Chờ lần trước xong (cron và chạy tay trùng giờ) |
+| `Chưa có bản build … trên GitHub` | Workflow chưa chạy/đang lỗi: xem tab **Actions** của repo |
+| Job `web` đỏ ở bước "Chờ CMS" | CMS trên hosting chưa chạy: làm bước 8.2.2, rồi **Re-run** job |
+| `⚠ … → 502/503` | `tail -30 ~/apps/cms/stderr.log` (hoặc `apps/web`); thường thiếu biến trong `~/.ngocan/*.env` |
+| `sai sha256` | Tải bị đứt – chạy lại lệnh |
 
 ## 9. Database mới trên tài khoản Atlas của khách
 

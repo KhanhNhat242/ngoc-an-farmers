@@ -1,0 +1,111 @@
+# Build bản chạy cho hosting cPanel (ngocanmarket.com) mỗi lần push nhánh main.
+# Hosting không build được (gói giới hạn ~100 tiến trình/luồng) → GitHub build, đăng lên GitHub Releases
+# (tag cpanel-be, cpanel-fe); cron trên hosting (deploy/server-deploy.sh auto) thấy bản mới thì tự tải về và chạy.
+# Hướng dẫn: docs/DEPLOY_CPANEL.md mục 8.
+name: Build cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build phần nào
+        type: choice
+        options: [both, be, fe]
+        default: both
+
+concurrency:
+  group: build-cpanel
+  cancel-in-progress: false
+
+permissions:
+  contents: write # đăng bản build lên Releases
+
+env:
+  SITE_URL: https://ngocanmarket.com
+  CMS_URL: https://cms.ngocanmarket.com
+
+jobs:
+  changes:
+    # Chỉ chạy trên repo hosting kéo về (repo gốc nhận cùng commit thì bỏ qua)
+    if: github.repository == 'ducnm2412/ngoc-an-farmers1'
+    runs-on: ubuntu-latest
+    outputs:
+      be: ${{ steps.diff.outputs.be }}
+      fe: ${{ steps.diff.outputs.fe }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          TARGET: ${{ inputs.target }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          be=false; fe=false
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$TARGET" in both) be=true; fe=true;; be) be=true;; fe) fe=true;; esac
+          elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            be=true; fe=true
+          else
+            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+            echo "$files" | grep -qE '^(be|deploy)/|^\.github/workflows/build-cpanel\.yml$' && be=true
+            echo "$files" | grep -qE '^(fe|deploy)/|^\.github/workflows/build-cpanel\.yml$' && fe=true
+          fi
+          echo "be=$be" >> "$GITHUB_OUTPUT"; echo "fe=$fe" >> "$GITHUB_OUTPUT"
+          echo "Build CMS: $be · Web: $fe"
+
+  cms:
+    needs: changes
+    if: needs.changes.outputs.be == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: be/package-lock.json
+      - run: npm ci
+        working-directory: be
+      - name: Build (standalone)
+        run: |
+          printf 'FE_URL=%s\nCMS_PUBLIC_URL=%s\n' "$SITE_URL" "$SITE_URL" > be/.env.production.local
+          PACK_SKIP_ARCHIVE=1 node deploy/pack-cpanel.mjs be
+      - name: Đăng lên Releases (cpanel-be)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash deploy/publish-release.sh be be/.next/standalone
+
+  web:
+    needs: [changes, cms]
+    if: always() && needs.changes.outputs.fe == 'true' && (needs.cms.result == 'success' || needs.cms.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: fe/package-lock.json
+      - run: npm ci
+        working-directory: fe
+      - name: Chờ CMS chạy (web build đọc dữ liệu từ CMS)
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS -o /dev/null -m 20 "$CMS_URL/api/public/catalog" && { echo "CMS OK"; exit 0; }
+            echo "CMS chưa chạy – chờ hosting cài bản CMS ($i/60)"; sleep 20
+          done
+          echo "CMS không phản hồi sau 20 phút" >&2; exit 1
+      - name: Build (standalone)
+        run: |
+          printf 'CMS_URL=%s\nNEXT_PUBLIC_SITE_URL=%s\n' "$CMS_URL" "$SITE_URL" > fe/.env.production.local
+          PACK_SKIP_ARCHIVE=1 node deploy/pack-cpanel.mjs fe
+      - name: Đăng lên Releases (cpanel-fe)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash deploy/publish-release.sh fe fe/.next/standalone
