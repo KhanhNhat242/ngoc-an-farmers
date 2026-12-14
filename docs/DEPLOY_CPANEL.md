@@ -177,3 +177,15 @@ ln -sfn releases/<bản cũ> current && touch tmp/restart.txt
 | `⚠ … → 502/503` | Xem `~/apps/cms/stderr.log` hoặc `~/apps/web/stderr.log`; thường do thiếu biến trong `~/.ngocan/*.env` |
 | Web build lỗi `fetch failed` | CMS chưa chạy hoặc `cms.tenmien.vn` chưa có SSL – chạy `deploy be` trước |
 | `Đang có lần deploy khác chạy` | Chờ lần trước xong (cron và chạy tay trùng giờ) |
+
+## 9. Database mới trên tài khoản Atlas của khách
+
+Chép dữ liệu hiện tại (sản phẩm, nhóm, dịp, banner/Giới thiệu/Chính sách, thư viện ảnh – ảnh vẫn ở Cloudinary) sang database trống của khách. **Không** chép đơn hàng thử, tài khoản, phiên đăng nhập.
+
+1. Khách đăng ký https://cloud.mongodb.com → tạo cluster **M0 (Free)**, nhà cung cấp AWS, vùng **Singapore (ap-southeast-1)**.
+2. **Database Access** → thêm user (mật khẩu tự sinh, quyền *Read and write to any database*). **Network Access** → thêm IP hosting (lệnh `curl -s https://api.ipify.org` trong Terminal hosting) + IP máy đang chạy bước 4 (nút *Add current IP address*).
+3. **Connect → Drivers** → copy chuỗi kết nối, thay `<db_password>`, thêm tên database sau `.mongodb.net/` (vd. `…mongodb.net/ngoc-an?retryWrites=true&w=majority`).
+4. Trên máy dev: thêm tạm vào `be/.env` dòng `TARGET_DATABASE_URL=<chuỗi ở bước 3>` → trong `be/`: `npm run copy:db` (xem trước) → `npm run copy:db -- --apply` (chép thật). Xong **xóa dòng `TARGET_DATABASE_URL`**.
+5. Hosting: `nano ~/.ngocan/cms.env` → `DATABASE_URL=<chuỗi ở bước 3>` → `touch ~/apps/cms/tmp/restart.txt`.
+6. Mở `https://tenmien.vn/admin/khoi-tao` → tạo tài khoản quản trị đầu tiên (chỉ làm được khi database chưa có tài khoản nào). Tạo thêm nhân viên trong **Tài khoản**.
+7. Sau khi đổi database, web cần build lại để lấy dữ liệu mới: `bash ~/ngoc-an-src/deploy/server-deploy.sh deploy fe`.

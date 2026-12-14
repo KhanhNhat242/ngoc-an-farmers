@@ -1,6 +1,6 @@
 import { siteUrl } from '@/lib/seo'
 import type { Metadata, Viewport } from 'next'
-import { Be_Vietnam_Pro, Lora } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Suspense } from 'react'
 import './globals.css'
 import { siteConfig } from '@/config/site'
@@ -13,19 +13,28 @@ import RevealObserver from '@/components/common/RevealObserver'
 import { CatalogProvider } from '@/components/providers/CatalogProvider'
 import { getCatalogData } from '@/lib/cms'
 
-const body = Be_Vietnam_Pro({
+// Font tự host (app/fonts: woff2 cắt còn Latin + tiếng Việt – AGENTS §4, giấy phép OFL trong thư mục).
+// Không dùng next/font/google: build trên hosting cPanel không tải được font từ Google.
+const body = localFont({
   variable: '--font-body',
-  subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700', '800'],
+  src: [
+    { path: './fonts/BeVietnamPro-Regular.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/BeVietnamPro-Medium.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/BeVietnamPro-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/BeVietnamPro-Bold.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/BeVietnamPro-ExtraBold.woff2', weight: '800', style: 'normal' },
+  ],
   display: 'swap',
 })
 
-const heading = Lora({
+const heading = localFont({
   variable: '--font-heading',
-  subsets: ['latin', 'vietnamese'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+  src: [
+    { path: './fonts/Lora.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/Lora-Italic.woff2', weight: '400 700', style: 'italic' },
+  ],
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 })
 
 export const metadata: Metadata = {
