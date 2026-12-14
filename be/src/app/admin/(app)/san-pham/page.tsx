@@ -12,6 +12,7 @@ import { listProducts } from '@/services/products'
 import { listCategories, listOccasions } from '@/services/taxonomy'
 import { ActiveToggle } from './ActiveToggle'
 import { RowActions } from './RowActions'
+import { AutoFilterForm } from '@/components/admin/AutoFilterForm'
 
 export const metadata: Metadata = { title: 'Sản phẩm' }
 
@@ -38,7 +39,8 @@ export default async function ProductsPage({ searchParams }: PageProps<'/admin/s
   return (
     <>
       <PageHeader title="Sản phẩm" description="Bật/tắt để hiện hoặc ẩn sản phẩm trên website ngay lập tức." actions={<ButtonLink href="/admin/san-pham/moi" variant="primary" icon="plus">Thêm sản phẩm</ButtonLink>} />
-      <form className="card mb-4 grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_0.8fr_auto_auto]" role="search">
+      {/* Lọc tự áp dụng khi chọn/gõ (QA 13/12: phải bấm "Lọc") */}
+      <AutoFilterForm action="/admin/san-pham" className="card mb-4 grid items-center gap-3 p-4 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_0.8fr_auto_auto]">
         <label className="relative sm:col-span-2 xl:col-span-1">
           <Icon name="search" size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
           <input name="q" defaultValue={f.q} placeholder="Tên hoặc mô tả sản phẩm" className="control !min-h-10 pl-10" aria-label="Tìm sản phẩm" />
@@ -60,8 +62,14 @@ export default async function ProductsPage({ searchParams }: PageProps<'/admin/s
           <input type="checkbox" name="needsPhoto" value="1" defaultChecked={f.needsPhoto} className="size-4 accent-[#6B4A2F]" />
           Cần ảnh thật
         </label>
-        <button className="min-h-10 rounded-[10px] bg-earth px-5 text-sm font-semibold text-white hover:bg-earth-deep">Lọc</button>
-      </form>
+        {f.q || f.category || f.occasion || f.status || f.needsPhoto ? (
+          <Link href="/admin/san-pham" className="inline-flex min-h-11 items-center px-2 text-sm font-medium whitespace-nowrap text-terracotta-deep hover:underline">
+            Xóa lọc
+          </Link>
+        ) : (
+          <span className="hidden xl:block" />
+        )}
+      </AutoFilterForm>
 
       <div className="card overflow-hidden">
         {items.length === 0 ? (
@@ -82,7 +90,7 @@ export default async function ProductsPage({ searchParams }: PageProps<'/admin/s
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {!p.active && <Badge>Đang ẩn</Badge>}
                       {p.needsRealPhoto && <Badge tone="info">Cần ảnh thật</Badge>}
-                      {p.featured && <Badge tone="progress">Nổi bật</Badge>}
+                      {p.featured && <Badge tone="earth">Nổi bật</Badge>}
                     </div>
                   </div>
                   <span className="hidden text-right font-semibold tabular-nums sm:block">{priceOrContact(p.price)}</span>

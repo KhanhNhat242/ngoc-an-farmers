@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getCatalog, getPolicyContent } from '@/lib/cms'
 import { policySectionHref } from '@/config/policy'
 import { siteUrl } from '@/lib/seo'
+import { categoryHref } from '@/lib/productFilters'
 
 /**
  * sitemap.xml – trang chủ, danh sách sản phẩm (+ từng nhóm), mọi sản phẩm đang bán, Giới thiệu, Liên hệ, từng mục Chính sách.
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url('/'), changeFrequency: 'daily', priority: 1 },
     { url: url('/san-pham'), changeFrequency: 'daily', priority: 0.9 },
     ...categories.map((c) => ({
-      url: url(`/san-pham?nhom=${c.id}`),
+      url: url(categoryHref(c.id)),
       changeFrequency: 'daily' as const,
       priority: 0.8,
     })),

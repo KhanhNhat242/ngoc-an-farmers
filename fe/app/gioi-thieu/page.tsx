@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { getAboutContent } from '@/lib/cms'
 import { AboutView } from '@/components/about/AboutView'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/jsonLd'
 
 export const metadata: Metadata = {
   title: 'Giới thiệu',
@@ -10,5 +12,10 @@ export const metadata: Metadata = {
 }
 
 export default async function AboutPage() {
-  return <AboutView content={await getAboutContent()} />
+  return (
+    <>
+      <JsonLd data={breadcrumbLd([{ name: 'Trang chủ', path: '/' }, { name: 'Giới thiệu', path: '/gioi-thieu' }])} />
+      <AboutView content={await getAboutContent()} />
+    </>
+  )
 }

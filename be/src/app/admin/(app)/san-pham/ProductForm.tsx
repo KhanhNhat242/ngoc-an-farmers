@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Layout'
 import { ChipGroup, SelectField, Switch, TextAreaField, TextField } from '@/components/ui/Field'
 import { useConfirm } from '@/components/ui/Confirm'
 import { useSave, useUnsavedWarning } from '@/components/ui/useSave'
+import { useToast } from '@/components/ui/Toast'
 import { ImagePicker } from '@/components/admin/ImagePicker'
 import { CERTS, ORIGINS } from '@/lib/options'
 import { GIFT_CATEGORY, giftPackageFor } from '@/lib/shared'
@@ -85,7 +86,8 @@ export function ProductForm({
 }) {
   const [v, setV] = useState(initial)
   const [saved, setSaved] = useState(initial)
-  const { pending, errors, save } = useSave()
+  const { pending, errors, setErrors, save } = useSave()
+  const toast = useToast()
   // "Giá liên hệ": không ghi giá, web hiện "Liên hệ báo giá" (giá để trống). Sản phẩm mới phải nhập giá hoặc chọn ô này
   const [contactPrice, setContactPrice] = useState(!!id && !initial.price)
   const [priceErr, setPriceErr] = useState<string>()
@@ -116,8 +118,23 @@ export function ProductForm({
 
   const submit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!contactPrice && !v.price.replace(/\D/g, '')) {
-      setPriceErr('Nhập giá, hoặc chọn “Giá liên hệ”.')
+    // Kiểm tra mọi ô bắt buộc cùng lúc (khớp schema ở server) để lỗi hiện một lượt, không từng đợt
+    const missing: Record<string, string> = {}
+    if (!v.name.trim()) missing.name = 'Vui lòng nhập tên sản phẩm'
+    if (!v.category) missing.category = 'Chọn nhóm'
+    if (!v.unit.trim()) missing.unit = 'Vui lòng nhập đơn vị (bó, giỏ, hộp, kg…)'
+    if (!v.images.length) missing.images = 'Chọn ít nhất 1 ảnh'
+    if (!v.short.trim()) missing.short = 'Vui lòng nhập mô tả ngắn'
+    if (!v.description.trim()) missing.description = 'Vui lòng nhập mô tả chi tiết'
+    v.alsoIn.forEach((m, i) => {
+      if (!m.category) missing[`alsoIn.${i}.category`] = 'Chọn nhóm'
+    })
+    const noPrice = !contactPrice && !v.price.replace(/\D/g, '')
+    setPriceErr(noPrice ? 'Nhập giá, hoặc chọn “Giá liên hệ”.' : undefined)
+    if (noPrice || Object.keys(missing).length) {
+      setErrors(missing)
+      toast.error('Còn ô bắt buộc chưa điền – xem các ô tô đỏ.')
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"]')?.focus())
       return
     }
     if (id) save(() => updateProductAction(id, payload()), { onOk: () => setSaved(v) })
@@ -136,12 +153,13 @@ export function ProductForm({
     }
   }
 
+  // 2 cột (nội dung + Hiển thị) chỉ từ xl; ô trong thẻ chia 2 cột theo bề rộng thẻ (@container), không theo màn hình
   return (
-    <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]" noValidate>
+    <form onSubmit={submit} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]" noValidate>
       <div className="flex min-w-0 flex-col gap-6">
         <Card title="Thông tin chính">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <TextField className="sm:col-span-2" label="Tên sản phẩm" required value={v.name} onValue={(x) => set('name', x)} error={errors.name} maxLength={120} />
+          <div className="@container"><div className="grid gap-5 @lg:grid-cols-2">
+            <TextField className="@lg:col-span-2" label="Tên sản phẩm" required value={v.name} onValue={(x) => set('name', x)} error={errors.name} maxLength={120} />
             <SelectField
               label="Nhóm"
               required
@@ -191,9 +209,9 @@ export function ProductForm({
               </label>
             </div>
             <TextField label="Đơn vị" required value={v.unit} onValue={(x) => set('unit', x)} placeholder="bó, giỏ, hộp, kg…" error={errors.unit} maxLength={30} />
-            <TextAreaField className="sm:col-span-2" label="Mô tả ngắn" required rows={2} maxLength={160} value={v.short} onValue={(x) => set('short', x)} hint="Hiện trên thẻ sản phẩm." error={errors.short} />
-            <TextAreaField className="sm:col-span-2" label="Mô tả chi tiết" required rows={6} maxLength={4000} value={v.description} onValue={(x) => set('description', x)} error={errors.description} />
-          </div>
+            <TextAreaField className="@lg:col-span-2" label="Mô tả ngắn" required rows={2} maxLength={160} value={v.short} onValue={(x) => set('short', x)} hint="Hiện trên thẻ sản phẩm." error={errors.short} />
+            <TextAreaField className="@lg:col-span-2" label="Mô tả chi tiết" required rows={6} maxLength={4000} value={v.description} onValue={(x) => set('description', x)} error={errors.description} />
+          </div></div>
         </Card>
 
         <Card title="Ảnh" description="Ảnh đầu là ảnh đại diện.">
@@ -239,10 +257,10 @@ export function ProductForm({
         </Card>
 
         <Card title={certOptions.length || showOcop || showHomemade ? 'Nguồn gốc & chứng nhận' : 'Nguồn gốc'}>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="@container"><div className="grid gap-5 @lg:grid-cols-2">
             <SelectField label="Nguồn gốc" value={v.origin} placeholder="Không ghi" options={ORIGINS} onValue={(x) => set('origin', x)} error={errors.origin} />
-            <TextAreaField className="sm:col-span-2" label="Ghi chú nguồn gốc" rows={2} maxLength={1000} value={v.originNote} onValue={(x) => set('originNote', x)} error={errors.originNote} />
-          </div>
+            <TextAreaField className="@lg:col-span-2" label="Ghi chú nguồn gốc" rows={2} maxLength={1000} value={v.originNote} onValue={(x) => set('originNote', x)} error={errors.originNote} />
+          </div></div>
           {(certOptions.length > 0 || showOcop || showHomemade) && (
           <div className="mt-6 flex flex-col gap-4">
             {certOptions.length > 0 && (
@@ -265,7 +283,7 @@ export function ProductForm({
         </Card>
       </div>
 
-      <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
+      <aside className="flex flex-col gap-6 xl:sticky xl:top-6 xl:self-start">
         <Card title="Hiển thị">
           <div className="flex flex-col gap-4">
             <Switch checked={v.active} onChange={(x) => set('active', x)} label="Hiện trên web" description="Tắt để tạm ẩn, không mất dữ liệu." />
@@ -275,7 +293,7 @@ export function ProductForm({
             <TextField label="Slug (đường dẫn)" value={v.slug} onValue={(x) => set('slug', x)} placeholder="tự tạo từ tên" hint="Đổi slug làm link cũ hết hiệu lực." error={errors.slug} />
           </div>
         </Card>
-        <div className="hidden flex-col gap-2 lg:flex">
+        <div className="hidden flex-col gap-2 xl:flex">
           <Button type="submit" variant="primary" loading={pending} icon="check" className="w-full">
             {id ? 'Lưu thay đổi' : 'Tạo sản phẩm'}
           </Button>
@@ -289,7 +307,7 @@ export function ProductForm({
       </aside>
 
       {/* Điện thoại: thanh lưu dính đáy màn hình (form dài) */}
-      <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t border-line bg-ivory/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+      <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t border-line bg-ivory/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 xl:hidden">
         <Button type="submit" variant="primary" loading={pending} icon="check" className="flex-1">
           {id ? 'Lưu thay đổi' : 'Tạo sản phẩm'}
         </Button>

@@ -6,6 +6,7 @@ import { POLICY_LINKS } from '@/config/policy'
 import { getCatalog } from '@/lib/cms'
 import { nb } from '@/lib/format'
 import { IconFacebook, IconPhone, IconPin, IconTiktok, IconZalo } from '@/components/common/Icons'
+import { categoryHref } from '@/lib/productFilters'
 
 export default async function Footer() {
   const { categories } = await getCatalog()
@@ -55,7 +56,7 @@ export default async function Footer() {
             <ul className="space-y-2.5 text-[0.92rem]">
               {categories.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/san-pham?nhom=${c.id}`} className="transition-colors hover:text-terracotta-deep">
+                  <Link href={categoryHref(c.id)} className="transition-colors hover:text-terracotta-deep">
                     {c.name}
                   </Link>
                 </li>

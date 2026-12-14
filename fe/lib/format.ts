@@ -26,3 +26,7 @@ export const cx = (...parts: Array<string | false | null | undefined>) =>
 
 /** SĐT di động Việt Nam: 0 hoặc +84, đầu số 3/5/7/8/9, đủ 10 số (bỏ khoảng trắng trước khi kiểm) */
 export const VN_PHONE_RE = /^(0|\+84)(3|5|7|8|9)\d{8}$/
+
+/** Địa chỉ giao tối thiểu – khớp be/src/lib/shared.ts (QA 13/12: địa chỉ "a" vẫn đặt được) */
+export const ADDRESS_MIN = 10
+export const ADDRESS_SHORT_MSG = 'Địa chỉ quá ngắn – ghi rõ số nhà, đường, phường/xã'

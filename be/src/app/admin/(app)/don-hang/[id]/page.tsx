@@ -94,6 +94,7 @@ export default async function OrderDetail({ params }: PageProps<'/admin/don-hang
         <div className="flex flex-col gap-6">
           <OrderPanel
             id={id}
+            code={o.code}
             status={o.status}
             note={o.internalNote ?? ''}
             canDelete={can(user, 'order.delete')}

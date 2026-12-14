@@ -1,6 +1,7 @@
 'use client'
 
-import { SelectField, TextAreaField, TextField } from '@/components/ui/Field'
+import { Field, SelectField, TextAreaField, TextField } from '@/components/ui/Field'
+import { DateInput } from '@/components/ui/DateInput'
 import { DELIVERY_SLOTS, slotLabel } from '@/lib/shared'
 
 export type Delivery = {
@@ -25,7 +26,9 @@ export function DeliveryFields({ value: d, onChange, errors }: { value: Delivery
       <TextField label="Người nhận" hint="Để trống nếu khách tự nhận" value={d.recipientName} onValue={set('recipientName')} error={errors.recipientName} maxLength={80} />
       <TextField label="SĐT người nhận" value={d.recipientPhone} onValue={set('recipientPhone')} error={errors.recipientPhone} inputMode="tel" maxLength={16} />
       <TextAreaField label="Địa chỉ giao" required className="sm:col-span-2" rows={2} value={d.address} onValue={set('address')} error={errors.address} maxLength={240} />
-      <TextField label="Ngày giao" required type="date" value={d.date} onValue={set('date')} error={errors.date} />
+      <Field label="Ngày giao" required error={errors.date}>
+        {(p) => <DateInput value={d.date} onValue={set('date')} required {...p} />}
+      </Field>
       <SelectField
         label="Khung giờ giao"
         required

@@ -3,12 +3,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { ROLE_LABEL, type Actor } from '@/lib/auth/permissions'
 import type { NavGroup } from './nav'
 import { logoutAction } from '@/app/admin/(auth)/actions'
-import { newOrderCountAction } from '@/app/admin/(app)/nav-actions'
 
 const ORDERS_HREF = '/admin/don-hang'
 
@@ -20,7 +19,12 @@ function useNewOrders(initial: number, pathname: string) {
   const [n, setN] = useState(initial)
   useEffect(() => {
     let alive = true
-    const load = () => newOrderCountAction().then((v) => alive && v !== null && setN(v), () => {})
+    // Route Handler (không dùng Server Action: action chạy lần lượt, sẽ chặn lượt chuyển trang sau)
+    const load = () =>
+      fetch('/api/admin/new-orders', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((v: { count: number | null } | null) => alive && typeof v?.count === 'number' && setN(v.count))
+        .catch(() => {})
     load()
     const t = window.setInterval(() => document.visibilityState === 'visible' && load(), 60_000)
     return () => {
@@ -36,12 +40,36 @@ export function Shell({ user, nav, newOrders: initialNew, children }: { user: Ac
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const newOrders = useNewOrders(initialNew, pathname)
+  // Mục vừa bấm: đánh dấu ngay + hiện thanh tải trên cùng, không chờ trang mới về
+  const [navTo, setNavTo] = useState<string | null>(null)
   // Đóng ngăn kéo khi chuyển trang
   const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
     setLastPath(pathname)
     setOpen(false)
+    setNavTo(null)
   }
+  const current = navTo ?? pathname
+  const onNav = (href: string) => (e: React.MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (href !== pathname) setNavTo(href)
+  }
+  // Menu cuộn riêng: biết còn mục bên dưới để hiện bóng mờ, và cuộn tới mục đang mở
+  const navRef = useRef<HTMLElement>(null)
+  const [more, setMore] = useState(false)
+  const checkMore = useCallback(() => {
+    const el = navRef.current
+    if (el) setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 4)
+  }, [])
+  useEffect(() => {
+    const el = navRef.current
+    if (!el) return
+    el.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' })
+    checkMore()
+    const ro = new ResizeObserver(checkMore)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [pathname, checkMore])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -55,6 +83,11 @@ export function Shell({ user, nav, newOrders: initialNew, children }: { user: Ac
 
   return (
     <div className="min-h-dvh lg:pl-[17rem]">
+      {navTo && (
+        <div className="fixed inset-x-0 top-0 z-[60] h-[3px] overflow-hidden" role="progressbar" aria-label="Đang chuyển trang">
+          <div className="animate-nav-progress h-full origin-left bg-terracotta" />
+        </div>
+      )}
       {/* Thanh trên cùng cho màn nhỏ */}
       <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-ivory/95 px-3 backdrop-blur lg:hidden">
         <button
@@ -90,17 +123,23 @@ export function Shell({ user, nav, newOrders: initialNew, children }: { user: Ac
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Menu quản trị">
+        <nav
+          ref={navRef}
+          onScroll={checkMore}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 [scrollbar-color:color-mix(in_oklab,var(--color-sand)_40%,transparent)_transparent] [scrollbar-width:thin]"
+          aria-label="Menu quản trị"
+        >
           {nav.map((g) => (
             <div key={g.label} className="mt-4 first:mt-1">
               <p className="px-3 pb-1.5 text-[0.6875rem] font-semibold tracking-[0.08em] text-sand/80 uppercase">{g.label}</p>
               <ul className="flex flex-col gap-0.5">
                 {g.items.map((it) => {
-                  const active = it.href === '/admin' ? pathname === '/admin' : pathname === it.href || pathname.startsWith(`${it.href}/`)
+                  const active = it.href === '/admin' ? current === '/admin' : current === it.href || current.startsWith(`${it.href}/`)
                   return (
                     <li key={it.href}>
                       <Link
                         href={it.href}
+                        onClick={onNav(it.href)}
                         aria-current={active ? 'page' : undefined}
                         className={`group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.9375rem] transition-colors ${
                           active ? 'bg-[#FAF0DD] font-semibold text-earth-deep' : 'text-[#E9DCC8] hover:bg-white/[0.07] hover:text-white'
@@ -126,8 +165,12 @@ export function Shell({ user, nav, newOrders: initialNew, children }: { user: Ac
           ))}
         </nav>
 
-        <div className="shrink-0 border-t border-white/10 p-3">
-          <Link href="/admin/ho-so" className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-white/[0.07]">
+        <div
+          className={`relative flex shrink-0 items-center gap-1 border-t border-white/10 p-3 transition-shadow ${
+            more ? 'shadow-[0_-14px_18px_-10px_rgb(0_0_0/0.55)]' : ''
+          }`}
+        >
+          <Link href="/admin/ho-so" className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-white/[0.07]">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sand font-semibold text-earth-deep">
               {user.name.trim()[0]?.toUpperCase() ?? '?'}
             </span>
@@ -136,10 +179,14 @@ export function Shell({ user, nav, newOrders: initialNew, children }: { user: Ac
               <span className="block text-xs text-sand/80">{ROLE_LABEL[user.role]}</span>
             </span>
           </Link>
-          <form action={logoutAction}>
-            <button type="submit" className="mt-1 flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-sm text-[#E9DCC8] hover:bg-white/[0.07] hover:text-white">
-              <Icon name="logout" size={18} />
-              Đăng xuất
+          <form action={logoutAction} className="shrink-0">
+            <button
+              type="submit"
+              aria-label="Đăng xuất"
+              title="Đăng xuất"
+              className="grid size-11 place-items-center rounded-lg text-[#E9DCC8] hover:bg-white/[0.07] hover:text-white"
+            >
+              <Icon name="logout" size={19} />
             </button>
           </form>
         </div>

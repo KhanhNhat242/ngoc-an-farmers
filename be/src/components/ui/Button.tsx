@@ -2,16 +2,18 @@ import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'earth'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-solid' | 'earth'
 type Size = 'sm' | 'md'
 
 const VARIANT: Record<Variant, string> = {
-  // Đỏ cam chỉ cho hành động chính (Lưu, Tạo) – AGENTS §5
-  primary: 'bg-cta text-white hover:bg-cta-hover shadow-[0_6px_16px_-8px_rgb(184_70_42/0.7)]',
+  // Admin: nút chính nâu đất (đỏ cam CTA chỉ dành cho web bán hàng, đỏ dành cho thao tác nguy hiểm)
+  primary: 'bg-earth text-white hover:bg-earth-deep shadow-[0_6px_16px_-8px_rgb(74_50_33/0.6)]',
   earth: 'bg-earth text-white hover:bg-earth-deep',
   secondary: 'bg-white text-earth-deep border border-line-strong hover:border-earth hover:bg-ivory',
   ghost: 'text-earth hover:bg-sand-soft',
-  danger: 'bg-white text-rose-deep border border-rose-soft hover:bg-rose-soft',
+  // Thao tác nguy hiểm (Xóa, Hủy): đỏ riêng, viền đỏ để nhận ra ngay; danger-solid cho nút xác nhận xóa
+  danger: 'bg-white text-danger border border-danger-line hover:border-danger hover:bg-danger-soft',
+  'danger-solid': 'bg-danger text-white hover:bg-danger-hover',
 }
 const SIZE: Record<Size, string> = {
   sm: 'min-h-9 px-3 text-sm gap-1.5 rounded-lg',

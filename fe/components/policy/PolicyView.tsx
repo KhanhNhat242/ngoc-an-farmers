@@ -95,7 +95,7 @@ export function PolicySectionView({ content, index, edit }: { content: PolicyCon
         edit={edit}
       />
       <Section tone="ivory" padding="py-12 lg:py-20">
-        <div className="container-x grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[19rem_minmax(0,1fr)]">
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[19rem_minmax(0,1fr)]">
           <aside className={cx(edit && 'cms-zone')}>
             {edit && (
               <EditToolbar

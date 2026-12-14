@@ -72,20 +72,27 @@ function QuoteForm({ initial, onDone }: { initial?: Values; onDone: (v: Values) 
   return (
     <Form<Values>
       layout="vertical"
-      requiredMark={false}
+      // Nhãn hiện thường trực (QA 13/12: chỉ có placeholder, gõ vào là mất gợi ý); * = bắt buộc, giống form đặt hàng
+      requiredMark={(label, { required }) => (
+        <>
+          {label}
+          {required && <span className="ml-1 text-cta">*</span>}
+        </>
+      )}
       initialValues={initial}
       onFinish={onDone}
       scrollToFirstError={{ behavior: 'smooth', block: 'center' }}
     >
       <div className="grid gap-x-5 sm:grid-cols-2">
-        <Form.Item name="company" rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập tên công ty / tổ chức' }]}>
-          <Input aria-label="Tên công ty / tổ chức (bắt buộc)" placeholder="Tên công ty / tổ chức *" autoComplete="organization" maxLength={160} />
+        <Form.Item name="company" label="Tên công ty / tổ chức" rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập tên công ty / tổ chức' }]}>
+          <Input placeholder="Ví dụ: Công ty ABC" autoComplete="organization" maxLength={160} />
         </Form.Item>
-        <Form.Item name="contact" rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập người liên hệ' }]}>
-          <Input aria-label="Người liên hệ (bắt buộc)" placeholder="Người liên hệ *" autoComplete="name" maxLength={80} />
+        <Form.Item name="contact" label="Người liên hệ" rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập người liên hệ' }]}>
+          <Input placeholder="Ví dụ: Nguyễn Thị Lan" autoComplete="name" maxLength={80} />
         </Form.Item>
         <Form.Item
           name="phone"
+          label="Số điện thoại / Zalo"
           normalize={(v?: string) => v?.replace(/[^\d+\s]/g, '')}
           rules={[
             { required: true, message: 'Vui lòng nhập số điện thoại / Zalo' },
@@ -97,34 +104,48 @@ function QuoteForm({ initial, onDone }: { initial?: Values; onDone: (v: Values) 
             },
           ]}
         >
-          <Input aria-label="Số điện thoại / Zalo (bắt buộc)" placeholder="Số điện thoại / Zalo *" autoComplete="tel" inputMode="tel" maxLength={16} />
+          <Input type="tel" placeholder="0912 345 678" autoComplete="tel" inputMode="tel" maxLength={16} />
         </Form.Item>
-        <Form.Item name="budget">
-          <Input aria-label="Ngân sách dự kiến" placeholder="Ngân sách dự kiến" maxLength={80} />
+        <Form.Item name="budget" label="Ngân sách dự kiến">
+          <Input placeholder="Theo phần hoặc tổng đơn" maxLength={80} />
         </Form.Item>
       </div>
 
-      <Form.Item name="items" rules={[{ required: true, whitespace: true, message: 'Vui lòng ghi sản phẩm và số lượng' }]}>
+      <Form.Item name="items" label="Sản phẩm, số lượng" rules={[{ required: true, whitespace: true, message: 'Vui lòng ghi sản phẩm và số lượng' }]}>
         <Input.TextArea
-          aria-label="Sản phẩm, số lượng (bắt buộc)"
-          placeholder="Sản phẩm, số lượng (VD: 50 giỏ quà trái cây Tết) *"
+          placeholder="Ví dụ: 50 giỏ quà trái cây Tết"
           autoSize={{ minRows: 3, maxRows: 8 }}
           maxLength={1000}
         />
       </Form.Item>
 
-      <div className="grid items-center gap-x-5 sm:grid-cols-2">
-        <Form.Item name="date" extra={`Đơn số lượng lớn cần đặt trước tối thiểu ${POLICY.customLeadDays} ngày.`}>
+      <div className="grid items-start gap-x-5 sm:grid-cols-2">
+        <Form.Item
+          name="date"
+          label="Ngày cần hàng"
+          // Bộ chọn chỉ cho chọn ngày hợp lệ; kiểm thêm phòng giá trị lạ (QA 13/12: ngày rác bị bỏ qua khi soạn)
+          rules={[
+            {
+              validator: (_, v?: Dayjs | null) =>
+                !v
+                  ? Promise.resolve()
+                  : !dayjs.isDayjs(v) || !v.isValid()
+                    ? Promise.reject(new Error('Ngày không hợp lệ, vui lòng chọn lại trên lịch'))
+                    : v.isBefore(earliestDate(), 'day')
+                      ? Promise.reject(new Error(`Đơn số lượng lớn cần đặt trước tối thiểu ${POLICY.customLeadDays} ngày`))
+                      : Promise.resolve(),
+            },
+          ]}
+          extra={`Đơn số lượng lớn cần đặt trước tối thiểu ${POLICY.customLeadDays} ngày.`}>
           <DatePicker
-            aria-label="Ngày cần hàng"
-            placeholder="Ngày cần hàng (dd/mm/yyyy)"
+            placeholder="Chọn ngày (dd/mm/yyyy)"
             className="w-full"
             format="DD/MM/YYYY"
             inputReadOnly
             disabledDate={(d) => d.isBefore(earliestDate(), 'day') || d.isAfter(dayjs().add(180, 'day'), 'day')}
           />
         </Form.Item>
-        <div className="mb-5 flex flex-wrap gap-x-6 sm:self-start">
+        <div className="mb-5 flex flex-wrap gap-x-6 sm:mt-[1.875rem]">
           <Form.Item name="vat" valuePropName="checked" noStyle>
             <Checkbox className="min-h-11 items-center!">Xuất hóa đơn VAT</Checkbox>
           </Form.Item>

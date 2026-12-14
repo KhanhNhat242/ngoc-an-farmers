@@ -1,3 +1,4 @@
+import { viRegex } from '@/lib/search'
 import { ObjectId, type Filter } from 'mongodb'
 import { collections } from '@/lib/db'
 import { AppError, notFound } from '@/lib/errors'
@@ -28,7 +29,8 @@ export const toObjectId = (id: string) => {
 
 export async function listMedia({ q, page = 1, perPage = 48 }: { q?: string; page?: number; perPage?: number } = {}) {
   const { media } = await collections()
-  const filter: Filter<MediaDoc> = q ? { alt: { $regex: escapeRegex(q), $options: 'i' } } : {}
+  const re = viRegex(q)
+  const filter: Filter<MediaDoc> = re ? { alt: re } : {}
   const [docs, total] = await Promise.all([
     media.find(filter).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * perPage).limit(perPage).toArray(),
     media.countDocuments(filter),

@@ -17,6 +17,8 @@ export type OrderInput = {
   note?: string
   /** addons: nâng cấp quà tặng (REQUIREMENTS 14.14) – CMS tự tính lại phụ thu */
   items: { slug: string; qty: number; addons?: { id: string; qty: number }[] }[]
+  /** Mã chống trùng của lần đặt này: CMS nhận lại cùng mã → trả đơn đã tạo, không tạo đơn thứ 2 */
+  idempotencyKey?: string
 }
 
 /** offline = CMS không phản hồi → vẫn cho khách gửi đơn qua Zalo; ngược lại là lỗi dữ liệu, khách sửa form */
@@ -44,6 +46,7 @@ export async function submitOrder(input: OrderInput): Promise<OrderResult> {
         message: input.message || undefined,
         note: input.note || undefined,
         items: input.items.map((i) => ({ slug: i.slug, qty: i.qty, ...(i.addons?.length ? { addons: i.addons.map((a) => ({ id: a.id, qty: a.qty })) } : {}) })),
+        idempotencyKey: input.idempotencyKey,
       }),
     })
     const body = (await res.json().catch(() => null)) as { code?: string; error?: string } | null

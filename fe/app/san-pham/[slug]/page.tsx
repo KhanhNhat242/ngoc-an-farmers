@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { siteConfig } from '@/config/site'
 import { getCatalog } from '@/lib/cms'
-import { metaDescription } from '@/lib/seo'
+import { metaDescription, pageTitle } from '@/lib/seo'
 import { imageCropStyle, originLabel, sortProducts } from '@/lib/catalog'
 import { nb, priceText } from '@/lib/format'
 import { Section } from '@/components/common/Section'
@@ -17,11 +17,19 @@ import BuyBox from '@/components/product/BuyBox'
 import { GiftAddonSlot, GiftAddonsProvider } from '@/components/product/GiftAddonsState'
 import { isGiftProduct } from '@/config/giftAddons'
 import GiftPerks from '@/components/product/GiftPerks'
+import { categoryHref } from '@/lib/productFilters'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, productLd } from '@/lib/jsonLd'
+import type { Product } from '@/types'
 
 export async function generateStaticParams() {
   const { products } = await getCatalog()
   return products.map((p) => ({ slug: p.slug }))
 }
+
+/** Mô tả ngắn + mô tả (bỏ lặp khi mô tả đã mở đầu bằng mô tả ngắn) – dùng cho meta description và JSON-LD */
+const productDescription = (p: Product) =>
+  [p.short, p.description].filter((t, i, a) => t && !(i > 0 && a[0] && t.startsWith(a[0]))).join(' ').replace(/\s+/g, ' ').trim()
 
 export async function generateMetadata({ params }: PageProps<'/san-pham/[slug]'>): Promise<Metadata> {
   const { slug } = await params
@@ -30,10 +38,10 @@ export async function generateMetadata({ params }: PageProps<'/san-pham/[slug]'>
   if (!p) return { title: 'Không tìm thấy sản phẩm', robots: { index: false } }
   const cat = catalog.categoryById[p.category]?.name
   const description =
-    metaDescription([p.short, p.description].filter((t, i, a) => t && !(i > 0 && a[0] && t.startsWith(a[0]))).join(' ')) ??
+    metaDescription(productDescription(p)) ??
     metaDescription(`${p.name}${cat ? ` – ${cat}` : ''} tại ${siteConfig.name}. Đặt online, Ngọc An xác nhận đơn qua điện thoại hoặc Zalo trước khi giao.`)
   return {
-    title: cat ? `${p.name} – ${cat}` : p.name,
+    title: pageTitle(p.name, cat),
     description,
     alternates: { canonical: `/san-pham/${p.slug}` },
     openGraph: { title: p.name, description, images: p.images.slice(0, 1) },
@@ -96,6 +104,17 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
 
   return (
     <>
+      <JsonLd
+        data={[
+          productLd(p, { category: cat.name, description: productDescription(p) }),
+          breadcrumbLd([
+            { name: 'Trang chủ', path: '/' },
+            { name: 'Sản phẩm', path: '/san-pham' },
+            { name: cat.name, path: categoryHref(cat.id) },
+            { name: p.name, path: `/san-pham/${p.slug}` },
+          ]),
+        ]}
+      />
       <section className="bg-ivory">
         <div className="container-x pb-14 pt-6 lg:pb-20 lg:pt-8">
           <nav aria-label="Đường dẫn" className="mb-6 text-[0.9375rem] text-muted lg:mb-8">
@@ -105,7 +124,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
               <li><Link href="/san-pham" className="hover:text-terracotta-deep">Sản phẩm</Link></li>
               <li aria-hidden>/</li>
               <li>
-                <Link href={`/san-pham?nhom=${cat.id}`} className="hover:text-terracotta-deep">{cat.name}</Link>
+                <Link href={categoryHref(cat.id)} className="hover:text-terracotta-deep">{cat.name}</Link>
               </li>
             </ol>
           </nav>
@@ -168,7 +187,7 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
 
               <dl className="mt-6 divide-y divide-line border-y border-line">
                 <SpecRow title="Nhóm sản phẩm">
-                  <Link href={`/san-pham?nhom=${cat.id}`} className="underline-offset-2 hover:text-terracotta-deep hover:underline">
+                  <Link href={categoryHref(cat.id)} className="underline-offset-2 hover:text-terracotta-deep hover:underline">
                     {cat.name}
                   </Link>
                 </SpecRow>

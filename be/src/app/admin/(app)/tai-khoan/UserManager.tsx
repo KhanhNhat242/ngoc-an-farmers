@@ -197,7 +197,7 @@ function UserItem({ u, onEdit }: { u: UserRow; onEdit: () => void }) {
           {u.name}
           {u.isMe && <Badge tone="info">Bạn</Badge>}
           <Badge tone={u.role === 'admin' ? 'earth' : 'muted'}>{u.role === 'admin' ? 'Quản trị viên' : 'Nhân viên'}</Badge>
-          {u.disabled && <Badge tone="new">Đã khóa</Badge>}
+          {u.disabled && <Badge tone="danger">Đã khóa</Badge>}
         </p>
         <p className="truncate text-sm text-muted">
           {u.email} · Đăng nhập gần nhất: {u.lastLogin}

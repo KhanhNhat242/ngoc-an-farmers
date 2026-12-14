@@ -42,7 +42,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         {opts && (
           <div className="p-6">
             <div className="flex gap-4">
-              <span className={`grid size-11 shrink-0 place-items-center rounded-full ${opts.danger ? 'bg-rose-soft text-rose-deep' : 'bg-sand-soft text-terracotta-deep'}`}>
+              <span className={`grid size-11 shrink-0 place-items-center rounded-full ${opts.danger ? 'bg-danger-soft text-danger' : 'bg-sand-soft text-terracotta-deep'}`}>
                 <Icon name={opts.danger ? 'trash' : 'alert'} size={20} />
               </span>
               <div className="pt-1">
@@ -54,7 +54,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             </div>
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <Button onClick={() => close(false)}>Không, quay lại</Button>
-              <Button variant={opts.danger ? 'earth' : 'primary'} onClick={() => close(true)} autoFocus className={opts.danger ? '!bg-rose-deep hover:!bg-[#7d2e1b]' : ''}>
+              <Button variant={opts.danger ? 'danger-solid' : 'primary'} onClick={() => close(true)} autoFocus>
                 {opts.confirmLabel ?? 'Đồng ý'}
               </Button>
             </div>

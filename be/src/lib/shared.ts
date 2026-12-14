@@ -1,10 +1,14 @@
 /**
  * Quy tắc dùng chung với fe – giữ khớp với:
- * - fe/lib/format.ts (VN_PHONE_RE)
+ * - fe/lib/format.ts (VN_PHONE_RE, ADDRESS_MIN, ADDRESS_SHORT_MSG)
  * - fe/lib/delivery.ts (DELIVERY_SLOTS, slotLabel)
  * - fe/components/cart/CheckoutForm.tsx (LEAD_HOURS = 2 → khung giờ bắt đầu ≥ 120 phút sau lúc đặt, AGENTS §7)
  */
 export const VN_PHONE_RE = /^(0|\+84)(3|5|7|8|9)\d{8}$/
+
+/** Địa chỉ giao tối thiểu (QA 13/12: địa chỉ "a" vẫn đặt được) */
+export const ADDRESS_MIN = 10
+export const ADDRESS_SHORT_MSG = 'Địa chỉ quá ngắn – ghi rõ số nhà, đường, phường/xã'
 
 export const DELIVERY_SLOTS = [8, 10, 12, 14, 16, 18] as const
 export const LEAD_MINUTES = 120

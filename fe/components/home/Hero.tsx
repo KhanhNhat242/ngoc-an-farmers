@@ -202,7 +202,7 @@ export default function Hero({ slides: SLIDES, edit }: { slides: HeroSlide[]; ed
       <div className="absolute inset-x-0 bottom-0 z-30">
         {/* pr chừa chỗ cột nút Zalo/Gọi nổi (52px, cách mép 16–24px) để không che nút điều khiển */}
         <div className="container-x flex items-end justify-between gap-4 pb-5 pr-[4.75rem]! sm:gap-6 sm:pb-7 sm:pr-[5.5rem]!">
-          <div className="flex max-w-[52rem] flex-1 gap-2 sm:gap-4" role="group" aria-label="Chọn nhóm hàng">
+          <div className="flex min-w-0 max-w-[52rem] flex-1 gap-2 sm:gap-3 xl:gap-4" role="group" aria-label="Chọn nhóm hàng">
             {SLIDES.map((s, i) => {
               const on = i === current
               return (
@@ -212,14 +212,16 @@ export default function Hero({ slides: SLIDES, edit }: { slides: HeroSlide[]; ed
                   onClick={() => goTo(i)}
                   aria-label={`Xem slide ${s.tab}`}
                   aria-current={on ? 'true' : undefined}
-                  className="group flex min-h-11 flex-1 cursor-pointer flex-col justify-end text-left text-ivory"
+                  className="group flex min-h-11 min-w-0 flex-auto cursor-pointer flex-col justify-end text-left text-ivory"
                 >
                   <span
                     className={`hidden truncate text-[0.875rem] font-medium transition-opacity sm:block ${
                       on ? 'opacity-100' : 'opacity-65 group-hover:opacity-100'
                     }`}
                   >
-                    {s.tab}
+                    {/* Dưới xl dùng tên ngắn (phần trước " – ") để 6 tab đủ chỗ, không bị cắt "…" */}
+                    <span className="xl:hidden">{s.tab.split(' – ')[0]}</span>
+                    <span className="hidden xl:inline">{s.tab}</span>
                   </span>
                   <span className="mt-2.5 block h-[3px] w-full overflow-hidden rounded-full bg-ivory/30">
                     {on && ready && (
@@ -239,7 +241,8 @@ export default function Hero({ slides: SLIDES, edit }: { slides: HeroSlide[]; ed
             })}
           </div>
 
-          <div className="flex gap-2">
+          {/* shrink-0: tab co lại (chữ cắt …) chứ không đẩy nút ra ngoài mép (lỗi QA ở 768px); trước/sau hiện từ md (ẩn ở mobile) */}
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={() => setPaused((v) => !v)}

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import { getPolicyContent } from '@/lib/cms'
 import { policySectionHref } from '@/config/policy'
-import { metaDescription } from '@/lib/seo'
+import { metaDescription, pageTitle } from '@/lib/seo'
 import { PolicySectionView } from '@/components/policy/PolicyView'
 import type { PolicySection } from '@/config/policyContent'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd } from '@/lib/jsonLd'
 
 /** Mô tả meta riêng cho từng mục (cắt ≤ 160 ký tự ở metaDescription) */
 function sectionSummary(s: PolicySection) {
@@ -27,15 +29,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<'/chinh-sach-ban-hang/[muc]'>): Promise<Metadata> {
   const { muc } = await params
-  const { title, lead, sections } = await getPolicyContent()
+  const { title, sections } = await getPolicyContent()
   const s = sections.find((x) => x.id === muc)
   return s
-    ? { title: `${s.title} – ${title}`, description: metaDescription(sectionSummary(s)), alternates: { canonical: policySectionHref(s.id) } }
-    : { title, description: metaDescription(lead) }
+    ? { title: pageTitle(s.title, title), description: metaDescription(sectionSummary(s)), alternates: { canonical: policySectionHref(s.id) } }
+    : { title: 'Không tìm thấy trang', robots: { index: false } }
 }
 
 /**
- * F10 – 1 mục chính sách (REQUIREMENTS mục 14). Mã mục do CMS đặt; mã không còn (đổi/xóa trong CMS) → về mục đầu tiên.
+ * F10 – 1 mục chính sách (REQUIREMENTS mục 14). Mã mục do CMS đặt; mã không có → 404 (proxy.ts trả mã 404 thật, ở đây là lớp dự phòng: trang không tìm thấy + noindex).
  * Đọc `params` trong <Suspense> (cacheComponents).
  */
 export default function PolicySectionPage({ params }: PageProps<'/chinh-sach-ban-hang/[muc]'>) {
@@ -50,6 +52,17 @@ async function SectionPage({ params }: Pick<PageProps<'/chinh-sach-ban-hang/[muc
   const { muc } = await params
   const content = await getPolicyContent()
   const index = content.sections.findIndex((s) => s.id === muc)
-  if (index < 0) redirect(content.sections[0] ? policySectionHref(content.sections[0].id) : '/')
-  return <PolicySectionView content={content} index={index} />
+  if (index < 0) notFound()
+  const s = content.sections[index]
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: s.title, path: policySectionHref(s.id) },
+        ])}
+      />
+      <PolicySectionView content={content} index={index} />
+    </>
+  )
 }

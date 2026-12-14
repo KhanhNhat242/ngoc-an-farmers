@@ -48,7 +48,7 @@ export function MediaLibrary({ canDelete }: { canDelete: boolean }) {
       <div className="card">
         <div className="flex flex-wrap gap-3 border-b border-line p-4">
           <input className="control min-w-0 flex-1" placeholder="Tìm theo mô tả ảnh…" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} aria-label="Tìm ảnh" />
-          <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] bg-cta px-4 font-semibold text-white hover:bg-cta-hover ${uploading ? 'pointer-events-none opacity-60' : ''}`}>
+          <label className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] bg-earth px-4 font-semibold text-white hover:bg-earth-deep ${uploading ? 'pointer-events-none opacity-60' : ''}`}>
             {uploading ? <Spinner /> : <Icon name="upload" size={18} />}
             {uploading ? `Đang tải ${uploading}…` : 'Tải ảnh lên'}
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => upload(e.target.files)} />

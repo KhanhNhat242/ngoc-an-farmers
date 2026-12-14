@@ -47,13 +47,14 @@ export default async function EditProductPage({ params, searchParams }: PageProp
     needsRealPhoto: p.needsRealPhoto,
     sortOrder: String(p.sortOrder),
   }
-  const feUrl = process.env.FE_URL
+  // Web: FE_URL, thiếu thì đường dẫn tương đối (admin mở qua <tên miền web>/admin – Multi-Zones)
+  const feUrl = process.env.FE_URL?.replace(/\/+$/, '') ?? ''
   return (
     <>
       <PageHeader
         back={{ href: '/admin/san-pham', label: 'Sản phẩm' }}
         title={p.name}
-        actions={feUrl && p.active ? <ButtonLink href={`${feUrl}/san-pham/${p.slug}`} target="_blank" icon="external">Xem trên web</ButtonLink> : undefined}
+        actions={p.active ? <ButtonLink href={`${feUrl}/san-pham/${p.slug}`} target="_blank" icon="external">Xem trên web</ButtonLink> : undefined}
       />
       {isNew && (
         <div className="mb-6">

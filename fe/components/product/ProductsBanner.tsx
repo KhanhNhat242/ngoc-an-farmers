@@ -11,12 +11,13 @@ import { IconZalo } from '@/components/common/Icons'
  * mép dưới là cung tròn màu nền (ngoại lệ AGENTS.md §5, như mép xé giấy trang Liên hệ),
  * nút bo tròn đặt trên đỉnh cung.
  */
-export default function ProductsBanner({ title }: { title: string }) {
+/** image: ảnh nền riêng (trang nhóm dùng ảnh của nhóm); crumb: tên nhóm trên đường dẫn (khi có, "Sản phẩm" thành link) */
+export default function ProductsBanner({ title, image, crumb }: { title: string; image?: string; crumb?: string }) {
   const ref = sectionRef('products-banner')
   return (
     <section className="relative isolate overflow-hidden bg-earth-deep">
       <Image
-        src={ref?.src ?? '/images/photos/fruit-fresh.webp'}
+        src={image ?? ref?.src ?? '/images/photos/fruit-fresh.webp'}
         alt=""
         fill
         preload
@@ -35,9 +36,23 @@ export default function ProductsBanner({ title }: { title: string }) {
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-ivory">
-              Sản phẩm
-            </li>
+            {crumb ? (
+              <>
+                <li>
+                  <Link href="/san-pham" className="hover:text-ivory hover:underline">
+                    Sản phẩm
+                  </Link>
+                </li>
+                <li aria-hidden>/</li>
+                <li aria-current="page" className="font-medium text-ivory">
+                  {crumb}
+                </li>
+              </>
+            ) : (
+              <li aria-current="page" className="font-medium text-ivory">
+                Sản phẩm
+              </li>
+            )}
           </ol>
         </nav>
         <h1

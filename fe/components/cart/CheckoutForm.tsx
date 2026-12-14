@@ -6,15 +6,15 @@ import dayjs from 'dayjs'
 import Image from 'next/image'
 import { imageCropStyle } from '@/lib/catalog'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { siteConfig } from '@/config/site'
 import { useCart, useHydrated, type CartItem } from '@/lib/cart'
 import { DELIVERY_SLOTS, slotLabel } from '@/lib/delivery'
-import { formatPrice, nb, VN_PHONE_RE } from '@/lib/format'
+import { ADDRESS_MIN, ADDRESS_SHORT_MSG, formatPrice, nb, VN_PHONE_RE } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import AntdProvider from '@/components/providers/AntdProvider'
 import { Section } from '@/components/common/Section'
-import { submitOrder } from '@/app/dat-hang/actions'
+import { submitOrder, type OrderResult } from '@/app/dat-hang/actions'
 import { IconCheck, IconPhone, IconShield, IconZalo } from '@/components/common/Icons'
 import { CartSkeleton, EmptyCart } from './CartView'
 import GiftAddonNote, { giftAddonText } from './GiftAddonNote'
@@ -22,6 +22,8 @@ import GiftAddonNote, { giftAddonText } from './GiftAddonNote'
 const SLOTS = DELIVERY_SLOTS
 /** Cần tối thiểu 2 giờ chuẩn bị trước khung giờ giao */
 const LEAD_HOURS = 2
+/** Độ dài tối đa lời nhắn / nội dung thiệp (khớp schema đơn ở CMS) */
+const MESSAGE_MAX = 250
 
 
 type FormValues = {
@@ -41,6 +43,45 @@ type PlacedOrder = {
   total: number
 }
 
+/* Đơn vừa đặt lưu trong sessionStorage của tab: tải lại trang vẫn xem được mã đơn + nút gửi Zalo */
+const LAST_ORDER_KEY = 'ngoc-an:last-order'
+const LAST_ORDER_TTL = 24 * 60 * 60 * 1000
+type StoredOrder = Omit<PlacedOrder, 'values'> & { values: Omit<FormValues, 'date'> & { date: string }; at: number }
+
+function saveLastOrder(o: PlacedOrder) {
+  const data: StoredOrder = { ...o, values: { ...o.values, date: o.values.date.format('YYYY-MM-DD') }, at: Date.now() }
+  try {
+    sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(data))
+  } catch {}
+}
+
+function forgetLastOrder() {
+  try {
+    sessionStorage.removeItem(LAST_ORDER_KEY)
+  } catch {}
+}
+
+function parseLastOrder(raw: string | null): PlacedOrder | null {
+  if (!raw) return null
+  try {
+    const s = JSON.parse(raw) as StoredOrder
+    if (!s?.code || !Array.isArray(s.items) || !(Date.now() - s.at < LAST_ORDER_TTL)) return null
+    const date = dayjs(s.values?.date)
+    return date.isValid() ? { ...s, values: { ...s.values, date } } : null
+  } catch {
+    return null
+  }
+}
+
+const noopSubscribe = () => () => {}
+const readLastOrderRaw = () => {
+  try {
+    return sessionStorage.getItem(LAST_ORDER_KEY)
+  } catch {
+    return null
+  }
+}
+
 const isSlotPast = (date: Dayjs | undefined, h: number) =>
   !!date && date.isSame(dayjs(), 'day') && dayjs().add(LEAD_HOURS, 'hour').isAfter(date.hour(h).minute(0))
 
@@ -50,7 +91,12 @@ const todayHasSlot = () => SLOTS.some((h) => !isSlotPast(dayjs(), h))
 export default function CheckoutForm({ banner }: { banner?: ReactNode }) {
   const hydrated = useHydrated()
   const { items } = useCart()
-  const [order, setOrder] = useState<PlacedOrder | null>(null)
+  const [placed, setOrder] = useState<PlacedOrder | null>(null)
+  // Server: null; client: chuỗi đã lưu (so sánh theo giá trị nên không render lặp)
+  const storedRaw = useSyncExternalStore(noopSubscribe, readLastOrderRaw, () => null)
+  const stored = useMemo(() => parseLastOrder(storedRaw), [storedRaw])
+  // Tải lại sau khi đặt (giỏ đã trống) → hiện lại đơn vừa đặt
+  const order = placed ?? (hydrated && items.length === 0 ? stored : null)
 
   let body: ReactNode
   if (order) body = <OrderConfirmation order={order} />
@@ -77,35 +123,65 @@ export default function CheckoutForm({ banner }: { banner?: ReactNode }) {
   )
 }
 
+/** Chờ tối đa phía trình duyệt (server action đã tự ngắt sau 10s khi gọi CMS) */
+const SUBMIT_TIMEOUT_MS = 20000
+const SUBMIT_OFFLINE = 'Hệ thống đặt hàng đang bận. Vui lòng bấm "Gửi đơn qua Zalo" để Ngọc An nhận đơn.'
+
 function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void }) {
   const { items, count, total, clear } = useCart()
   const [form] = Form.useForm<FormValues>()
   const date = Form.useWatch('date', form)
+  // Bộ đếm lời nhắn tự vẽ (showCount của antd đặt tuyệt đối, đè lên dòng hướng dẫn bên dưới)
+  const messageLen = [...(Form.useWatch('message', form) ?? '')].length
   const [submitting, setSubmitting] = useState(false)
+  // Khóa đồng bộ: antd kiểm tra form bất đồng bộ nên bấm nhanh nhiều lần sẽ gọi onFinish nhiều lần → chỉ cho chạy 1 lần
+  const sending = useRef(false)
+  // Mã chống trùng của lần đặt này (CMS trả lại đơn đã tạo nếu nhận cùng mã); đổi mã khi CMS báo lỗi dữ liệu (chưa tạo đơn)
+  const orderKey = useRef<string | null>(null)
 
   const onFinish = async (values: FormValues) => {
+    if (sending.current) return
+    sending.current = true
     setSubmitting(true)
+    forgetLastOrder()
+    orderKey.current ??= newOrderKey()
     // Ghi đơn vào CMS (F14c). Không thu thông tin thanh toán (REQUIREMENTS mục 7).
-    const res = await submitOrder({
-      name: values.name,
-      phone: values.phone.replace(/\s/g, ''),
-      address: values.address,
-      date: values.date.format('YYYY-MM-DD'),
-      slot: values.slot,
-      message: values.message,
-      note: values.note,
-      items: items.map((i) => ({ slug: i.slug, qty: i.qty, ...(i.addons.length ? { addons: i.addons } : {}) })),
-    })
+    // Lời gọi Server Action có thể lỗi/treo phía trình duyệt (mất mạng, server biên dịch lại, trang cũ gọi action đã đổi)
+    // → không để nút kẹt ở "Đang gửi…": lỗi hoặc quá SUBMIT_TIMEOUT_MS thì coi như CMS không phản hồi (gửi qua Zalo).
+    // Mã chống trùng giữ nguyên nên nếu đơn vẫn tới CMS cũng không tạo 2 đơn.
+    const offline: OrderResult = { ok: false, offline: true, error: SUBMIT_OFFLINE }
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const res = await Promise.race([
+      submitOrder({
+        idempotencyKey: orderKey.current,
+        name: values.name,
+        phone: values.phone.replace(/\s/g, ''),
+        address: values.address,
+        date: values.date.format('YYYY-MM-DD'),
+        slot: values.slot,
+        message: values.message,
+        note: values.note,
+        items: items.map((i) => ({ slug: i.slug, qty: i.qty, ...(i.addons.length ? { addons: i.addons } : {}) })),
+      }).catch(() => offline),
+      new Promise<OrderResult>((resolve) => {
+        timer = setTimeout(() => resolve(offline), SUBMIT_TIMEOUT_MS)
+      }),
+    ])
+    clearTimeout(timer)
     if (!res.ok && !res.offline) {
       // Lỗi dữ liệu (giờ giao, SĐT…): giữ form để khách sửa
       toast(res.error, 'info', 5000)
+      orderKey.current = null
+      sending.current = false
       setSubmitting(false)
       return
     }
     // CMS không phản hồi: vẫn cho gửi đơn qua Zalo với mã tạm
     if (!res.ok) toast(res.error, 'info', 6000)
     const code = res.ok ? res.code : `NA${dayjs().format('DDMM')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
-    onPlaced({ code, values, items, total })
+    const placed = { code, values, items, total }
+    saveLastOrder(placed)
+    onPlaced(placed)
     clear()
   }
 
@@ -127,7 +203,9 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
             </>
           )}
           onFinish={onFinish}
-          onFinishFailed={() => setSubmitting(false)}
+          onFinishFailed={() => {
+            if (!sending.current) setSubmitting(false)
+          }}
           initialValues={{ date: todayHasSlot() ? dayjs() : dayjs().add(1, 'day') }}
           scrollToFirstError={{ behavior: 'smooth', block: 'center' }}
         >
@@ -153,13 +231,19 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
               },
             ]}
           >
-            <Input autoComplete="tel" inputMode="tel" placeholder="0912 345 678" maxLength={16} />
+            <Input type="tel" autoComplete="tel" inputMode="tel" placeholder="0912 345 678" maxLength={16} />
           </Form.Item>
 
           <Form.Item
             name="address"
             label="Địa chỉ giao"
-            rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập địa chỉ giao hàng' }]}
+            rules={[
+              { required: true, whitespace: true, message: 'Vui lòng nhập địa chỉ giao hàng' },
+              {
+                validator: (_, v?: string) =>
+                  !v?.trim() || v.trim().length >= ADDRESS_MIN ? Promise.resolve() : Promise.reject(new Error(ADDRESS_SHORT_MSG)),
+              },
+            ]}
           >
             <Input.TextArea
               autoComplete="street-address"
@@ -211,13 +295,19 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
           <Form.Item
             name="message"
             label="Lời nhắn / Nội dung thiệp"
-            extra="Ngọc An viết thiệp kèm hoa, giỏ quà theo đúng lời bạn gửi."
+            extra={
+              <span className="flex items-start justify-between gap-3">
+                <span>{nb('Ngọc An viết thiệp kèm hoa, giỏ quà theo đúng lời bạn gửi.')}</span>
+                <span className="shrink-0 tabular-nums">
+                  {messageLen} / {MESSAGE_MAX}
+                </span>
+              </span>
+            }
           >
             <Input.TextArea
               placeholder="Ví dụ: Chúc mẹ sinh nhật thật nhiều sức khỏe, luôn bình an!"
               autoSize={{ minRows: 3, maxRows: 6 }}
-              maxLength={250}
-              showCount
+              maxLength={MESSAGE_MAX}
             />
           </Form.Item>
 
@@ -225,8 +315,20 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
             <Input.TextArea placeholder="Ví dụ: gọi trước 15 phút, giao cổng sau…" autoSize={{ minRows: 2, maxRows: 4 }} maxLength={200} />
           </Form.Item>
 
-          <button type="submit" className="btn btn-primary mt-2 w-full text-[1rem]!" disabled={submitting}>
-            Đặt hàng · {formatPrice(total)}
+          <button
+            type="submit"
+            className="btn btn-primary mt-2 w-full text-[1rem]!"
+            aria-busy={submitting}
+            aria-disabled={submitting}
+            // "Đang gửi…" ngay lần bấm đầu (trước khi antd kiểm tra xong); form lỗi → onFinishFailed mở lại.
+            // KHÔNG dùng thuộc tính disabled: setState trong onClick render lại trước khi trình duyệt gửi form,
+            // nút bị disabled lúc đó thì trình duyệt hủy luôn lần gửi (kẹt mãi ở "Đang gửi…"). Bấm lại khi đang gửi → chặn bằng preventDefault.
+            onClick={(e) => {
+              if (submitting) e.preventDefault()
+              else setSubmitting(true)
+            }}
+          >
+            {submitting ? 'Đang gửi…' : `Đặt hàng · ${formatPrice(total)}`}
           </button>
           <p className="mt-4 flex items-start gap-2 text-[0.9375rem] leading-relaxed text-muted">
             <IconShield className="mt-0.5 h-4 w-4 shrink-0 text-earth" />
@@ -384,4 +486,10 @@ function Row({ k, v, wide }: { k: string; v: string; wide?: boolean }) {
       <dd className="mt-0.5 whitespace-pre-line text-earth-deep">{v}</dd>
     </div>
   )
+}
+
+/** Mã chống trùng ngẫu nhiên cho 1 lần đặt (randomUUID cần https/localhost → có dự phòng) */
+function newOrderKey() {
+  const c = globalThis.crypto
+  return c?.randomUUID ? c.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
 }

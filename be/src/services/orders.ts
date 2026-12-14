@@ -11,6 +11,7 @@ import { parse } from '@/schemas/parse'
 import { notifyNewOrder } from '@/lib/email/orderNotification'
 import { after } from 'next/server'
 import { escapeRegex, toObjectId } from './media'
+import { phoneCore, viRegex } from '@/lib/search'
 
 /**
  * Đơn hàng (REQUIREMENTS F14c, AGENTS §7). Tổng là tạm tính từ giá trong DB:
@@ -92,15 +93,40 @@ async function insertOrder(
   return doc
 }
 
-/** Đơn từ website (API key). Kiểm tra giờ giao ≥ 120 phút, ngày không ở quá khứ, tối đa 60 ngày tới. */
+const isDuplicateKey = (err: unknown) => (err as { code?: number } | null)?.code === 11000
+
+/**
+ * Đơn từ website (API key). Kiểm tra giờ giao ≥ 120 phút, ngày không ở quá khứ, tối đa 60 ngày tới.
+ * Chống trùng: cùng idempotencyKey → trả lại đơn đã tạo (kể cả 2 yêu cầu đến cùng lúc – index unique chặn bản thứ 2).
+ */
 export async function createWebOrder(input: unknown, now = new Date()) {
   const data = parse(webOrderSchema, input)
+  const key = data.idempotencyKey
+  if (key) {
+    const { orders } = await collections()
+    const existing = await orders.findOne({ idempotencyKey: key })
+    if (existing) return existing
+  }
+  try {
+    return await insertWebOrder(data, now)
+  } catch (err) {
+    if (key && isDuplicateKey(err)) {
+      const { orders } = await collections()
+      const existing = await orders.findOne({ idempotencyKey: key })
+      if (existing) return existing
+    }
+    throw err
+  }
+}
+
+async function insertWebOrder(data: ReturnType<typeof webOrderSchema.parse>, now: Date) {
   const err = checkDeliveryTime(data.date, data.slot, now)
   if (err) throw new AppError(err, 400, { date: err })
   const { items, subtotal } = await priceItems(data.items)
   return insertOrder(
     {
       channel: 'web',
+      ...(data.idempotencyKey ? { idempotencyKey: data.idempotencyKey } : {}),
       customer: { name: data.name, phone: data.phone },
       recipient: recipientOf(data.recipientName ?? data.recipient?.name, data.recipientPhone ?? data.recipient?.phone),
       address: data.address,
@@ -165,14 +191,15 @@ export async function listOrders(actor: Actor, f: OrderFilters = {}) {
   const filter: Filter<OrderDoc> = {}
   if (f.status) filter.status = f.status
   if (f.date) filter.deliveryDate = f.date
-  if (f.q) {
-    const q = f.q.trim()
-    const digits = q.replace(/[\s.-]/g, '')
-    const re = { $regex: escapeRegex(q), $options: 'i' }
+  // Không phân biệt dấu/hoa thường; SĐT 0xxx, +84xxx, 84xxx đều khớp (lib/search.ts)
+  const re = viRegex(f.q)
+  if (re) {
+    const phone = phoneCore(f.q)
     filter.$or = [
       { code: re },
       { 'customer.name': re },
-      ...(digits ? [{ 'customer.phone': { $regex: escapeRegex(digits) } }, { 'recipient.phone': { $regex: escapeRegex(digits) } }] : []),
+      { 'recipient.name': re },
+      ...(phone ? [{ 'customer.phone': { $regex: escapeRegex(phone) } }, { 'recipient.phone': { $regex: escapeRegex(phone) } }] : []),
     ]
   }
   const page = Math.max(1, f.page ?? 1)
@@ -273,13 +300,21 @@ export async function orderStats(actor: Actor, now = new Date()) {
   const today = vnDateKey(now)
   const tomorrow = vnDateKey(new Date(now.getTime() + 86_400_000))
   const open = { $nin: ['hoan-tat', 'huy'] as OrderStatus[] }
-  const [newCount, todayCount, tomorrowCount, todayList] = await Promise.all([
-    orders.countDocuments({ status: 'moi' }),
-    orders.countDocuments({ deliveryDate: today, status: open }),
-    orders.countDocuments({ deliveryDate: tomorrow, status: open }),
-    orders.find({ deliveryDate: { $in: [today, tomorrow] }, status: open }).sort({ deliveryDate: 1, slot: 1 }).limit(12).toArray(),
-  ])
-  return { newCount, todayCount, tomorrowCount, upcoming: todayList, today, tomorrow }
+  // 1 lượt hỏi DB cho cả 4 số liệu (trang Tổng quan cần nhanh)
+  const [r] = await orders
+    .aggregate<{ newCount: { n: number }[]; byDay: { _id: string; n: number }[]; upcoming: OrderDoc[] }>([
+      { $match: { $or: [{ status: 'moi' }, { deliveryDate: { $in: [today, tomorrow] }, status: open }] } },
+      {
+        $facet: {
+          newCount: [{ $match: { status: 'moi' } }, { $count: 'n' }],
+          byDay: [{ $match: { deliveryDate: { $in: [today, tomorrow] }, status: open } }, { $group: { _id: '$deliveryDate', n: { $sum: 1 } } }],
+          upcoming: [{ $match: { deliveryDate: { $in: [today, tomorrow] }, status: open } }, { $sort: { deliveryDate: 1, slot: 1 } }, { $limit: 12 }],
+        },
+      },
+    ])
+    .toArray()
+  const day = (k: string) => r?.byDay.find((d) => d._id === k)?.n ?? 0
+  return { newCount: r?.newCount[0]?.n ?? 0, todayCount: day(today), tomorrowCount: day(tomorrow), upcoming: r?.upcoming ?? [], today, tomorrow }
 }
 
 /* ───────── Doanh thu (REQUIREMENTS F14c) ───────── */

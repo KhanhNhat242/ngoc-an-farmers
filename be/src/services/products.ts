@@ -7,7 +7,8 @@ import { GIFT_CATEGORY, giftPackageFor, slugify } from '@/lib/shared'
 import type { ProductDoc } from '@/lib/types'
 import { productSchema } from '@/schemas/catalog'
 import { parse } from '@/schemas/parse'
-import { assertMediaExist, escapeRegex, toObjectId } from './media'
+import { assertMediaExist, toObjectId } from './media'
+import { viRegex } from '@/lib/search'
 import { uniqueSlug } from './taxonomy'
 
 export type ProductFilters = {
@@ -25,8 +26,8 @@ export type ProductFilters = {
 export async function listProducts(f: ProductFilters = {}) {
   const { products } = await collections()
   const filter: Filter<ProductDoc> = {}
-  if (f.q) {
-    const re = { $regex: escapeRegex(f.q), $options: 'i' }
+  const re = viRegex(f.q)
+  if (re) {
     filter.$or = [{ name: re }, { slug: re }, { short: re }]
   }
   const and: Filter<ProductDoc>[] = []
@@ -197,10 +198,18 @@ export async function upsertProductBySlug(input: unknown) {
 
 export async function productStats() {
   const { products } = await collections()
-  const [total, hidden, needsPhoto] = await Promise.all([
-    products.countDocuments(),
-    products.countDocuments({ active: false }),
-    products.countDocuments({ needsRealPhoto: true }),
-  ])
-  return { total, hidden, needsPhoto }
+  // 1 lượt hỏi DB thay vì 3
+  const [r] = await products
+    .aggregate<{ total: number; hidden: number; needsPhoto: number }>([
+      {
+        $group: {
+          _id: null,
+          total: { $sum: 1 },
+          hidden: { $sum: { $cond: [{ $eq: ['$active', false] }, 1, 0] } },
+          needsPhoto: { $sum: { $cond: [{ $eq: ['$needsRealPhoto', true] }, 1, 0] } },
+        },
+      },
+    ])
+    .toArray()
+  return { total: r?.total ?? 0, hidden: r?.hidden ?? 0, needsPhoto: r?.needsPhoto ?? 0 }
 }

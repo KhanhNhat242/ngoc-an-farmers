@@ -141,7 +141,7 @@ export function LibraryDialog({ selected, multiple, onPick, onClose }: { selecte
     <dialog ref={ref} onClose={onClose} className="m-auto flex h-[min(46rem,calc(100dvh-2rem))] w-[min(60rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-[var(--shadow-pop)]" aria-label="Chọn ảnh">
       <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">
         <h2 className="mr-auto text-lg font-semibold">Thư viện ảnh</h2>
-        <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[10px] bg-cta px-4 text-sm font-semibold text-white hover:bg-cta-hover ${uploading ? 'pointer-events-none opacity-60' : ''}`}>
+        <label className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[10px] bg-earth px-4 text-sm font-semibold text-white hover:bg-earth-deep ${uploading ? 'pointer-events-none opacity-60' : ''}`}>
           {uploading ? <Spinner /> : <Icon name="upload" size={18} />}
           {uploading ? `Đang tải ${uploading} ảnh…` : 'Tải ảnh mới'}
           <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => upload(e.target.files)} />

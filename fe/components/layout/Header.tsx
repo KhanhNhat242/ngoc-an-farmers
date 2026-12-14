@@ -9,7 +9,9 @@ import { useCatalog } from '@/components/providers/CatalogProvider'
 import { useCart } from '@/lib/cart'
 import { cx } from '@/lib/format'
 import BrandIcon from '@/components/common/BrandIcon'
-import { IconCart, IconChevronDown, IconClose, IconMenu, IconPhone, IconZalo } from '@/components/common/Icons'
+import { IconCart, IconChevronDown, IconClose, IconMenu, IconPhone, IconSearch, IconZalo } from '@/components/common/Icons'
+import SearchBox from '@/components/common/SearchBox'
+import { categoryHref } from '@/lib/productFilters'
 
 const isActive = (pathname: string, href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href)
@@ -19,6 +21,8 @@ export default function Header() {
   const { count } = useCart()
   const { categories } = useCatalog()
   const [open, setOpen] = useState(false)
+  // Ô tìm sản phẩm thả xuống dưới header (mọi cỡ màn hình)
+  const [searchOpen, setSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   // Dropdown "Sản phẩm" mở bằng CSS hover/focus-within → sau khi bấm 1 mục thì ép đóng,
   // giữ đóng cho tới khi chuột rời khỏi mục menu (tránh mở lại ngay vì chuột còn nằm trên đó)
@@ -40,6 +44,7 @@ export default function Header() {
   if (lastPath !== pathname) {
     setLastPath(pathname)
     setOpen(false)
+    setSearchOpen(false)
   }
 
   useEffect(() => {
@@ -99,7 +104,7 @@ export default function Header() {
             {categories.map((c, i) => (
               <Link
                 key={c.id}
-                href={`/san-pham?nhom=${c.id}`}
+                href={categoryHref(c.id)}
                 className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-cream"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cream p-1.5">
@@ -143,7 +148,10 @@ export default function Header() {
             aria-label={open ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              setSearchOpen(false)
+              setOpen((v) => !v)
+            }}
           >
             {open ? <IconClose className="h-6 w-6" /> : <IconMenu className="h-6 w-6" />}
           </button>
@@ -180,6 +188,19 @@ export default function Header() {
               <IconPhone className="h-4 w-4" />
               {siteConfig.contact.phoneDisplay}
             </a>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                setSearchOpen((v) => !v)
+              }}
+              aria-label={searchOpen ? 'Đóng tìm kiếm' : 'Tìm sản phẩm'}
+              aria-expanded={searchOpen}
+              aria-controls="header-search"
+              className={cx('inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-500 hover:bg-sand/30', tone)}
+            >
+              {searchOpen ? <IconClose className="h-6 w-6" /> : <IconSearch className="h-6 w-6" />}
+            </button>
             <Link
               href="/gio-hang"
               className={cx('-mr-2 relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-500 hover:bg-sand/30 lg:mr-0', tone)}
@@ -201,6 +222,20 @@ export default function Header() {
         </div>
       </div>
 
+      {searchOpen && (
+        <div
+          id="header-search"
+          className="border-t border-line bg-white"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setSearchOpen(false)
+          }}
+        >
+          <div className="container-x py-3 lg:py-4">
+            <SearchBox autoFocus onDone={() => setSearchOpen(false)} className="mx-auto max-w-[42rem]" />
+          </div>
+        </div>
+      )}
+
       {/* Menu mobile */}
       <div
         id="mobile-menu"
@@ -212,6 +247,7 @@ export default function Header() {
         inert={!open}
       >
         <nav aria-label="Menu di động" className="container-x pb-28 pt-4">
+          <SearchBox onDone={() => setOpen(false)} className="mb-4" />
           <ul className="divide-y divide-line border-y border-line">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
@@ -232,7 +268,7 @@ export default function Header() {
             {categories.map((c) => (
               <li key={c.id}>
                 <Link
-                  href={`/san-pham?nhom=${c.id}`}
+                  href={categoryHref(c.id)}
                   className="card flex h-full items-center gap-2.5 p-2.5 text-[0.875rem] font-semibold leading-snug text-earth-deep"
                 >
                   <BrandIcon icon={c.icon} className="h-9 w-9 shrink-0" />

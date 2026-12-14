@@ -115,6 +115,8 @@ export type OrderItem = {
 export type OrderDoc = {
   _id: ObjectId
   code: string
+  /** Mã chống trùng của đơn web (index unique sparse) */
+  idempotencyKey?: string
   status: OrderStatus
   channel: OrderChannel
   customer: { name: string; phone: string }

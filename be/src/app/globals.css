@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Token màu thương hiệu – CHÉP TỪ fe/app/globals.css (REQUIREMENTS 9.1). Sửa màu thương hiệu thì sửa cả hai nơi.
- * Thêm vài màu trạng thái dịu (không xanh lạnh chói) cho trang quản trị.
+ * Màu thương hiệu (sand, terracotta, earth, cta…) – CHÉP TỪ fe/app/globals.css (REQUIREMENTS 9.1). Sửa màu thương hiệu thì sửa cả hai nơi.
+ * Bảng màu RIÊNG của trang quản trị (QA 14/12/2026, không chép sang fe): nền trắng / xám ấm nhạt thay nền kem,
+ * chữ phụ xám đậm (≥ 7:1), viền ô nhập ≥ 3:1, màu đỏ "nguy hiểm" riêng (xóa, hủy, lỗi) khác hẳn đỏ cam CTA của web.
+ * Nút chính trong admin dùng nâu đất (không dùng đỏ cam) để không lẫn với nút Xóa.
  */
 @theme {
   --color-sand: #E9C988;
@@ -14,12 +16,14 @@
   --color-vermilion: #B8462A;
   --color-cta: #B8462A;
   --color-cta-hover: #973820;
-  --color-cream: #FBF6EE;
-  --color-ivory: #FFFDF9;
-  --color-line: #EFE8DC;
-  --color-line-strong: #DCCFBC;
-  --color-ink: #3A2A1E;
-  --color-muted: #75604E;
+  /* Bề mặt & chữ riêng của admin (fe: cream #FBF6EE, ivory #FFFDF9, muted #75604E) */
+  --color-cream: #F5F4F2;
+  --color-ivory: #FAFAF9;
+  --color-line: #E7E5E2;
+  --color-line-strong: #D6D2CC;
+  --color-control: #8C847C;
+  --color-ink: #2B231D;
+  --color-muted: #57514B;
   --color-leaf: #6E8B3D;
 
   /* Riêng trang quản trị: trạng thái đơn, thông báo */
@@ -27,8 +31,13 @@
   --color-leaf-deep: #4F6A27;
   --color-amber-soft: #FBEBD3;
   --color-amber-deep: #8A5A12;
-  --color-rose-soft: #F8E3DC;
-  --color-rose-deep: #9B3A22;
+  /* Nguy hiểm / lỗi: đỏ thật, tách khỏi đỏ cam CTA (rose-* giữ tên cũ = cùng màu danger) */
+  --color-danger: #B42318;
+  --color-danger-hover: #8F1C13;
+  --color-danger-soft: #FEF1EF;
+  --color-danger-line: #F4B8B0;
+  --color-rose-soft: #FEF1EF;
+  --color-rose-deep: #B42318;
   --color-slate-soft: #ECE7E1;
   --color-sidebar: #3F2A1C;
 
@@ -79,7 +88,7 @@
   .control {
     width: 100%;
     min-height: 2.75rem;
-    border: 1px solid var(--color-line-strong);
+    border: 1px solid var(--color-control);
     border-radius: 10px;
     background: #fff;
     padding: 0.55rem 0.8rem;
@@ -96,8 +105,8 @@
     box-shadow: 0 0 0 3px rgb(201 105 58 / 0.18);
   }
   .control[aria-invalid='true'] {
-    border-color: var(--color-vermilion);
-    box-shadow: 0 0 0 3px rgb(184 70 42 / 0.12);
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgb(180 35 24 / 0.12);
   }
   .control:disabled {
     background: var(--color-cream);
@@ -135,6 +144,10 @@
 }
 .animate-toast { animation: toast-in 0.28s var(--ease-nature); }
 .animate-fade { animation: fade-in 0.2s ease-out; }
+/* Thanh tải khi chuyển trang quản trị: chạy nhanh rồi chậm dần, không bao giờ đầy (trang mới về thì ẩn) */
+@keyframes nav-progress { from { transform: scaleX(0.08); } to { transform: scaleX(0.92); } }
+.animate-nav-progress { animation: nav-progress 8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+@media (prefers-reduced-motion: reduce) { .animate-nav-progress { animation: none; transform: scaleX(0.6); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

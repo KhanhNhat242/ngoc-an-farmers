@@ -24,7 +24,7 @@ export function Field({
     <div className={`flex flex-col gap-1.5 ${className}`}>
       <label htmlFor={id} className="text-sm font-semibold text-earth-deep">
         {label}
-        {required && <span className="ml-0.5 text-vermilion" aria-hidden="true">*</span>}
+        {required && <span className="ml-0.5 text-danger" aria-hidden="true">*</span>}
       </label>
       {children({ id, ...(error ? { 'aria-invalid': true as const } : {}), 'aria-describedby': describedBy })}
       {hint && !error && (

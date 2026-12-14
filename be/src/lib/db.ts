@@ -86,6 +86,7 @@ async function ensureIndexes(db: Db) {
     db.collection('products').createIndex({ active: 1, sortOrder: 1 }),
     db.collection('products').createIndex({ category: 1 }),
     db.collection('orders').createIndex({ code: 1 }, { unique: true }),
+    db.collection('orders').createIndex({ idempotencyKey: 1 }, { unique: true, sparse: true }),
     db.collection('orders').createIndex({ status: 1, deliveryDate: 1 }),
     db.collection('orders').createIndex({ createdAt: -1 }),
   ])

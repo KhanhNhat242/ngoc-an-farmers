@@ -40,7 +40,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-cta px-4 font-semibold text-white shadow-[0_8px_20px_-10px_rgb(184_70_42/0.8)] transition-colors hover:bg-cta-hover disabled:opacity-60"
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-earth px-4 font-semibold text-white shadow-[0_8px_20px_-10px_rgb(74_50_33/0.7)] transition-colors hover:bg-earth-deep disabled:opacity-60"
     >
       {pending && <Spinner />}
       {children}
@@ -51,7 +51,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
 export function FormError({ message }: { message?: string }) {
   if (!message) return null
   return (
-    <p role="alert" className="rounded-xl border border-[#EDBFB2] bg-rose-soft px-4 py-3 text-sm font-medium text-rose-deep">
+    <p role="alert" className="rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm font-medium text-rose-deep">
       {message}
     </p>
   )

@@ -7,6 +7,8 @@ import { POLICY } from '@/config/policy'
 import { formatPrice, nb } from '@/lib/format'
 import { Section } from '@/components/common/Section'
 import BulkOrderForm from '@/components/cart/BulkOrderForm'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, storeLd } from '@/lib/jsonLd'
 import {
   IconArrowRight,
   IconCalendar,
@@ -43,6 +45,7 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd data={[storeLd(), breadcrumbLd([{ name: 'Trang chủ', path: '/' }, { name: 'Liên hệ', path: '/lien-he' }])]} />
       {/* ── Banner: ảnh nền + phủ nâu đất, chữ giữa, mép dưới xé giấy (ngoại lệ AGENTS.md §5 theo mẫu khách) ── */}
       <section className="relative isolate overflow-hidden bg-earth-deep" aria-labelledby="contact-title">
         <Image

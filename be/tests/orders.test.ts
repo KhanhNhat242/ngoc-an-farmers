@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createProduct, setProductActive } from '@/services/products'
-import { createManualOrder, createWebOrder, deleteOrder, getOrder, listOrders, revenueStats, setOrderStatus } from '@/services/orders'
+import { createProduct, listProducts, productStats, setProductActive } from '@/services/products'
+import { createManualOrder, createWebOrder, deleteOrder, getOrder, listOrders, orderStats, revenueStats, setOrderStatus } from '@/services/orders'
 import { ObjectId } from 'mongodb'
 import { collections } from '@/lib/db'
 import type { OrderDoc } from '@/lib/types'
@@ -28,6 +28,31 @@ beforeEach(async () => {
 })
 
 describe('Đơn hàng từ website', () => {
+  it('cùng idempotencyKey (bấm Đặt hàng nhiều lần) chỉ tạo 1 đơn, kể cả gửi cùng lúc', async () => {
+    const input = order({ idempotencyKey: 'ck-test-abc12345' })
+    const first = await createWebOrder(input, NOW)
+    const again = await createWebOrder(input, NOW)
+    expect(again.code).toBe(first.code)
+    const burst = await Promise.all([1, 2, 3].map(() => createWebOrder(order({ idempotencyKey: 'ck-test-burst9999' }), NOW)))
+    expect(new Set(burst.map((o) => o.code)).size).toBe(1)
+    const { orders } = await collections()
+    expect(await orders.countDocuments()).toBe(2)
+    // Không gửi mã → mỗi lần là 1 đơn (đơn nhập tay, fe cũ)
+    await createWebOrder(order(), NOW)
+    expect(await orders.countDocuments()).toBe(3)
+  })
+
+  it('địa chỉ giao quá ngắn (< 10 ký tự) bị từ chối', async () => {
+    await expect(createWebOrder(order({ address: 'a' }), NOW)).rejects.toMatchObject({ status: 400 })
+    await expect(createWebOrder(order({ address: '  abc     ' }), NOW)).rejects.toMatchObject({ status: 400 })
+    await expect(createWebOrder(order({ address: '12 Lê Lợi' }), NOW)).rejects.toMatchObject({ status: 400 })
+    await expect(createWebOrder(order({ address: '12 Lê Lợi, Q1' }), NOW)).resolves.toMatchObject({ status: 'moi' })
+  })
+
+  it('từ chối idempotencyKey sai định dạng', async () => {
+    await expect(createWebOrder(order({ idempotencyKey: 'x y' }), NOW)).rejects.toThrow()
+  })
+
   it('tính lại giá từ DB (bỏ qua giá client gửi), mã đơn tăng theo ngày', async () => {
     const a = await createWebOrder(order({ items: [{ slug: 'bo-hong-do', qty: 2, price: 1 }] }), NOW)
     const b = await createWebOrder(order(), NOW)
@@ -202,5 +227,42 @@ describe('Doanh thu ở Tổng quan', () => {
     const p = Object.fromEntries(r.periods.map((x) => [x.key, x.revenue]))
     expect(p).toEqual({ week: 920_000, month: 960_000, quarter: 1_960_000, year: 3_960_000 })
     await expect(revenueStats(STAFF, NOW)).rejects.toMatchObject({ status: 403 })
+  })
+})
+
+describe('Số liệu ở Tổng quan', () => {
+  it('đếm đơn Mới, đơn chưa xong giao hôm nay / ngày mai và số sản phẩm trong 1 lượt hỏi DB', async () => {
+    const { orders } = await collections()
+    await orders.deleteMany({})
+    const mk = (deliveryDate: string, status: string, slot = 12) =>
+      ({ _id: new ObjectId(), code: `NA-${deliveryDate}-${status}-${slot}`, status, deliveryDate, slot, subtotal: 1 }) as unknown as OrderDoc
+    await orders.insertMany([
+      mk('2026-12-11', 'moi', 16),
+      mk('2026-12-11', 'da-xac-nhan', 10),
+      mk('2026-12-11', 'hoan-tat'), // xong: không tính
+      mk('2026-12-12', 'huy'), // hủy: không tính
+      mk('2026-12-12', 'dang-giao'),
+      mk('2026-12-20', 'moi'), // ngày khác nhưng vẫn là đơn Mới
+    ])
+    const o = await orderStats(ADMIN, NOW)
+    expect(o).toMatchObject({ newCount: 2, todayCount: 2, tomorrowCount: 1, today: '2026-12-11', tomorrow: '2026-12-12' })
+    expect(o.upcoming.map((x) => [x.deliveryDate, x.slot])).toEqual([['2026-12-11', 10], ['2026-12-11', 16], ['2026-12-12', 12]])
+    await orders.deleteMany({})
+    expect(await orderStats(ADMIN, NOW)).toMatchObject({ newCount: 0, todayCount: 0, tomorrowCount: 0, upcoming: [] })
+    const p = await productStats()
+    expect(p.total).toBeGreaterThan(0)
+    expect(p.hidden + p.needsPhoto).toBeGreaterThanOrEqual(0)
+  })
+})
+
+describe('Tìm không dấu chạy thật trên MongoDB', () => {
+  it('regex gửi lên MongoDB hợp lệ (PCRE2) và khớp không dấu, SĐT 0/+84', async () => {
+    await createWebOrder(order({ name: 'Ngô Minh Đức', phone: '0795 735 603' }), NOW)
+    expect((await listOrders(ADMIN, { q: 'ngo minh duc' })).total).toBe(1)
+    expect((await listOrders(ADMIN, { q: '+84795735603' })).total).toBe(1)
+    expect((await listOrders(ADMIN, { q: 'NA-20261211' })).total).toBe(1)
+    expect((await listProducts({ q: 'bo hong' })).total).toBe(1)
+    expect((await listProducts({ q: 'Bó Hồng' })).total).toBe(1)
+    expect((await listProducts({ q: 'cam sanh' })).total).toBe(0)
   })
 })

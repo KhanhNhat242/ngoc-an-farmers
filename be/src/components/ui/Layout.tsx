@@ -21,18 +21,27 @@ export function PageHeader({
   compact?: boolean
 }) {
   return (
-    <header className={`${compact ? 'mb-1' : 'mb-6'} flex flex-col gap-4 sm:flex-row sm:justify-between ${alignActions === 'start' ? 'sm:items-start' : 'sm:items-end'}`}>
-      <div className="min-w-0">
-        {back && (
-          <Link href={back.href} className="mb-2 inline-flex min-h-8 items-center gap-1 text-sm font-medium text-terracotta-deep hover:underline">
-            <Icon name="chevron-left" size={16} />
-            {back.label}
-          </Link>
-        )}
-        <h1 className={`font-display font-semibold ${compact ? 'text-[1.375rem] sm:text-[1.5rem]' : 'text-[1.625rem] sm:text-[1.875rem]'}`}>{title}</h1>
-        {description && <p className="mt-1 max-w-[46rem] text-[0.9375rem] text-muted">{description}</p>}
-      </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+    // Lưới 2 cột: khung hẹp → nút nằm bên phải tiêu đề, mô tả trải cả hàng bên dưới;
+    // từ sm → nút chiếm cột phải suốt tiêu đề + mô tả, canh dòng cuối ("end") hoặc dòng đầu ("start")
+    <header className={`${compact ? 'mb-1' : 'mb-6'} grid grid-cols-[minmax(0,1fr)_auto] gap-x-4`}>
+      {back && (
+        <Link
+          href={back.href}
+          className="col-span-2 mb-2 inline-flex min-h-8 items-center gap-1 justify-self-start text-sm font-medium text-terracotta-deep hover:underline sm:col-span-1"
+        >
+          <Icon name="chevron-left" size={16} />
+          {back.label}
+        </Link>
+      )}
+      <h1 className={`col-start-1 self-center font-display font-semibold ${compact ? 'text-[1.375rem] sm:text-[1.5rem]' : 'text-[1.625rem] sm:text-[1.875rem]'}`}>{title}</h1>
+      {actions && (
+        <div
+          className={`col-start-2 ${back ? 'row-start-2' : 'row-start-1'} flex flex-wrap items-center justify-end gap-2 self-center sm:row-span-2 ${alignActions === 'start' ? 'sm:self-start' : 'sm:self-end'}`}
+        >
+          {actions}
+        </div>
+      )}
+      {description && <p className="col-span-2 mt-1 max-w-[46rem] text-[0.9375rem] text-muted sm:col-span-1">{description}</p>}
     </header>
   )
 }
@@ -62,11 +71,13 @@ export function Card({ title, description, actions, children, className = '', bo
 }
 
 const TONES = {
-  new: 'bg-rose-soft text-rose-deep',
-  info: 'bg-amber-soft text-amber-deep',
-  progress: 'bg-sand-soft text-earth-deep ring-1 ring-inset ring-sand',
-  done: 'bg-leaf-soft text-leaf-deep',
+  // Trạng thái đơn: không dùng đỏ (đỏ = nguy hiểm/lỗi). Mới = vàng hổ phách nổi bật, Hoàn tất = xanh lá đặc
+  new: 'bg-amber-soft text-amber-deep ring-1 ring-inset ring-amber-deep/30',
+  info: 'bg-sand-soft text-earth-deep ring-1 ring-inset ring-sand',
+  progress: 'bg-leaf-soft text-leaf-deep ring-1 ring-inset ring-leaf/40',
+  done: 'bg-leaf-deep text-white',
   muted: 'bg-slate-soft text-muted',
+  danger: 'bg-danger-soft text-danger ring-1 ring-inset ring-danger-line',
   earth: 'bg-earth text-white',
 } as const
 export type Tone = keyof typeof TONES
@@ -159,7 +170,7 @@ export function Notice({ tone = 'info', title, children }: { tone?: 'info' | 'wa
   const cls = {
     info: 'border-sand bg-sand-soft text-earth-deep',
     warn: 'border-[#E8C48F] bg-amber-soft text-amber-deep',
-    danger: 'border-[#EDBFB2] bg-rose-soft text-rose-deep',
+    danger: 'border-danger-line bg-danger-soft text-danger',
   }[tone]
   return (
     <div className={`flex gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed ${cls}`} role={tone === 'danger' ? 'alert' : undefined}>

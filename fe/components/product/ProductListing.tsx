@@ -9,24 +9,29 @@ import {
   LISTING_ANCHOR,
   PAGE_SIZE,
   filtersHref,
-  matchFilters,
   pageHref,
+  searchProducts,
   parseFilters,
   parsePage,
   type ProductFilters,
 } from '@/lib/productFilters'
 import { nb } from '@/lib/format'
 import { IconClose } from '@/components/common/Icons'
+import SearchBox from '@/components/common/SearchBox'
 import ProductGrid from './ProductGrid'
 import FilterSidebar from './FilterSidebar'
 import Pagination from './Pagination'
 import GiftPackages from './GiftPackages'
 import { GIFT_CATEGORY } from '@/config/giftPackages'
+import type { CategoryId } from '@/types'
 
 /** Bố cục sidebar lọc trái + lưới phải. Dùng cả làm fallback tĩnh (filters rỗng) trước khi đọc URL. */
 export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: ProductFilters; page?: number }) {
   const { products, categoryById, subcategoryById, occasionById } = useCatalog()
-  const list = sortProducts(products.filter((p) => matchFilters(p, f)))
+  const list = searchProducts(sortProducts(products), f, {
+    categoryById,
+    subcategoryById,
+  })
   // Phân trang 12 sản phẩm / trang; trang vượt quá thì về trang cuối
   const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE))
   const page = Math.min(pageRaw, totalPages)
@@ -35,10 +40,31 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
 
   // Chip các lọc đang chọn, bấm để bỏ riêng từng lọc
   const chips = [
-    f.nhom && { key: 'nhom', label: categoryById[f.nhom].name, href: filtersHref({ ...f, nhom: null, loai: null }) },
-    f.loai && { key: 'loai', label: subcategoryById[f.loai].name, href: filtersHref({ ...f, loai: null }) },
-    f.dip && { key: 'dip', label: occasionById[f.dip].label, href: filtersHref({ ...f, dip: null }) },
-    f.gia && { key: 'gia', label: priceRanges.find((r) => r.id === f.gia)!.label, href: filtersHref({ ...f, gia: null }) },
+    f.q && {
+      key: 'q',
+      label: `“${f.q}”`,
+      href: filtersHref({ ...f, q: null }),
+    },
+    f.nhom && {
+      key: 'nhom',
+      label: categoryById[f.nhom].name,
+      href: filtersHref({ ...f, nhom: null, loai: null }),
+    },
+    f.loai && {
+      key: 'loai',
+      label: subcategoryById[f.loai].name,
+      href: filtersHref({ ...f, loai: null }),
+    },
+    f.dip && {
+      key: 'dip',
+      label: occasionById[f.dip].label,
+      href: filtersHref({ ...f, dip: null }),
+    },
+    f.gia && {
+      key: 'gia',
+      label: priceRanges.find((r) => r.id === f.gia)!.label,
+      href: filtersHref({ ...f, gia: null }),
+    },
   ].filter((c): c is { key: string; label: string; href: string } => !!c)
 
   return (
@@ -46,35 +72,42 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
       <FilterSidebar filters={f} count={list.length} />
 
       <div id={LISTING_ANCHOR} className="min-w-0 scroll-mt-24">
-        <div className="mb-5 flex flex-wrap items-center gap-2 lg:mb-6">
-          <p aria-live="polite" className="mr-2 text-[0.9375rem] text-muted">
+        {/* key = từ khóa trên URL → bỏ chip từ khóa thì ô tìm cũng xóa theo */}
+        {/* Thanh công cụ: ô tìm + số đếm chung một hàng (mobile xếp dọc), đường kẻ mảnh ngăn với lưới */}
+        <div className="mb-5 flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mb-6">
+          {/* key = từ khóa trên URL → bỏ chip từ khóa thì ô tìm cũng xóa theo */}
+          <SearchBox key={f.q ?? ''} filters={f} defaultValue={f.q ?? ''} className="w-full sm:max-w-[28rem]" />
+          <p aria-live="polite" className="shrink-0 text-[0.9375rem] text-muted">
             {totalPages > 1 ? (
               <>
-                Đang hiển thị{' '}
-                <b className="text-earth-deep">
+                <b className="font-semibold text-earth-deep">
                   {start + 1}–{start + pageItems.length}
                 </b>{' '}
                 / {list.length} sản phẩm
               </>
             ) : (
               <>
-                Đang hiển thị <b className="text-earth-deep">{list.length}</b> sản phẩm
+                <b className="font-semibold text-earth-deep">{list.length}</b> sản phẩm
               </>
             )}
           </p>
-          {chips.map((c) => (
-            <Link
-              key={c.key}
-              href={c.href}
-              scroll={false}
-              aria-label={`Bỏ lọc ${c.label}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-earth/35 bg-ivory px-3.5 text-[0.875rem] font-medium text-earth-deep transition-colors hover:border-earth hover:bg-sand-soft"
-            >
-              {c.label}
-              <IconClose className="h-4 w-4" aria-hidden />
-            </Link>
-          ))}
         </div>
+        {chips.length > 0 && (
+          <div className="-mt-1 mb-5 flex flex-wrap items-center gap-2 lg:mb-6">
+            {chips.map((c) => (
+              <Link
+                key={c.key}
+                href={c.href}
+                scroll={false}
+                aria-label={`Bỏ lọc ${c.label}`}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-earth/35 bg-ivory px-3.5 text-[0.875rem] font-medium text-earth-deep transition-colors hover:border-earth hover:bg-sand-soft"
+              >
+                {c.label}
+                <IconClose className="h-4 w-4" aria-hidden />
+              </Link>
+            ))}
+          </div>
+        )}
 
         {/* Ghi chú bán hàng của nhóm đang lọc (vd. Sản phẩm nhà Ngọc An) */}
         {f.nhom && categoryById[f.nhom].note && (
@@ -93,9 +126,15 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
           </>
         ) : (
           <div className="card px-6 py-12 text-center">
-            <p className="font-display text-[1.3rem] font-semibold text-earth-deep">Chưa có sản phẩm phù hợp</p>
+            <p className="font-display text-[1.3rem] font-semibold text-earth-deep">
+              {f.q ? `Không tìm thấy sản phẩm cho “${f.q}”` : 'Chưa có sản phẩm phù hợp'}
+            </p>
             <p className="mx-auto mt-2 max-w-[28rem] text-muted">
-              {nb('Thử bỏ bớt một lọc, hoặc nhắn Zalo để Ngọc An chuẩn bị riêng cho bạn.')}
+              {nb(
+                f.q
+                  ? 'Thử từ khóa ngắn hơn hoặc bỏ bớt lọc, hoặc nhắn Zalo để Ngọc An tư vấn.'
+                  : 'Thử bỏ bớt một lọc, hoặc nhắn Zalo để Ngọc An chuẩn bị riêng cho bạn.',
+              )}
             </p>
             <Link href="/san-pham" scroll={false} className="btn btn-outline mt-6">
               Xem tất cả sản phẩm
@@ -107,8 +146,10 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
   )
 }
 
-export default function ProductListing() {
+/** nhom: trang riêng của nhóm (/san-pham/nhom/<nhóm>) – nhóm lấy từ đường dẫn, các lọc khác vẫn đọc từ URL */
+export default function ProductListing({ nhom }: { nhom?: CategoryId }) {
   const sp = useSearchParams()
   const catalog = useCatalog()
-  return <ListingLayout filters={parseFilters((k) => sp.get(k), catalog)} page={parsePage(sp.get('trang'))} />
+  const get = (k: string) => (k === 'nhom' && nhom ? nhom : sp.get(k))
+  return <ListingLayout filters={parseFilters(get, catalog)} page={parsePage(sp.get('trang'))} />
 }

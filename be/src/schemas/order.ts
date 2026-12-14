@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DELIVERY_SLOTS, GIFT_ADDONS, VN_PHONE_RE } from '@/lib/shared'
+import { ADDRESS_MIN, ADDRESS_SHORT_MSG, DELIVERY_SLOTS, GIFT_ADDONS, VN_PHONE_RE } from '@/lib/shared'
 import { ORDER_CHANNELS, ORDER_STATUSES, values } from '@/lib/options'
 import { optionalText, requiredText } from './common'
 
@@ -40,7 +40,7 @@ export const deliverySchema = z.object({
   phone,
   recipientName: optionalText(80),
   recipientPhone: optionalPhone,
-  address: requiredText(240, 'Vui lòng nhập địa chỉ giao hàng'),
+  address: requiredText(240, 'Vui lòng nhập địa chỉ giao hàng').refine((v) => !v || v.length >= ADDRESS_MIN, ADDRESS_SHORT_MSG),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Chọn ngày giao'),
   slot: z.coerce
     .number({ error: 'Chọn khung giờ giao' })
@@ -54,6 +54,12 @@ export const webOrderSchema = deliverySchema.extend({
   // fe cũ gửi recipient dạng object
   recipient: z.object({ name: optionalText(80), phone: optionalPhone }).optional(),
   items,
+  /** Mã chống trùng do fe tạo cho mỗi lần đặt: gửi lại cùng mã (bấm nhiều lần, mạng chậm) → trả đơn đã tạo, không tạo đơn mới */
+  idempotencyKey: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{8,64}$/, 'Mã chống trùng không hợp lệ')
+    .optional(),
 })
 
 /** Đơn nhân viên nhập tay (khách gọi điện, nhắn Zalo, mua tại cửa hàng) */

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useCatalog } from '@/components/providers/CatalogProvider'
 import { cx, nb } from '@/lib/format'
 import { IconArrowRight } from '@/components/common/Icons'
+import { categoryHref } from '@/lib/productFilters'
 
 /** Quãng cuộn cho mỗi nhóm (svh). Tổng chiều cao khối = N bước + 1 màn hình ghim. */
 const STEP_SVH = 38
@@ -154,7 +155,7 @@ export default function CategoryCarousel({ title, lead, allHref, allLabel }: {
                     aria-hidden={past || undefined}
                   >
                     <Link
-                      href={`/san-pham?nhom=${c.id}`}
+                      href={categoryHref(c.id)}
                       onClick={onCardClick(i)}
                       onFocus={() => i !== active && goTo(i)}
                       tabIndex={past ? -1 : undefined}

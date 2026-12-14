@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 import { priceRanges } from '@/data/priceRanges'
 import { useCatalog } from '@/components/providers/CatalogProvider'
-import { activeFilterCount, filtersHref, matchFilters, type ProductFilters } from '@/lib/productFilters'
+import { activeFilterCount, filtersHref, searchProducts, type ProductFilters } from '@/lib/productFilters'
 import { cx } from '@/lib/format'
 import { IconChevronDown } from '@/components/common/Icons'
 
@@ -60,8 +60,9 @@ function OptionLink({ o, trailing, onSelect }: { o: Option; trailing?: ReactNode
 
 /** Số sản phẩm nếu chọn mục này (giữ nguyên các nhóm lọc khác) */
 function Count({ next }: { next: ProductFilters }) {
-  const { products } = useCatalog()
-  const count = products.filter((p) => matchFilters(p, next)).length
+  const { products, categoryById, subcategoryById } = useCatalog()
+  // Tính cả từ khóa tìm (nếu có)
+  const count = searchProducts(products, next, { categoryById, subcategoryById }).length
   return <span className={cx('w-11 shrink-0 text-center text-[0.8125rem] tabular-nums', count ? 'text-muted' : 'text-muted/70')}>{count}</span>
 }
 
