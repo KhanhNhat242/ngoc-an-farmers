@@ -18,6 +18,7 @@ import { submitOrder, type OrderResult } from '@/app/dat-hang/actions'
 import { IconCheck, IconPhone, IconShield, IconZalo } from '@/components/common/Icons'
 import { CartSkeleton, EmptyCart } from './CartView'
 import GiftAddonNote, { giftAddonText } from './GiftAddonNote'
+import PolicyConsent from './PolicyConsent'
 
 const SLOTS = DELIVERY_SLOTS
 /** Cần tối thiểu 2 giờ chuẩn bị trước khung giờ giao */
@@ -34,6 +35,7 @@ type FormValues = {
   slot: number
   message?: string
   note?: string
+  agree?: boolean
 }
 
 type PlacedOrder = {
@@ -314,6 +316,8 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
           <Form.Item name="note" label="Ghi chú thêm">
             <Input.TextArea placeholder="Ví dụ: gọi trước 15 phút, giao cổng sau…" autoSize={{ minRows: 2, maxRows: 4 }} maxLength={200} />
           </Form.Item>
+
+          <PolicyConsent />
 
           <button
             type="submit"

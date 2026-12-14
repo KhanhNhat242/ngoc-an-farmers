@@ -10,6 +10,7 @@ import { useHydrated } from '@/lib/cart'
 import { nb, VN_PHONE_RE } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import AntdProvider from '@/components/providers/AntdProvider'
+import PolicyConsent from './PolicyConsent'
 import { IconCheck, IconPhone, IconZalo } from '@/components/common/Icons'
 
 /**
@@ -27,6 +28,7 @@ type Values = {
   date?: Dayjs
   vat?: boolean
   multiPoint?: boolean
+  agree?: boolean
 }
 
 /** Đơn lớn đặt trước tối thiểu N ngày (14.2) → ngày cần hàng sớm nhất */
@@ -154,6 +156,8 @@ function QuoteForm({ initial, onDone }: { initial?: Values; onDone: (v: Values) 
           </Form.Item>
         </div>
       </div>
+
+      <PolicyConsent />
 
       <button type="submit" className="btn btn-primary w-full text-[1rem]!">
         Soạn yêu cầu báo giá
