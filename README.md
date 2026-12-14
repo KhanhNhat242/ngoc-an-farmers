@@ -22,7 +22,7 @@ npm run dev        # http://localhost:3000
 
 ```bash
 cd be
-cp .env.example .env   # điền DATABASE_URL (Atlas), PAYLOAD_SECRET, CLOUDINARY_*
+cp .env.example .env   # điền theo docs/ENV_SETUP.md
 npm install
 npm run dev            # http://localhost:3001/admin
 ```
