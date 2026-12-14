@@ -15,3 +15,6 @@ docs/*.doc
 # Cấu hình riêng của trình soạn thảo
 .vscode/
 .idea/
+
+# Gói build cho hosting cPanel (deploy/pack-cpanel.mjs)
+deploy/out/

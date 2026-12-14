@@ -1,0 +1,2 @@
+# Script chạy trên hosting Linux (deploy/server-deploy.sh) phải giữ xuống dòng LF kể cả khi checkout trên Windows
+*.sh text eol=lf

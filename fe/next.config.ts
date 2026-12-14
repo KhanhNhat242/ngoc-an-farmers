@@ -6,9 +6,13 @@ import type { NextConfig } from "next";
  */
 const cloud = process.env.CLOUDINARY_CLOUD_NAME;
 const cmsUrl = process.env.CMS_URL ? new URL(process.env.CMS_URL) : null;
+/** Ảnh lưu trên hosting: CMS trả URL <tên miền web>/media/… (CMS_PUBLIC_URL = tên miền web, web chuyển tiếp /media sang CMS) */
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : null;
 const isLocalCms = !!cmsUrl && ["localhost", "127.0.0.1"].includes(cmsUrl.hostname);
 
 const nextConfig: NextConfig = {
+  // Hosting cPanel (Passenger): gói chạy độc lập, không cần node_modules trên hosting – deploy/pack-cpanel.mjs đặt NEXT_OUTPUT=standalone. Vercel không đổi.
+  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com", pathname: cloud ? `/${cloud}/image/upload/**` : "/**" },
@@ -21,6 +25,9 @@ const nextConfig: NextConfig = {
               pathname: "/media/**",
             },
           ]
+        : []),
+      ...(siteUrl && siteUrl.hostname !== cmsUrl?.hostname
+        ? [{ protocol: siteUrl.protocol.replace(":", "") as "http" | "https", hostname: siteUrl.hostname, port: siteUrl.port, pathname: "/media/**" }]
         : []),
     ],
     // CMS chạy trên máy (localhost) chỉ khi dev; web thật dùng Cloudinary

@@ -149,6 +149,8 @@ Mỗi dự án là một project Vercel riêng (Root Directory: `be` hoặc `fe`
 - Atlas Network Access cho phép `0.0.0.0/0`.
 - Cả hai đã đặt vùng chạy Singapore (`vercel.json`: `sin1`) cạnh database.
 
+> Chạy trên hosting cPanel thay vì Vercel: xem [DEPLOY_CPANEL.md](DEPLOY_CPANEL.md).
+
 ## 7. Lỗi thường gặp
 
 | Hiện tượng | Kiểm tra |

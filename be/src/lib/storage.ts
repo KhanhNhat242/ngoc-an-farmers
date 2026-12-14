@@ -18,7 +18,8 @@ const ACCEPTED = ['jpeg', 'png', 'webp', 'avif', 'gif', 'tiff']
 export const cloudinaryEnabled = () =>
   !!(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET)
 
-export const mediaDir = () => path.resolve(process.env.MEDIA_DIR || 'media')
+// turbopackIgnore: thư mục ảnh xác định lúc chạy – không để Next gom cả dự án (src, seed, media…) vào gói standalone
+export const mediaDir = () => path.resolve(/* turbopackIgnore: true */ process.env.MEDIA_DIR || 'media')
 
 export type StoredImage = {
   url: string
@@ -77,7 +78,7 @@ export async function storeImage(buf: Buffer, originalName: string): Promise<Sto
 
   const file = `${name}.webp`
   await fs.mkdir(mediaDir(), { recursive: true })
-  await fs.writeFile(path.join(mediaDir(), file), data)
+  await fs.writeFile(path.join(/* turbopackIgnore: true */ mediaDir(), file), data)
   return { url: `/media/${file}`, storage: 'local', key: file, width, height, size: data.length }
 }
 
@@ -87,5 +88,5 @@ export async function removeImage(img: { storage: 'cloudinary' | 'local'; key: s
     await cloudinary.uploader.destroy(img.key, { resource_type: 'image', invalidate: true })
     return
   }
-  await fs.rm(path.join(mediaDir(), path.basename(img.key)), { force: true })
+  await fs.rm(path.join(/* turbopackIgnore: true */ mediaDir(), path.basename(img.key)), { force: true })
 }

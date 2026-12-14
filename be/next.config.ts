@@ -22,6 +22,8 @@ const hostOf = (u?: string) => {
 const allowedOrigins = [...new Set([hostOf(process.env.FE_URL), hostOf(process.env.CMS_PUBLIC_URL)].filter((h): h is string => !!h))]
 
 const nextConfig: NextConfig = {
+  // Hosting cPanel (Passenger): gói chạy độc lập, không cần node_modules trên hosting – deploy/pack-cpanel.mjs đặt NEXT_OUTPUT=standalone. Vercel không đổi.
+  ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' as const } : {}),
   assetPrefix: ASSET_PREFIX,
   experimental: {
     serverActions: { allowedOrigins },

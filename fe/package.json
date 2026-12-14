@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "pack:cpanel": "node ../deploy/pack-cpanel.mjs fe",
     "start": "next start",
     "lint": "eslint"
   },

@@ -7,7 +7,7 @@ export async function GET(_req: Request, ctx: RouteContext<'/media/[file]'>) {
   const { file } = await ctx.params
   if (!/^[a-z0-9-]+\.(webp|jpg|jpeg|png|gif|avif)$/i.test(file)) return new Response('Not found', { status: 404 })
   try {
-    const data = await fs.readFile(path.join(mediaDir(), file))
+    const data = await fs.readFile(path.join(/* turbopackIgnore: true */ mediaDir(), file))
     const ext = path.extname(file).slice(1).toLowerCase()
     return new Response(new Uint8Array(data), {
       headers: {
