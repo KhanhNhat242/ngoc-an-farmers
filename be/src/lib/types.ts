@@ -1,5 +1,5 @@
 import type { ObjectId } from 'mongodb'
-import type { PricedGiftAddon } from './shared'
+import type { GiftPackageSlug, GiftRecipientId, PricedGiftAddon } from './shared'
 
 /**
  * Kiểu document trong MongoDB. Nhóm, nhóm con, dịp tham chiếu nhau theo slug (slug khóa sau khi tạo);
@@ -58,7 +58,16 @@ export type CategoryDoc = {
   updatedAt: Date
 }
 
-export type SubcategoryDoc = { _id: ObjectId; slug: string; name: string; category: string; order: number; updatedAt: Date }
+export type SubcategoryDoc = {
+  _id: ObjectId
+  slug: string
+  name: string
+  category: string
+  /** Slug nhóm con cha (cùng nhóm, chỉ 1 cấp) */
+  parent?: string
+  order: number
+  updatedAt: Date
+}
 export type OccasionDoc = { _id: ObjectId; slug: string; label: string; note: string; solemn: boolean; order: number; updatedAt: Date }
 
 export type Origin = 'viet' | 'xuat-khau' | 'nhap-khau'
@@ -82,6 +91,10 @@ export type ProductDoc = {
   ocopCertified: boolean
   certs: CertId[]
   certSample: boolean
+  /** Gói quà tự tính theo giá – chỉ khi thuộc Quà tặng (nhóm chính hoặc alsoIn) và có giá */
+  goi?: GiftPackageSlug
+  /** Dành tặng – chỉ khi thuộc Quà tặng */
+  recipients?: GiftRecipientId[]
   homemade: boolean
   featured: boolean
   signature: boolean

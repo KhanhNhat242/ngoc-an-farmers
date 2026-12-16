@@ -72,8 +72,11 @@ export const relId = (v: unknown): string | undefined => {
 }
 
 /**
- * Nhóm Quà tặng chia 4 gói theo giá (REQUIREMENTS mục 5 + 14.13, chốt 11/12/2026).
- * Giữ khớp fe/config/giftPackages.ts. Khoảng: từ `from` (gồm) đến dưới mức kế tiếp.
+ * Nhóm Quà tặng (REQUIREMENTS mục 5 + 14.13). Ba trục độc lập:
+ * - Loại quà = nhóm con của qua-tang (GIFT_TYPES, có thể có nhóm con cha – vd. Mâm dâng lễ thuộc Hoa & trái cây);
+ * - Gói = trường `goi` của sản phẩm, tự tính theo giá (GIFT_PACKAGE_TIERS) để web báo phí gói quà;
+ * - Dành tặng = trường `recipients` (GIFT_RECIPIENTS).
+ * Gói giữ khớp fe/config/giftPackages.ts. Khoảng: từ `from` (gồm) đến dưới mức kế tiếp.
  */
 export const GIFT_CATEGORY = 'qua-tang'
 export const GIFT_PACKAGE_TIERS = [
@@ -82,14 +85,43 @@ export const GIFT_PACKAGE_TIERS = [
   { slug: 'goi-cao-cap', name: 'Gói cao cấp', from: 1_200_000 },
   { slug: 'goi-vip', name: 'Gói VIP', from: 2_500_000 },
 ] as const
+export type GiftPackageSlug = (typeof GIFT_PACKAGE_TIERS)[number]['slug']
 
-/** Gói theo giá; chưa có giá → undefined (quản trị tự chọn) */
-export const giftPackageFor = (price: number | null | undefined): string | undefined => {
+/** Gói theo giá; chưa có giá → undefined */
+export const giftPackageFor = (price: number | null | undefined): GiftPackageSlug | undefined => {
   if (price == null) return undefined
-  let slug: string | undefined
+  let slug: GiftPackageSlug | undefined
   for (const t of GIFT_PACKAGE_TIERS) if (price >= t.from) slug = t.slug
   return slug
 }
+
+export const giftPackageName = (slug: string | undefined) => GIFT_PACKAGE_TIERS.find((t) => t.slug === slug)?.name
+
+/** Sản phẩm thuộc Quà tặng: nhóm chính hoặc nhóm phụ (alsoIn) */
+export const isGiftProduct = (p: { category: string; alsoIn?: readonly { category: string }[] | null }) =>
+  p.category === GIFT_CATEGORY || (p.alsoIn ?? []).some((m) => m.category === GIFT_CATEGORY)
+
+/** Loại quà = nhóm con của Quà tặng (thứ tự, nhóm cha). Dùng cho seed + migrate:loai-qua. */
+export const GIFT_TYPES = [
+  { slug: 'qua-hoa-trai-cay', name: 'Hoa & trái cây', order: 1 },
+  { slug: 'qua-mam-dang-le', name: 'Mâm dâng lễ', order: 2, parent: 'qua-hoa-trai-cay' },
+  { slug: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng', order: 3 },
+  { slug: 'qua-cay-xanh', name: 'Cây xanh', order: 4 },
+  { slug: 'qua-cay-de-ban', name: 'Cây xanh để bàn', order: 5, parent: 'qua-cay-xanh' },
+  { slug: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', order: 6, parent: 'qua-cay-xanh' },
+] as const satisfies readonly { slug: string; name: string; order: number; parent?: string }[]
+export type GiftTypeSlug = (typeof GIFT_TYPES)[number]['slug']
+
+/** Dành tặng ai. Giữ khớp fe/config/giftRecipients.ts (cùng id, cùng nhãn). */
+export const GIFT_RECIPIENTS = [
+  { id: 'ban-be', label: 'Bạn bè' },
+  { id: 'nguoi-than', label: 'Người thân' },
+  { id: 'thay-co', label: 'Thầy cô' },
+  { id: 'ba-me', label: 'Ba mẹ' },
+  { id: 'doi-tac', label: 'Đối tác / doanh nghiệp' },
+] as const
+export type GiftRecipientId = (typeof GIFT_RECIPIENTS)[number]['id']
+export const GIFT_RECIPIENT_IDS = GIFT_RECIPIENTS.map((r) => r.id) as [GiftRecipientId, ...GiftRecipientId[]]
 
 /**
  * Nâng cấp quà tặng khách chọn thêm (REQUIREMENTS 14.14, khách gửi 12/12/2026). Giữ khớp fe/config/giftAddons.ts.

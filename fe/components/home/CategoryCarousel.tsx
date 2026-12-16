@@ -90,7 +90,7 @@ export default function CategoryCarousel({ title, lead, allHref, allLabel }: {
       <div
         ref={pin}
         className={cx(
-          'sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]',
+          'sticky top-[var(--header-h)] flex h-[calc(100svh-var(--header-h))] flex-col overflow-hidden',
           // Kích thước thẻ: mobile theo bề ngang, desktop theo chiều cao màn hình để luôn vừa 1 màn
           '[--gap:0.75rem] [--hl:min(52svh,30rem)] [--wl:min(70vw,calc(var(--hl)*0.8))] [--hs:calc(var(--hl)*0.56)] [--ws:calc(var(--hs)*0.78)]',
           'sm:[--gap:1rem] lg:[--gap:1.25rem] lg:[--hl:min(70svh,46rem)] lg:[--wl:calc(var(--hl)*0.78)] lg:[--hs:calc(var(--hl)*0.5)] lg:[--ws:calc(var(--hs)*0.8)]',

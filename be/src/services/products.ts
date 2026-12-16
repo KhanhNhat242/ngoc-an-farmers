@@ -3,7 +3,7 @@ import { collections } from '@/lib/db'
 import { AppError, isDuplicateKey, notFound } from '@/lib/errors'
 import { assertCan, type Actor } from '@/lib/auth/permissions'
 import { revalidateFe } from '@/lib/revalidate'
-import { GIFT_CATEGORY, giftPackageFor, slugify } from '@/lib/shared'
+import { giftPackageFor, isGiftProduct, slugify, type GiftPackageSlug } from '@/lib/shared'
 import type { ProductDoc } from '@/lib/types'
 import { productSchema } from '@/schemas/catalog'
 import { parse } from '@/schemas/parse'
@@ -14,7 +14,7 @@ import { uniqueSlug } from './taxonomy'
 export type ProductFilters = {
   q?: string
   category?: string
-  /** Nhóm con (nhóm chính hoặc nhóm phụ alsoIn) */
+  /** Nhóm con (nhóm chính hoặc nhóm phụ alsoIn); gồm cả các nhóm con nằm dưới nhóm con này */
   sub?: string
   occasion?: string
   status?: 'active' | 'hidden'
@@ -24,7 +24,7 @@ export type ProductFilters = {
 }
 
 export async function listProducts(f: ProductFilters = {}) {
-  const { products } = await collections()
+  const { products, subcategories } = await collections()
   const filter: Filter<ProductDoc> = {}
   const re = viRegex(f.q)
   if (re) {
@@ -32,7 +32,11 @@ export async function listProducts(f: ProductFilters = {}) {
   }
   const and: Filter<ProductDoc>[] = []
   if (f.category) and.push({ $or: [{ category: f.category }, { 'alsoIn.category': f.category }] })
-  if (f.sub) and.push({ $or: [{ sub: f.sub }, { 'alsoIn.sub': f.sub }] })
+  if (f.sub) {
+    const children = await subcategories.find({ parent: f.sub }, { projection: { slug: 1 } }).toArray()
+    const subs = [f.sub, ...children.map((c) => c.slug)]
+    and.push({ $or: [{ sub: { $in: subs } }, { 'alsoIn.sub': { $in: subs } }] })
+  }
   if (and.length) filter.$and = and
   if (f.occasion) filter.occasions = f.occasion
   if (f.status === 'active') filter.active = true
@@ -91,15 +95,16 @@ async function validate(data: ReturnType<typeof parseProduct>) {
   await assertMediaExist(data.images, 'images')
 }
 
-/** Nhóm Quà tặng: gói (nhóm con) tự xếp theo giá – REQUIREMENTS mục 5 + 14.13. Chưa có giá → giữ lựa chọn của quản trị. */
-export function applyGiftPackage<T extends { category: string; sub?: string; price: number | null; alsoIn: { category: string; sub?: string }[] }>(data: T): T {
-  const pkg = giftPackageFor(data.price)
-  if (!pkg) return data
-  return {
-    ...data,
-    sub: data.category === GIFT_CATEGORY ? pkg : data.sub,
-    alsoIn: data.alsoIn.map((m) => (m.category === GIFT_CATEGORY ? { ...m, sub: pkg } : m)),
-  }
+/**
+ * Nhóm Quà tặng (REQUIREMENTS mục 5 + 14.13): gói (`goi`) tự tính theo giá khi sản phẩm thuộc Quà tặng
+ * (nhóm chính hoặc alsoIn), chưa có giá thì bỏ gói; người nhận (`recipients`) chỉ giữ cho sản phẩm Quà tặng.
+ * Không đụng tới nhóm con (loại quà do quản trị chọn).
+ */
+export function applyGiftPackage<T extends { category: string; price: number | null; alsoIn: { category: string }[]; recipients?: string[] }>(
+  data: T,
+): T & { goi?: GiftPackageSlug } {
+  const gift = isGiftProduct(data)
+  return { ...data, goi: gift ? giftPackageFor(data.price) : undefined, recipients: gift ? data.recipients : [] }
 }
 
 const parseProduct = (input: unknown) => applyGiftPackage(parse(productSchema, input))
@@ -110,12 +115,13 @@ const toDoc = (data: ReturnType<typeof parseProduct>) => {
     ...rest,
     certs: [...new Set(rest.certs)],
     occasions: [...new Set(rest.occasions)],
+    recipients: rest.recipients.length ? rest.recipients : undefined,
     alsoIn: rest.alsoIn.map((m) => (m.sub ? { category: m.category, sub: m.sub } : { category: m.category })),
   }
 }
 
 /** Trường tùy chọn để trống → $unset (không lưu null/undefined) */
-const OPTIONAL = ['sub', 'imageFocus', 'imageZoom', 'origin', 'originNote'] as const
+const OPTIONAL = ['sub', 'imageFocus', 'imageZoom', 'origin', 'originNote', 'goi', 'recipients'] as const
 const splitUnset = (doc: Record<string, unknown>) => {
   const set: Record<string, unknown> = {}
   const unset: Record<string, ''> = {}

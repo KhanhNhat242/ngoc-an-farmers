@@ -35,13 +35,13 @@ export const POLICY = {
   paymentMethods: ['Tiền mặt', 'Chuyển khoản ngân hàng', 'Ví MoMo', 'Ví ZaloPay', 'Quẹt thẻ tại cửa hàng'],
 } as const
 
-/** Route trang Chính sách bán hàng (F10): trang tổng; mỗi mục là 1 trang riêng /chinh-sach-ban-hang/<mã mục> */
+/** Route trang Chính sách bán hàng (F10): 1 trang gồm mọi mục; mỗi mục là 1 neo #<mã mục> trên trang */
 export const POLICY_PATH = '/chinh-sach-ban-hang'
-export const policySectionHref = (id: string) => `${POLICY_PATH}/${id}`
+export const policySectionHref = (id: string) => `${POLICY_PATH}#${id}`
 
 /**
- * Cột "Chính sách" ở footer: mỗi link tới trang riêng của mục tương ứng (REQUIREMENTS mục 14, F10).
- * Mã mục (giao-hang, doi-tra…) đặt trong CMS; đổi/xóa mã mục thì link về trang tổng (không 404).
+ * Cột "Chính sách" ở footer: mỗi link tới neo của mục tương ứng trên trang /chinh-sach-ban-hang (REQUIREMENTS mục 14, F10).
+ * Mã mục (giao-hang, doi-tra…) đặt trong CMS; đổi/xóa mã mục thì link vẫn mở trang Chính sách (đầu trang).
  */
 export const POLICY_LINKS: { label: string; href: string }[] = [
   { label: 'Chính sách bán hàng', href: POLICY_PATH },
@@ -51,6 +51,6 @@ export const POLICY_LINKS: { label: string; href: string }[] = [
   { label: 'Chính sách giá', href: policySectionHref('gia-ban') }, // 14.4
   { label: 'Chính sách thanh toán', href: policySectionHref('thanh-toan') }, // 14.6
   { label: 'Chính sách đổi trả', href: policySectionHref('doi-tra') }, // 14.7
-  { label: 'Giải quyết khiếu nại', href: `${policySectionHref('doi-tra')}#khieu-nai` }, // 14.7 (thời hạn khiếu nại), 14.10 (phản hồi)
+  { label: 'Giải quyết khiếu nại', href: policySectionHref('khieu-nai') }, // 14.7 (thời hạn khiếu nại), 14.10 (phản hồi)
   { label: 'Chính sách bảo mật', href: policySectionHref('bao-mat') }, // 14.10
 ]

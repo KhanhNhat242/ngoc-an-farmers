@@ -2,7 +2,7 @@
  * Nhập sản phẩm Quà tặng từ seed/gift-products.json (ảnh + giá khách gom từ các shop khác, 12/12/2026 – REQUIREMENTS mục 13).
  * Chạy: npm run import:qua-tang   (đọc be/.env; ảnh lấy từ ../fe/public, tải lên Cloudinary nếu đã cấu hình)
  * Upsert theo slug → chạy lại không tạo bản trùng; ảnh đã tải (theo đường dẫn gốc) không tải lại.
- * Gói quà (nhóm con) tự xếp theo giá trong services/products.ts.
+ * Loại quà (nhóm con) + người nhận theo gợi ý lib/giftClassify.ts; gói quà (`goi`) tự tính theo giá trong services/products.ts.
  * TODO(xac-nhan): ảnh của shop khác, chưa có giấy phép; giá là giá shop nguồn – thay bằng ảnh, giá thật của Ngọc An.
  */
 import fs from 'fs'
@@ -13,6 +13,7 @@ import { revalidateFe } from '@/lib/revalidate'
 import type { Actor } from '@/lib/auth/permissions'
 import { uploadMedia } from '@/services/media'
 import { upsertProductBySlug } from '@/services/products'
+import { classifyGiftType, suggestRecipients } from '@/lib/giftClassify'
 
 type GiftItem = {
   slug: string
@@ -40,6 +41,8 @@ try {
       slug: it.slug,
       name: it.name,
       category: 'qua-tang',
+      sub: classifyGiftType(it).sub,
+      recipients: suggestRecipients(it),
       occasions: it.occasions,
       price: it.price,
       unit: it.unit,

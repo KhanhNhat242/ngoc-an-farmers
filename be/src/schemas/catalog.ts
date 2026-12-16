@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { CATEGORY_ICONS, CERTS, ORIGINS, SLOGANS, values } from '@/lib/options'
+import { GIFT_RECIPIENT_IDS } from '@/lib/shared'
 import { objectIdString, optionalText, requiredText, slugString } from './common'
 
 const order = z.coerce.number({ error: 'Nhập số' }).int('Nhập số nguyên').min(0).max(9999)
@@ -17,6 +18,8 @@ export const subcategorySchema = z.object({
   slug: slugString.optional().or(z.literal('')).transform((v) => v || undefined),
   name: requiredText(80, 'Vui lòng nhập tên nhóm con'),
   category: z.string().min(1, 'Chọn nhóm'),
+  /** Nhóm con cha (cùng nhóm, chỉ 1 cấp) – vd. Mâm dâng lễ thuộc Hoa & trái cây */
+  parent: slugString.optional().or(z.literal('')).transform((v) => v || undefined),
   order,
 })
 
@@ -59,6 +62,12 @@ export const productSchema = z.object({
     .transform((v) => v || undefined),
   ocopCertified: z.boolean().default(false),
   certs: z.array(z.enum(values(CERTS))).default([]),
+  /** Dành tặng (chỉ giữ khi sản phẩm thuộc Quà tặng – services/products.ts) */
+  recipients: z
+    .array(z.enum(GIFT_RECIPIENT_IDS, { error: 'Người nhận không hợp lệ' }))
+    .max(GIFT_RECIPIENT_IDS.length)
+    .default([])
+    .transform((v) => [...new Set(v)]),
   certSample: z.boolean().default(false),
   homemade: z.boolean().default(false),
   featured: z.boolean().default(false),

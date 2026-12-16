@@ -1,5 +1,4 @@
-import { GIFT_CATEGORY } from './giftPackages'
-import type { Product } from '@/types'
+import { isGiftProduct } from './giftPackages'
 
 /**
  * Nâng cấp quà tặng khách chọn thêm ở trang chi tiết (REQUIREMENTS 14.14, khách gửi 12/12/2026).
@@ -51,8 +50,7 @@ const byId = new Map(GIFT_ADDONS.map((a) => [a.id, a]))
 export const giftAddonById = (id: GiftAddonId) => byId.get(id)
 
 /** Sản phẩm thuộc Quà tặng (nhóm chính hoặc nhóm phụ) → có tùy chọn nâng cấp */
-export const isGiftProduct = (p: Pick<Product, 'category' | 'alsoIn'>) =>
-  p.category === GIFT_CATEGORY || !!p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
+export { isGiftProduct }
 
 /** Đơn giá 1 hạng mục theo các lựa chọn hiện tại (null = báo giá sau) */
 export function giftAddonUnitPrice(a: GiftAddon, picks: readonly GiftAddonPick[]) {

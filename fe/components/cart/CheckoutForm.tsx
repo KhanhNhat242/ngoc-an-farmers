@@ -348,7 +348,7 @@ function CheckoutFormInner({ onPlaced }: { onPlaced: (o: PlacedOrder) => void })
 
 function OrderSummary({ items, count, total }: { items: CartItem[]; count: number; total: number }) {
   return (
-    <aside className="card p-5 sm:p-6 lg:sticky lg:top-24" aria-label="Đơn hàng của bạn">
+    <aside className="card p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]" aria-label="Đơn hàng của bạn">
       <div className="flex items-baseline justify-between">
         <h2 className="font-display text-[1.25rem] font-semibold">Đơn hàng ({count})</h2>
         <Link href="/gio-hang" className="text-[0.875rem] font-semibold text-terracotta-deep hover:underline">
@@ -419,7 +419,7 @@ function OrderConfirmation({ order }: { order: PlacedOrder }) {
   }
 
   return (
-    <div ref={ref} className="mx-auto max-w-[64rem] scroll-mt-24">
+    <div ref={ref} className="mx-auto max-w-[64rem] scroll-mt-[calc(var(--header-h)+1.5rem)]">
       {/* Gọn trong 1 màn hình: desktop 2 cột (xác nhận + nút | món + thông tin giao) */}
       <div className="card grid overflow-hidden lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <div className="flex flex-col items-center justify-center bg-cream px-6 py-7 text-center sm:px-8">

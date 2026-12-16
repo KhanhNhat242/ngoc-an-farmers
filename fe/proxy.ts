@@ -56,9 +56,13 @@ export async function proxy(req: NextRequest) {
   if (root === 'san-pham' && a === 'nhom' && b !== undefined) {
     return CATEGORY_IDS.has(b) ? NextResponse.next() : notFound(req)
   }
+  // Chính sách là 1 trang (16/12): link cũ /chinh-sach-ban-hang/<mã mục> → neo #<mã mục>; mã sai → 404
   if (root === 'chinh-sach-ban-hang' && a) {
     const ids = await getPolicyIds()
-    if (ids && !ids.has(a)) return notFound(req)
+    if ((ids && !ids.has(a)) || b !== undefined) return notFound(req)
+    const to = new URL('/chinh-sach-ban-hang', req.url)
+    to.hash = a
+    return NextResponse.redirect(to, 308)
   }
   return NextResponse.next()
 }

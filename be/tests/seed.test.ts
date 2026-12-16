@@ -20,6 +20,17 @@ describe('Seed dữ liệu ban đầu', () => {
 
     const catalog = await publicCatalog()
     expect(catalog.products).toHaveLength(81)
+    // Quà tặng: 4 loại quà (Mâm dâng lễ nằm dưới Hoa & trái cây), không còn nhóm con gói
+    expect(catalog.categories.find((x) => x.id === 'qua-tang')?.subs).toEqual([
+      { id: 'qua-hoa-trai-cay', name: 'Hoa & trái cây' },
+      { id: 'qua-mam-dang-le', name: 'Mâm dâng lễ', parent: 'qua-hoa-trai-cay' },
+      { id: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng' },
+      { id: 'qua-cay-xanh', name: 'Cây xanh' },
+      { id: 'qua-cay-de-ban', name: 'Cây xanh để bàn', parent: 'qua-cay-xanh' },
+      { id: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', parent: 'qua-cay-xanh' },
+    ])
+    expect(catalog.products.filter((p) => p.category === 'qua-tang').every((p) => p.goi && p.sub?.startsWith('qua-'))).toBe(true)
+    expect(catalog.products.filter((p) => p.category === 'thuc-duong').every((p) => (p.price === null || p.goi) && p.alsoIn?.some((m) => m.sub === 'qua-thuc-duong'))).toBe(true)
     const hero = (await publicContent('home-hero')) as { cat: string; image: string }[]
     expect(hero.length).toBeGreaterThan(0)
     expect(hero[0].image).toMatch(/^http:\/\/localhost:3001\/media\//)

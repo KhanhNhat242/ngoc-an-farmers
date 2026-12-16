@@ -106,44 +106,44 @@
       "order": 2
     },
     {
-      "slug": "tra-ca-phe-ca-cao-sam",
-      "name": "Trà, cà phê, ca cao, sâm",
+      "slug": "hai-san-an-lien",
+      "name": "Hải sản ăn liền",
       "category": "thuc-duong",
       "order": 1
     },
     {
-      "slug": "bot-ngu-coc-hat",
-      "name": "Bột, ngũ cốc, các loại hạt",
+      "slug": "say-deo-mut",
+      "name": "Trái cây sấy dẻo",
       "category": "thuc-duong",
       "order": 2
     },
     {
-      "slug": "say-deo-mut",
-      "name": "Trái cây sấy dẻo, mứt",
+      "slug": "dinh-duong-dac-biet",
+      "name": "Bồi dưỡng sức khỏe",
       "category": "thuc-duong",
       "order": 3
     },
     {
-      "slug": "hai-san-an-lien",
-      "name": "Hải sản ăn liền",
+      "slug": "bot-ngu-coc-hat",
+      "name": "Các loại ngũ cốc, bột ngũ cốc, hạt, bánh hạt",
       "category": "thuc-duong",
       "order": 4
     },
     {
-      "slug": "bo-ga-heo",
-      "name": "Bò, gà, heo",
+      "slug": "tra-ca-phe-ca-cao-sam",
+      "name": "Trà, cà phê, ca cao",
       "category": "thuc-duong",
       "order": 5
     },
     {
-      "slug": "dinh-duong-dac-biet",
-      "name": "Dinh dưỡng đặc biệt",
+      "slug": "san-pham-sinh-hoc",
+      "name": "Sản phẩm sinh học, an lành",
       "category": "thuc-duong",
       "order": 6
     },
     {
-      "slug": "san-pham-sinh-hoc",
-      "name": "Sản phẩm sinh học",
+      "slug": "san-pham-khac",
+      "name": "Sản phẩm khác",
       "category": "thuc-duong",
       "order": 7
     },
@@ -172,28 +172,43 @@
       "order": 4
     },
     {
-      "slug": "goi-tieu-chuan",
-      "name": "Gói tiêu chuẩn",
+      "slug": "qua-hoa-trai-cay",
+      "name": "Hoa & trái cây",
       "category": "qua-tang",
       "order": 1
     },
     {
-      "slug": "goi-pho-thong",
-      "name": "Gói phổ thông",
+      "slug": "qua-mam-dang-le",
+      "name": "Mâm dâng lễ",
       "category": "qua-tang",
+      "parent": "qua-hoa-trai-cay",
       "order": 2
     },
     {
-      "slug": "goi-cao-cap",
-      "name": "Gói cao cấp",
+      "slug": "qua-thuc-duong",
+      "name": "Sản phẩm thực dưỡng",
       "category": "qua-tang",
       "order": 3
     },
     {
-      "slug": "goi-vip",
-      "name": "Gói VIP",
+      "slug": "qua-cay-xanh",
+      "name": "Cây xanh",
       "category": "qua-tang",
       "order": 4
+    },
+    {
+      "slug": "qua-cay-de-ban",
+      "name": "Cây xanh để bàn",
+      "category": "qua-tang",
+      "order": 5,
+      "parent": "qua-cay-xanh"
+    },
+    {
+      "slug": "qua-cay-trong-phong",
+      "name": "Cây xanh trong phòng",
+      "category": "qua-tang",
+      "order": 6,
+      "parent": "qua-cay-xanh"
     }
   ],
   "occasions": [
@@ -554,6 +569,12 @@
       "name": "Cây phát tài búp sen",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-de-ban"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -576,6 +597,12 @@
       "name": "Cây phát tài búp sen thủy sinh 5 ngọn",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-de-ban"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -598,6 +625,12 @@
       "name": "Cây hồng lộc",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-trong-phong"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -620,6 +653,12 @@
       "name": "Cây kim tiền",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-de-ban"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -643,6 +682,12 @@
       "name": "Cây kim tiền (bụi lớn, đặt sàn)",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-trong-phong"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -665,6 +710,12 @@
       "name": "Cây hạnh phúc",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-trong-phong"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -687,6 +738,12 @@
       "name": "Cây hạnh phúc 2 tầng",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-trong-phong"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -709,6 +766,12 @@
       "name": "Cây sống đời",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-de-ban"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -731,6 +794,12 @@
       "name": "Chậu sen đá",
       "category": "dung-cu-trong-cay",
       "sub": "cay-xanh",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-cay-de-ban"
+        }
+      ],
       "occasions": [
         "chuc-mung"
       ],
@@ -753,6 +822,12 @@
       "name": "Trà thảo mộc Hồng Sâm",
       "category": "thuc-duong",
       "sub": "tra-ca-phe-ca-cao-sam",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 90000,
       "unit": "túi 500 g",
@@ -774,6 +849,12 @@
       "name": "Bột cacao Đắk Lắk nguyên chất",
       "category": "thuc-duong",
       "sub": "tra-ca-phe-ca-cao-sam",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 247500,
       "unit": "túi",
@@ -796,6 +877,12 @@
       "name": "Hạt điều rang muối nguyên hạt",
       "category": "thuc-duong",
       "sub": "bot-ngu-coc-hat",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 134000,
       "unit": "hộp",
@@ -818,6 +905,12 @@
       "name": "Bánh biscotti mix hạt",
       "category": "thuc-duong",
       "sub": "bot-ngu-coc-hat",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 157000,
       "unit": "hộp 150 g",
@@ -838,6 +931,12 @@
       "name": "Trái cây sấy dẻo mix 12 loại",
       "category": "thuc-duong",
       "sub": "say-deo-mut",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 155999,
       "unit": "túi",
@@ -858,6 +957,12 @@
       "name": "Xoài sấy dẻo",
       "category": "thuc-duong",
       "sub": "say-deo-mut",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 125000,
       "unit": "hũ 180 g",
@@ -879,7 +984,7 @@
       "slug": "hop-mut-tet-5-loai-vi-saffron",
       "name": "Hộp mứt Tết 5 loại vị saffron",
       "category": "qua-tang",
-      "sub": "goi-tieu-chuan",
+      "sub": "qua-thuc-duong",
       "occasions": [],
       "price": 390000,
       "unit": "hộp",
@@ -900,7 +1005,13 @@
       "slug": "kho-heo-chay-toi",
       "name": "Khô heo cháy tỏi",
       "category": "thuc-duong",
-      "sub": "bo-ga-heo",
+      "sub": "san-pham-khac",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 89999,
       "unit": "hũ",
@@ -920,7 +1031,13 @@
       "slug": "combo-rong-bien-da-heo-com-chay",
       "name": "Combo rong biển, da heo, cơm cháy",
       "category": "thuc-duong",
-      "sub": "bo-ga-heo",
+      "sub": "san-pham-khac",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 135000,
       "unit": "combo 3 hộp",
@@ -941,6 +1058,12 @@
       "name": "Yến chưng nhân sâm",
       "category": "thuc-duong",
       "sub": "dinh-duong-dac-biet",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 319000,
       "unit": "combo 6 hũ",
@@ -961,6 +1084,12 @@
       "name": "Mật ong rừng Tây Nguyên",
       "category": "thuc-duong",
       "sub": "dinh-duong-dac-biet",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 348000,
       "unit": "chai 500 ml",
@@ -983,6 +1112,12 @@
       "name": "Tinh dầu tràm Huế",
       "category": "thuc-duong",
       "sub": "san-pham-sinh-hoc",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": 126000,
       "unit": "chai 100 ml",
@@ -1004,6 +1139,12 @@
       "name": "Nụ trầm hương",
       "category": "thuc-duong",
       "sub": "san-pham-sinh-hoc",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [
         "cung-le"
       ],
@@ -1324,7 +1465,7 @@
       "sub": "nhap-khau",
       "occasions": [],
       "price": 280000,
-      "unit": "chùm",
+      "unit": "kg",
       "images": [
         {
           "src": "/images/photos/fruit-fresh.webp",
@@ -1447,10 +1588,15 @@
       "slug": "gio-trai-cay-qua-bieu",
       "name": "Giỏ trái cây quà biếu",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "sinh-nhat",
         "chuc-mung"
+      ],
+      "recipients": [
+        "ban-be",
+        "nguoi-than",
+        "doi-tac"
       ],
       "price": 850000,
       "unit": "giỏ",
@@ -1471,9 +1617,12 @@
       "slug": "bo-3-hop-go-trai-cay",
       "name": "Bộ 3 hộp gỗ trái cây",
       "category": "qua-tang",
-      "sub": "goi-tieu-chuan",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "chuc-mung"
+      ],
+      "recipients": [
+        "doi-tac"
       ],
       "price": 300000,
       "unit": "bộ",
@@ -1493,10 +1642,14 @@
       "slug": "hop-qua-trai-cay-no-do",
       "name": "Hộp quà trái cây Nơ Đỏ",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "sinh-nhat",
         "14-2"
+      ],
+      "recipients": [
+        "ban-be",
+        "nguoi-than"
       ],
       "price": 550000,
       "unit": "hộp",
@@ -1516,10 +1669,13 @@
       "slug": "khay-qua-trai-cay-sum-vay",
       "name": "Khay quà trái cây Sum Vầy",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "chuc-mung",
         "cung-le"
+      ],
+      "recipients": [
+        "doi-tac"
       ],
       "price": 650000,
       "unit": "khay",
@@ -1539,10 +1695,14 @@
       "slug": "khay-qua-dau-nho-tao",
       "name": "Khay quà dâu nho táo",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "sinh-nhat",
         "8-3"
+      ],
+      "recipients": [
+        "ban-be",
+        "nguoi-than"
       ],
       "price": 650000,
       "unit": "khay",
@@ -1562,10 +1722,14 @@
       "slug": "khay-qua-nho-xanh-that-no",
       "name": "Khay quà nho xanh thắt nơ",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "chuc-mung",
         "20-11"
+      ],
+      "recipients": [
+        "thay-co",
+        "doi-tac"
       ],
       "price": 1000000,
       "unit": "khay",
@@ -1748,11 +1912,16 @@
       "slug": "gio-trai-cay-sum-vay",
       "name": "Giỏ trái cây Sum Vầy",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "sinh-nhat",
         "chuc-mung",
         "cung-le"
+      ],
+      "recipients": [
+        "ban-be",
+        "nguoi-than",
+        "doi-tac"
       ],
       "price": 650000,
       "unit": "giỏ",
@@ -1775,9 +1944,13 @@
       "slug": "set-trai-cay-sinh-nhat",
       "name": "Set trái cây sinh nhật Ngọt Ngào",
       "category": "qua-tang",
-      "sub": "goi-tieu-chuan",
+      "sub": "qua-hoa-trai-cay",
       "occasions": [
         "sinh-nhat"
+      ],
+      "recipients": [
+        "ban-be",
+        "nguoi-than"
       ],
       "price": 420000,
       "unit": "set",
@@ -1799,6 +1972,12 @@
       "slug": "mat-ong-hoa-ca-phe",
       "name": "Mật ong hoa cà phê",
       "category": "thuc-duong",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [
         "chuc-mung",
         "20-11"
@@ -1828,6 +2007,12 @@
       "slug": "hat-dieu-rang-muoi",
       "name": "Hạt điều rang muối",
       "category": "thuc-duong",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [
         "chuc-mung",
         "sinh-nhat"
@@ -1857,6 +2042,12 @@
       "slug": "thanh-long-ruot-trang-xuat-khau",
       "name": "Thanh long ruột trắng chuẩn xuất khẩu",
       "category": "thuc-duong",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": null,
       "unit": "kg",
@@ -1882,6 +2073,12 @@
       "slug": "nhan-xuong-vietgap",
       "name": "Nhãn xuồng canh tác VietGAP",
       "category": "thuc-duong",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": null,
       "unit": "kg",
@@ -1906,6 +2103,12 @@
       "slug": "chuoi-gia-phat-thai-thap",
       "name": "Chuối già vùng trồng phát thải thấp",
       "category": "thuc-duong",
+      "alsoIn": [
+        {
+          "category": "qua-tang",
+          "sub": "qua-thuc-duong"
+        }
+      ],
       "occasions": [],
       "price": null,
       "unit": "nải",
@@ -1930,7 +2133,7 @@
       "slug": "mam-ngu-qua-binh-an",
       "name": "Mâm ngũ quả Bình An",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-mam-dang-le",
       "occasions": [
         "cung-le",
         "dam-gio"
@@ -1956,11 +2159,17 @@
       "slug": "hop-qua-nong-san-viet",
       "name": "Hộp quà Nông Sản Việt",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-thuc-duong",
       "occasions": [
         "chuc-mung",
         "sinh-nhat",
         "20-11"
+      ],
+      "recipients": [
+        "ban-be",
+        "nguoi-than",
+        "thay-co",
+        "doi-tac"
       ],
       "price": 690000,
       "unit": "hộp",
@@ -1983,7 +2192,7 @@
       "slug": "mam-le-hoa-trai-cay-thanh-kinh",
       "name": "Mâm lễ hoa – trái cây Thành Kính",
       "category": "qua-tang",
-      "sub": "goi-pho-thong",
+      "sub": "qua-mam-dang-le",
       "occasions": [
         "dam-gio",
         "cung-le"
@@ -2078,7 +2287,7 @@
       "titleLine1": "Vào Ngọc An - ",
       "titleLine2": "chạm Bình An",
       "subtitle": "Trao gửi yêu thương – đong đầy Bình An",
-      "description": "Hoa tuyển chọn, nhập mới mỗi ngày. Bó hoa, hoa để bàn, hoa chúc mừng và hoa cúng lễ được cắm theo từng dịp, mẫu thực tế giống 80–90% ảnh.",
+      "description": "Hoa tuyển chọn, nhập mới mỗi ngày. Bó hoa, hoa để bàn, hoa chúc mừng và hoa cúng lễ được cắm theo từng dịp.",
       "cta": "Xem hoa tươi",
       "alt": "Bó hoa tươi nhiều màu được gói sẵn để làm quà tặng"
     },
@@ -2087,7 +2296,7 @@
       "tab": "Trái cây",
       "titleLine1": "Trái cây tươi",
       "titleLine2": "",
-      "subtitle": "Vị lành tự nhiên – tươi mới mỗi ngày",
+      "subtitle": "Vị lành tự nhiên – ưu tiên trái cây Việt",
       "description": "Ưu tiên trái cây Việt chất lượng cao: hàng xuất khẩu, hữu cơ, canh tác sạch đạt VietGAP/GlobalGAP. Bổ sung một số loại nhập khẩu chính ngạch.",
       "cta": "Xem trái cây",
       "alt": "Trái cây Việt tươi chín mọng bày trên bàn gỗ"
@@ -2097,8 +2306,8 @@
       "tab": "Thực dưỡng",
       "titleLine1": "Sản phẩm",
       "titleLine2": "thực dưỡng",
-      "subtitle": "Thực dưỡng · Eat clean · Nông sản Việt",
-      "description": "Gạo lứt đỏ, mật ong hoa cà phê, hạt điều rang muối, trà Thái Nguyên cho bữa ăn lành mỗi ngày.",
+      "subtitle": "Chọn lọc kỹ càng – chìa khóa vàng cho sức khỏe",
+      "description": "Được tuyển lựa từ các sản phẩm có nguồn gốc rõ ràng, đặc trưng vùng miền, đạt chuẩn xuất khẩu, chất lượng cao.",
       "cta": "Xem sản phẩm thực dưỡng",
       "alt": "Nông sản dinh dưỡng: gạo lứt, hạt và mật ong đựng trong lọ thủy tinh"
     },
@@ -2107,8 +2316,8 @@
       "tab": "Quà tặng",
       "titleLine1": "Quà tặng",
       "titleLine2": "trọn ý",
-      "subtitle": "Gửi trọn yêu thương – thay lời muốn nói",
-      "description": "Giỏ quà trái cây, hoa kết hợp trái cây, hộp quà thực dưỡng và mâm lễ hoa – trái cây, chuẩn bị theo từng dịp.",
+      "subtitle": "Thay lời muốn nói – tâm an thành kính",
+      "description": "Quà tặng được thiết kế từ sản phẩm của Ngọc An Farmers Market dành tặng bạn bè, người thân, đặc biệt là giỏ hoa kết hợp trái cây, mâm dâng lễ.",
       "cta": "Xem quà tặng",
       "image": {
         "src": "/images/photos/gift-box.webp",
@@ -2121,8 +2330,8 @@
       "tab": "Nhà Ngọc An",
       "titleLine1": "Sản phẩm",
       "titleLine2": "nhà Ngọc An",
-      "subtitle": "Ngọc An chọn giới thiệu",
-      "description": "Những món Ngọc An chọn giới thiệu, như gạo ST25 thơm dẻo và tỏi đen lên men.",
+      "subtitle": "Sản phẩm nhà làm – nói không với chất bảo quản",
+      "description": "Yaourt, rau câu, nước ép rau củ quả, bánh nhà làm… phần lớn từ các nguyên liệu sạch, hữu cơ được gieo trồng từ vườn nhà Ngọc An.",
       "cta": "Xem sản phẩm nhà Ngọc An",
       "alt": "Gạo trắng trong bát gỗ, muỗng gỗ rót gạo, bên cạnh bông lúa chín"
     },
@@ -2132,7 +2341,7 @@
       "titleLine1": "Cây xanh – dụng cụ",
       "titleLine2": "đất trồng",
       "subtitle": "Khơi nguồn sinh khí – đong đầy tài lộc",
-      "description": "Cây phong thủy, cây để bàn cùng phân bón, chậu, đất trồng và giá thể để tự tay chăm một góc xanh.",
+      "description": "Vạn lộc phát, kim tiền, kim ngân, hạnh phúc… được lựa chọn phù hợp phong thủy, dùng để bàn làm việc, làm quà tặng…",
       "cta": "Xem cây xanh & dụng cụ",
       "image": {
         "src": "/images/hero/hero-banner-5.webp",

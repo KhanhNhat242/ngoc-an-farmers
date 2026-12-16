@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import { getPreviewContent } from '@/lib/cms'
 import Hero from '@/components/home/Hero'
 import { AboutView } from '@/components/about/AboutView'
-import { PolicySectionView } from '@/components/policy/PolicyView'
+import { PolicyView } from '@/components/policy/PolicyView'
 import { EditBridge } from '@/components/cms/EditBridge'
 
 /**
@@ -63,16 +63,8 @@ async function Preview({ params, searchParams }: Pick<PageProps<'/xem-truoc/[tra
   } else {
     const r = await getPreviewContent(slug, token)
     if (!r.ok) return <Message text={r.message} />
-    // ?i=<vị trí mục>: trang của mục đó (không có trang tổng); thiếu/sai → mục đầu tiên
-    const i = Number(one(sp.i))
-    const index = Number.isInteger(i) && r.data.sections[i] ? i : 0
-    if (!r.data.sections[index]) return <Message text="Trang Chính sách chưa có mục nào. Thêm mục ở bảng Mục lục bên trái." />
-    // Vẽ sẵn mọi mục (ẩn các mục khác): đổi mục trong CMS chỉ bật/tắt ngay trong khung, không phải gọi lại máy chủ
-    view = r.data.sections.map((_, k) => (
-      <div key={k} data-cms-page={k} hidden={k !== index}>
-        <PolicySectionView content={r.data} index={k} edit />
-      </div>
-    ))
+    // Cả trang Chính sách (1 trang gồm mọi mục, 16/12): bấm mục lục trong khung = cuộn tới mục đó
+    view = <PolicyView content={r.data} edit />
   }
   return (
     <>

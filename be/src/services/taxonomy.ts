@@ -59,14 +59,38 @@ async function uniqueSlug(coll: 'subcategories' | 'occasions' | 'products', want
 }
 export { uniqueSlug }
 
+/**
+ * Nhóm con cha: cùng nhóm, chỉ 1 cấp (cha không có cha; nhóm con đang có nhóm con thì không được có cha).
+ * `self` = slug nhóm con đang sửa (bỏ trống khi tạo mới).
+ */
+async function assertParent(category: string, parent: string | undefined, self?: string) {
+  if (!parent) return
+  const { subcategories } = await collections()
+  const bad = (msg: string) => new AppError(msg, 400, { parent: msg })
+  if (parent === self) throw bad('Nhóm con không thể là cha của chính nó')
+  const p = await subcategories.findOne({ slug: parent })
+  if (!p || p.category !== category) throw bad('Nhóm con cha phải thuộc cùng nhóm')
+  if (p.parent) throw bad('Chỉ chia 1 cấp: nhóm con cha không được nằm dưới nhóm con khác')
+  if (self && (await subcategories.countDocuments({ parent: self }))) throw bad('Nhóm con này đang có nhóm con bên dưới nên không đặt nhóm cha được')
+}
+
 export async function createSubcategory(actor: Actor, input: unknown) {
   assertCan(actor, 'subcategory.write')
   const data = parse(subcategorySchema, input)
   await assertCategory(data.category)
+  await assertParent(data.category, data.parent)
   const { subcategories } = await collections()
   const slug = data.slug ?? (await uniqueSlug('subcategories', slugify(data.name)))
   try {
-    await subcategories.insertOne({ _id: new ObjectId(), slug, name: data.name, category: data.category, order: data.order, updatedAt: new Date() })
+    await subcategories.insertOne({
+      _id: new ObjectId(),
+      slug,
+      name: data.name,
+      category: data.category,
+      ...(data.parent ? { parent: data.parent } : {}),
+      order: data.order,
+      updatedAt: new Date(),
+    })
   } catch (err) {
     if (isDuplicateKey(err)) throw new AppError('Slug đã được dùng.', 409, { slug: 'Slug đã được dùng' })
     throw err
@@ -75,19 +99,24 @@ export async function createSubcategory(actor: Actor, input: unknown) {
   return slug
 }
 
-/** Đổi tên, thứ tự. Slug và nhóm cha khóa sau khi tạo (sản phẩm tham chiếu theo slug). */
+/** Đổi tên, thứ tự, nhóm con cha. Slug và nhóm khóa sau khi tạo (sản phẩm tham chiếu theo slug). */
 export async function updateSubcategory(actor: Actor, slug: string, input: unknown) {
   assertCan(actor, 'subcategory.write')
   const data = parse(subcategorySchema.omit({ slug: true, category: true }), input)
   const { subcategories } = await collections()
-  const r = await subcategories.updateOne({ slug }, { $set: { name: data.name, order: data.order, updatedAt: new Date() } })
-  if (!r.matchedCount) throw notFound('Nhóm con')
+  const cur = await subcategories.findOne({ slug })
+  if (!cur) throw notFound('Nhóm con')
+  await assertParent(cur.category, data.parent, slug)
+  const set = { name: data.name, order: data.order, updatedAt: new Date() }
+  await subcategories.updateOne({ slug }, data.parent ? { $set: { ...set, parent: data.parent } } : { $set: set, $unset: { parent: '' } })
   await revalidateFe('catalog')
 }
 
 export async function deleteSubcategory(actor: Actor, slug: string) {
   assertCan(actor, 'subcategory.write')
   const { subcategories, products } = await collections()
+  const children = await subcategories.countDocuments({ parent: slug })
+  if (children) throw new AppError(`Còn ${children} nhóm con nằm dưới nhóm con này. Chuyển hoặc xóa các nhóm con đó trước.`, 409)
   const used = await products.countDocuments({ $or: [{ sub: slug }, { 'alsoIn.sub': slug }] })
   if (used) throw new AppError(`Còn ${used} sản phẩm thuộc nhóm con này. Chuyển các sản phẩm đó sang nhóm con khác trước khi xóa.`, 409)
   const r = await subcategories.deleteOne({ slug })

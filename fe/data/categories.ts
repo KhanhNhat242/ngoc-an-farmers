@@ -1,6 +1,5 @@
 import type { Category, CategoryId, SubcategoryId } from '@/types'
 import { categoryRef } from '@/config/demo'
-import { GIFT_PACKAGES } from '@/config/giftPackages'
 
 /** Đúng 6 nhóm, đúng thứ tự theo REQUIREMENTS mục 5 (chốt lại 09/12/2026) – không thêm/bớt/gộp. */
 const baseCategories: Category[] = [
@@ -36,15 +35,15 @@ const baseCategories: Category[] = [
     slogan: 'ocop',
     image: '/images/photos/nutrition.webp',
     icon: 'nutrition',
-    // 7 nhóm con của nhóm Thực phẩm dinh dưỡng cũ (gộp 09/12); món chứng nhận không gắn nhóm con
+    // 7 nhóm con, thứ tự khách chốt 16/12/2026 ("Sản phẩm khác" = món ngoài 6 nhóm kia); món chứng nhận không gắn nhóm con
     subs: [
-      { id: 'tra-ca-phe-ca-cao-sam', name: 'Trà, cà phê, ca cao, sâm' },
-      { id: 'bot-ngu-coc-hat', name: 'Bột, ngũ cốc, các loại hạt' },
-      { id: 'say-deo-mut', name: 'Trái cây sấy dẻo, mứt' },
       { id: 'hai-san-an-lien', name: 'Hải sản ăn liền' },
-      { id: 'bo-ga-heo', name: 'Bò, gà, heo' },
-      { id: 'dinh-duong-dac-biet', name: 'Dinh dưỡng đặc biệt' },
-      { id: 'san-pham-sinh-hoc', name: 'Sản phẩm sinh học' },
+      { id: 'say-deo-mut', name: 'Trái cây sấy dẻo' },
+      { id: 'dinh-duong-dac-biet', name: 'Bồi dưỡng sức khỏe' },
+      { id: 'bot-ngu-coc-hat', name: 'Các loại ngũ cốc, bột ngũ cốc, hạt, bánh hạt' },
+      { id: 'tra-ca-phe-ca-cao-sam', name: 'Trà, cà phê, ca cao' },
+      { id: 'san-pham-sinh-hoc', name: 'Sản phẩm sinh học, an lành' },
+      { id: 'san-pham-khac', name: 'Sản phẩm khác' },
     ],
   },
   {
@@ -54,9 +53,15 @@ const baseCategories: Category[] = [
     slogan: 'leNghi',
     image: '/images/photos/mam-ngu-qua.webp',
     icon: 'gifts',
+    // Loại quà (khách yêu cầu 16/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts),
+    // người nhận là `recipients` (config/giftRecipients.ts). Thực dưỡng, cây xanh vào đây qua alsoIn (data/products.ts).
     subs: [
-      // Khách chốt 11/12: 4 gói theo giá; sản phẩm tự xếp gói (config/giftPackages.ts, data/products.ts)
-      ...GIFT_PACKAGES.map((g) => ({ id: g.id, name: g.name })),
+      { id: 'qua-hoa-trai-cay', name: 'Hoa & trái cây' },
+      { id: 'qua-mam-dang-le', name: 'Mâm dâng lễ', parent: 'qua-hoa-trai-cay' },
+      { id: 'qua-thuc-duong', name: 'Sản phẩm thực dưỡng' },
+      { id: 'qua-cay-xanh', name: 'Cây xanh' },
+      { id: 'qua-cay-de-ban', name: 'Cây xanh để bàn', parent: 'qua-cay-xanh' },
+      { id: 'qua-cay-trong-phong', name: 'Cây xanh trong phòng', parent: 'qua-cay-xanh' },
     ],
   },
   {
@@ -103,7 +108,7 @@ export const isCategoryId = (v: string | null | undefined): v is CategoryId =>
 /** Nhóm con → nhóm cha + tên */
 export const subcategoryById = Object.fromEntries(
   categories.flatMap((c) => (c.subs ?? []).map((s) => [s.id, { ...s, category: c.id }])),
-) as Record<SubcategoryId, { id: SubcategoryId; name: string; category: CategoryId }>
+) as Record<SubcategoryId, { id: SubcategoryId; name: string; parent?: SubcategoryId; category: CategoryId }>
 
 export const isSubcategoryId = (v: string | null | undefined): v is SubcategoryId =>
   !!v && v in subcategoryById

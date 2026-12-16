@@ -105,7 +105,7 @@ export const policySchema = z.object({
       }),
     )
     .max(30)
-    // Mã mục là đường dẫn trang riêng của mục trên web (/chinh-sach-ban-hang/<mã mục>) → không được trùng
+    // Mã mục là neo của mục trên trang web (/chinh-sach-ban-hang#<mã mục>) → không được trùng
     .superRefine((sections, ctx) => {
       const seen = new Set<string>()
       sections.forEach((s, i) => {

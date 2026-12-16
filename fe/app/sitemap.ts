@@ -1,16 +1,16 @@
 import type { MetadataRoute } from 'next'
-import { getCatalog, getPolicyContent } from '@/lib/cms'
-import { policySectionHref } from '@/config/policy'
+import { getCatalog } from '@/lib/cms'
+import { POLICY_PATH } from '@/config/policy'
 import { siteUrl } from '@/lib/seo'
 import { categoryHref } from '@/lib/productFilters'
 
 /**
- * sitemap.xml – trang chủ, danh sách sản phẩm (+ từng nhóm), mọi sản phẩm đang bán, Giới thiệu, Liên hệ, từng mục Chính sách.
+ * sitemap.xml – trang chủ, danh sách sản phẩm (+ từng nhóm), mọi sản phẩm đang bán, Giới thiệu, Liên hệ, Chính sách.
  * Không đưa giỏ hàng, đặt hàng, xem trước, quản trị (đã chặn ở robots.txt).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl()
-  const [{ categories, products }, { sections }] = await Promise.all([getCatalog(), getPolicyContent()])
+  const { categories, products } = await getCatalog()
   const url = (path: string) => `${base}${path}`
 
   return [
@@ -29,10 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: url('/gioi-thieu'), changeFrequency: 'monthly', priority: 0.6 },
     { url: url('/lien-he'), changeFrequency: 'monthly', priority: 0.6 },
-    ...sections.map((s) => ({
-      url: url(policySectionHref(s.id)),
-      changeFrequency: 'monthly' as const,
-      priority: 0.4,
-    })),
+    { url: url(POLICY_PATH), changeFrequency: 'monthly', priority: 0.4 },
   ]
 }

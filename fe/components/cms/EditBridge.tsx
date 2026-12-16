@@ -25,7 +25,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
  * - Sau mỗi lần chuyển trang gửi { type: 'cms:at', value: <location.search> } để CMS kiểm tra khung đã hiện đúng mục chưa.
  * - Nhận { type: 'cms:goto', query }: trang có sẵn các khối data-cms-page (xem trước Chính sách vẽ mọi mục) và query có i
  *   → chỉ đổi khối đang hiện (tức thì); không có thì → router.replace sang cùng trang với query mới (vd. i=<mục chính sách>), không tải lại cả trang.
- * - Chặn chuyển trang khi bấm link (giữ khung đứng yên trên trang đang sửa); link nội bộ thì gửi
+ * - Chặn chuyển trang khi bấm link (giữ khung đứng yên trên trang đang sửa); link neo (#…) thì cuộn tới phần tử đó trong khung; link nội bộ thì gửi
  *   { type: 'cms:navigate', path: <pathname> } để CMS tự mở trang sửa tương ứng (vd. mục chính sách khác).
  * Chỉ gửi/nhận tin với đúng trang cha và đúng origin của CMS. Không lưu gì ở đây – CMS lưu.
  */
@@ -309,6 +309,12 @@ export function EditBridge({ origin }: { origin: string }) {
       const a = t.closest('a')
       if (a) {
         e.preventDefault()
+        // Link neo trong trang (vd. mục lục Chính sách): cuộn tới mục ngay trong khung
+        const href = a.getAttribute('href') ?? ''
+        if (href.startsWith('#')) {
+          document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return
+        }
         const url = new URL(a.href, location.href)
         if (url.origin === location.origin) post({ type: 'cms:navigate', path: url.pathname })
       }

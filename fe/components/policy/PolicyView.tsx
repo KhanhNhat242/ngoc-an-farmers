@@ -3,28 +3,26 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import type { PolicyBlock, PolicyItem } from '@/config/policyContent'
 import type { PolicyContent } from '@/types/content'
-import { policySectionHref } from '@/config/policy'
 import { cmsText } from '@/lib/cmsEdit'
 import { siteConfig } from '@/config/site'
 import { cx, nb } from '@/lib/format'
 import { Section } from '@/components/common/Section'
 import { PolicyNav } from '@/components/policy/PolicyNav'
 import { EditGrip, EditOps, EditToolbar, EditTrash, type CmsOp } from '@/components/cms/EditOps'
-import { IconChevronLeft, IconChevronRight, IconPhone, IconZalo } from '@/components/common/Icons'
+import { IconPhone, IconZalo } from '@/components/common/Icons'
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 /**
  * F10 – Chính sách bán hàng (REQUIREMENTS mục 14), bố cục theo ảnh mẫu khách 08/12/2026: banner ảnh tối bo góc dưới, chữ giữa.
- * Không có trang tổng: /chinh-sach-ban-hang chuyển tới mục đầu tiên. Mỗi mục 1 trang /chinh-sach-ban-hang/<mã mục>
- * (PolicySectionView: mục lục bên trái, nội dung bên phải, mục trước/sau).
+ * 1 trang gồm mọi mục (khách yêu cầu 16/12/2026): mục lục dính bên trái (link neo #<mã mục>, tô mục đang đọc),
+ * nội dung các mục xếp liền nhau bên phải.
  * Nội dung sửa trong CMS; phải khớp REQUIREMENTS mục 14 (AGENTS §10). `edit`: trang xem trước của trình sửa trên giao diện.
  */
 
-/** plain: chữ thường, không phải trang hiện tại (vd. "Chính sách bán hàng" – không có trang tổng) */
-type Crumb = { label: string; href?: string; plain?: boolean }
+type Crumb = { label: string; href?: string }
 
-function PolicyBanner({ crumbs, title, titlePath, lead, leadPath, edit }: { crumbs: Crumb[]; title: string; titlePath: string; lead?: string; leadPath?: string; edit?: boolean }) {
+function PolicyBanner({ crumbs, title, lead, edit }: { crumbs: Crumb[]; title: string; lead: string; edit?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden rounded-b-[2rem] bg-earth-deep lg:rounded-b-[3rem]" aria-labelledby="policy-title">
       <Image src="/images/about/cua-hang-loi-di-quay.webp" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
@@ -39,8 +37,6 @@ function PolicyBanner({ crumbs, title, titlePath, lead, leadPath, edit }: { crum
                   <Link href={c.href} className="hover:text-ivory hover:underline">
                     {c.label}
                   </Link>
-                ) : c.plain ? (
-                  <span>{c.label}</span>
                 ) : (
                   <span aria-current="page" className="text-ivory">
                     {c.label}
@@ -50,11 +46,11 @@ function PolicyBanner({ crumbs, title, titlePath, lead, leadPath, edit }: { crum
             ))}
           </ol>
         </nav>
-        <h1 id="policy-title" className="hero-in mt-5 text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.1] text-ivory!" style={d(80)} {...cmsText(edit, titlePath)}>
+        <h1 id="policy-title" className="hero-in mt-5 text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.1] text-ivory!" style={d(80)} {...cmsText(edit, 'title')}>
           {nb(title)}
         </h1>
-        {lead !== undefined && (
-          <p className="hero-in mt-4 max-w-[38rem] text-[1.0625rem] leading-relaxed text-ivory/85" style={d(160)} {...cmsText(edit, leadPath ?? '')}>
+        {(lead || edit) && (
+          <p className="hero-in mt-4 max-w-[38rem] text-[1.0625rem] leading-relaxed text-ivory/85" style={d(160)} data-ph="Mô tả ngắn của trang" {...cmsText(edit, 'lead')}>
             {nb(lead)}
           </p>
         )}
@@ -66,7 +62,7 @@ function PolicyBanner({ crumbs, title, titlePath, lead, leadPath, edit }: { crum
 /** Khối "Cần hỏi thêm" cuối trang */
 function AskMore() {
   return (
-    <div className="mt-10 rounded-[var(--radius-card)] bg-sand-soft p-6 lg:p-8">
+    <div className="mt-12 rounded-[var(--radius-card)] bg-sand-soft p-6 lg:p-8">
       <p className="text-[1.0625rem] font-semibold text-earth-deep">{nb('Cần hỏi thêm về chính sách?')}</p>
       <p className="mt-1 text-earth">{nb('Nhắn Zalo hoặc gọi cho Ngọc An để được giải đáp.')}</p>
       <div className="mt-4 flex flex-wrap gap-3">
@@ -81,19 +77,11 @@ function AskMore() {
   )
 }
 
-export function PolicySectionView({ content, index, edit }: { content: PolicyContent; index: number; edit?: boolean }) {
-  const { title, sections } = content
-  const s = sections[index]
-  const prev = sections[index - 1]
-  const next = sections[index + 1]
+export function PolicyView({ content, edit }: { content: PolicyContent; edit?: boolean }) {
+  const { title, lead, sections } = content
   return (
     <>
-      <PolicyBanner
-        crumbs={[{ label: 'Trang chủ', href: '/' }, { label: title, plain: true }, { label: s.title }]}
-        title={s.title}
-        titlePath={`sections.${index}.title`}
-        edit={edit}
-      />
+      <PolicyBanner crumbs={[{ label: 'Trang chủ', href: '/' }, { label: title }]} title={title} lead={lead} edit={edit} />
       <Section tone="ivory" padding="py-12 lg:py-20">
         <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[19rem_minmax(0,1fr)]">
           <aside className={cx(edit && 'cms-zone')}>
@@ -105,49 +93,53 @@ export function PolicySectionView({ content, index, edit }: { content: PolicyCon
                 toggle="Sửa tên mục"
               />
             )}
-            <PolicyNav items={sections.map((x) => ({ id: x.id, title: x.title }))} current={index} edit={edit} />
+            <PolicyNav items={sections.map((x) => ({ id: x.id, title: x.title }))} edit={edit} />
           </aside>
-          <article className={cx('max-w-[48rem]', edit && 'cms-zone')} aria-labelledby="policy-title">
-            {edit && (
-              <EditToolbar
-                label="Nội dung"
-                ops={blockOps(`sections.${index}.blocks`, s.blocks.length)}
-                hint="Enter: thêm dòng · Backspace ở dòng trống: xóa · Tab: mục con"
-              />
-            )}
-            <p className="text-[0.9375rem] font-semibold text-terracotta-deep">
-              Mục {index + 1}/{sections.length}
-            </p>
-            {(s.intro || edit) && (
-              <p className="mt-3 text-[1.0625rem] leading-relaxed" data-ph="Đoạn mở đầu (có thể bỏ trống)" {...cmsText(edit, `sections.${index}.intro`)}>
-                {nb(s.intro ?? '')}
-              </p>
-            )}
-            {s.blocks.map((b, j) =>
-              edit ? (
-                <div key={j} className="cms-block">
-                  <Block block={b} path={`sections.${index}.blocks.${j}`} at={{ path: `sections.${index}.blocks`, index: j }} />
-                  {/* Thêm dòng/bảng ở thanh nút vùng Nội dung; bảng chỉ còn nút "Xóa bảng" khi rê chuột */}
-                  {b.kind === 'table' && (
-                    <EditOps hover className="mt-3" ops={[{ op: 'remove', path: `sections.${index}.blocks`, index: j, kind: 'block', label: 'Xóa bảng' }]} />
-                  )}
-                </div>
-              ) : (
-                <Block key={j} block={b} />
-              ),
-            )}
-
-            {(prev || next) && (
-              <nav aria-label="Mục trước và mục sau" className="mt-12 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
-                {prev ? <PagerLink dir="prev" id={prev.id} title={prev.title} /> : <span className="hidden sm:block" />}
-                {next && <PagerLink dir="next" id={next.id} title={next.title} />}
-              </nav>
-            )}
+          <div className="max-w-[48rem]">
+            {sections.map((s, i) => (
+              <PolicySectionBlock key={`${s.id}-${i}`} section={s} index={i} edit={edit} />
+            ))}
             <AskMore />
-          </article>
+          </div>
         </div>
       </Section>
     </>
+  )
+}
+
+/** 1 mục: tiêu đề (h2, neo #<mã mục>), đoạn mở đầu, các khối danh sách/bảng */
+function PolicySectionBlock({ section: s, index, edit }: { section: PolicyContent['sections'][number]; index: number; edit?: boolean }) {
+  return (
+    <section
+      id={s.id}
+      aria-labelledby={`${s.id}-title`}
+      className={cx('scroll-mt-[calc(var(--header-h)+1.5rem)]', index > 0 && 'mt-12 border-t border-line pt-12 lg:mt-16 lg:pt-16', edit && 'cms-zone')}
+    >
+      {edit && (
+        <EditToolbar label={`Mục ${index + 1}`} ops={blockOps(`sections.${index}.blocks`, s.blocks.length)} hint="Enter: thêm dòng · Backspace ở dòng trống: xóa · Tab: mục con" />
+      )}
+      <h2 id={`${s.id}-title`} className="text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-tight text-earth-deep" {...cmsText(edit, `sections.${index}.title`)}>
+        {nb(s.title)}
+      </h2>
+      {(s.intro || edit) && (
+        <p className="mt-3 text-[1.0625rem] leading-relaxed" data-ph="Đoạn mở đầu (có thể bỏ trống)" {...cmsText(edit, `sections.${index}.intro`)}>
+          {nb(s.intro ?? '')}
+        </p>
+      )}
+      {s.blocks.map((b, j) =>
+        edit ? (
+          <div key={j} className="cms-block">
+            <Block block={b} path={`sections.${index}.blocks.${j}`} at={{ path: `sections.${index}.blocks`, index: j }} />
+            {/* Thêm dòng/bảng ở thanh nút của mục; bảng chỉ còn nút "Xóa bảng" khi rê chuột */}
+            {b.kind === 'table' && (
+              <EditOps hover className="mt-3" ops={[{ op: 'remove', path: `sections.${index}.blocks`, index: j, kind: 'block', label: 'Xóa bảng' }]} />
+            )}
+          </div>
+        ) : (
+          <Block key={j} block={b} />
+        ),
+      )}
+    </section>
   )
 }
 
@@ -239,7 +231,7 @@ function Items({ items, className, nested, path, at }: { items: PolicyItem[]; cl
                   ? 'relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:border before:border-terracotta-deep'
                   : 'relative pl-5 before:absolute before:top-[0.65em] before:left-0 before:h-2 before:w-2 before:rounded-full before:bg-terracotta') +
                 ' text-[1.0625rem] leading-relaxed' +
-                (it.id ? ' scroll-mt-28' : '')
+                (it.id ? ' scroll-mt-[calc(var(--header-h)+1.5rem)]' : '')
               }
             >
               {(it.label || (edit && blank)) && (
@@ -277,25 +269,3 @@ const blockOps = (path: string, index: number): CmsOp[] => [
   { op: 'insert', path, index, kind: 'list', label: '+ Dòng' },
   { op: 'insert', path, index, kind: 'table', label: '+ Bảng' },
 ]
-
-/** Nút mục trước / mục sau: 2 nút cùng cỡ, tên mục 1 dòng (dài thì cắt "…", đủ tên ở title) */
-function PagerLink({ dir, id, title }: { dir: 'prev' | 'next'; id: string; title: string }) {
-  const next = dir === 'next'
-  const Icon = next ? IconChevronRight : IconChevronLeft
-  return (
-    <Link
-      href={policySectionHref(id)}
-      title={title}
-      className={cx(
-        'group flex min-h-11 min-w-0 items-center gap-3 rounded-[var(--radius-card)] border border-line px-4 py-3.5 transition-colors hover:border-earth',
-        next && 'flex-row-reverse text-right',
-      )}
-    >
-      <Icon className="h-5 w-5 shrink-0 text-terracotta-deep" />
-      <span className="min-w-0 flex-1">
-        <span className="block text-[0.8125rem] text-muted">{next ? 'Mục sau' : 'Mục trước'}</span>
-        <span className="block truncate font-semibold text-earth-deep group-hover:underline">{title}</span>
-      </span>
-    </Link>
-  )
-}

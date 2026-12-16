@@ -210,7 +210,7 @@ export default function ContactPage() {
         tone="cream"
         fadeFrom="ivory"
         aria-labelledby="bulk-order-title"
-        className="scroll-mt-20"
+        className="scroll-mt-[calc(var(--header-h)+1rem)]"
       >
         <div className="container-x">
           <div data-reveal="up">

@@ -35,9 +35,16 @@
 /* ───────────── Base ───────────── */
 @layer base {
   html {
+    /* Chiều cao khối dính trên cùng = TopBar (2.75rem) + header (4rem / 4.5rem từ lg) */
+    --header-h: 6.75rem;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (min-width: 64rem) {
+    html {
+      --header-h: 7.25rem;
+    }
   }
 
   /* Màn hình lớn: phóng nhẹ toàn bộ giao diện (rem) để không thừa khoảng trống */

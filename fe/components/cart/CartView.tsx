@@ -66,7 +66,7 @@ export default function CartView() {
         ))}
       </ul>
 
-      <aside className="card p-5 sm:p-6 lg:sticky lg:top-24" aria-label="Tóm tắt đơn hàng">
+      <aside className="card p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]" aria-label="Tóm tắt đơn hàng">
         <h2 className="font-display text-[1.3rem] font-semibold">Tóm tắt đơn hàng</h2>
         <dl className="mt-5 space-y-3 text-[0.95rem]">
           <div className="flex justify-between gap-4">

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { GIFT_SOLEMN_SUB } from '@/config/giftPackages'
 import type { Category, CategoryId, Occasion, OccasionId, Product, SubcategoryId } from '@/types'
 
 /**
@@ -14,7 +15,7 @@ export type CatalogData = {
   showcasePool?: string[]
 }
 
-export type SubcategoryInfo = { id: SubcategoryId; name: string; category: CategoryId }
+export type SubcategoryInfo = { id: SubcategoryId; name: string; parent?: SubcategoryId; category: CategoryId }
 
 export type Catalog = CatalogData & {
   categoryById: Record<CategoryId, Category>
@@ -58,7 +59,10 @@ export function buildCatalog(data: CatalogData): Catalog {
       const picked = all.filter((p) => pool.has(p.slug))
       return sortProducts(picked.length ? picked : all)
     },
-    isSolemnProduct: (p) => p.occasions.length > 0 && p.occasions.every((o) => occasionById[o]?.solemn),
+    // Dịp toàn thờ cúng, hoặc thuộc loại quà Mâm dâng lễ
+    isSolemnProduct: (p) =>
+      (p.occasions.length > 0 && p.occasions.every((o) => occasionById[o]?.solemn)) ||
+      [p.sub, ...(p.alsoIn ?? []).map((m) => m.sub)].includes(GIFT_SOLEMN_SUB),
   }
 }
 

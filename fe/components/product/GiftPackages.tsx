@@ -55,9 +55,9 @@ const addonPrice = (a: GiftAddon) =>
 
 const CARD =
   "flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-ivory shadow-[var(--shadow-soft)]";
-const HEAD = "px-4 pb-4 pt-5 xl:px-5";
-const PILL =
-  "mt-2 self-start whitespace-nowrap rounded-full bg-ivory px-3 py-1 text-[0.8125rem] font-semibold text-earth-deep ring-1 ring-earth/20";
+const HEAD = "px-4 pb-3 pt-4 xl:px-5";
+/** Dòng phụ dưới tiêu đề thẻ: chữ thường, không khung (gọn, cùng kiểu thẻ gói) */
+const PILL = "mt-1 text-[0.875rem] text-earth";
 
 /** Bảng giá nâng cấp quà tặng (14.14), chỉ xem – khách chọn ở trang chi tiết sản phẩm */
 function AddonsCard() {
@@ -66,7 +66,7 @@ function AddonsCard() {
       <div className={cx("flex flex-col bg-cream", HEAD)}>
         <h3
           id="gift-addons-title"
-          className="font-display text-[1.35rem] font-semibold leading-tight text-earth-deep"
+          className="font-display text-[1.2rem] font-semibold leading-tight text-earth-deep"
         >
           Nâng cấp quà tặng
         </h3>
@@ -107,12 +107,12 @@ function PerksCard() {
   return (
     <section
       aria-labelledby="gift-perks-card-title"
-      className={cx(CARD, "md:col-span-2 xl:col-span-1")}
+      className={cx(CARD, "md:col-span-2 2xl:col-span-1")}
     >
       <div className={cx("flex flex-col bg-sand-soft", HEAD)}>
         <h3
           id="gift-perks-card-title"
-          className="font-display text-[1.35rem] font-semibold leading-tight text-earth-deep"
+          className="font-display text-[1.2rem] font-semibold leading-tight text-earth-deep"
         >
           Ưu đãi quà tặng
         </h3>
@@ -137,7 +137,7 @@ const LABEL = "text-[0.75rem] font-semibold uppercase tracking-[0.12em]";
 
 /**
  * Thẻ 4 gói quà tặng (REQUIREMENTS 14.13) trên trang /san-pham?nhom=qua-tang.
- * Chọn 1 gói (lọc `loai`) → chỉ hiện gói đó. Phí gói chỉ hiển thị, không cộng vào tạm tính.
+ * Chọn 1 gói (lọc `goi`, trường riêng của sản phẩm – không phải nhóm con) → chỉ hiện gói đó. Phí gói chỉ hiển thị, không cộng vào tạm tính.
  * Mỗi thẻ là subgrid 5 hàng (đầu thẻ · quy cách · vật tư · phù hợp · nút) → các phần thẳng hàng giữa các thẻ cùng hàng.
  */
 export default function GiftPackages({
@@ -145,7 +145,7 @@ export default function GiftPackages({
 }: {
   filters: ProductFilters;
 }) {
-  const list = GIFT_PACKAGES.filter((g) => !f.loai || g.id === f.loai);
+  const list = GIFT_PACKAGES.filter((g) => !f.goi || g.id === f.goi);
   if (list.length === 0) return null;
   const multi = list.length > 1;
   return (
@@ -154,25 +154,25 @@ export default function GiftPackages({
         id="gift-packages-title"
         className="font-display text-[1.375rem] font-semibold text-earth-deep sm:text-[1.6rem]"
       >
-        {f.loai ? list[0].name : "Gói quà tặng"}
+        {f.goi ? list[0].name : "Gói quà tặng"}
       </h2>
       <div
         className={cx(
           "mt-4",
           !multi &&
-            "grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] xl:gap-5",
+            "grid gap-4 md:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] 2xl:gap-5",
         )}
       >
         <ul
           className={cx(
             "grid gap-x-4 xl:gap-x-5",
             multi
-              ? "sm:grid-cols-2 xl:grid-cols-4"
+              ? "sm:grid-cols-2 2xl:grid-cols-4"
               : "grid-rows-[auto_auto_auto_auto_1fr]",
           )}
         >
           {list.map((g) => {
-            const active = f.loai === g.id;
+            const active = f.goi === g.id;
             const tone = TONE[g.id];
             return (
               <li
@@ -183,59 +183,31 @@ export default function GiftPackages({
                   multi && "mb-4",
                 )}
               >
-                {/* 1. Đầu thẻ: tên gói, khoảng giá đơn, phí gói (phí luôn nằm sát đáy đầu thẻ) */}
-                <div
-                  className={cx(
-                    "flex flex-col px-4 pb-4 pt-5 xl:px-5",
-                    tone.head,
-                  )}
-                >
+                {/* 1. Đầu thẻ: tên gói + khoảng giá đơn, rồi phí gói dạng "nhãn …… giá" cùng một cỡ chữ (gọn, dễ so) */}
+                <div className={cx("flex flex-col px-4 pb-4 pt-4 xl:px-5", tone.head)}>
                   <h3
                     className={cx(
-                      "font-display text-[1.35rem] font-semibold leading-tight",
+                      "font-display text-[1.2rem] font-semibold leading-tight",
                       tone.dark ? "text-ivory" : "text-earth-deep",
                     )}
                   >
                     {g.name}
                   </h3>
-                  <p className="mt-2 self-start whitespace-nowrap rounded-full bg-ivory px-3 py-1 text-[0.8125rem] font-semibold text-earth-deep ring-1 ring-earth/20">
-                    {bandLabel(g)}
+                  <p className={cx("mt-1 text-[0.875rem]", tone.dark ? "text-ivory/85" : "text-earth")}>
+                    Đơn {bandLabel(g).replace(/^D/, "d").replace(/^T/, "t")}
                   </p>
-                  <div className="mt-auto pt-4">
-                    <p
-                      className={cx(
-                        LABEL,
-                        tone.dark ? "text-sand" : "text-earth",
-                      )}
-                    >
-                      Phí gói
-                    </p>
-                    {g.fees.length === 1 ? (
-                      <p className="text-[1.75rem] font-bold leading-tight tabular-nums">
-                        {formatPrice(g.fees[0].price)}
-                      </p>
-                    ) : (
-                      <ul className="mt-1 grid gap-1.5">
-                        {g.fees.map((fee, i) => (
-                          <li
-                            key={fee.from}
-                            className="flex items-baseline justify-between gap-2"
-                          >
-                            <span
-                              className={cx(
-                                "whitespace-nowrap text-[0.8125rem]",
-                                tone.dark ? "text-ivory/85" : "text-earth",
-                              )}
-                            >
-                              {feeLabel(fee, i)}
-                            </span>
-                            <b className="whitespace-nowrap text-[1.2rem] leading-tight tabular-nums">
-                              {formatPrice(fee.price)}
-                            </b>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                  <div className={cx("mt-3 border-t pt-3", tone.dark ? "border-ivory/25" : "border-earth/15")}>
+                    <p className={cx(LABEL, tone.dark ? "text-sand" : "text-earth")}>Phí gói</p>
+                    <ul className="mt-1 grid gap-1">
+                      {g.fees.map((fee, i) => (
+                        <li key={fee.from} className="flex flex-wrap items-baseline justify-between gap-x-2 text-[0.9375rem]">
+                          <span className={tone.dark ? "text-ivory/85" : "text-earth"}>
+                            {g.fees.length === 1 ? "Mọi đơn" : feeLabel(fee, i).replace(/^Đơn (.)/, (_, c: string) => c.toUpperCase())}
+                          </span>
+                          <b className="whitespace-nowrap font-semibold tabular-nums">{formatPrice(fee.price)}</b>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
@@ -285,7 +257,7 @@ export default function GiftPackages({
                 >
                   {!active && (
                     <Link
-                      href={filtersHref({ ...f, loai: g.id })}
+                      href={filtersHref({ ...f, goi: g.id })}
                       scroll={false}
                       className={cx(
                         "btn w-full",
@@ -308,9 +280,9 @@ export default function GiftPackages({
           </>
         )}
       </div>
-      {f.loai && (
+      {f.goi && (
         <Link
-          href={filtersHref({ ...f, loai: null })}
+          href={filtersHref({ ...f, goi: null })}
           scroll={false}
           className="btn btn-ghost mt-4"
         >

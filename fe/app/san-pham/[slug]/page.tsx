@@ -17,7 +17,9 @@ import BuyBox from '@/components/product/BuyBox'
 import { GiftAddonSlot, GiftAddonsProvider } from '@/components/product/GiftAddonsState'
 import { isGiftProduct } from '@/config/giftAddons'
 import GiftPerks from '@/components/product/GiftPerks'
-import { categoryHref } from '@/lib/productFilters'
+import { categoryHref, EMPTY_FILTERS, filtersHref } from '@/lib/productFilters'
+import { GIFT_CATEGORY, giftPackageById } from '@/config/giftPackages'
+import { GIFT_RECIPIENTS } from '@/config/giftRecipients'
 import JsonLd from '@/components/seo/JsonLd'
 import { breadcrumbLd, productLd } from '@/lib/jsonLd'
 import type { Product } from '@/types'
@@ -90,6 +92,10 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
 
   const cat = categoryById[p.category]
   const tag = originLabel(p)
+  const gift = {
+    pkg: giftPackageById(p.goi),
+    recipients: GIFT_RECIPIENTS.filter((r) => p.recipients?.includes(r.id)),
+  }
   const [mainImage, ...extraImages] = p.images
   // "Có thể bạn cũng thích": cùng nhóm trước, thiếu thì bù sản phẩm nổi bật nhóm khác (tối đa 8 thẻ cho dải cuộn)
   const related = sortProducts(getProductsByCategory(p.category).filter((x) => x.id !== p.id)).slice(0, 8)
@@ -239,6 +245,38 @@ async function ProductDetail({ params }: { params: PageProps<'/san-pham/[slug]'>
                   </>
                 )}
               </div>
+              {/* Quà tặng: gói theo giá (phí gói chỉ hiển thị ở bảng gói, không cộng vào tạm tính) + người nhận */}
+              {isGiftProduct(p) && (gift.pkg || gift.recipients.length > 0) && (
+                <div className="mt-4 space-y-1 text-[0.9375rem] leading-relaxed text-earth-deep">
+                  {gift.pkg && (
+                    <p>
+                      Gói quà:{' '}
+                      <Link
+                        href={filtersHref({ ...EMPTY_FILTERS, nhom: GIFT_CATEGORY, goi: gift.pkg.id })}
+                        className="underline-offset-2 hover:text-terracotta-deep hover:underline"
+                      >
+                        <b className="font-semibold">{gift.pkg.name}</b> (phí gói xem bảng)
+                      </Link>
+                    </p>
+                  )}
+                  {gift.recipients.length > 0 && (
+                    <p>
+                      Dành tặng:{' '}
+                      {gift.recipients.map((r, i) => (
+                        <span key={r.id}>
+                          {i > 0 && ', '}
+                          <Link
+                            href={filtersHref({ ...EMPTY_FILTERS, nhom: GIFT_CATEGORY, tang: r.id })}
+                            className="underline-offset-2 hover:text-terracotta-deep hover:underline"
+                          >
+                            {r.name}
+                          </Link>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              )}
               {/* Khách yêu cầu 09/12: bỏ dòng ghi chú "chứng nhận mẫu minh họa" (aria-label CertBadges vẫn ghi là minh họa).
                   TODO(xac-nhan): logo chứng nhận certSample đang hiện như thật – thay bằng chứng nhận đã xác nhận trước go-live */}
 

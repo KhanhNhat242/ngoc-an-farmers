@@ -13,16 +13,19 @@ import {
   searchProducts,
   parseFilters,
   parsePage,
+  withCategory,
   type ProductFilters,
 } from '@/lib/productFilters'
-import { nb } from '@/lib/format'
+import { cx, nb } from '@/lib/format'
 import { IconClose } from '@/components/common/Icons'
 import SearchBox from '@/components/common/SearchBox'
 import ProductGrid from './ProductGrid'
 import FilterSidebar from './FilterSidebar'
 import Pagination from './Pagination'
 import GiftPackages from './GiftPackages'
-import { GIFT_CATEGORY } from '@/config/giftPackages'
+import GiftFilterChips from './GiftFilterChips'
+import { GIFT_CATEGORY, GIFT_SOLEMN_SUB, giftPackageById } from '@/config/giftPackages'
+import { giftRecipientById } from '@/config/giftRecipients'
 import type { CategoryId } from '@/types'
 
 /** Bố cục sidebar lọc trái + lưới phải. Dùng cả làm fallback tĩnh (filters rỗng) trước khi đọc URL. */
@@ -48,12 +51,22 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
     f.nhom && {
       key: 'nhom',
       label: categoryById[f.nhom].name,
-      href: filtersHref({ ...f, nhom: null, loai: null }),
+      href: filtersHref(withCategory(f, null)),
     },
     f.loai && {
       key: 'loai',
       label: subcategoryById[f.loai].name,
       href: filtersHref({ ...f, loai: null }),
+    },
+    f.goi && {
+      key: 'goi',
+      label: giftPackageById(f.goi)!.name,
+      href: filtersHref({ ...f, goi: null }),
+    },
+    f.tang && {
+      key: 'tang',
+      label: `Tặng ${giftRecipientById(f.tang)!.name.toLowerCase()}`,
+      href: filtersHref({ ...f, tang: null }),
     },
     f.dip && {
       key: 'dip',
@@ -68,10 +81,10 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
   ].filter((c): c is { key: string; label: string; href: string } => !!c)
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[16rem_1fr] lg:gap-10 xl:grid-cols-[17.5rem_1fr]">
+    <div className="grid gap-6 lg:grid-cols-[19rem_1fr] lg:gap-10 xl:grid-cols-[21rem_1fr]">
       <FilterSidebar filters={f} count={list.length} />
 
-      <div id={LISTING_ANCHOR} className="min-w-0 scroll-mt-24">
+      <div id={LISTING_ANCHOR} className="min-w-0 scroll-mt-[calc(var(--header-h)+1.5rem)]">
         {/* key = từ khóa trên URL → bỏ chip từ khóa thì ô tìm cũng xóa theo */}
         {/* Thanh công cụ: ô tìm + số đếm chung một hàng (mobile xếp dọc), đường kẻ mảnh ngăn với lưới */}
         <div className="mb-5 flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mb-6">
@@ -117,11 +130,19 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
         )}
 
         {/* Nhóm Quà tặng: bảng 4 gói (REQUIREMENTS 14.13) */}
+        {/* Mobile: chọn nhanh loại quà + người nhận (sidebar đang thu gọn); lg+ dùng sidebar */}
+        {f.nhom === GIFT_CATEGORY && <GiftFilterChips filters={f} />}
         {f.nhom === GIFT_CATEGORY && <GiftPackages filters={f} />}
 
         {list.length > 0 ? (
           <>
-            <ProductGrid products={pageItems} layout="sidebar" key={`${filtersHref(f)}|${page}`} />
+            {/* Mâm dâng lễ: giọng tiết chế như dịp cúng lễ (REQUIREMENTS 9.2) */}
+            <ProductGrid
+              products={pageItems}
+              layout="sidebar"
+              className={cx(f.loai === GIFT_SOLEMN_SUB && 'solemn')}
+              key={`${filtersHref(f)}|${page}`}
+            />
             <Pagination page={page} total={totalPages} href={(n) => pageHref(f, n)} />
           </>
         ) : (
@@ -136,7 +157,7 @@ export function ListingLayout({ filters: f, page: pageRaw = 1 }: { filters: Prod
                   : 'Thử bỏ bớt một lọc, hoặc nhắn Zalo để Ngọc An chuẩn bị riêng cho bạn.',
               )}
             </p>
-            <Link href="/san-pham" scroll={false} className="btn btn-outline mt-6">
+            <Link href="/san-pham" scroll={false} className={cx('btn mt-6', f.loai === GIFT_SOLEMN_SUB ? 'btn-earth' : 'btn-outline')}>
               Xem tất cả sản phẩm
             </Link>
           </div>

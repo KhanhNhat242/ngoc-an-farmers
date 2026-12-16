@@ -79,7 +79,7 @@ export default function Hero({ slides: SLIDES, edit }: { slides: HeroSlide[]; ed
     <section
       aria-roledescription="carousel"
       aria-label="Các nhóm hàng của Ngọc An"
-      className="relative isolate h-[calc(100svh-4rem)] max-h-[52rem] lg:h-[calc(100svh-4.5rem)] min-h-[38rem] w-full select-none overflow-hidden bg-earth-deep"
+      className="relative isolate h-[calc(100svh-6.75rem)] max-h-[52rem] lg:h-[calc(100svh-7.25rem)] min-h-[38rem] w-full select-none overflow-hidden bg-earth-deep"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}

@@ -84,8 +84,6 @@ describe('Đơn hàng từ website', () => {
 
 describe('Nâng cấp quà tặng (14.14)', () => {
   it('phụ thu tính lại ở server theo 1 sản phẩm × số lượng; giỏ mây tăng giá khi chọn size lớn; "theo thời giá" không cộng', async () => {
-    const c = await collections()
-    await c.subcategories.insertOne({ _id: new ObjectId(), slug: 'goi-pho-thong', name: 'Gói phổ thông', category: 'qua-tang', order: 2, updatedAt: new Date() })
     await createProduct(ADMIN, productInput(imageId, { name: 'Giỏ trái cây Sum Vầy', category: 'qua-tang', price: 800000 }))
     const addons = [
       { id: 'gio-lon', qty: 1 },

@@ -37,6 +37,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
     ocopCertified: p.ocopCertified,
     certs: p.certs,
     certSample: p.certSample,
+    recipients: p.recipients ?? [],
     homemade: p.homemade,
     featured: p.featured,
     signature: p.signature,

@@ -1,23 +1,15 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/Button'
 import { Card, Notice } from '@/components/ui/Layout'
 import { TextAreaField, TextField } from '@/components/ui/Field'
 import { Repeater } from '@/components/admin/Repeater'
 import { ContentShell, useContentForm, type ContentHeader } from '@/components/admin/ContentForm'
-import type { ArrayOp, PreviewInfo } from '@/components/admin/VisualEditor'
+import type { PreviewInfo } from '@/components/admin/VisualEditor'
 import { saveContentAction } from '../content-actions'
 import { SectionOutline } from './SectionOutline'
-import { useConfirm } from '@/components/ui/Confirm'
-
-/** Hỏi trước khi rời trang còn thay đổi chưa lưu (dùng chung với SectionOutline) */
-export const LEAVE_DIRTY = {
-  title: 'Rời trang khi chưa lưu?',
-  message: 'Các thay đổi chưa lưu ở trang này sẽ bị bỏ. Muốn giữ thì bấm “Không, quay lại” rồi “Lưu và cập nhật web”.',
-  confirmLabel: 'Rời trang, bỏ thay đổi',
-}
 
 type Line = { label: string; text: string; anchor: string }
 type Item = Line & { sub: Line[] }
@@ -71,140 +63,42 @@ const RULE_NOTICE = (
 function PageFields({ v, setV, errors }: { v: PolicyValue; setV: (f: (s: PolicyValue) => PolicyValue) => void; errors: Record<string, string> }) {
   return (
     <div className="grid gap-4">
-      <TextField label="Tiêu đề chung" hint="Hiện ở đường dẫn trên banner mỗi mục và tiêu đề tab trình duyệt." required value={v.title} onValue={(x) => setV((s) => ({ ...s, title: x }))} maxLength={120} error={errors.title} />
-      <TextAreaField label="Mô tả" hint="Không hiện trên trang; dùng làm mô tả cho Google khi mục không có đoạn mở đầu." required rows={3} maxLength={600} value={v.lead} onValue={(x) => setV((s) => ({ ...s, lead: x }))} error={errors.lead} />
+      <TextField label="Tiêu đề chung" hint="Tiêu đề lớn trên banner và tiêu đề tab trình duyệt." required value={v.title} onValue={(x) => setV((s) => ({ ...s, title: x }))} maxLength={120} error={errors.title} />
+      <TextAreaField label="Mô tả" hint="Hiện dưới tiêu đề trên banner; cũng là mô tả trang cho Google." required rows={3} maxLength={600} value={v.lead} onValue={(x) => setV((s) => ({ ...s, lead: x }))} error={errors.lead} />
     </div>
   )
 }
 
 /**
- * /admin/chinh-sach (chỉ khi chưa có mục nào; có mục thì chuyển thẳng tới mục 1): tiêu đề chung, mô tả và mục lục (thêm, kéo đổi thứ tự, xóa). Web không có trang tổng
- * (/chinh-sach-ban-hang chuyển tới mục đầu) nên khung xem trước hiện mục đầu tiên.
- * Nội dung từng mục sửa ở trang riêng /admin/chinh-sach/<mã mục> (PolicySectionForm).
+ * /admin/chinh-sach – trang sửa duy nhất của trang Chính sách (web là 1 trang gồm mọi mục, 16/12/2026).
+ * Sửa trên giao diện: khung xem trước hiện cả trang /chinh-sach-ban-hang; thêm/xóa/kéo đổi thứ tự mục ở mục lục trong khung,
+ * bấm mục lục để cuộn tới mục. Dạng form (khi chưa xem trước được): tiêu đề, mô tả, mục lục và ô của mục đang chọn.
  */
-export function PolicyOverviewForm({ initial, preview, previewOff, header }: { header: ContentHeader; initial: PolicyValue; preview: PreviewInfo | null; previewOff?: string }) {
+export function PolicyForm({ initial, preview, previewOff, header }: { header: ContentHeader; initial: PolicyValue; preview: PreviewInfo | null; previewOff?: string }) {
   const router = useRouter()
   const form = useContentForm(initial, (d) => saveContentAction('policy-page', d), () => router.refresh())
   const { v, setV, errors } = form
-  const outline = <SectionOutline v={v} setV={setV} saved={initial.sections.map((s) => s.anchor)} dirty={form.dirty} errors={errors} />
+  const [cur, setCur] = useState(0)
+  const at = Math.min(cur, Math.max(0, v.sections.length - 1))
+  const sec = v.sections[at]
+  const upSec = (p: Partial<PolicySectionValue>) => setV((s) => ({ ...s, sections: s.sections.map((x, i) => (i === at ? { ...x, ...p } : x)) }))
   return (
-    <ContentShell
-      header={header}
-      slug="policy-page"
-      form={form}
-      preview={preview}
-      previewOff={previewOff}
-      onNavigate={usePolicyNavigate(form.dirty)}
-      templates={POLICY_TEMPLATES}
-      structureKey={policyStructure(v)}
-    >
+    <ContentShell header={header} slug="policy-page" form={form} preview={preview} previewOff={previewOff} templates={POLICY_TEMPLATES} structureKey={policyStructure(v)}>
       <div className="flex flex-col gap-6">
         {RULE_NOTICE}
-        <Card>
+        <Card title="Thông tin chung của trang">
           <PageFields v={v} setV={setV} errors={errors} />
         </Card>
-        <div className="max-w-xl">{outline}</div>
-      </div>
-    </ContentShell>
-  )
-}
-
-/**
- * Bấm mục lục / Mục trước / Mục sau trong khung xem trước → mở trang sửa của mục đó trong CMS
- * (khung chặn link của web để bấm chữ là sửa chữ). Còn thay đổi chưa lưu thì hỏi lại.
- */
-function usePolicyNavigate(dirty: boolean, current?: string) {
-  const router = useRouter()
-  const confirm = useConfirm()
-  return useCallback(
-    async (path: string) => {
-      const m = /^\/chinh-sach-ban-hang\/([^/]+)\/?$/.exec(path)
-      if (!m) return
-      const anchor = decodeURIComponent(m[1])
-      if (anchor === current) return
-      if (dirty && !(await confirm(LEAVE_DIRTY))) return
-      router.push(`/admin/chinh-sach/${encodeURIComponent(anchor)}`)
-    },
-    [dirty, current, router, confirm],
-  )
-}
-
-/**
- * Trang sửa 1 mục (/admin/chinh-sach/<mã mục>): khung xem trước hiện đúng trang của mục trên web.
- * Lưu cả trang Chính sách (1 tài liệu); đổi mã mục thì chuyển sang đường dẫn mới sau khi lưu.
- */
-export function PolicySectionForm({ initial, index, preview, previewOff, header }: { header: ContentHeader; initial: PolicyValue; index: number; preview: PreviewInfo | null; previewOff?: string }) {
-  const router = useRouter()
-  // Vị trí mục đang sửa: đổi khi kéo đổi thứ tự mục lục ngay trong khung
-  const [cur, setCur] = useState(index)
-  const form = useContentForm(
-    initial,
-    (d) => saveContentAction('policy-page', d),
-    (d) => {
-      const anchor = d.sections[cur]?.anchor
-      const want = anchor && `/admin/chinh-sach/${encodeURIComponent(anchor)}`
-      if (want && want !== window.location.pathname) router.replace(want)
-      else router.refresh()
-    },
-  )
-  // Bấm mục khác trong khung: đổi mục ngay tại chỗ (cùng bản đang sửa, không mất thay đổi chưa lưu, không tải lại khung),
-  // chỉ đổi đường dẫn trên thanh địa chỉ
-  const fallbackNavigate = usePolicyNavigate(form.dirty, initial.sections[index]?.anchor)
-  const sections = form.v.sections
-  const onNavigate = useCallback(
-    (path: string) => {
-      const m = /^\/chinh-sach-ban-hang\/([^/]+)\/?$/.exec(path)
-      const to = m ? sections.findIndex((s) => s.anchor === decodeURIComponent(m[1])) : -1
-      if (to < 0) return fallbackNavigate(path)
-      setCur(to)
-    },
-    [sections, fallbackNavigate],
-  )
-  // Kéo đổi thứ tự / xóa mục trong mục lục của khung: giữ đúng mục đang mở (xóa chính mục đang mở → mở mục ngay trên)
-  const onArrayOp = useCallback((path: string, o: ArrayOp) => {
-    if (path !== 'sections') return
-    const at = o.index
-    if (o.op === 'remove') setCur((c) => (at < c ? c - 1 : at === c ? Math.max(0, c - 1) : c))
-    else if (o.op === 'move' && o.to !== undefined) {
-      const to = o.to
-      setCur((c) => (c === at ? to : at < c && to >= c ? c - 1 : at > c && to <= c ? c + 1 : c))
-    }
-  }, [])
-  const { v, setV, errors } = form
-  const sec = v.sections[cur] ?? v.sections[0]
-  // Đổi mục đang mở (bấm mục khác, xóa mục) → đổi đường dẫn trên thanh địa chỉ, không tải lại trang
-  const curAnchor = sec?.anchor
-  const lastCur = useRef(cur)
-  useEffect(() => {
-    if (lastCur.current === cur) return
-    lastCur.current = cur
-    if (curAnchor) window.history.replaceState(null, '', `/admin/chinh-sach/${encodeURIComponent(curAnchor)}`)
-  }, [cur, curAnchor])
-  const upSec = (p: Partial<PolicySectionValue>) => setV((s) => ({ ...s, sections: s.sections.map((x, i) => (i === cur ? { ...x, ...p } : x)) }))
-  return (
-    <ContentShell
-      header={{
-        ...header,
-        title: `${cur + 1}. ${sec.title}`,
-        description: `Trang trên web: /chinh-sach-ban-hang/${sec.anchor}.${header.description ? ` ${header.description}` : ''}`,
-      }}
-      slug="policy-page"
-      form={form}
-      preview={preview && { ...preview, query: `i=${cur}` }}
-      previewOff={previewOff}
-      onNavigate={onNavigate}
-      templates={POLICY_TEMPLATES}
-      onArrayOp={onArrayOp}
-      structureKey={policyStructure(v)}
-    >
-      <div className="flex flex-col gap-6">
-        {RULE_NOTICE}
-        <Card>
-          <SectionFields sec={sec} si={cur} upSec={upSec} errors={errors} />
-        </Card>
-        <Card title="Thông tin chung của trang" description="Dùng cho mọi mục.">
-          <PageFields v={v} setV={setV} errors={errors} />
-        </Card>
+        <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <SectionOutline v={v} setV={setV} current={at} onSelect={setCur} errors={errors} />
+          {sec ? (
+            <Card title={`${at + 1}. ${sec.title || 'Mục chưa có tên'}`} description={`Trên web: /chinh-sach-ban-hang#${sec.anchor || '…'}`}>
+              <SectionFields sec={sec} si={at} upSec={upSec} errors={errors} />
+            </Card>
+          ) : (
+            <Notice>Chưa có mục nào. Bấm “Thêm mục” ở mục lục.</Notice>
+          )}
+        </div>
       </div>
     </ContentShell>
   )
@@ -217,7 +111,7 @@ function SectionFields({ sec, si, upSec, errors }: { sec: PolicySectionValue; si
     <div className="flex flex-col gap-4">
       <div className="grid gap-3 md:grid-cols-[1fr_12rem]">
         <TextField label="Tiêu đề mục" required value={sec.title} onValue={(x) => upSec({ title: x })} maxLength={160} error={e('title')} />
-        <TextField label="Mã mục (đường dẫn)" required value={sec.anchor} onValue={(x) => upSec({ anchor: x })} placeholder="vd. giao-hang" error={e('anchor')} hint={`Trang của mục: /chinh-sach-ban-hang/${sec.anchor || '…'}`} />
+        <TextField label="Mã mục (neo #)" required value={sec.anchor} onValue={(x) => upSec({ anchor: x })} placeholder="vd. giao-hang" error={e('anchor')} hint={`Link tới mục: /chinh-sach-ban-hang#${sec.anchor || '…'}`} />
         <TextAreaField className="md:col-span-2" label="Đoạn mở đầu" rows={2} maxLength={1000} value={sec.intro} onValue={(x) => upSec({ intro: x })} error={e('intro')} />
       </div>
       <Repeater

@@ -5,8 +5,6 @@ import { createSubcategory, deleteOccasion, deleteSubcategory, updateCategory } 
 import { saveContent } from '@/services/content'
 import { publicCatalog } from '@/services/public'
 import { ADMIN, STAFF, productInput, seedBasics } from './helpers'
-import { migrateGiftPackages } from '@/seed/giftPackages'
-import { ObjectId } from 'mongodb'
 
 let imageId: string
 beforeEach(async () => {
@@ -110,40 +108,5 @@ describe('Danh mục', () => {
     await expect(saveContent(ADMIN, 'home-hero', { slides: [{ ...hero.slides[0], category: 'khong-co' }] })).rejects.toMatchObject({
       fieldErrors: { 'slides.0.category': 'Nhóm không tồn tại' },
     })
-  })
-})
-
-describe('Quà tặng: 4 gói theo giá', () => {
-  it('tự xếp gói theo giá cho nhóm chính và nhóm phụ; chưa có giá thì giữ lựa chọn', async () => {
-    await migrateGiftPackages()
-    const gift = (price: number | string, over: Record<string, unknown> = {}) =>
-      createProduct(STAFF, productInput(imageId, { category: 'qua-tang', price, ...over })).then(getProduct)
-    expect((await gift(499999)).sub).toBe('goi-tieu-chuan')
-    expect((await gift(500000)).sub).toBe('goi-pho-thong')
-    expect((await gift(1200000, { sub: 'goi-tieu-chuan' })).sub).toBe('goi-cao-cap')
-    expect((await gift(2500000)).sub).toBe('goi-vip')
-    expect((await gift('', { sub: 'goi-vip' })).sub).toBe('goi-vip')
-    expect((await gift('')).sub).toBeUndefined()
-    const plant = await getProduct(
-      await createProduct(STAFF, productInput(imageId, { category: 'dung-cu-trong-cay', price: 180000, alsoIn: [{ category: 'qua-tang' }] })),
-    )
-    expect(plant.alsoIn).toEqual([{ category: 'qua-tang', sub: 'goi-tieu-chuan' }])
-  })
-
-  it('chuyển dữ liệu cũ: xếp lại gói, xóa nhóm con cũ, chạy lại không đổi gì', async () => {
-    const c = await collections()
-    await c.subcategories.insertOne({ _id: new ObjectId(), slug: 'mam-le', name: 'Mâm lễ', category: 'qua-tang', order: 1, updatedAt: new Date() })
-    const old = { _id: new ObjectId(), slug: 'mam', name: 'Mâm', unit: 'mâm', occasions: [], images: [imageId], short: 'x', description: 'x', certs: [], ocopCertified: false, certSample: false, homemade: false, featured: false, signature: false, active: true, needsRealPhoto: false, sortOrder: 1, createdAt: new Date(), updatedAt: new Date() }
-    await c.products.insertMany([
-      { ...old, category: 'qua-tang', sub: 'mam-le', alsoIn: [], price: 980000 },
-      { ...old, _id: new ObjectId(), slug: 'gio', category: 'qua-tang', sub: 'mam-le', alsoIn: [], price: null },
-      { ...old, _id: new ObjectId(), slug: 'cay', category: 'dung-cu-trong-cay', alsoIn: [{ category: 'qua-tang', sub: 'qua-cay-xanh' }], price: 3000000 },
-    ] as never)
-    expect(await migrateGiftPackages()).toMatchObject({ products: 3, changed: 3, removed: 1 })
-    expect((await c.products.findOne({ slug: 'mam' }))?.sub).toBe('goi-pho-thong')
-    expect((await c.products.findOne({ slug: 'gio' }))?.sub).toBeUndefined()
-    expect((await c.products.findOne({ slug: 'cay' }))?.alsoIn).toEqual([{ category: 'qua-tang', sub: 'goi-vip' }])
-    expect((await c.subcategories.find({ category: 'qua-tang' }).toArray()).map((s) => s.slug)).toEqual(['goi-tieu-chuan', 'goi-pho-thong', 'goi-cao-cap', 'goi-vip'])
-    expect(await migrateGiftPackages()).toMatchObject({ changed: 0, removed: 0 })
   })
 })

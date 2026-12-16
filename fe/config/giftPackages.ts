@@ -1,14 +1,23 @@
 import { formatPrice } from '@/lib/format'
-import type { Product } from '@/types'
+import type { GiftPackageId, Product, SubcategoryId } from '@/types'
+
+export type { GiftPackageId }
 
 /**
- * 4 gói quà tặng (REQUIREMENTS mục 5 + 14.13, khách gửi 11/12/2026) – nhóm con của nhóm Quà tặng.
- * Sản phẩm tự xếp vào gói theo giá (`giftPackageFor`). Phí gói CHỈ hiển thị, không cộng vào tạm tính (14.11).
+ * 4 gói quà tặng (REQUIREMENTS mục 5 + 14.13, khách gửi 11/12/2026).
+ * Từ 16/12/2026 gói là trường riêng `goi` của sản phẩm (lọc ?goi=…), không còn là nhóm con của Quà tặng
+ * (nhóm con Quà tặng = loại quà). CMS tự tính `goi` theo giá; dữ liệu tĩnh dùng `withGiftPackage`.
+ * Phí gói CHỈ hiển thị, không cộng vào tạm tính (14.11).
  * Ngưỡng giá giữ khớp với be/src/lib/shared.ts (GIFT_PACKAGE_TIERS).
  */
 export const GIFT_CATEGORY = 'qua-tang'
 
-export type GiftPackageId = 'goi-tieu-chuan' | 'goi-pho-thong' | 'goi-cao-cap' | 'goi-vip'
+/** Loại quà thờ cúng: giao diện tiết chế như dịp cúng lễ (.solemn, .btn-earth – REQUIREMENTS 9.2) */
+export const GIFT_SOLEMN_SUB: SubcategoryId = 'qua-mam-dang-le'
+
+/** Sản phẩm thuộc Quà tặng (nhóm chính hoặc nhóm phụ alsoIn) */
+export const isGiftProduct = (p: Pick<Product, 'category' | 'alsoIn'>) =>
+  p.category === GIFT_CATEGORY || !!p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
 
 /** Khoảng giá trị đơn: từ `from` (gồm) đến dưới `to` (không gồm); không có `to` = trở lên */
 export type PriceBand = { from: number; to?: number }
@@ -94,15 +103,14 @@ export const GIFT_PACKAGES: GiftPackage[] = [
 export const giftPackageFor = (price: number | null | undefined): GiftPackageId | undefined =>
   price == null ? undefined : GIFT_PACKAGES.find((g) => price >= g.from && (g.to === undefined || price < g.to))?.id
 
-/** Gắn gói cho sản phẩm thuộc nhóm Quà tặng (nhóm chính hoặc nhóm phụ). Món chưa có giá giữ nguyên. */
+export const giftPackageById = (id: string | null | undefined) => GIFT_PACKAGES.find((g) => g.id === id)
+
+export const isGiftPackageId = (v: string | null | undefined): v is GiftPackageId => !!giftPackageById(v)
+
+/** Dữ liệu tĩnh: gắn `goi` theo giá cho sản phẩm thuộc Quà tặng (nhóm chính hoặc nhóm phụ). Món chưa có giá giữ nguyên. */
 export function withGiftPackage(p: Product): Product {
-  const pkg = giftPackageFor(p.price)
-  if (!pkg) return p
-  return {
-    ...p,
-    sub: p.category === GIFT_CATEGORY ? pkg : p.sub,
-    alsoIn: p.alsoIn?.map((m) => (m.category === GIFT_CATEGORY ? { ...m, sub: pkg } : m)),
-  }
+  const goi = isGiftProduct(p) ? giftPackageFor(p.price) : undefined
+  return goi ? { ...p, goi } : p
 }
 
 /**

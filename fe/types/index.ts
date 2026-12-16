@@ -18,11 +18,13 @@ export type SubcategoryId =
   // Trái cây tươi
   | 'trong-nuoc'
   | 'nhap-khau'
-  // Quà tặng: 4 gói theo giá (REQUIREMENTS mục 5 + 14.13, chốt 11/12/2026) – config/giftPackages.ts
-  | 'goi-tieu-chuan'
-  | 'goi-pho-thong'
-  | 'goi-cao-cap'
-  | 'goi-vip'
+  // Quà tặng: loại quà (16/12/2026). Gói theo giá là trường riêng `goi` (config/giftPackages.ts)
+  | 'qua-hoa-trai-cay'
+  | 'qua-mam-dang-le'
+  | 'qua-thuc-duong'
+  | 'qua-cay-xanh'
+  | 'qua-cay-de-ban'
+  | 'qua-cay-trong-phong'
   // Cây xanh – Dụng cụ – Đất trồng
   | 'cay-xanh'
   | 'dat-trong'
@@ -33,11 +35,19 @@ export type SubcategoryId =
   | 'bot-ngu-coc-hat'
   | 'say-deo-mut'
   | 'hai-san-an-lien'
-  | 'bo-ga-heo'
+  | 'san-pham-khac'
   | 'dinh-duong-dac-biet'
   | 'san-pham-sinh-hoc'
 
-export type Subcategory = { id: SubcategoryId; name: string }
+export type Subcategory = {
+  id: SubcategoryId
+  name: string
+  /** Nhóm con cha (cùng nhóm, 1 cấp), vd. Mâm dâng lễ nằm dưới Hoa & trái cây. Lọc theo cha gồm cả con. */
+  parent?: SubcategoryId
+}
+
+/** 4 gói quà tặng theo giá (REQUIREMENTS 14.13) – chi tiết ở config/giftPackages.ts */
+export type GiftPackageId = 'goi-tieu-chuan' | 'goi-pho-thong' | 'goi-cao-cap' | 'goi-vip'
 
 /** Biểu tượng chứng nhận (nhóm Sản phẩm thực dưỡng). Chỉ gắn khi đã xác nhận thật, hoặc certSample = true. */
 export type CertId = 'ocop' | 'vietgap' | 'globalgap' | 'xuat-khau' | 'phat-thai-thap' | 'dac-san-vung-mien'
@@ -122,4 +132,8 @@ export type Product = {
   description: string
   /** Mô tả nguồn gốc cho trang chi tiết (bỏ trống → ẩn dòng) */
   originNote?: string
+  /** Gói quà theo giá – chỉ với sản phẩm thuộc Quà tặng (nhóm chính hoặc alsoIn); CMS tự tính */
+  goi?: GiftPackageId
+  /** Dành tặng ai (id trong config/giftRecipients.ts) – chỉ có khi CMS đã gắn */
+  recipients?: string[]
 }

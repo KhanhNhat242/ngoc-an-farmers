@@ -7,6 +7,7 @@ import { siteConfig } from '@/config/site'
 import { Toaster } from '@/lib/toast'
 import Header from '@/components/layout/Header'
 import HeaderFallback from '@/components/layout/HeaderFallback'
+import TopBar from '@/components/layout/TopBar'
 import Footer from '@/components/layout/Footer'
 import FloatingContact from '@/components/layout/FloatingContact'
 import RevealObserver from '@/components/common/RevealObserver'
@@ -66,9 +67,13 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="vi" className={`${body.variable} ${heading.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
           <CatalogProvider data={catalog}>
-            <Suspense fallback={<HeaderFallback />}>
-              <Header />
-            </Suspense>
+            {/* TopBar + header dính cùng nhau khi cuộn (cao var(--header-h)) */}
+            <div className="sticky top-0 z-50">
+              <TopBar />
+              <Suspense fallback={<HeaderFallback />}>
+                <Header />
+              </Suspense>
+            </div>
             <main className="flex-1">{children}</main>
             <Footer />
             <FloatingContact />

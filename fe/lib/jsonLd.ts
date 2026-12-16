@@ -4,7 +4,7 @@ import { siteUrl } from '@/lib/seo'
 
 /**
  * Dữ liệu cấu trúc schema.org (JSON-LD) cho Google: cửa hàng, sản phẩm, breadcrumb.
- * Chỉ dùng thông tin đã có trong config/site.ts, data/CMS – không thêm giờ mở cửa, đánh giá, tọa độ chưa xác nhận (AGENTS §4).
+ * Chỉ dùng thông tin đã có trong config/site.ts, data/CMS – không thêm đánh giá, tọa độ chưa xác nhận (AGENTS §4).
  */
 export type JsonLdObject = Record<string, unknown>
 
@@ -43,6 +43,12 @@ export function storeLd(): JsonLdObject {
     hasMap: links.googleMaps,
     sameAs: [links.facebook, links.tiktok],
     currenciesAccepted: 'VND',
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: contact.hours.opens,
+      closes: contact.hours.closes,
+    },
   }
 }
 

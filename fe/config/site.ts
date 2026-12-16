@@ -39,6 +39,8 @@ export const siteConfig = {
     address:
       'Số 70, đường An Mỹ – Phú Mỹ, khu phố Phú Mỹ 3, phường Bình Dương, TP. Hồ Chí Minh',
     addressConfirmed: true,
+    // Khách cung cấp 16/12/2026: mở cửa 7:00 – 21:00 hằng ngày (giờ 24h, Asia/Ho_Chi_Minh)
+    hours: { display: '7:00 – 21:00 hằng ngày', opens: '07:00', closes: '21:00' },
   },
 
   /**

@@ -5,7 +5,7 @@ import { siteConfig } from '@/config/site'
 /** Khung header tĩnh hiển thị trong lúc Header (client) chưa sẵn sàng */
 export default function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-50 border-b border-transparent bg-white">
+    <header className="relative border-b border-transparent bg-white">
       <div className="container-x flex h-16 items-center justify-center lg:h-[4.5rem]">
         <Link href="/" aria-label={`${siteConfig.name} – Trang chủ`}>
           <Image

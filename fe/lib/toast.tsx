@@ -33,7 +33,7 @@ export function Toaster() {
   const list = useSyncExternalStore(subscribe, () => toasts, () => EMPTY)
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-20 z-[60] flex flex-col items-center gap-2 px-4 lg:top-24"
+      className="pointer-events-none fixed inset-x-0 top-[calc(var(--header-h)+1rem)] z-[60] flex flex-col items-center gap-2 px-4"
       role="status"
       aria-live="polite"
     >

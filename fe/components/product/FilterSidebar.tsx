@@ -4,9 +4,14 @@ import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 import { priceRanges } from '@/data/priceRanges'
 import { useCatalog } from '@/components/providers/CatalogProvider'
-import { activeFilterCount, filtersHref, searchProducts, type ProductFilters } from '@/lib/productFilters'
+import { activeFilterCount, filtersHref, searchProducts, withCategory, type ProductFilters } from '@/lib/productFilters'
+import { GIFT_CATEGORY, GIFT_PACKAGES } from '@/config/giftPackages'
+import { GIFT_RECIPIENTS, GIFT_RECIPIENT_SUB } from '@/config/giftRecipients'
 import { cx } from '@/lib/format'
 import { IconChevronDown } from '@/components/common/Icons'
+
+/** Dịp là ngày lễ cố định trong năm: nhãn dạng ngày/tháng ("20/11", "8/3", "14/2") */
+const isHolidayOccasion = (o: { label: string }) => /^\d{1,2}\/\d{1,2}$/.test(o.label.trim())
 
 type Option = {
   key: string
@@ -18,6 +23,8 @@ type Option = {
   subs?: Option[]
   /** Mở sẵn danh sách con (nhóm đang chọn) */
   defaultOpen?: boolean
+  /** Chỉ là tiêu đề gom nhóm (vd. "Lễ"): bấm cả dòng để mở/đóng, không phải link lọc */
+  groupOnly?: boolean
 }
 
 /** Khối lọc thu gọn được: <details> chạy cả khi chưa hydrate, không cần JS */
@@ -85,9 +92,28 @@ function OptionList({ options }: { options: Option[] }) {
         }
         const isOpen = isOpenOf(o)
         const listId = `nhom-con-${o.key}`
+        const chevron = (
+          <IconChevronDown
+            className={cx('h-5 w-5 transition-transform duration-300 ease-[var(--ease-nature)]', isOpen && 'rotate-180')}
+            aria-hidden
+          />
+        )
         return (
           <li key={o.key}>
             <div className="flex items-center gap-1">
+              {o.groupOnly ? (
+                <button
+                  type="button"
+                  onClick={() => setOpen(o.key, !isOpen)}
+                  aria-expanded={isOpen}
+                  aria-controls={listId}
+                  className="flex min-h-11 flex-1 items-center gap-3 rounded-lg pl-2 text-left text-[0.9375rem] text-earth-deep transition-colors hover:bg-cream"
+                >
+                  <span className="flex-1">{o.label}</span>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center text-earth">{chevron}</span>
+                </button>
+              ) : (
+              <>
               <OptionLink o={o} onSelect={() => setOpen(o.key, true)} />
               <button
                 type="button"
@@ -97,19 +123,15 @@ function OptionList({ options }: { options: Option[] }) {
                 aria-label={`${isOpen ? 'Ẩn' : 'Hiện'} nhóm con của ${o.label}`}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-earth transition-colors hover:bg-cream"
               >
-                <IconChevronDown
-                  className={cx('h-5 w-5 transition-transform duration-300 ease-[var(--ease-nature)]', isOpen && 'rotate-180')}
-                  aria-hidden
-                />
+                {chevron}
               </button>
+              </>
+              )}
             </div>
-            <ul id={listId} hidden={!isOpen} className="mt-0.5 ml-4 space-y-0.5 border-l border-line pl-2">
-              {o.subs.map((s) => (
-                <li key={s.key}>
-                  <OptionLink o={s} trailing={<Count next={s.next} />} />
-                </li>
-              ))}
-            </ul>
+            {/* Danh sách con dùng lại OptionList → nhóm con có con (Hoa & trái cây, Cây xanh…) cũng có nút ▾ mở/đóng */}
+            <div id={listId} hidden={!isOpen} className="ml-4 border-l border-line pl-2">
+              <OptionList options={o.subs} />
+            </div>
           </li>
         )
       })}
@@ -120,39 +142,93 @@ function OptionList({ options }: { options: Option[] }) {
 /** Sidebar lọc bên trái /san-pham (REQUIREMENTS F1, F2, F12). Mobile: gom vào nút "Bộ lọc". */
 export default function FilterSidebar({ filters: f, count }: { filters: ProductFilters; count: number }) {
   const [open, setOpen] = useState(false)
-  const { categories, occasions } = useCatalog()
+  const { categories, occasions, products } = useCatalog()
   const active = activeFilterCount(f)
 
   // Nhóm có nhóm con: bấm nút ▾ để mở danh sách con (nhóm đang chọn mở sẵn)
   const groupOptions: Option[] = [
-    { key: 'all', label: 'Tất cả', next: { ...f, nhom: null, loai: null }, active: !f.nhom },
+    { key: 'all', label: 'Tất cả', next: withCategory(f, null), active: !f.nhom },
     // 6 nhóm đúng thứ tự data/categories.ts (REQUIREMENTS mục 5, chốt lại 09/12)
-    ...categories.map((c) => ({
-      key: c.id,
-      label: c.name,
-      next: { ...f, nhom: c.id, loai: null },
-      active: f.nhom === c.id && !f.loai,
-      defaultOpen: f.nhom === c.id,
-      subs: (c.subs ?? []).map((sc) => ({
+    ...categories.map((c) => {
+      const subs = c.subs ?? []
+      const ids = new Set(subs.map((sc) => sc.id))
+      const subOption = (sc: (typeof subs)[number]): Option => ({
         key: sc.id,
         label: sc.name,
-        next: { ...f, nhom: c.id, loai: sc.id },
-        active: f.loai === sc.id,
+        next: withCategory(f, c.id, sc.id),
+        active: f.loai === sc.id && !(sc.id === GIFT_RECIPIENT_SUB && f.tang),
         nested: true,
-      })),
-    })),
+        // Mở sẵn khi đang lọc nhóm con này hoặc nhóm con cấp dưới của nó
+        defaultOpen: f.loai === sc.id || subs.some((x) => x.parent === sc.id && x.id === f.loai),
+        // Nhóm con có parent hiện thụt vào dưới nhóm con cha (bấm cha = lọc cha, gồm cả con).
+        // Hoa & trái cây (Quà tặng): thêm các mục người nhận theo mục 2.4 của khách (16/12/2026)
+        subs: [
+          ...(sc.id === GIFT_RECIPIENT_SUB
+            ? GIFT_RECIPIENTS.map((r) => ({
+                key: `${sc.id}-${r.id}`,
+                label: r.name,
+                next: { ...withCategory(f, c.id, sc.id), tang: r.id },
+                active: f.loai === sc.id && f.tang === r.id,
+                nested: true,
+              }))
+            : []),
+          ...subs.filter((x) => x.parent === sc.id).map(subOption),
+        ],
+      })
+      return {
+        key: c.id,
+        label: c.name,
+        next: withCategory(f, c.id),
+        active: f.nhom === c.id && !f.loai,
+        defaultOpen: f.nhom === c.id,
+        // Cấp 1: nhóm con không có parent (hoặc parent không thuộc nhóm này)
+        subs: subs.filter((sc) => !sc.parent || !ids.has(sc.parent)).map(subOption),
+      }
+    }),
   ]
-  const occasionOptions: Option[] = [
-    { key: 'all', label: 'Mọi dịp', next: { ...f, dip: null }, active: !f.dip },
-    ...occasions.map((o) => ({ key: o.id, label: o.label, next: { ...f, dip: o.id }, active: f.dip === o.id })),
+  // Nhóm Quà tặng: thêm lọc gói quà (theo giá) và người nhận
+  const gift = f.nhom === GIFT_CATEGORY
+  const packageOptions: Option[] = [
+    { key: 'all', label: 'Mọi gói', next: { ...f, goi: null }, active: !f.goi },
+    ...GIFT_PACKAGES.map((g) => ({ key: g.id, label: g.name, next: { ...f, goi: g.id }, active: f.goi === g.id })),
   ]
+  // Chưa sản phẩm nào gắn người nhận (vd. dữ liệu tĩnh) → ẩn nhóm lọc này, không hiện toàn số 0
+  const hasRecipients = products.some((p) => p.recipients?.length)
+  const recipientOptions: Option[] = [
+    { key: 'all', label: 'Mọi người nhận', next: { ...f, tang: null }, active: !f.tang },
+    ...GIFT_RECIPIENTS.map((r) => ({ key: r.id, label: r.name, next: { ...f, tang: r.id }, active: f.tang === r.id })),
+  ]
+  // Dịp dạng ngày lễ trong năm (nhãn "dd/mm": 20/11, 8/3, 14/2…) gom vào mục "Lễ" (khách yêu cầu 16/12/2026),
+  // mục này đứng ở vị trí ngày lễ đầu tiên; các dịp khác giữ thứ tự CMS
+  const occasionOption = (o: (typeof occasions)[number], nested = false): Option => ({
+    key: o.id,
+    label: o.label,
+    next: { ...f, dip: o.id },
+    active: f.dip === o.id,
+    nested,
+  })
+  const holidays = occasions.filter(isHolidayOccasion)
+  const occasionOptions: Option[] = [{ key: 'all', label: 'Mọi dịp', next: { ...f, dip: null }, active: !f.dip }]
+  for (const o of occasions) {
+    if (!isHolidayOccasion(o)) occasionOptions.push(occasionOption(o))
+    else if (o === holidays[0])
+      occasionOptions.push({
+        key: 'le',
+        label: 'Lễ',
+        next: f,
+        active: false,
+        groupOnly: true,
+        defaultOpen: holidays.some((h) => h.id === f.dip),
+        subs: holidays.map((h) => occasionOption(h, true)),
+      })
+  }
   const priceOptions: Option[] = [
     { key: 'all', label: 'Mọi mức giá', next: { ...f, gia: null }, active: !f.gia },
     ...priceRanges.map((r) => ({ key: r.id, label: r.label, next: { ...f, gia: r.id }, active: f.gia === r.id })),
   ]
 
   return (
-    <aside aria-label="Bộ lọc sản phẩm" className="lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
+    <aside aria-label="Bộ lọc sản phẩm" className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:max-h-[calc(100svh-var(--header-h)-2.5rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -178,6 +254,16 @@ export default function FilterSidebar({ filters: f, count }: { filters: ProductF
         <FilterGroup title="Nhóm sản phẩm">
           <OptionList options={groupOptions} />
         </FilterGroup>
+        {gift && (
+          <FilterGroup title="Gói quà">
+            <OptionList options={packageOptions} />
+          </FilterGroup>
+        )}
+        {gift && (hasRecipients || f.tang) && (
+          <FilterGroup title="Dành tặng">
+            <OptionList options={recipientOptions} />
+          </FilterGroup>
+        )}
         <FilterGroup title="Dịp tặng / lễ">
           <OptionList options={occasionOptions} />
         </FilterGroup>

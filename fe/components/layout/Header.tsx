@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { siteConfig } from '@/config/site'
 import { useCatalog } from '@/components/providers/CatalogProvider'
 import { useCart } from '@/lib/cart'
@@ -21,6 +21,9 @@ export default function Header() {
   const { count } = useCart()
   const { categories } = useCatalog()
   const [open, setOpen] = useState(false)
+  // Menu mobile bắt đầu ngay dưới mép header (TopBar phía trên cuộn đi được nên đo lúc mở)
+  const headerRef = useRef<HTMLElement>(null)
+  const [menuTop, setMenuTop] = useState<number>()
   // Ô tìm sản phẩm thả xuống dưới header (mọi cỡ màn hình)
   const [searchOpen, setSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -134,8 +137,9 @@ export default function Header() {
 
   return (
     <header
+      ref={headerRef}
       className={cx(
-        'sticky top-0 z-50 border-b bg-white transition-[border-color,box-shadow] duration-300 ease-[var(--ease-nature)]',
+        'relative border-b bg-white transition-[border-color,box-shadow] duration-300 ease-[var(--ease-nature)]',
         scrolled ? 'border-line shadow-[var(--shadow-soft)]' : 'border-transparent',
       )}
     >
@@ -150,6 +154,7 @@ export default function Header() {
             aria-controls="mobile-menu"
             onClick={() => {
               setSearchOpen(false)
+              setMenuTop(headerRef.current?.getBoundingClientRect().bottom)
               setOpen((v) => !v)
             }}
           >
@@ -243,6 +248,7 @@ export default function Header() {
           'fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-cream transition-[opacity,transform] duration-300 lg:hidden',
           open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0',
         )}
+        style={menuTop === undefined ? undefined : { top: menuTop }}
         aria-hidden={!open}
         inert={!open}
       >

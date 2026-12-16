@@ -181,29 +181,10 @@ const GROUPS: ShowcaseGroup[] = [
     // Thực phẩm dinh dưỡng = các món thực dưỡng có nhóm con (gộp nhóm 09/12), khối trang chủ dùng ShowcaseSection onlyWithSub
     category: 'thuc-duong',
     title: 'Thực phẩm dinh dưỡng',
-    lead: 'Bảy nhóm từ trà, hạt, đồ sấy đến dinh dưỡng đặc biệt và sản phẩm sinh học.',
+    lead: 'Bảy nhóm từ hải sản ăn liền, trái cây sấy dẻo, bồi dưỡng sức khỏe đến trà, cà phê và sản phẩm sinh học.',
     rows: [
       {
         items: [
-          {
-            name: 'Trà, cà phê, ca cao, sâm',
-            sub: 'tra-ca-phe-ca-cao-sam',
-            image: `${P}/nutri-tra-ca-phe.webp`,
-            alt: 'Trà xanh, cà phê hạt, bột ca cao và củ sâm cạnh ấm trà đất',
-          },
-          {
-            name: 'Bột, ngũ cốc, các loại hạt',
-            sub: 'bot-ngu-coc-hat',
-            image: `${P}/cashew.webp`,
-            ref: `${NU}/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_3.jpg`,
-            alt: 'Hạt điều rang muối còn vỏ lụa',
-          },
-          {
-            name: 'Trái cây sấy dẻo, mứt',
-            sub: 'say-deo-mut',
-            image: `${P}/nutri-say-deo-mut.webp`,
-            alt: 'Xoài sấy dẻo, mứt gừng và mứt dừa trong đĩa sứ',
-          },
           {
             name: 'Hải sản ăn liền',
             sub: 'hai-san-an-lien',
@@ -211,22 +192,41 @@ const GROUPS: ShowcaseGroup[] = [
             alt: 'Khô mực rim và cá rim trong hũ thủy tinh',
           },
           {
-            name: 'Bò, gà, heo',
-            sub: 'bo-ga-heo',
-            image: `${P}/nutri-bo-ga-heo.webp`,
-            alt: 'Khô bò, khô gà lá chanh và chà bông trong bát sứ',
+            name: 'Trái cây sấy dẻo',
+            sub: 'say-deo-mut',
+            image: `${P}/nutri-say-deo-mut.webp`,
+            alt: 'Xoài sấy dẻo, mứt gừng và mứt dừa trong đĩa sứ',
           },
           {
-            name: 'Dinh dưỡng đặc biệt',
+            name: 'Bồi dưỡng sức khỏe',
             sub: 'dinh-duong-dac-biet',
             image: `${P}/nutri-dac-biet.webp`,
             alt: 'Yến sào, củ sâm khô và tỏi đen',
           },
           {
-            name: 'Sản phẩm sinh học',
+            name: 'Các loại ngũ cốc, bột ngũ cốc, hạt, bánh hạt',
+            sub: 'bot-ngu-coc-hat',
+            image: `${P}/cashew.webp`,
+            ref: `${NU}/bot-ngu-coc-hat-banh-hat/hat-dieu-rang-muoi-bazan_3.jpg`,
+            alt: 'Hạt điều rang muối còn vỏ lụa',
+          },
+          {
+            name: 'Trà, cà phê, ca cao',
+            sub: 'tra-ca-phe-ca-cao-sam',
+            image: `${P}/nutri-tra-ca-phe.webp`,
+            alt: 'Trà xanh, cà phê hạt, bột ca cao và củ sâm cạnh ấm trà đất',
+          },
+          {
+            name: 'Sản phẩm sinh học, an lành',
             sub: 'san-pham-sinh-hoc',
             image: `${P}/nutri-tinh-dau-tram.webp`,
             alt: 'Lọ tinh dầu, trầm hương và nụ trầm cạnh nhánh sả',
+          },
+          {
+            name: 'Sản phẩm khác',
+            sub: 'san-pham-khac',
+            image: `${P}/nutri-bo-ga-heo.webp`,
+            alt: 'Khô bò, khô gà lá chanh và chà bông trong bát sứ',
           },
         ],
       },

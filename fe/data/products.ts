@@ -1,6 +1,6 @@
-import type { Product } from '@/types'
+import type { Product, SubcategoryId } from '@/types'
 import { productRef, USE_REFERENCE_IMAGES } from '@/config/demo'
-import { withGiftPackage } from '@/config/giftPackages'
+import { GIFT_CATEGORY, withGiftPackage } from '@/config/giftPackages'
 import { demoProducts } from './demoProducts'
 
 /**
@@ -458,12 +458,34 @@ const demoReplaces = (p: Product) =>
   p.category === 'hoa-tuoi' || p.category === 'trai-cay-tuoi' || (p.category === 'thuc-duong' && !!p.sub) || p.sub === 'cay-xanh'
 
 /**
+ * Quà tặng (16/12/2026): nhóm con = loại quà. Món Quà tặng có chữ "mâm" → Mâm dâng lễ, còn lại → Hoa & trái cây;
+ * mọi sản phẩm thực dưỡng và cây xanh cũng nằm trong Quà tặng (alsoIn). Sau đó gắn gói theo giá (`goi`).
+ * CMS tự làm việc này khi có dữ liệu thật; ở đây chỉ cho bản tĩnh.
+ */
+/** Cây xanh để bàn / trong phòng – cùng luật với be/src/lib/giftClassify.ts (classifyPlant) */
+const ROOM_PLANT_RE = /đặt sàn|(?<!\p{L})tầng(?!\p{L})|phòng khách|(?<!\p{L})sảnh(?!\p{L})|sân vườn|hồng lộc|hạnh phúc|(?<!\d)([5-9]|[1-9]\d) (cành|cây)/u
+const plantGiftSub = (p: Product): SubcategoryId =>
+  ROOM_PLANT_RE.test(`${p.name} ${p.short ?? ''}`.normalize('NFC').toLowerCase()) ? 'qua-cay-trong-phong' : 'qua-cay-de-ban'
+
+function toGiftModel(p: Product): Product {
+  const giftSub: SubcategoryId | undefined =
+    p.category === 'thuc-duong' ? 'qua-thuc-duong' : p.sub === 'cay-xanh' ? plantGiftSub(p) : undefined
+  const q =
+    p.category === GIFT_CATEGORY
+      ? { ...p, sub: (/mâm/i.test(p.name) ? 'qua-mam-dang-le' : 'qua-hoa-trai-cay') as SubcategoryId }
+      : giftSub && !p.alsoIn?.some((m) => m.category === GIFT_CATEGORY)
+        ? { ...p, alsoIn: [...(p.alsoIn ?? []), { category: GIFT_CATEGORY, sub: giftSub } as const] }
+        : p
+  return withGiftPackage(q)
+}
+
+/**
  * Demo nội bộ (NEXT_PUBLIC_DEMO_REFERENCE_IMAGES=1): dùng dữ liệu tham khảo từ 4 file JSON (data/demoProducts.ts).
  * Mặc định: sản phẩm minh họa bên trên.
  */
 export const products: Product[] = (
   USE_REFERENCE_IMAGES ? [...demoProducts, ...withRefImages.filter((p) => !demoReplaces(p))] : withRefImages
-).map(withGiftPackage) // Quà tặng: gói theo giá (config/giftPackages.ts)
+).map(toGiftModel)
 
 /**
  * Khối nhóm trang chủ khi bật demo nội bộ: chỉ lấy sản phẩm thật từ 4 file JSON (data/demoProducts.ts);

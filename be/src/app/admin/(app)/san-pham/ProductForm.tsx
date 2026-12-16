@@ -9,7 +9,7 @@ import { useSave, useUnsavedWarning } from '@/components/ui/useSave'
 import { useToast } from '@/components/ui/Toast'
 import { ImagePicker } from '@/components/admin/ImagePicker'
 import { CERTS, ORIGINS } from '@/lib/options'
-import { GIFT_CATEGORY, giftPackageFor } from '@/lib/shared'
+import { GIFT_RECIPIENTS, giftPackageFor, giftPackageName, isGiftProduct, type GiftRecipientId } from '@/lib/shared'
 import type { CertId, Origin } from '@/lib/types'
 import { createProductAction, deleteProductAction, updateProductAction } from './actions'
 
@@ -29,6 +29,7 @@ export type ProductFormValue = {
   ocopCertified: boolean
   certs: CertId[]
   certSample: boolean
+  recipients: GiftRecipientId[]
   homemade: boolean
   featured: boolean
   signature: boolean
@@ -56,6 +57,7 @@ export const EMPTY_PRODUCT: ProductFormValue = {
   ocopCertified: false,
   certs: [],
   certSample: false,
+  recipients: [],
   homemade: false,
   featured: false,
   signature: false,
@@ -98,10 +100,10 @@ export function ProductForm({
 
   const set = <K extends keyof ProductFormValue>(k: K, val: ProductFormValue[K]) => setV((s) => ({ ...s, [k]: val }))
   const subsOf = (cat: string) => subcategories.filter((s) => s.category === cat)
-  // Nhóm Quà tặng: gói tự xếp theo giá (REQUIREMENTS mục 5 + 14.13); chưa có giá thì tự chọn
-  const pkg = v.price.replace(/\D/g, '') ? giftPackageFor(Number(v.price.replace(/\D/g, ''))) : undefined
-  const autoSub = (cat: string, sub: string) => (cat === GIFT_CATEGORY && pkg ? pkg : sub)
-  const PKG_HINT = 'Tự xếp gói theo giá. Để trống giá thì tự chọn gói.'
+  // Quà tặng (nhóm chính hoặc nhóm phụ): gói tự tính theo giá ở server (REQUIREMENTS mục 5 + 14.13), chỉ hiện để xem
+  const isGift = isGiftProduct(v)
+  const priceDigits = contactPrice ? '' : v.price.replace(/\D/g, '')
+  const pkgName = giftPackageName(priceDigits ? giftPackageFor(Number(priceDigits)) : undefined)
   const certOptions = v.category === 'thuc-duong' ? CERTS.filter((c) => c.value !== 'dac-san-vung-mien') : v.category === 'trai-cay-tuoi' ? CERTS.filter((c) => c.value === 'dac-san-vung-mien') : []
 
   // Chỉ hiện ô liên quan tới nhóm đang chọn: OCOP cho Thực dưỡng / Nhà Ngọc An, "Nhà Ngọc An làm" cho nhóm Nhà Ngọc An
@@ -114,6 +116,7 @@ export function ProductForm({
     price: v.price.replace(/\D/g, ''),
     certs: v.certs.filter((c) => certOptions.some((o) => o.value === c)),
     certSample: certOptions.length && v.category === 'thuc-duong' ? v.certSample : false,
+    recipients: isGift ? v.recipients : [],
   })
 
   const submit = (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -171,12 +174,11 @@ export function ProductForm({
             />
             <SelectField
               label="Nhóm con"
-              value={autoSub(v.category, v.sub)}
+              value={v.sub}
               placeholder={subsOf(v.category).length ? 'Không chọn' : 'Nhóm này không chia nhóm con'}
               options={subsOf(v.category)}
               onValue={(x) => set('sub', x)}
-              disabled={!subsOf(v.category).length || (v.category === GIFT_CATEGORY && !!pkg)}
-              hint={v.category === GIFT_CATEGORY ? PKG_HINT : undefined}
+              disabled={!subsOf(v.category).length}
               error={errors.sub}
             />
             <div className="flex flex-col gap-2">
@@ -236,11 +238,10 @@ export function ProductForm({
                   />
                   <SelectField
                     label="Nhóm con"
-                    value={autoSub(m.category, m.sub)}
+                    value={m.sub}
                     placeholder="Không chọn"
                     options={subsOf(m.category)}
-                    disabled={!subsOf(m.category).length || (m.category === GIFT_CATEGORY && !!pkg)}
-                    hint={m.category === GIFT_CATEGORY ? PKG_HINT : undefined}
+                    disabled={!subsOf(m.category).length}
                     onValue={(x) => set('alsoIn', v.alsoIn.map((a, j) => (j === i ? { ...a, sub: x } : a)))}
                     error={errors[`alsoIn.${i}.sub`]}
                   />
@@ -255,6 +256,23 @@ export function ProductForm({
             </div>
           </div>
         </Card>
+
+        {isGift && (
+          <Card title="Quà tặng" description="Hiện vì sản phẩm thuộc nhóm Quà tặng (nhóm chính hoặc nhóm phụ).">
+            <p className="mb-5 text-[0.9375rem] text-ink">
+              <span className="font-semibold text-earth-deep">Gói (tự tính theo giá): </span>
+              {pkgName ?? 'Chưa có – nhập giá để tự xếp gói'}
+            </p>
+            <ChipGroup
+              label="Dành tặng"
+              options={GIFT_RECIPIENTS.map((r) => ({ value: r.id, label: r.label }))}
+              value={v.recipients}
+              onChange={(x) => set('recipients', x)}
+              error={errors.recipients}
+              hint="Khách lọc quà theo người nhận trên web."
+            />
+          </Card>
+        )}
 
         <Card title={certOptions.length || showOcop || showHomemade ? 'Nguồn gốc & chứng nhận' : 'Nguồn gốc'}>
           <div className="@container"><div className="grid gap-5 @lg:grid-cols-2">
