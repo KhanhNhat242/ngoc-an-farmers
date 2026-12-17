@@ -38,8 +38,8 @@ export const staticHeroSlides = (): HeroSlide[] =>
 
 export const staticAbout = (): AboutContent => ({
   hero: {
-    titleLine1: 'Hàng Việt chất lượng',
-    titleLine2: 'cho người Việt',
+    titleLine1: 'Mỗi món quà',
+    titleLine2: 'một lời Bình An',
     // Lĩnh vực kinh doanh (rút gọn từ nội dung khách gửi 08/12/2026)
     businessLines: ['Hoa & trái cây tươi', 'Dinh dưỡng, OCOP', 'Nông sản sạch, phát thải thấp', 'Cây xanh'],
     highlight: 'quà tặng, mâm cúng lễ',

@@ -101,8 +101,8 @@ const data = {
   about: {
     // Chữ đầu trang đang viết trực tiếp trong app/gioi-thieu/page.tsx
     hero: {
-      titleLine1: 'Hàng Việt chất lượng',
-      titleLine2: 'cho người Việt',
+      titleLine1: 'Mỗi món quà',
+      titleLine2: 'một lời Bình An',
       businessLines: ['Hoa & trái cây tươi', 'Dinh dưỡng, OCOP', 'Nông sản sạch, phát thải thấp', 'Cây xanh'],
       highlight: 'quà tặng, mâm cúng lễ',
       image: img('/images/photos/about-farmer.webp', 'Người nông dân Ngọc An cầm giỏ nông sản Việt vừa thu hoạch'),
